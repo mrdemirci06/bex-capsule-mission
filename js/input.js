@@ -17,6 +17,10 @@ export function worldUnitsPerPixel() {   // tolerans: piksel → dünya birimi
   const a = screenToWorld(0, 0), b = screenToWorld(100, 0);
   return Math.abs(b.x - a.x) / 100;
 }
+// Duzenleme modunda (S.game.state === 'edit') dokunuslar kesme yerine editore gider
+let editorHook = null;
+export function setEditorHook(h) { editorHook = h; }
+const editMode = () => S.game.state === 'edit' && editorHook;
 export let pointerActive = false;
 let lastPx = null, lastWorld = null, activePointerId = null, downPx = null, downWorld = null, movedFar = false;
 const canvasEl = renderer.domElement;
@@ -26,6 +30,7 @@ canvasEl.addEventListener('pointerdown', e => {
   lastPx = { x: e.clientX, y: e.clientY }; lastWorld = screenToWorld(e.clientX, e.clientY);
   downPx = { x: e.clientX, y: e.clientY }; downWorld = lastWorld; movedFar = false;
   canvasEl.setPointerCapture(e.pointerId);
+  if (editMode()) { editorHook.down(lastWorld); return; }
   swipe.begin(lastWorld);
 });
 canvasEl.addEventListener('pointermove', e => {
@@ -34,11 +39,14 @@ canvasEl.addEventListener('pointermove', e => {
   if (dx*dx + dy*dy < INPUT.minMovePx * INPUT.minMovePx) return;   // titreme filtresi
   const w = screenToWorld(e.clientX, e.clientY);
   if (Math.hypot(e.clientX - downPx.x, e.clientY - downPx.y) > INPUT.tapMaxPx) movedFar = true;
+  if (editMode()) { editorHook.move(w); lastPx = { x: e.clientX, y: e.clientY }; lastWorld = w; return; }
   tryCut(lastWorld, w);
   swipe.push(w);
   lastPx = { x: e.clientX, y: e.clientY }; lastWorld = w;
 });
-const endPointer = e => { if (e.pointerId !== activePointerId) return; pointerActive = false; activePointerId = null; swipe.end();
+const endPointer = e => { if (e.pointerId !== activePointerId) return; pointerActive = false; activePointerId = null;
+  if (editMode()) { editorHook.up(lastWorld); return; }
+  swipe.end();
   if (e.type === 'pointerup' && !movedFar && S.game.state === 'play') tapItem(downWorld);   // kısa dokunuş = tap
 };
 canvasEl.addEventListener('pointerup', endPointer);

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { WORLD_W, WORLD_H, FIXED_DT, ROPE, ITEM, STAR_RADIUS, SLOW } from './config.js';
 import { LEVELS } from './levels.js';
 import { makeDaily, dailyKey, dailyLabel } from './daily.js';
+import { initEditor, openEditor, savedLevel } from './editor.js';
 import { S } from './state.js';
 import { progress, saveProgress, bestStars, dailyStars } from './save.js';
 import { sfx, buzz } from './audio.js';
@@ -22,11 +23,22 @@ function loadDaily(key = dailyKey()) {
   S.daily = key; S.LEVEL = makeDaily(key);
   startLevel(`Daily · ${dailyLabel(key)}`);
 }
+// Kendi bolumun: editorden gelen ya da kaydedilmis seviye
+function loadCustom(lv, editing) {
+  S.daily = null; S.LEVEL = lv;
+  startLevel(editing ? 'Editor' : 'My level');
+  if (editing) S.game.state = 'edit';   // fizik dursun, dokunuslar editore gitsin
+}
+initEditor({
+  rebuild: lv => loadCustom(lv, true),
+  test: lv => loadCustom(lv, false),
+  stop: () => loadLevel(S.levelIndex),
+});
 function startLevel(hudText) {
   S.STAR_POS = S.LEVEL.stars; buildHooks(); applyLevelGoal();
   document.getElementById('hudSub').textContent = hudText;
   resetLevel();
-  uiHint(S.LEVEL.hint);
+  uiHint(S.editing ? '' : S.LEVEL.hint);   // düzenlerken ipucu balonu araç çubuğunu kapatmasın
   S.game.zoomIn = 1;   // seviye başı: kameradan yumuşak yaklaşma
 }
 function resetLevel() {
@@ -73,13 +85,13 @@ function loseLevel(reason) {
   setTimeout(() => { if (S.game.state === 'lose') ui.panel.classList.add('show'); }, 400);
 }
 ui.btn.addEventListener('click', () => {
-  if (S.game.state === 'win' && S.daily) showLevelSelect(loadLevel, loadDaily);
+  if (S.game.state === 'win' && S.daily) showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
   else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) loadLevel(S.levelIndex + 1);
-  else if (S.game.state === 'win') showLevelSelect(loadLevel, loadDaily);
+  else if (S.game.state === 'win') showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
   else resetLevel();
 });
-document.getElementById('restart').addEventListener('click', resetLevel);
-document.getElementById('levelsBtn').addEventListener('click', () => showLevelSelect(loadLevel, loadDaily));
+document.getElementById('restart').addEventListener('click', () => { const ed = S.game.state === 'edit'; resetLevel(); if (ed) S.game.state = 'edit'; });
+document.getElementById('levelsBtn').addEventListener('click', () => showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false)));
 const muteBtn = document.getElementById('muteBtn');
 function syncMute() { muteBtn.textContent = sfx.muted ? '🔇' : '🔊'; muteBtn.classList.toggle('off', sfx.muted); }
 muteBtn.addEventListener('click', () => { sfx.unlock(); sfx.toggle(); syncMute(); }); syncMute();

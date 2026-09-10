@@ -2,6 +2,7 @@ import { LEVELS } from './levels.js';
 import { S } from './state.js';
 import { bestStars, isUnlocked, isFlawless, dailyStars } from './save.js';
 import { dailyKey, dailyLabel } from './daily.js';
+import { savedLevel as customLevel } from './editor.js';
 
 export const ui = {
   panel: document.getElementById('panel'), card: document.getElementById('card'),
@@ -68,13 +69,26 @@ export function uiShowLose() {
 }
 // ---------- SEVİYE SEÇME EKRANI ----------
 export const selectEl = document.getElementById('select');
-export function showLevelSelect(onPick, onDaily) {
+export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
   const grid = document.getElementById('levelGrid'); grid.replaceChildren();
   const key = dailyKey(), ds = dailyStars(key);   // Günlük seviye: her gün yeni, herkeste aynı
   const daily = document.getElementById('dailyBtn');
   daily.innerHTML = `<b>✦ Daily challenge</b><small>${dailyLabel(key)}</small>`
     + `<em>${'★'.repeat(ds)}${'<i>★</i>'.repeat(3 - ds)}</em>`;
   daily.onclick = () => { selectEl.classList.remove('show'); onDaily && onDaily(); };
+  // Kendi bolumun: editor + (kaydedilmisse) oynat
+  const mine = document.getElementById('mineRow'), saved = customLevel();
+  mine.replaceChildren();
+  const edBtn = document.createElement('button'); edBtn.className = 'mine';
+  edBtn.innerHTML = '<b>\u270e Level editor</b><small>build your own</small>';
+  edBtn.onclick = () => { selectEl.classList.remove('show'); onEditor && onEditor(); };
+  mine.appendChild(edBtn);
+  if (saved) {
+    const pl = document.createElement('button'); pl.className = 'mine play';
+    pl.innerHTML = `<b>\u25b6 ${saved.name || 'My level'}</b><small>play what you built</small>`;
+    pl.onclick = () => { selectEl.classList.remove('show'); onCustom && onCustom(); };
+    mine.appendChild(pl);
+  }
   LEVELS.forEach((lv, i) => {
     const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked');
     const st = bestStars(i);

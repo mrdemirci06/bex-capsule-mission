@@ -34,6 +34,7 @@ css/fonts.css       Baloo 2 / Fredoka (kendi sunumumuz, çevrimdışı çalış�
 js/config.js        tüm sabitler (dünya boyutu, yerçekimi, ip, nesne, dokunma toleransları)
 js/levels.js        SEVİYE VERİSİ — seviye eklemek = bu listeye satır eklemek
 js/daily.js         günlük seviye üreteci (tarihten türeyen sabit rastgele; üç kalıp + çözüm planı)
+js/editor.js        seviye editörü (araç çubuğu, yerleştir/sürükle/sil, test, localStorage kaydı)
 js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.ropes, S.game ...)
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Roko, ip görseli, parçacıklar
@@ -55,12 +56,13 @@ tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürett
 - Kesme: parmağın önceki→şimdiki doğru parçası ile ip parçaları kesişimi + 22 px tolerans; 4 px altı titreme sayılmaz; ikinci parmak yok sayılır.
 - Tap: 10 px'den az hareket = tap; balon/jet dokunma alanı en az 48 px.
 - Kalite otomatiği: ilk 3 sn FPS < 45 → DPR 1.25, iz yarı, uzak yıldız katmanı kapalı.
-- Test kancaları `window.__capsule` (dbg/load/cut/waitCut/waitTap) — oyuna etkisi yok, silme.
+- Test kancaları `window.__capsule` (dbg/load/daily/cut/waitCut/waitTap) — oyuna etkisi yok, silme.
+- Oyun durumu `S.game.state`: play | win | lose | **edit** (editörde fizik durur, dokunuşlar editöre gider).
 
 ## Yol haritası (docs/tasarim-dokumani.md Bölüm 10)
 - Adım 13: TAMAM — manyetik ped, mini gezegen (yerçekimi kuyusu), portal, hırsız dron (Seviye 6–9)
 - Adım 14: TAMAM — 10 seviye + "Kusursuz" rozeti (3 yıldız + seviyenin `par` hamlesini aşmamak; hamle = kesim + nesneye dokunuş)
-- Adım 15: zaman yavaşlatma (basılı tut), günlük seviye, seviye editörü
+- Adım 15: TAMAM — zaman yavaşlatma (basılı tut), günlük seviye, seviye editörü
 - Mobil: PWA hazır (manifest + sw). Android için Capacitor: bkz. README "Android uygulaması".
 
 ## Yapma

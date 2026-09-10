@@ -95,6 +95,38 @@
   .lvl small { display:block; font:600 11px/1.2 var(--font-ui); color:#9fd8ff; margin-top:4px; letter-spacing:.02em; }
   .lvl em { display:block; font-style:normal; font-size:15px; letter-spacing:1px; color:var(--gold); text-shadow:0 0 8px rgba(255,213,74,.8); margin-top:6px; }
   .lvl em i { font-style:normal; color:rgba(255,255,255,.18); text-shadow:none; }
+  /* Seviye editoru */
+  #editor { position:fixed; inset:0; z-index:30; display:none; pointer-events:none; }
+  #editor.show { display:block; }
+  #edTop { position:absolute; left:50%; transform:translateX(-50%); top:calc(env(safe-area-inset-top) + 8px);
+    padding:6px 14px; border-radius:999px; background:rgba(14,18,48,.82); border:1px solid rgba(57,230,255,.28);
+    text-align:center; pointer-events:none; backdrop-filter:blur(6px); }
+  #edTop b { display:block; font:800 12px/1 var(--font-display); letter-spacing:.22em; color:#39e6ff; }
+  #edTop span { display:block; margin-top:3px; font:600 11px/1.2 var(--font-ui); color:#cfe6ff; opacity:.85; }
+  #edTools { position:absolute; left:0; right:0; bottom:calc(env(safe-area-inset-bottom) + 60px);
+    display:flex; gap:7px; padding:8px 12px; overflow-x:auto; pointer-events:auto; scrollbar-width:none; }
+  #edTools::-webkit-scrollbar { display:none; }
+  .edTool { flex:0 0 auto; width:58px; border:0; border-radius:14px; padding:7px 2px; cursor:pointer;
+    background:rgba(20,26,64,.9); color:#cfe6ff; font-family:var(--font-ui); box-shadow:inset 0 0 0 1px rgba(159,216,255,.16); }
+  .edTool b { display:block; font-size:19px; line-height:1.1; }
+  .edTool small { display:block; font:700 9px/1.2 var(--font-ui); letter-spacing:.04em; opacity:.8; margin-top:2px; }
+  .edTool.on { background:linear-gradient(180deg,#39e6ff,#5b8cff); color:#0b1030; box-shadow:0 0 16px rgba(57,230,255,.55); }
+  .edTool:active { transform:scale(.94); }
+  #edBar { position:absolute; left:0; right:0; bottom:0; display:flex; gap:8px; justify-content:center;
+    padding:8px 12px calc(env(safe-area-inset-bottom) + 10px); pointer-events:auto; }
+  #edBar button { flex:1 1 0; max-width:120px; border:0; border-radius:14px; padding:11px 8px; cursor:pointer;
+    font:800 12px/1 var(--font-ui); letter-spacing:.06em; color:#eaf4ff; background:rgba(24,30,74,.94);
+    box-shadow:inset 0 0 0 1px rgba(159,216,255,.2); }
+  #edBar #edPlay { background:linear-gradient(180deg,#39e6ff,#5b8cff); color:#0b1030; }
+  #editor.testing #edTools { opacity:.35; pointer-events:none; }
+  #edBar button:active { transform:scale(.96); }
+  #mineRow { display:flex; gap:8px; margin:0 0 12px; }
+  .mine { flex:1 1 0; border:0; border-radius:16px; padding:10px 12px; cursor:pointer; text-align:left;
+    color:#eaf4ff; font-family:var(--font-ui); background:rgba(28,36,86,.92); box-shadow:inset 0 0 0 1px rgba(159,216,255,.2); }
+  .mine.play { background:linear-gradient(135deg,#5b8cff,#8a7cff); }
+  .mine b { display:block; font:800 13px/1.15 var(--font-display); }
+  .mine small { display:block; font:600 10px/1.2 var(--font-ui); opacity:.75; margin-top:3px; }
+  .mine:active { transform:scale(.97); }
   .daily { display:block; width:100%; border:0; border-radius:18px; padding:11px 14px; margin:0 0 12px; cursor:pointer;
     color:#20143a; font-family:var(--font-ui); text-align:left; background:linear-gradient(135deg,#ffe9a8,#ffc23d 55%,#ff9f1c);
     box-shadow:0 6px 18px rgba(255,170,40,.28), inset 0 -3px 0 rgba(0,0,0,.14); }
