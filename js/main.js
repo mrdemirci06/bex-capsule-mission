@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { WORLD_W, WORLD_H, FIXED_DT, ROPE, ITEM, STAR_RADIUS } from './config.js';
+import { WORLD_W, WORLD_H, FIXED_DT, ROPE, ITEM, STAR_RADIUS, SLOW } from './config.js';
 import { LEVELS } from './levels.js';
 import { S } from './state.js';
 import { progress, saveProgress, bestStars } from './save.js';
@@ -29,7 +29,7 @@ function resetLevel() {
   S.prev = { x: S.capsulePt.x, y: S.capsulePt.y };
   capsule.visible = true;
   buildStars();
-  S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0;
+  S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0; S.game.slow = false; S.game.slowE = 1;
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
 }
 function winLevel() {
@@ -129,12 +129,28 @@ function decideQuality(dt) {
     capFx.trail.forEach((sp, i) => { if (i % 2) sp.visible = false; });   // iz yarıya
     starLayers[2].visible = false; }                                      // en uzak yıldız katmanı kapalı
 }
+// Zaman yavaslatma: parmak ekrandayken enerji harcanir, birakinca dolar
+const slowBar = document.getElementById('slowFill'), slowWrap = document.getElementById('slowbar');
+function updateSlowmo(dt) {
+  const wants = isPointerActive() && S.game.state === 'play';
+  if (wants && S.game.slowE > 0 && (S.game.slow || S.game.slowE > SLOW.resume)) {
+    S.game.slow = true; S.game.slowE = Math.max(0, S.game.slowE - dt * SLOW.drain);
+    if (S.game.slowE === 0) S.game.slow = false;
+  } else {
+    S.game.slow = false;
+    if (!wants) S.game.slowE = Math.min(1, S.game.slowE + dt * SLOW.refill);
+  }
+  slowBar.style.width = (S.game.slowE * 100).toFixed(1) + '%';
+  slowWrap.classList.toggle('on', S.game.slow);
+  document.body.classList.toggle('slowmo', S.game.slow);
+}
 function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) { last = now; return; }        // arka planda: çizme, pil harca
   let dt = Math.min((now - last) / 1000, 0.1); last = now;
   decideQuality(dt);
-  acc += dt;
+  updateSlowmo(dt);
+  acc += dt * (S.game.slow ? SLOW.factor : 1);   // basili tutarken dunya yavaslar (arayuz/efektler normal hizda)
   while (acc >= FIXED_DT) { S.prev = { x: S.capsulePt.x, y: S.capsulePt.y }; step(FIXED_DT); acc -= FIXED_DT; }
   const a = acc / FIXED_DT;
   capsule.position.set(S.prev.x + (S.capsulePt.x - S.prev.x)*a, S.prev.y + (S.capsulePt.y - S.prev.y)*a, 0);
