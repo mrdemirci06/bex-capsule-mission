@@ -22,4 +22,8 @@ export const LEVELS = [
     hooks: [[4.5, 13.6]], capsule: [4.5, 10.4], ropes: [{ hook: 0, len: 3.2 }],
     stars: [[4.5, 9.4], [4.5, 8.4], [4.5, 3.5]], goal: [4.5, 2.6],
     items: [{ type: 'magnet', pos: [4.5, 7.6] }, { type: 'laser', a: [1.4, 4.2], b: [7.6, 4.2], on: 1.2, off: 1.4 }] },
+  { name: 'Gravity well', hint: 'The planet bends the fall — but never touch it',
+    hooks: [[2.5, 13.4]], capsule: [2.5, 10.6], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[2.55, 8.8], [3.3, 5.6], [4.45, 3.3]], goal: [4.9, 2.6],
+    items: [{ type: 'planet', pos: [6.0, 6.0], pull: 40, range: 5.0 }] },
 ];

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ITEM } from './config.js';
+import { ITEM, GRAVITY } from './config.js';
 import { S } from './state.js';
 import { scene, capsule, fx, makeHaloTexture, buildTube } from './scene.js';
 import { segDist } from './physics.js';
@@ -66,6 +66,27 @@ export function buildItems() {
       }
       it.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x39e6ff, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
       it.halo.scale.set(3.2, 3.2, 1); g.add(it.halo);
+    } else if (def.type === 'planet') {
+      it.x = def.pos[0]; it.y = def.pos[1];
+      it.r = def.r || ITEM.planetR; it.pull = def.pull || ITEM.planetPull; it.range = def.range || ITEM.planetRange;
+      it.ball = new THREE.Mesh(new THREE.SphereGeometry(it.r, 32, 32),
+        new THREE.MeshStandardMaterial({ color:0x3ad0b0, emissive:0x0b6a5a, emissiveIntensity:0.45, metalness:0.15, roughness:0.55 }));
+      g.add(it.ball);
+      for (let k = 0; k < 3; k++) {   // yüzeyde kıta lekeleri
+        const a = Math.random() * Math.PI * 2, b = (Math.random() - 0.5) * 1.2;
+        const spot = new THREE.Mesh(new THREE.SphereGeometry(it.r * (0.28 + Math.random() * 0.18), 12, 12),
+          new THREE.MeshStandardMaterial({ color:0x8a7cff, emissive:0x3a2ab0, emissiveIntensity:0.4, roughness:0.7 }));
+        spot.position.set(Math.cos(a) * it.r * 0.82, Math.sin(b) * it.r * 0.7, Math.sin(a) * it.r * 0.82);
+        it.ball.add(spot);
+      }
+      it.ring = new THREE.Mesh(new THREE.TorusGeometry(it.r * 1.8, 0.05, 8, 56),
+        new THREE.MeshBasicMaterial({ color:0xff4fa3, transparent:true, opacity:0.75, blending:THREE.AdditiveBlending, depthWrite:false }));
+      it.ring.rotation.x = 1.15; g.add(it.ring);
+      const air = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x39e6ff, transparent:true, opacity:0.3, blending:THREE.AdditiveBlending, depthWrite:false }));
+      air.scale.set(it.r * 4, it.r * 4, 1); g.add(air);
+      it.well = new THREE.Mesh(new THREE.TorusGeometry(it.range, 0.025, 6, 72),   // kuyunun sınırı
+        new THREE.MeshBasicMaterial({ color:0x39e6ff, transparent:true, opacity:0.18, blending:THREE.AdditiveBlending, depthWrite:false }));
+      g.add(it.well);
     } else if (def.type === 'laser') {
       it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true;
       for (const [x, y] of [def.a, def.b]) { const node = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.36, 16), itemMats.laserNode); node.position.set(x, y, 0); g.add(node);
@@ -105,6 +126,15 @@ export function stepItems(dt) {
       S.capsulePt.py = S.capsulePt.y - (S.capsulePt.y - S.capsulePt.py) * damp;
       const f = ITEM.magnetForce * k * dt * dt;                  // Verlet'te ivme = konuma dt² eklemek
       S.capsulePt.x += (dx / d) * f; S.capsulePt.y += (dy / d) * f;
+    } else if (it.type === 'planet') {
+      const c = S.capsulePt, nx0 = c.x - it.x, ny0 = c.y - it.y, d = Math.hypot(nx0, ny0) || 1e-6;
+      if (d < it.range) {
+        const k = 1 - d / it.range;
+        c.y -= GRAVITY * k * dt * dt;                                  // kuyu içinde dünya yerçekimi zayıflar (uzay hissi)
+        const a = it.pull * (0.25 + 0.75 * k);                          // merkeze yaklaştıkça güçlenen çekim (menzil boyunca hissedilir)
+        c.x -= (nx0 / d) * a * dt * dt; c.y -= (ny0 / d) * a * dt * dt;
+      }
+      if (d < it.r + 0.3) return 'shatter';   // yüzeye çarpmak = kayıp (gezegen hem araç hem tehlike)
     } else if (it.type === 'spike') {
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
     } else if (it.type === 'laser') {
@@ -154,6 +184,11 @@ export function renderItems(t, dt) {
         const s2 = 1.1 + u * (ITEM.magnetRange - 1.1);   // pedin dışından menzil sınırına
         r.scale.setScalar(s2); r.material.opacity = it.on ? (1 - u) * (near ? 0.55 : 0.3) : 0;
       });
+    } else if (it.type === 'planet') {
+      it.ball.rotation.y += dt * 0.35; it.ring.rotation.z = t * 0.25;
+      const inside = Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < it.range;
+      it.well.material.opacity = inside ? 0.3 + Math.sin(t * 3) * 0.1 : 0.16;   // kapsül kuyudayken sınır parlar
+      it.well.rotation.z = t * 0.15;
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
     } else if (it.type === 'laser') {
