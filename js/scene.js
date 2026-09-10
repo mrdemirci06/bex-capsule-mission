@@ -168,28 +168,47 @@ export const roko = new THREE.Group();
 export const rokoParts = {};
 {
   const bodyMat = new THREE.MeshStandardMaterial({ color:0x7c5cff, metalness:0.45, roughness:0.35, emissive:0x2a1a80, emissiveIntensity:0.35 });
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 0.5, 8, 24), bodyMat); body.position.y = 0.25; roko.add(body);
-  // Ağız / kargo bölmesi: parlayan turkuaz halka (hedef bölge)
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.66, 0.42, 8, 24), bodyMat); body.position.y = 0.25; roko.add(body);
+  // Ağız / kargo bölmesi: parlayan turkuaz halka (hedef bölge — kapsül buraya girer)
   const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.07, 12, 40),
     new THREE.MeshStandardMaterial({ color:0x39e6ff, emissive:0x39e6ff, emissiveIntensity:1.4, metalness:0.5, roughness:0.2 }));
   mouth.position.set(0, 0.9, 0.35); mouth.rotation.x = -0.35; roko.add(mouth); rokoParts.mouth = mouth;
   const mouthGlow = new THREE.Mesh(new THREE.CircleGeometry(0.46, 32),
     new THREE.MeshBasicMaterial({ color:0x0a2a40, transparent:true, opacity:0.9 }));
   mouthGlow.position.set(0, 0.9, 0.33); mouthGlow.rotation.x = -0.35; roko.add(mouthGlow);
-  // Gözler (kapsülü takip eder)
+  // ---- YÜZ ----
+  // Gözler: büyük, parlak, kapsülü izler; üstlerinde ifade veren kaşlar
   const eyeW = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffffff, emissiveIntensity:0.9 });
   const pupilM = new THREE.MeshStandardMaterial({ color:0x101030 });
-  rokoParts.eyes = [];
-  for (const sx of [-0.26, 0.26]) {
+  const shineM = new THREE.MeshBasicMaterial({ color:0xffffff });
+  rokoParts.eyes = []; rokoParts.brows = [];
+  for (const sx of [-0.27, 0.27]) {
     const eye = new THREE.Group();
-    eye.add(new THREE.Mesh(new THREE.SphereGeometry(0.15, 20, 20), eyeW));
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16), pupilM); pupil.position.z = 0.11; eye.add(pupil);
-    eye.position.set(sx, 0.05, 0.55); roko.add(eye); rokoParts.eyes.push({ eye, pupil });
+    eye.add(new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 20), eyeW));
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), pupilM); pupil.position.z = 0.13; eye.add(pupil);
+    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.035, 10, 10), shineM);   // gözdeki ışık noktası (sevimlilik)
+    shine.position.set(0.05, 0.06, 0.2); eye.add(shine);
+    eye.position.set(sx, 0.08, 0.56); roko.add(eye); rokoParts.eyes.push({ eye, pupil });
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, 0.05),
+      new THREE.MeshStandardMaterial({ color:0xb9a8ff, emissive:0x5a4ac0, emissiveIntensity:0.5 }));
+    brow.position.set(sx, 0.36, 0.6); roko.add(brow);
+    rokoParts.brows.push({ brow, sign: Math.sign(sx), baseY: 0.36 });
   }
-  // Anten
-  const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5), bodyMat); ant.position.set(0, 1.3, 0); roko.add(ant);
+  // Ağız çizgisi: "U" olarak kurulur; scale.y ile gülümseme ↔ düz ↔ üzgün arasında döner
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 8, 24, Math.PI),
+    new THREE.MeshStandardMaterial({ color:0xfff1d6, emissive:0xffd54a, emissiveIntensity:0.5, side:THREE.DoubleSide }));
+  smile.position.set(0, -0.04, 0.6); smile.rotation.z = Math.PI; roko.add(smile); rokoParts.smile = smile;
+  // Yanaklar: pembe hale (mutluyken parlar)
+  rokoParts.cheeks = [];
+  for (const sx of [-0.46, 0.46]) {
+    const ch = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff4fa3, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
+    ch.scale.set(0.45, 0.45, 1); ch.position.set(sx, -0.02, 0.5); roko.add(ch); rokoParts.cheeks.push(ch);
+  }
+  // Anten (kendi grubunda: üzgünken öne düşer)
+  const antenna = new THREE.Group(); antenna.position.set(0, 1.05, 0); roko.add(antenna); rokoParts.antenna = antenna;
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.5), bodyMat); ant.position.y = 0.25; antenna.add(ant);
   const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 16),
-    new THREE.MeshStandardMaterial({ color:0xffd54a, emissive:0xffd54a, emissiveIntensity:1.5 })); bulb.position.set(0, 1.58, 0); roko.add(bulb); rokoParts.bulb = bulb;
+    new THREE.MeshStandardMaterial({ color:0xffd54a, emissive:0xffd54a, emissiveIntensity:1.5 })); bulb.position.y = 0.53; antenna.add(bulb); rokoParts.bulb = bulb;
   // Küçük platform
   const pad = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.15, 0.18, 32),
     new THREE.MeshStandardMaterial({ color:0x1e2a6a, metalness:0.6, roughness:0.4, emissive:0x10184a, emissiveIntensity:0.4 }));
@@ -332,20 +351,34 @@ export const fx = (() => {
 })();
 
 // ---------- ROKO ANİMASYONU ----------
+let moodH = 0, moodS = 0;   // yüz ifadesi karışımı: mutluluk / üzüntü (0→1 yumuşak geçer)
 export function updateRoko(t, dt) {
   const baseY = S.GOAL.y - 0.9;
+  const k = Math.min(1, dt * 7);   // ifade yumuşak geçsin (anında zıplamasın)
+  moodH += ((S.game.state === 'win' ? 1 : 0) - moodH) * k;
+  moodS += ((S.game.state === 'lose' ? 1 : 0) - moodS) * k;
   // Boşta: hafif nefes + anten ışığı yanıp söner; teslimde: zıplama
   let y = baseY + Math.sin(t * 2.2) * 0.05, sc = 1;
-  if (S.game.state === 'win') { const k = Math.min(S.game.timer, 0.9); y += Math.abs(Math.sin(k * Math.PI * 3.3)) * 0.6 * (1 - k/0.9); sc = 1 + Math.sin(k*Math.PI*3.3)*0.06; }
+  if (S.game.state === 'win') { const w = Math.min(S.game.timer, 0.9); y += Math.abs(Math.sin(w * Math.PI * 3.3)) * 0.6 * (1 - w/0.9); sc = 1 + Math.sin(w*Math.PI*3.3)*0.06; }
+  y -= moodS * 0.12;                       // üzgünken hafifçe çöker
   roko.position.y = y; roko.scale.set(sc, 1/sc, sc);
-  rokoParts.bulb.material.emissiveIntensity = 1 + Math.sin(t * 4) * 0.6 + (S.game.state === 'win' ? 1.5 : 0);
+  rokoParts.bulb.material.emissiveIntensity = (1 + Math.sin(t * 4) * 0.6) * (1 - moodS * 0.7) + moodH * 1.5;
   rokoParts.mouth.material.emissiveIntensity = 1.2 + Math.sin(t * 3) * 0.4;
+  rokoParts.antenna.rotation.z = -moodS * 0.6 + Math.sin(t * 2.6) * 0.05 * (1 - moodS);   // üzgünken anten öne düşer
   // Gözler kapsülü izler
   const dx = S.capsulePt.x - S.GOAL.x, dy = S.capsulePt.y - S.GOAL.y, d = Math.hypot(dx, dy) || 1;
-  for (const { pupil } of rokoParts.eyes) { pupil.position.x = (dx/d) * 0.06; pupil.position.y = (dy/d) * 0.06; }
-  // Göz kırpma (her ~3 sn)
+  for (const { pupil } of rokoParts.eyes) { pupil.position.x = (dx/d) * 0.07; pupil.position.y = (dy/d) * 0.07 - moodS * 0.06; }
+  // Göz kırpma (her ~3 sn) + mutluyken kısılan gözler
   const blink = (t % 3.1) < 0.12 ? 0.15 : 1;
-  for (const { eye } of rokoParts.eyes) eye.scale.y = blink;
-  if (S.game.state === 'lose') { for (const { eye } of rokoParts.eyes) eye.scale.y = 0.6; }
+  for (const { eye } of rokoParts.eyes) eye.scale.y = Math.min(blink, 1 - moodH * 0.62) * (1 - moodS * 0.2);
+  // Kaşlar: mutluyken kalkar, üzgünken içe doğru düşer
+  for (const { brow, sign, baseY: by } of rokoParts.brows) {
+    brow.position.y = by + moodH * 0.07 - moodS * 0.04;
+    brow.rotation.z = sign * (moodH * 0.22 - moodS * 0.5);
+  }
+  // Ağız: gülümseme (+1) ↔ düz (0) ↔ üzgün (-1)
+  rokoParts.smile.scale.set((1 + moodH * 0.4) * (1 - moodS * 0.25), (1 + moodH * 0.7) * (1 - moodS * 2), 1);
+  rokoParts.smile.position.y = -0.04 - moodS * 0.24;   // üzgün ağız (ters "U") gözlerin altına insin
+  for (const ch of rokoParts.cheeks) ch.material.opacity = 0.25 + moodH * 0.55 - moodS * 0.15;
 }
 
