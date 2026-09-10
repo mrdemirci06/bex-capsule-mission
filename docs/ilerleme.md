@@ -34,6 +34,7 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - [x] 13b Mini gezegen (yerçekimi kuyusu): menzil içinde kapsülü merkeze çeker, kuyuya girildikçe dünya yerçekimi zayıflar (uzay hissi) → düşüş yayı bükülür; yüzeye çarpmak = kayıp. Seviye 7 "Gravity well": kapsül gezegenin çekimiyle savrulup Roko'ya iniyor. Not: önce yüzeyde sürtünerek dönüş denendi — kaotik çıktı (aynı kesim iki ayrı yol veriyordu, teste uygun değil) ve kapsül gezegene yapışıp oyunu kilitliyordu; saf çekim alanı + çarpınca kayıp seçildi, yol 3 denemede de aynı. (11 Eyl 2026)
   - [x] 13a Manyetik ped: menzil içinde kapsülü merkeze çeker + alan içinde yavaşlatır (magnetRange 2.8 / magnetForce 40 / magnetDrag 7) → kapsül pedde asılı kalır; dokununca aç/kapat (sfx.magnet). Görsel: mor halka + 4 kutup çubuğu + dışa akan turkuaz alan halkaları, kapsül yaklaşınca parlar. Seviye 6 "Magnet lock": ipi kes → ped yakalar → lazer kapalıyken pede dokunup bırak. Test kancası waitTap artık `items` de veriyor. (11 Eyl 2026)
 - [ ] Adım 14 — 10 seviyeye tamamla + "Kusursuz" rozeti
+  - [x] Seviye 10 "Grand tour": üç yeni mekanik bir arada — mıknatıs tutar, hırsız dron uzaktayken bırakırsın, kapsül portaldan geçip Roko'ya iner. (11 Eyl 2026)
 - [ ] Adım 15 — (isteğe bağlı) zaman yavaşlatma, günlük seviye, seviye editörü — bkz. tasarım dokümanı Bölüm 10
 
 ## Test notu

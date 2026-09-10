@@ -34,4 +34,10 @@ export const LEVELS = [
     hooks: [[4.5, 13.2]], capsule: [4.5, 10.4], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[4.5, 9.0], [4.5, 5.2], [4.5, 3.6]], goal: [4.5, 2.6],
     items: [{ type: 'drone', a: [1.6, 7.0], b: [7.4, 7.0] }] },
+  { name: 'Grand tour', hint: 'Hold, drop when the thief is away, then ride the portal',
+    hooks: [[4.5, 13.6]], capsule: [4.5, 11.4], ropes: [{ hook: 0, len: 2.2 }],
+    stars: [[4.5, 10.2], [1.6, 6.2], [1.6, 3.6]], goal: [1.6, 2.6],
+    items: [{ type: 'magnet', pos: [4.5, 8.2] },
+      { type: 'portal', a: [4.5, 5.6], b: [1.6, 7.6] },
+      { type: 'drone', a: [0.9, 4.2], b: [4.2, 4.2], speed: 1.9 }] },
 ];
