@@ -5,7 +5,7 @@ import { S } from './state.js';
 import { progress, saveProgress, bestStars } from './save.js';
 import { sfx, buzz } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
-import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko } from './scene.js';
+import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, showLevelSelect, selectEl } from './ui.js';
@@ -34,7 +34,7 @@ function resetLevel() {
 }
 function winLevel() {
   S.game.state = 'win'; S.game.timer = 0;
-  capsule.visible = false;                       // kapsül bölmeye girdi
+  // kapsul kaybolmuyor: Roko onu yakaliyor ve kutlamada havaya kaldiriyor (bkz. frame)
   fx.confetti(S.GOAL.x, S.GOAL.y);
   const n = S.stars.filter(s => s.taken).length;
   buzz([40, 40, 80]); sfx.win(n); S.game.zoomPunch = 1;
@@ -139,6 +139,13 @@ function frame(now) {
     capsule.rotation.z = Math.atan2(S.capsulePt.y - q.y, S.capsulePt.x - q.x) + Math.PI/2; }
   else if (S.items.some(it => it.type === 'balloon' && it.attached && !it.popped)) capsule.rotation.z *= 0.9;   // balonda: dikleşir
   else capsule.rotation.z += (S.capsulePt.x - S.capsulePt.px) * 0.6;   // serbest düşüşte hafif takla
+  if (S.game.state === 'win') {   // teslim: kapsul Roko'nun ellerine suzulur
+    const h = rokoHoldPoint(), q = 1 - Math.pow(0.002, dt);
+    capsule.position.x += (h.x - capsule.position.x) * q;
+    capsule.position.y += (h.y - capsule.position.y) * q;
+    capsule.position.z += (h.z - capsule.position.z) * q;
+    capsule.rotation.z *= 0.86;
+  }
   S.ropes.forEach((r, i) => updateRopeMesh(r, S.ropeMeshes[i]));
   swipe.update(dt, isPointerActive()); fx.update(dt);
   const t = now / 1000;
