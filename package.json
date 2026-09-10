@@ -7,7 +7,9 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview --host",
-    "test": "node tests/levels.test.mjs"
+    "test": "node tests/levels.test.mjs && node tests/daily.test.mjs",
+    "test:levels": "node tests/levels.test.mjs",
+    "test:daily": "node tests/daily.test.mjs"
   },
   "dependencies": {
     "three": "^0.160.0"

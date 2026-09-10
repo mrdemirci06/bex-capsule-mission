@@ -1,8 +1,9 @@
 import * as THREE from 'three';
 import { WORLD_W, WORLD_H, FIXED_DT, ROPE, ITEM, STAR_RADIUS, SLOW } from './config.js';
 import { LEVELS } from './levels.js';
+import { makeDaily, dailyKey, dailyLabel } from './daily.js';
 import { S } from './state.js';
-import { progress, saveProgress, bestStars } from './save.js';
+import { progress, saveProgress, bestStars, dailyStars } from './save.js';
 import { sfx, buzz } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint } from './scene.js';
@@ -12,9 +13,18 @@ import { ui, uiHint, uiShowWin, uiShowLose, showLevelSelect, selectEl } from './
 import { isPointerActive } from './input.js';
 
 function loadLevel(i) {
+  S.daily = null;
   S.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, i)); S.LEVEL = LEVELS[S.levelIndex];
+  startLevel(`Level ${S.levelIndex + 1} · ${S.LEVEL.name}`);
+}
+// Günlük seviye: tarihten üretilir, o gün herkeste aynıdır
+function loadDaily(key = dailyKey()) {
+  S.daily = key; S.LEVEL = makeDaily(key);
+  startLevel(`Daily · ${dailyLabel(key)}`);
+}
+function startLevel(hudText) {
   S.STAR_POS = S.LEVEL.stars; buildHooks(); applyLevelGoal();
-  document.getElementById('hudSub').textContent = `Level ${S.levelIndex + 1} · ${S.LEVEL.name}`;
+  document.getElementById('hudSub').textContent = hudText;
   resetLevel();
   uiHint(S.LEVEL.hint);
   S.game.zoomIn = 1;   // seviye başı: kameradan yumuşak yaklaşma
@@ -40,10 +50,14 @@ function winLevel() {
   buzz([40, 40, 80]); sfx.win(n); S.game.zoomPunch = 1;
   const par = S.LEVEL.par || 1;                      // gereken en az hamle (kesim + dokunus)
   const flawless = n === 3 && S.game.acts <= par;   // 3 yildiz + fazladan hamle yok
-  progress[S.levelIndex] = Math.max(bestStars(S.levelIndex), n); progress['done' + S.levelIndex] = true;
-  if (flawless) progress['flaw' + S.levelIndex] = true;
+  if (S.daily) progress['dly' + S.daily] = Math.max(dailyStars(S.daily), n);
+  else {
+    progress[S.levelIndex] = Math.max(bestStars(S.levelIndex), n); progress['done' + S.levelIndex] = true;
+    if (flawless) progress['flaw' + S.levelIndex] = true;
+  }
   saveProgress();
   uiShowWin(n, flawless);
+  if (S.daily) ui.btn.textContent = 'All levels';
   setTimeout(() => { if (S.game.state === 'win') ui.panel.classList.add('show'); }, 700);
 }
 function shatterCapsule() {
@@ -59,12 +73,13 @@ function loseLevel(reason) {
   setTimeout(() => { if (S.game.state === 'lose') ui.panel.classList.add('show'); }, 400);
 }
 ui.btn.addEventListener('click', () => {
-  if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) loadLevel(S.levelIndex + 1);
-  else if (S.game.state === 'win') showLevelSelect(loadLevel);
+  if (S.game.state === 'win' && S.daily) showLevelSelect(loadLevel, loadDaily);
+  else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) loadLevel(S.levelIndex + 1);
+  else if (S.game.state === 'win') showLevelSelect(loadLevel, loadDaily);
   else resetLevel();
 });
 document.getElementById('restart').addEventListener('click', resetLevel);
-document.getElementById('levelsBtn').addEventListener('click', () => showLevelSelect(loadLevel));
+document.getElementById('levelsBtn').addEventListener('click', () => showLevelSelect(loadLevel, loadDaily));
 const muteBtn = document.getElementById('muteBtn');
 function syncMute() { muteBtn.textContent = sfx.muted ? '🔇' : '🔊'; muteBtn.classList.toggle('off', sfx.muted); }
 muteBtn.addEventListener('click', () => { sfx.unlock(); sfx.toggle(); syncMute(); }); syncMute();
@@ -110,6 +125,7 @@ window.__capsule = {
   dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
     items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer })) }),
   load: i => loadLevel(i),
+  daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
   cut: i => { const r = S.ropes[i]; if (r && r.alive) { r.cut(Math.floor(ROPE.segments / 2)); S.game.acts++; fx.cutBurst(S.capsulePt.x, S.capsulePt.y); } },
   waitCut: (i, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
     (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');

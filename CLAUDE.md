@@ -21,7 +21,8 @@ npm install          # bir kez
 npm run dev          # geliştirme sunucusu (telefonda da açılır: --host, LAN adresini terminalde gösterir)
 npm run build        # dist/ üretir (PWA dosyaları dahil)
 npm run preview      # dist/'i sunar
-npm test             # dist/ üzerinde 5 seviyenin çözülebilirlik testi (önce build)
+npm test             # dist/ üzerinde 10 seviye + 21 günlük seviye çözülebilirlik testi (önce build)
+                     # tek tek: npm run test:levels / npm run test:daily
 ```
 Testler Playwright'ın kendi Chromium'unu ister: ilk kez `npx playwright install chromium`.
 
@@ -32,6 +33,7 @@ css/ui.css          arayüz stilleri, 3B neon yazı (.t3d), animasyonlar, seviye
 css/fonts.css       Baloo 2 / Fredoka (kendi sunumumuz, çevrimdışı çalışır)
 js/config.js        tüm sabitler (dünya boyutu, yerçekimi, ip, nesne, dokunma toleransları)
 js/levels.js        SEVİYE VERİSİ — seviye eklemek = bu listeye satır eklemek
+js/daily.js         günlük seviye üreteci (tarihten türeyen sabit rastgele; üç kalıp + çözüm planı)
 js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.ropes, S.game ...)
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Roko, ip görseli, parçacıklar
@@ -44,6 +46,7 @@ js/save.js          localStorage ilerleme
 js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı
 public/             manifest.webmanifest, sw.js, ikonlar
 tests/levels.test.mjs   seviye çözüm planları; yeni seviye eklersen buraya plan ekle
+tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürettiğini doğrular (DAILY_DAYS=90 ile geniş tarama)
 ```
 
 ## Mimari notlar

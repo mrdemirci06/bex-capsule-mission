@@ -95,6 +95,14 @@
   .lvl small { display:block; font:600 11px/1.2 var(--font-ui); color:#9fd8ff; margin-top:4px; letter-spacing:.02em; }
   .lvl em { display:block; font-style:normal; font-size:15px; letter-spacing:1px; color:var(--gold); text-shadow:0 0 8px rgba(255,213,74,.8); margin-top:6px; }
   .lvl em i { font-style:normal; color:rgba(255,255,255,.18); text-shadow:none; }
+  .daily { display:block; width:100%; border:0; border-radius:18px; padding:11px 14px; margin:0 0 12px; cursor:pointer;
+    color:#20143a; font-family:var(--font-ui); text-align:left; background:linear-gradient(135deg,#ffe9a8,#ffc23d 55%,#ff9f1c);
+    box-shadow:0 6px 18px rgba(255,170,40,.28), inset 0 -3px 0 rgba(0,0,0,.14); }
+  .daily:active { transform:scale(.97); }
+  .daily b { display:block; font:800 15px/1.1 var(--font-display); letter-spacing:.02em; }
+  .daily small { display:inline-block; font:700 11px/1 var(--font-ui); opacity:.72; margin-top:3px; letter-spacing:.06em; }
+  .daily em { float:right; font-style:normal; font-size:15px; letter-spacing:1px; color:#8a5a00; }
+  .daily em i { font-style:normal; color:rgba(0,0,0,.2); }
   .lvl u.flaw { position:absolute; top:6px; right:8px; font-style:normal; text-decoration:none; font-size:13px;
     color:#fff1b0; text-shadow:0 0 10px rgba(255,213,74,.95); }
   .lvl.locked { opacity:.45; filter:grayscale(.6); cursor:default; }

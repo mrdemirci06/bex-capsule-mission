@@ -1,6 +1,7 @@
 import { LEVELS } from './levels.js';
 import { S } from './state.js';
-import { bestStars, isUnlocked, isFlawless } from './save.js';
+import { bestStars, isUnlocked, isFlawless, dailyStars } from './save.js';
+import { dailyKey, dailyLabel } from './daily.js';
 
 export const ui = {
   panel: document.getElementById('panel'), card: document.getElementById('card'),
@@ -67,8 +68,13 @@ export function uiShowLose() {
 }
 // ---------- SEVİYE SEÇME EKRANI ----------
 export const selectEl = document.getElementById('select');
-export function showLevelSelect(onPick) {
+export function showLevelSelect(onPick, onDaily) {
   const grid = document.getElementById('levelGrid'); grid.replaceChildren();
+  const key = dailyKey(), ds = dailyStars(key);   // Günlük seviye: her gün yeni, herkeste aynı
+  const daily = document.getElementById('dailyBtn');
+  daily.innerHTML = `<b>✦ Daily challenge</b><small>${dailyLabel(key)}</small>`
+    + `<em>${'★'.repeat(ds)}${'<i>★</i>'.repeat(3 - ds)}</em>`;
+  daily.onclick = () => { selectEl.classList.remove('show'); onDaily && onDaily(); };
   LEVELS.forEach((lv, i) => {
     const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked');
     const st = bestStars(i);
