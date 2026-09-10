@@ -12,7 +12,7 @@ Referans ve tasarım kararları: `docs/tasarim-dokumani.md`. Yapılanların gün
 - Oyun içi metinler **İngilizce** (UI, kart, ipucu). Kod yorumları Türkçe.
 - Her değişiklikte **tek bir şeyi** değiştir, çalışan halini göster, onay almadan sonraki adıma geçme.
 - "**Yapıldı ≠ kaydedildi**": her çalışan adımdan sonra `git commit` at ve `docs/ilerleme.md`'ye bir satır ekle.
-- Fiziğe (`js/physics.js`), kesme/dokunma girdisine (`js/input.js`) veya nesne davranışına (`js/items.js`) dokunduysan **mutlaka** `npm run build && npm test` çalıştır; 5 seviyenin hâlâ 3 yıldızla çözüldüğünü doğrula.
+- Fiziğe (`js/physics.js`), kesme/dokunma girdisine (`js/input.js`) veya nesne davranışına (`js/items.js`) dokunduysan **mutlaka** `npm run build && npm test` çalıştır; tüm seviyelerin hâlâ 3 yıldızla çözüldüğünü doğrula.
 - Görsel dil: koyu lacivert uzay + turkuaz / mor / pembe / altın. Soluk ve sıkıcı olmasın. Kapsül magenta çekirdekli cam kapsül; yıldızlar altın; ip turkuaz, gerilince turuncu.
 
 ## Komutlar
@@ -36,7 +36,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Roko, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         balon, jet nozulu, diken, lazer kapısı (buildItems / stepItems / tapItem / renderItems)
+js/items.js         balon, jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
