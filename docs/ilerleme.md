@@ -26,6 +26,7 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 - [x] Adım 12 — Mobil cilası: FPS'e göre kalite otomatiği (ilk 3 sn <45 fps → DPR 1.25, iz yarı, uzak yıldız katmanı kapalı, ip titremesi kapalı), arka planda çizim durur, dokunma alanı en az 48 px (worldUnitsPerPixel ile), orientationchange/visualViewport ile yeniden sığdırma, iOS pinch/çift dokunma/uzun basma menüsü engelli, body position:fixed (adres çubuğu kayması), yatay + kısa ekranda "ROTATE" uyarısı, PWA meta etiketleri. (10 Eyl 2026)
 - [x] Devir (Claude Code'a) — Tek HTML → Vite projesi: js/ (config, levels, state, physics, scene, stars, items, input, ui, audio, save, main), css/ (ui, fonts — Baloo 2/Fredoka kendi sunumumuz), public/ (manifest, sw.js, ikonlar → PWA). `npm test` 5 seviyeyi otomatik çözer (Playwright). CLAUDE.md + README hazır. (10 Eyl 2026)
 - [ ] Adım 13 — Yeni mekanikler: manyetik ped, mini gezegen (yerçekimi kuyusu), portal, hırsız dron
+  - [x] 13a Manyetik ped: menzil içinde kapsülü merkeze çeker + alan içinde yavaşlatır (magnetRange 2.8 / magnetForce 40 / magnetDrag 7) → kapsül pedde asılı kalır; dokununca aç/kapat (sfx.magnet). Görsel: mor halka + 4 kutup çubuğu + dışa akan turkuaz alan halkaları, kapsül yaklaşınca parlar. Seviye 6 "Magnet lock": ipi kes → ped yakalar → lazer kapalıyken pede dokunup bırak. Test kancası waitTap artık `items` de veriyor. (11 Eyl 2026)
 - [ ] Adım 14 — 10 seviyeye tamamla + "Kusursuz" rozeti
 - [ ] Adım 15 — (isteğe bağlı) zaman yavaşlatma, günlük seviye, seviye editörü — bkz. tasarım dokümanı Bölüm 10
 

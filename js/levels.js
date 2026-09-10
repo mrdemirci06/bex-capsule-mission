@@ -18,4 +18,8 @@ export const LEVELS = [
     hooks: [[2.2, 13.6], [6.8, 13.6]], capsule: [4.5, 10.6], ropes: [{ hook: 0, len: 3.9 }, { hook: 1, len: 3.9 }],
     stars: [[4.5, 8.6], [4.5, 6.6], [4.5, 3.9]], goal: [4.5, 2.6],
     items: [{ type: 'spike', pos: [2.6, 6.0] }, { type: 'spike', pos: [6.4, 6.0] }, { type: 'laser', a: [1.4, 4.8], b: [7.6, 4.8], on: 1.2, off: 1.4 }] },
+  { name: 'Magnet lock', hint: 'The pad holds the capsule — tap it to let go',
+    hooks: [[4.5, 13.6]], capsule: [4.5, 10.4], ropes: [{ hook: 0, len: 3.2 }],
+    stars: [[4.5, 9.4], [4.5, 8.4], [4.5, 3.5]], goal: [4.5, 2.6],
+    items: [{ type: 'magnet', pos: [4.5, 7.6] }, { type: 'laser', a: [1.4, 4.2], b: [7.6, 4.2], on: 1.2, off: 1.4 }] },
 ];

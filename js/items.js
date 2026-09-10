@@ -15,6 +15,7 @@ const itemMats = {
   spikeTip: new THREE.MeshStandardMaterial({ color:0xff3b3b, emissive:0xff3b3b, emissiveIntensity:1.2, metalness:0.4, roughness:0.3 }),
   laserNode: new THREE.MeshStandardMaterial({ color:0xff6b6b, emissive:0xff3b3b, emissiveIntensity:1.0, metalness:0.6, roughness:0.3 }),
   laserBeam: new THREE.MeshBasicMaterial({ color:0xff5a5a, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false }),
+  magnet: new THREE.MeshStandardMaterial({ color:0x8a7cff, metalness:0.75, roughness:0.25, emissive:0x3a2ab0, emissiveIntensity:0.5 }),
 };
 export function buildItems() {
   for (const it of S.items) scene.remove(it.group);
@@ -47,6 +48,24 @@ export function buildItems() {
         sp.position.set(Math.cos(a) * 0.5, Math.sin(a) * 0.5, b); sp.rotation.z = a - Math.PI/2; g.add(sp); }
       const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff3b3b, transparent:true, opacity:0.2, blending:THREE.AdditiveBlending, depthWrite:false })); halo.scale.set(2.2,2.2,1); g.add(halo);
       it.spin = (Math.random() - 0.5) * 1.2;
+    } else if (def.type === 'magnet') {
+      it.x = def.pos[0]; it.y = def.pos[1]; it.on = def.on !== false; it.phase = Math.random() * 6;
+      const pad = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.11, 12, 40), itemMats.magnet); g.add(pad);   // kapsülü çevreleyen halka
+      for (let k = 0; k < 4; k++) {   // dört kutup çubuğu
+        const a = k / 4 * Math.PI * 2 + Math.PI / 4;
+        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.14), itemMats.magnet);
+        bar.position.set(Math.cos(a) * 0.92, Math.sin(a) * 0.92, 0); bar.rotation.z = a; g.add(bar);
+      }
+      it.core = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.035, 8, 48),   // halka üzerindeki parlak akım
+        new THREE.MeshStandardMaterial({ color:0x39e6ff, emissive:0x39e6ff, emissiveIntensity:1.3 })); g.add(it.core);
+      it.rings = [];   // dışa doğru genişleyen alan halkaları (açıkken görünür)
+      for (let k = 0; k < 3; k++) {
+        const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 48),
+          new THREE.MeshBasicMaterial({ color:0x39e6ff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+        g.add(r); it.rings.push(r);
+      }
+      it.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x39e6ff, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
+      it.halo.scale.set(3.2, 3.2, 1); g.add(it.halo);
     } else if (def.type === 'laser') {
       it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true;
       for (const [x, y] of [def.a, def.b]) { const node = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.36, 16), itemMats.laserNode); node.position.set(x, y, 0); g.add(node);
@@ -76,6 +95,16 @@ export function stepItems(dt) {
           const k = Math.min(1, ITEM.jetBlend * dt), vx = S.capsulePt.x - S.capsulePt.px, vy = S.capsulePt.y - S.capsulePt.py;
           const tx = it.dx * ITEM.jetSpeed * dt, ty = it.dy * ITEM.jetSpeed * dt;
           S.capsulePt.px = S.capsulePt.x - (vx + (tx - vx) * k); S.capsulePt.py = S.capsulePt.y - (vy + (ty - vy) * k); } }
+    } else if (it.type === 'magnet') {
+      if (!it.on) continue;
+      const dx = it.x - S.capsulePt.x, dy = it.y - S.capsulePt.y, d = Math.hypot(dx, dy) || 1e-6;
+      if (d > ITEM.magnetRange) continue;
+      const k = 1 - d / ITEM.magnetRange;                        // merkeze yaklaştıkça güçlenir
+      const damp = Math.max(0, 1 - ITEM.magnetDrag * k * dt);    // alan kapsülü yavaşlatır (yakalama)
+      S.capsulePt.px = S.capsulePt.x - (S.capsulePt.x - S.capsulePt.px) * damp;
+      S.capsulePt.py = S.capsulePt.y - (S.capsulePt.y - S.capsulePt.py) * damp;
+      const f = ITEM.magnetForce * k * dt * dt;                  // Verlet'te ivme = konuma dt² eklemek
+      S.capsulePt.x += (dx / d) * f; S.capsulePt.y += (dy / d) * f;
     } else if (it.type === 'spike') {
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
     } else if (it.type === 'laser') {
@@ -89,7 +118,7 @@ export function stepItems(dt) {
 export function tapItem(w) {
   let best = null, bd = Infinity;
   for (const it of S.items) {
-    if (it.type !== 'balloon' && it.type !== 'jet') continue;
+    if (it.type !== 'balloon' && it.type !== 'jet' && it.type !== 'magnet') continue;
     if (it.type === 'balloon' && it.popped) continue;
     const tapR = Math.max(ITEM.tapR, 30 * worldUnitsPerPixel() + 0.5);   // 48 px'lik parmak alanı + nesne yarıçapı
     const d = Math.hypot(w.x - it.x, w.y - it.y); if (d < tapR && d < bd) { bd = d; best = it; }
@@ -97,6 +126,7 @@ export function tapItem(w) {
   if (!best) return false;
   if (best.type === 'balloon') { best.popped = true; best.group.visible = false; best.string.visible = false; fx.popBurst(best.x, best.y); buzz(25); sfx.pop(); }
   else if (best.type === 'jet') { best.timer = ITEM.jetTime; buzz(20); sfx.jet(); }
+  else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on); }   // pedi aç/kapat
   return true;
 }
 // Görsel tarafı (her karede)
@@ -113,6 +143,17 @@ export function renderItems(t, dt) {
       it.flames.forEach((sp, k) => { if (!on) { sp.material.opacity *= 0.85; return; }
         const d = 0.9 + ((t * 6 + k * 0.4) % 3.2); sp.position.set(it.x + it.dx * d + (Math.random()-0.5)*0.2, it.y + it.dy * d + (Math.random()-0.5)*0.2, 0.1);
         sp.scale.setScalar(0.35 + d * 0.18); sp.material.opacity = Math.max(0, 0.9 - d * 0.25); });
+    } else if (it.type === 'magnet') {
+      it.group.rotation.z = it.on ? t * 0.9 : it.group.rotation.z * 0.98;
+      const near = Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.magnetRange;
+      it.core.material.emissiveIntensity = it.on ? (near ? 2.2 : 1.3) : 0.15;
+      it.core.scale.setScalar(it.on ? 1 + Math.sin(t * 5 + it.phase) * 0.06 : 0.94);
+      it.halo.material.opacity = it.on ? 0.25 + (near ? 0.2 : 0) : 0.05;
+      it.rings.forEach((r, k) => {   // halkalar içeriden dışarı doğru akar
+        const u = ((t * 0.55 + k / 3) % 1);
+        const s2 = 1.1 + u * (ITEM.magnetRange - 1.1);   // pedin dışından menzil sınırına
+        r.scale.setScalar(s2); r.material.opacity = it.on ? (1 - u) * (near ? 0.55 : 0.3) : 0;
+      });
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
     } else if (it.type === 'laser') {

@@ -11,6 +11,7 @@ export const COLORS = {
 };
 export const ROPE = { segments: 14, iterations: 8, damping: 0.995, radius: 0.045, elastic: 8 };
 
-export const ITEM = { balloonRise: 2.6, balloonAttachR: 0.75, tapR: 0.85, jetSpeed: 5.2, jetBlend: 40, jetTime: 0.8, jetRange: 2.6, spikeR: 0.62, laserR: 0.38 };
+export const ITEM = { balloonRise: 2.6, balloonAttachR: 0.75, tapR: 0.85, jetSpeed: 5.2, jetBlend: 40, jetTime: 0.8, jetRange: 2.6, spikeR: 0.62, laserR: 0.38,
+  magnetRange: 2.8, magnetForce: 40, magnetDrag: 7 };   // manyetik ped: menzil, merkeze çekme ivmesi, alan içi yavaşlatma
 export const INPUT = { minMovePx: 4, cutTolerancePx: 22, tapMaxPx: 10 };
 export const STAR_RADIUS = 0.6;

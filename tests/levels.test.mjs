@@ -20,6 +20,7 @@ const PLANS = [
   [['cut', 0, 'true'], ['tap', 6.6, 13.9, 'c.y > 12.8']],
   [['cut', 0, 'true'], ['tap', 1.3, 6.4, 'c.y < 7.6']],
   [['cut', [0, 1], '(items[2].timer % 2.6) > 0.6 && (items[2].timer % 2.6) < 0.9']],
+  [['cut', 0, 'true'], ['tap', 4.5, 7.6, 'Math.abs(c.y - 7.6) < 0.15 && (items[1].timer % 2.6) > 1.25 && (items[1].timer % 2.6) < 1.7']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

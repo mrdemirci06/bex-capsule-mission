@@ -109,9 +109,9 @@ window.__capsule = {
   waitCut: (i, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
     (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');
       if (f(S.capsulePt, S.items)) { (Array.isArray(i) ? i : [i]).forEach(j => window.__capsule.cut(j)); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
-  waitTap: (x, y, cond) => new Promise(res => { const f = new Function('c', 'return ' + cond); const t0 = performance.now();
+  waitTap: (x, y, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
     (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');
-      if (f(S.capsulePt)) { tapItem({ x, y }); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
+      if (f(S.capsulePt, S.items)) { tapItem({ x, y }); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
 };
 
 let acc = 0, last = performance.now();
