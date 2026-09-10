@@ -189,8 +189,9 @@ export function stepItems(dt) {
       const free = !S.ropes.some(r => r.alive);          // ipe asili kapsulu calamaz
       const tx = it.ax + (it.bx - it.ax) * it.t, ty = it.ay + (it.by - it.ay) * it.t;
       const gx = c.x, gy = c.y + 0.55, gd = Math.hypot(gx - it.x, gy - it.y) || 1e-6;
-      if (it.mode === 'hold') {
-        it.y += ITEM.droneFlee * dt;                     // calip yukari kaciyor
+      if (it.mode === 'hold') {                          // calip YANA kaciyor (Roko'dan uzaga), ekrandan cikarsa kayip
+        it.x += it.fleeDir * ITEM.droneFlee * dt;
+        it.y += Math.sin(S.game.timer * 6) * 0.25 * dt;  // hafif salinim (canli dursun)
       } else if (it.stun > 0) {
         it.y -= 0.6 * dt;                                // sersemken hafifce suzuluyor
       } else if (free && gd < ITEM.droneDetect) {        // kapsulu gordu: pesine dusuyor
@@ -214,7 +215,8 @@ export function stepItems(dt) {
       if (it.mode === 'hold') {                          // kapsul kiskacta: dronla birlikte gider
         c.x = it.x; c.y = it.y - 0.62; c.px = c.x - dvx; c.py = c.y - dvy;
       } else if (it.stun <= 0 && free && Math.hypot(c.x - it.x, c.y - (it.y - 0.5)) < ITEM.droneGrabR + 0.3) {
-        it.mode = 'hold'; it.holding = true; buzz([30, 40, 60]); sfx.steal();
+        it.mode = 'hold'; it.holding = true; it.fleeDir = Math.sign(it.x - S.GOAL.x) || it.dir;   // hedefin tersine kacar
+        buzz([30, 40, 60]); sfx.steal();
       }
     } else if (it.type === 'portal') {
       if (it.cool > 0) { it.cool -= dt; continue; }
@@ -251,7 +253,8 @@ export function tapItem(w) {
   else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on); }   // pedi aç/kapat
   else if (best.type === 'drone') {   // hirsiza dokun: kapsulu birakir ve bir sure sersemler
     best.stun = ITEM.droneStun;
-    if (best.mode === 'hold') { best.mode = 'return'; best.holding = false; fx.popBurst(best.x, best.y - 0.5); }
+    if (best.mode === 'hold') { best.mode = 'return'; best.holding = false; fx.popBurst(best.x, best.y - 0.5);
+      S.capsulePt.px = S.capsulePt.x; S.capsulePt.py = S.capsulePt.y; }   // kiskac acilir: kapsul dumduz duser
     else best.mode = best.mode === 'patrol' ? 'patrol' : 'return';
     buzz(25); sfx.drop();
   }
