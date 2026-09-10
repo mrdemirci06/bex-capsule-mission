@@ -1,12 +1,13 @@
 import { LEVELS } from './levels.js';
 import { S } from './state.js';
-import { bestStars, isUnlocked } from './save.js';
+import { bestStars, isUnlocked, isFlawless } from './save.js';
 
 export const ui = {
   panel: document.getElementById('panel'), card: document.getElementById('card'),
   kicker: document.getElementById('cardKicker'), title: document.getElementById('cardTitle'), sub: document.getElementById('cardSub'),
   note: document.getElementById('cardNote'), btn: document.getElementById('cardBtn'), flash: document.getElementById('flash'),
   toast: document.getElementById('toast'), toastText: document.getElementById('toastText'),
+  badge: document.getElementById('cardBadge'),
 };
 // ---------- UI METİN EFEKTLERİ (yalnızca arayüz; oyun mantığına dokunmaz) ----------
 // 3B parlak yazı + harf harf iniş animasyonu
@@ -42,20 +43,21 @@ export function uiToast(text, cls = 'gold') {
   ui.toast.classList.remove('show'); void ui.toast.offsetWidth; ui.toast.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => ui.toast.classList.remove('show'), 1950);
 }
-export function uiShowWin(n) {
+export function uiShowWin(n, flawless) {
   ui.card.classList.remove('lose'); ui.card.classList.add('win');
   ui.kicker.textContent = 'Level complete';
   uiText(ui.title, n === 3 ? 'PERFECT!' : 'DELIVERED!', n === 3 ? 'gold' : '', 150);
   ui.sub.replaceChildren();
   const dots = () => Object.assign(document.createElement('span'), { className: 'rokoDots', innerHTML: '<i></i><i></i><i></i>' });
   const txt = document.createElement('span'); ui.sub.append(dots(), txt, dots()); uiText(txt, 'ROKO IS HAPPY!', 'pinkish', 650);
-  ui.note.textContent = n === 3 ? 'Three stars — flawless delivery' : n > 0 ? `${n} star${n > 1 ? 's' : ''} collected · try for three` : 'Grab the stars on the way next time';
+  ui.note.textContent = flawless ? 'Three stars, not one wasted move' : n === 3 ? 'Three stars — great delivery' : n > 0 ? `${n} star${n > 1 ? 's' : ''} collected · try for three` : 'Grab the stars on the way next time';
+  ui.badge.classList.toggle('show', !!flawless);   // Kusursuz rozeti
   document.querySelectorAll('#cardStars span').forEach((el, i) => el.classList.toggle('on', i < n));
   ui.btn.textContent = S.levelIndex < LEVELS.length - 1 ? 'Next level' : 'All levels';
   uiParticles(document.getElementById('cardParticles'), n === 3 ? 'gold' : 'burst', n === 3 ? 26 : 18);
 }
 export function uiShowLose() {
-  ui.card.classList.remove('win'); ui.card.classList.add('lose');
+  ui.card.classList.remove('win'); ui.card.classList.add('lose'); ui.badge.classList.remove('show');
   ui.kicker.textContent = 'Capsule lost';
   const t = uiText(ui.title, 'TRY AGAIN', 'coral', 250); t.classList.remove('glowPulse'); t.classList.add('shakeIn');
   ui.sub.replaceChildren(); ui.note.textContent = S.game.loseReason === 'shatter' ? 'The capsule shattered' : 'The capsule drifted into space';
@@ -70,7 +72,8 @@ export function showLevelSelect(onPick) {
   LEVELS.forEach((lv, i) => {
     const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked');
     const st = bestStars(i);
-    b.innerHTML = `<b>${i + 1}</b><small>${lv.name}</small><em>${'★'.repeat(st)}${'<i>★</i>'.repeat(3 - st)}</em>`;
+    b.innerHTML = `<b>${i + 1}</b><small>${lv.name}</small><em>${'★'.repeat(st)}${'<i>★</i>'.repeat(3 - st)}</em>`
+      + (isFlawless(i) ? '<u class="flaw" title="Flawless">✦</u>' : '');   // kusursuz rozeti
     if (isUnlocked(i)) b.addEventListener('click', () => { selectEl.classList.remove('show'); onPick(i); });
     grid.appendChild(b);
   });

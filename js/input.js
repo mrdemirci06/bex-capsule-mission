@@ -54,7 +54,7 @@ export function tryCut(a, b) {
       const hit = segIntersect(a, b, p, q) || segDist(b, p, q) < tol || segDist(a, p, q) < tol;
       if (hit) {
         const cx = (p.x+q.x)/2, cy = (p.y+q.y)/2;
-        r.cut(i);
+        r.cut(i); S.game.acts++;   // hamle sayaci (Kusursuz rozeti)
         fx.cutBurst(cx, cy);
         buzz(30); sfx.cut();
         return;   // bir kaydırmada kare başına tek kesim

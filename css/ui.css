@@ -85,6 +85,8 @@
   .lvl small { display:block; font:600 11px/1.2 var(--font-ui); color:#9fd8ff; margin-top:4px; letter-spacing:.02em; }
   .lvl em { display:block; font-style:normal; font-size:15px; letter-spacing:1px; color:var(--gold); text-shadow:0 0 8px rgba(255,213,74,.8); margin-top:6px; }
   .lvl em i { font-style:normal; color:rgba(255,255,255,.18); text-shadow:none; }
+  .lvl u.flaw { position:absolute; top:6px; right:8px; font-style:normal; text-decoration:none; font-size:13px;
+    color:#fff1b0; text-shadow:0 0 10px rgba(255,213,74,.95); }
   .lvl.locked { opacity:.45; filter:grayscale(.6); cursor:default; }
   .lvl.locked b::after { content:'🔒'; display:block; font-size:14px; margin-top:2px; }
   #selectClose { border:0; border-radius:16px; padding:12px 26px; font:700 16px var(--font-ui); letter-spacing:.06em; text-transform:uppercase; cursor:pointer; min-height:48px;
@@ -117,6 +119,12 @@
   #panel.show #card { transform:scale(1); }
   #card.win { box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,213,74,.7), 0 0 50px rgba(255,213,74,.18); }
   #card.lose { box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,107,107,.55), 0 0 50px rgba(255,79,163,.15); }
+  #cardBadge { display:none; margin:6px auto 2px; padding:5px 12px; border-radius:999px; width:max-content;
+    font:800 11px/1 var(--font-ui); letter-spacing:.18em; color:#20143a; background:linear-gradient(180deg,#ffe9a8,#ffc23d);
+    box-shadow:0 0 18px rgba(255,196,61,.6), inset 0 -2px 0 rgba(0,0,0,.15); }
+  #cardBadge.show { display:block; animation:badgePop .5s cubic-bezier(.2,1.6,.4,1) .5s both; }
+  #cardBadge span { margin-right:4px; }
+  @keyframes badgePop { from { transform:scale(.5) rotate(-8deg); opacity:0; } to { transform:none; opacity:1; } }
   #cardKicker { font:700 12px/1 var(--font-ui); letter-spacing:.28em; text-transform:uppercase; color:#9fd8ff; opacity:0; margin-bottom:10px;
     text-shadow:0 0 10px rgba(57,230,255,.7); }
   #panel.show #cardKicker { animation:kickerIn .5s ease-out .1s forwards; }

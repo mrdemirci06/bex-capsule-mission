@@ -248,6 +248,7 @@ export function tapItem(w) {
     const d = Math.hypot(w.x - it.x, w.y - it.y); if (d < tapR && d < bd) { bd = d; best = it; }
   }
   if (!best) return false;
+  S.game.acts++;   // hamle sayaci (Kusursuz rozeti)
   if (best.type === 'balloon') { best.popped = true; best.group.visible = false; best.string.visible = false; fx.popBurst(best.x, best.y); buzz(25); sfx.pop(); }
   else if (best.type === 'jet') { best.timer = ITEM.jetTime; buzz(20); sfx.jet(); }
   else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on); }   // pedi aç/kapat

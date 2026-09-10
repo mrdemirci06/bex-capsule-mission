@@ -29,7 +29,7 @@ function resetLevel() {
   S.prev = { x: S.capsulePt.x, y: S.capsulePt.y };
   capsule.visible = true;
   buildStars();
-  S.game.state = 'play'; S.game.timer = 0;
+  S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0;
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
 }
 function winLevel() {
@@ -38,8 +38,12 @@ function winLevel() {
   fx.confetti(S.GOAL.x, S.GOAL.y);
   const n = S.stars.filter(s => s.taken).length;
   buzz([40, 40, 80]); sfx.win(n); S.game.zoomPunch = 1;
-  progress[S.levelIndex] = Math.max(bestStars(S.levelIndex), n); progress['done' + S.levelIndex] = true; saveProgress();
-  uiShowWin(n);
+  const par = S.LEVEL.par || 1;                      // gereken en az hamle (kesim + dokunus)
+  const flawless = n === 3 && S.game.acts <= par;   // 3 yildiz + fazladan hamle yok
+  progress[S.levelIndex] = Math.max(bestStars(S.levelIndex), n); progress['done' + S.levelIndex] = true;
+  if (flawless) progress['flaw' + S.levelIndex] = true;
+  saveProgress();
+  uiShowWin(n, flawless);
   setTimeout(() => { if (S.game.state === 'win') ui.panel.classList.add('show'); }, 700);
 }
 function shatterCapsule() {
@@ -106,7 +110,7 @@ window.__capsule = {
   dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
     items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer })) }),
   load: i => loadLevel(i),
-  cut: i => { const r = S.ropes[i]; if (r && r.alive) { r.cut(Math.floor(ROPE.segments / 2)); fx.cutBurst(S.capsulePt.x, S.capsulePt.y); } },
+  cut: i => { const r = S.ropes[i]; if (r && r.alive) { r.cut(Math.floor(ROPE.segments / 2)); S.game.acts++; fx.cutBurst(S.capsulePt.x, S.capsulePt.y); } },
   waitCut: (i, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
     (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');
       if (f(S.capsulePt, S.items)) { (Array.isArray(i) ? i : [i]).forEach(j => window.__capsule.cut(j)); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
