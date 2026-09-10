@@ -38,6 +38,8 @@ export const sfx = (() => {
     lose()    { tone(330, 0.3, { type: 'triangle', vol: 0.2, slide: 160 }); tone(220, 0.5, { type: 'sine', vol: 0.15, slide: 90, delay: 0.15 }); },
     tap()     { tone(1200, 0.05, { type: 'sine', vol: 0.1, slide: 900 }); },
     laserWarn(){ tone(1400, 0.05, { type: 'square', vol: 0.03 }); },
+    steal()   { tone(300, 0.18, { type: 'square', vol: 0.10, slide: 900 }); tone(600, 0.22, { type: 'sawtooth', vol: 0.07, slide: 1500, delay: 0.06 }); },
+    drop()    { tone(900, 0.16, { type: 'square', vol: 0.10, slide: 200 }); noise(0.12, { vol: 0.2, hp: 300, lp: 2500 }); },
     portal()  { tone(220, 0.22, { type: 'sine', vol: 0.16, slide: 1400 }); noise(0.22, { vol: 0.18, hp: 600, lp: 4000, slideLp: 9000 }); },
     magnet(on) { tone(on ? 180 : 620, 0.18, { type: 'sawtooth', vol: 0.10, slide: on ? 620 : 150 }); tone(on ? 720 : 360, 0.12, { type: 'sine', vol: 0.08, delay: 0.03 }); },
   };

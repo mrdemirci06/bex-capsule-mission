@@ -36,7 +36,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Roko, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         balon, jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen, portal (buildItems / stepItems / tapItem / renderItems)
+js/items.js         balon, jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
@@ -55,7 +55,7 @@ tests/levels.test.mjs   seviye çözüm planları; yeni seviye eklersen buraya p
 - Test kancaları `window.__capsule` (dbg/load/cut/waitCut/waitTap) — oyuna etkisi yok, silme.
 
 ## Yol haritası (docs/tasarim-dokumani.md Bölüm 10)
-- Adım 13: yeni mekanikler — manyetik ped, mini gezegen (yerçekimi kuyusu), portal, hırsız dron
+- Adım 13: TAMAM — manyetik ped, mini gezegen (yerçekimi kuyusu), portal, hırsız dron (Seviye 6–9)
 - Adım 14: 10 seviye + "Kusursuz" rozeti (tek kesimle bitirme)
 - Adım 15: zaman yavaşlatma (basılı tut), günlük seviye, seviye editörü
 - Mobil: PWA hazır (manifest + sw). Android için Capacitor: bkz. README "Android uygulaması".

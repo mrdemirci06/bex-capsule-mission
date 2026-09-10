@@ -30,4 +30,8 @@ export const LEVELS = [
     hooks: [[2.2, 13.2]], capsule: [2.2, 10.4], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[2.2, 8.6], [6.8, 7.8], [6.8, 5.0]], goal: [6.8, 2.6],
     items: [{ type: 'portal', a: [2.2, 6.4], b: [6.8, 9.2] }] },
+  { name: 'Thief drone', hint: 'The thief snatches loose capsules \u2014 tap it to let go',
+    hooks: [[4.5, 13.2]], capsule: [4.5, 10.4], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[4.5, 9.0], [4.5, 5.2], [4.5, 3.6]], goal: [4.5, 2.6],
+    items: [{ type: 'drone', a: [1.6, 7.0], b: [7.4, 7.0] }] },
 ];

@@ -87,6 +87,34 @@ export function buildItems() {
       it.well = new THREE.Mesh(new THREE.TorusGeometry(it.range, 0.025, 6, 72),   // kuyunun sınırı
         new THREE.MeshBasicMaterial({ color:0x39e6ff, transparent:true, opacity:0.18, blending:THREE.AdditiveBlending, depthWrite:false }));
       g.add(it.well);
+    } else if (def.type === 'drone') {
+      it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1];
+      it.speed = def.speed || ITEM.droneSpeed; it.len = Math.hypot(it.bx - it.ax, it.by - it.ay) || 1;
+      it.t = 0; it.dir = 1; it.mode = 'patrol'; it.stun = 0; it.holding = false;
+      it.x = it.ax; it.y = it.ay;
+      const shell = new THREE.MeshStandardMaterial({ color:0x4a3a8a, metalness:0.6, roughness:0.35, emissive:0x2a1a60, emissiveIntensity:0.4 });
+      const trim = new THREE.MeshStandardMaterial({ color:0xc9b6ff, metalness:0.4, roughness:0.4 });
+      const hull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 20), shell); hull.scale.set(1.15, 0.8, 1); g.add(hull);
+      const visor = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20),
+        new THREE.MeshStandardMaterial({ color:0xff4fa3, emissive:0xff4fa3, emissiveIntensity:1.3, metalness:0.3, roughness:0.2 }));
+      visor.scale.set(1, 0.7, 0.5); visor.position.set(0, 0.02, 0.26); g.add(visor); it.eye = visor;   // tek pembe goz: hirsiz
+      it.rotors = [];
+      for (const sx of [-1, 1]) {
+        const armM = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 8), trim);
+        armM.rotation.z = Math.PI / 2; armM.position.set(sx * 0.34, 0.14, 0); g.add(armM);
+        const hubM = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), trim); hubM.position.set(sx * 0.5, 0.18, 0); g.add(hubM);
+        const rot = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.018, 6, 24),
+          new THREE.MeshBasicMaterial({ color:0x39e6ff, transparent:true, opacity:0.75, blending:THREE.AdditiveBlending, depthWrite:false }));
+        rot.rotation.x = Math.PI / 2; rot.position.set(sx * 0.5, 0.22, 0); g.add(rot); it.rotors.push(rot);
+      }
+      it.claws = [];
+      for (const sx of [-1, 1]) {   // altta kapsulu kavrayan iki kiskac
+        const cl = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.26, 10), trim);
+        cl.position.set(sx * 0.14, -0.3, 0); cl.rotation.z = sx * 0.35; g.add(cl); it.claws.push({ cl, sign: sx });
+      }
+      it.alarm = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff3b3b, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+      it.alarm.scale.set(1.6, 1.6, 1); g.add(it.alarm);
+      g.scale.setScalar(1.3);   // ekranda daha okunakli dursun
     } else if (def.type === 'portal') {
       it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.cool = 0;
       const mouth = (x, y, color) => {   // bir portal ağzı: halka + dönen girdap + hale
@@ -155,6 +183,39 @@ export function stepItems(dt) {
         c.x -= (nx0 / d) * a * dt * dt; c.y -= (ny0 / d) * a * dt * dt;
       }
       if (d < it.r + 0.3) return 'shatter';   // yüzeye çarpmak = kayıp (gezegen hem araç hem tehlike)
+    } else if (it.type === 'drone') {
+      const c = S.capsulePt, ox = it.x, oy = it.y;
+      if (it.stun > 0) it.stun -= dt;
+      const free = !S.ropes.some(r => r.alive);          // ipe asili kapsulu calamaz
+      const tx = it.ax + (it.bx - it.ax) * it.t, ty = it.ay + (it.by - it.ay) * it.t;
+      const gx = c.x, gy = c.y + 0.55, gd = Math.hypot(gx - it.x, gy - it.y) || 1e-6;
+      if (it.mode === 'hold') {
+        it.y += ITEM.droneFlee * dt;                     // calip yukari kaciyor
+      } else if (it.stun > 0) {
+        it.y -= 0.6 * dt;                                // sersemken hafifce suzuluyor
+      } else if (free && gd < ITEM.droneDetect) {        // kapsulu gordu: pesine dusuyor
+        it.mode = 'chase';
+        const st = Math.min(gd, ITEM.droneChase * dt);
+        it.x += (gx - it.x) / gd * st; it.y += (gy - it.y) / gd * st;
+      } else {
+        const bd = Math.hypot(tx - it.x, ty - it.y);
+        if (bd > 0.08) {                                 // devriye hattina geri don
+          it.mode = 'return';
+          const st = Math.min(bd, it.speed * 1.6 * dt);
+          it.x += (tx - it.x) / bd * st; it.y += (ty - it.y) / bd * st;
+        } else {
+          it.mode = 'patrol';
+          it.t += it.dir * it.speed * dt / it.len;       // a -> b -> a gidip gelir
+          if (it.t >= 1) { it.t = 1; it.dir = -1; } else if (it.t <= 0) { it.t = 0; it.dir = 1; }
+          it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
+        }
+      }
+      const dvx = it.x - ox, dvy = it.y - oy;
+      if (it.mode === 'hold') {                          // kapsul kiskacta: dronla birlikte gider
+        c.x = it.x; c.y = it.y - 0.62; c.px = c.x - dvx; c.py = c.y - dvy;
+      } else if (it.stun <= 0 && free && Math.hypot(c.x - it.x, c.y - (it.y - 0.5)) < ITEM.droneGrabR + 0.3) {
+        it.mode = 'hold'; it.holding = true; buzz([30, 40, 60]); sfx.steal();
+      }
     } else if (it.type === 'portal') {
       if (it.cool > 0) { it.cool -= dt; continue; }
       if (S.ropes.some(r => r.alive)) continue;          // ipe asılıyken portal çalışmaz (önce ipi kes)
@@ -179,7 +240,7 @@ export function stepItems(dt) {
 export function tapItem(w) {
   let best = null, bd = Infinity;
   for (const it of S.items) {
-    if (it.type !== 'balloon' && it.type !== 'jet' && it.type !== 'magnet') continue;
+    if (it.type !== 'balloon' && it.type !== 'jet' && it.type !== 'magnet' && it.type !== 'drone') continue;
     if (it.type === 'balloon' && it.popped) continue;
     const tapR = Math.max(ITEM.tapR, 30 * worldUnitsPerPixel() + 0.5);   // 48 px'lik parmak alanı + nesne yarıçapı
     const d = Math.hypot(w.x - it.x, w.y - it.y); if (d < tapR && d < bd) { bd = d; best = it; }
@@ -188,6 +249,12 @@ export function tapItem(w) {
   if (best.type === 'balloon') { best.popped = true; best.group.visible = false; best.string.visible = false; fx.popBurst(best.x, best.y); buzz(25); sfx.pop(); }
   else if (best.type === 'jet') { best.timer = ITEM.jetTime; buzz(20); sfx.jet(); }
   else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on); }   // pedi aç/kapat
+  else if (best.type === 'drone') {   // hirsiza dokun: kapsulu birakir ve bir sure sersemler
+    best.stun = ITEM.droneStun;
+    if (best.mode === 'hold') { best.mode = 'return'; best.holding = false; fx.popBurst(best.x, best.y - 0.5); }
+    else best.mode = best.mode === 'patrol' ? 'patrol' : 'return';
+    buzz(25); sfx.drop();
+  }
   return true;
 }
 // Görsel tarafı (her karede)
@@ -220,6 +287,15 @@ export function renderItems(t, dt) {
       const inside = Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < it.range;
       it.well.material.opacity = inside ? 0.3 + Math.sin(t * 3) * 0.1 : 0.16;   // kapsül kuyudayken sınır parlar
       it.well.rotation.z = t * 0.15;
+    } else if (it.type === 'drone') {
+      it.group.position.set(it.x, it.y + Math.sin(t * 5 + it.ax) * 0.04, 0);
+      const spin = it.stun > 0 ? 4 : 26;
+      it.rotors.forEach((r, k) => { r.rotation.z = t * spin * (k ? -1 : 1); r.material.opacity = it.stun > 0 ? 0.25 : 0.75; });
+      it.group.rotation.z = -(it.x - (it.px0 ?? it.x)) * 2.2;   // gittigi yone dogru hafif yatar
+      it.px0 = it.x;
+      it.eye.material.emissiveIntensity = it.mode === 'hold' ? 1.6 + Math.sin(t * 20) * 0.8 : (it.stun > 0 ? 0.3 : 1.3);
+      it.alarm.material.opacity = it.mode === 'hold' ? 0.35 + Math.sin(t * 18) * 0.25 : 0;
+      it.claws.forEach(({ cl, sign }) => { cl.rotation.z = sign * (it.mode === 'hold' ? 0.05 : 0.35); });   // kapkacta kiskac kapanir
     } else if (it.type === 'portal') {
       for (const end of [it.A, it.B]) {
         end.swirl.forEach((r, k) => { r.rotation.z = t * (1.6 + k * 0.9) * (k % 2 ? -1 : 1); r.scale.setScalar(1 + Math.sin(t * 3 + k) * 0.12); });
