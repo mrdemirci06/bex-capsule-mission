@@ -1,0 +1,126 @@
+import * as THREE from 'three';
+import { ITEM } from './config.js';
+import { S } from './state.js';
+import { scene, capsule, fx, makeHaloTexture, buildTube } from './scene.js';
+import { segDist } from './physics.js';
+import { sfx, buzz } from './audio.js';
+import { worldUnitsPerPixel } from './input.js';
+
+// ---------- NESNELER: balon, jet nozulu, diken, lazer kapısı ----------
+const itemMats = {
+  balloon: new THREE.MeshPhysicalMaterial({ color:0x9fe8ff, transparent:true, opacity:0.35, metalness:0, roughness:0.05, clearcoat:1, emissive:0x39e6ff, emissiveIntensity:0.35, depthWrite:false, side:THREE.DoubleSide }),
+  jet: new THREE.MeshStandardMaterial({ color:0x8a7cff, metalness:0.7, roughness:0.3, emissive:0x3a2ab0, emissiveIntensity:0.5 }),
+  jetGlow: new THREE.MeshStandardMaterial({ color:0x39e6ff, emissive:0x39e6ff, emissiveIntensity:1.2 }),
+  spike: new THREE.MeshStandardMaterial({ color:0x5a3a4a, metalness:0.3, roughness:0.8, emissive:0x3a1020, emissiveIntensity:0.4 }),
+  spikeTip: new THREE.MeshStandardMaterial({ color:0xff3b3b, emissive:0xff3b3b, emissiveIntensity:1.2, metalness:0.4, roughness:0.3 }),
+  laserNode: new THREE.MeshStandardMaterial({ color:0xff6b6b, emissive:0xff3b3b, emissiveIntensity:1.0, metalness:0.6, roughness:0.3 }),
+  laserBeam: new THREE.MeshBasicMaterial({ color:0xff5a5a, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false }),
+};
+export function buildItems() {
+  for (const it of S.items) scene.remove(it.group);
+  S.items.length = 0;
+  (S.LEVEL.items || []).forEach(def => {
+    const g = new THREE.Group(); const it = { ...def, group: g };
+    if (def.type === 'balloon') {
+      const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 32), itemMats.balloon); g.add(sphere);
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.02, 8, 48), new THREE.MeshBasicMaterial({ color:0x9fe8ff, transparent:true, opacity:0.7 })); g.add(rim); it.rim = rim;
+      const hi = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xffffff, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false })); hi.scale.set(0.35,0.35,1); hi.position.set(-0.2, 0.25, 0.4); g.add(hi);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x39e6ff, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false })); halo.scale.set(2,2,1); g.add(halo);
+      it.x = def.pos[0]; it.y = def.pos[1]; it.attached = false; it.popped = false; it.phase = Math.random()*6;
+      // kapsüle bağlanınca ince ip
+      it.string = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color:0x9fe8ff })); it.string.visible = false; scene.add(it.string);
+    } else if (def.type === 'jet') {
+      const d = new THREE.Vector2(def.dir[0], def.dir[1]).normalize(); it.dx = d.x; it.dy = d.y; it.x = def.pos[0]; it.y = def.pos[1];
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.5, 24), itemMats.jet); base.rotation.z = -Math.PI/2; g.add(base);
+      const nozzle = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.7, 24, 1, true), itemMats.jet); nozzle.rotation.z = -Math.PI/2; nozzle.position.x = 0.55; g.add(nozzle);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 10, 32), itemMats.jetGlow); ring.rotation.y = Math.PI/2; ring.position.x = 0.9; g.add(ring); it.ring = ring;
+      // yön oku (noktalı çizgi)
+      for (let k = 1; k <= 4; k++) { const dot = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), itemMats.jetGlow); dot.position.x = 1.1 + k * 0.55; g.add(dot); }
+      g.rotation.z = Math.atan2(d.y, d.x); it.timer = 0;
+      // alev/parçacık: küçük halelerden oluşan jet izi
+      it.flames = []; for (let k = 0; k < 10; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color: k%2 ? 0x39e6ff : 0xffffff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false })); sp.scale.set(0.5,0.5,1); scene.add(sp); it.flames.push(sp); }
+    } else if (def.type === 'spike') {
+      it.x = def.pos[0]; it.y = def.pos[1];
+      const core = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), itemMats.spike); g.add(core);
+      for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, b = (k % 2) * 0.6 - 0.3;
+        const sp = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.42, 8), itemMats.spikeTip);
+        sp.position.set(Math.cos(a) * 0.5, Math.sin(a) * 0.5, b); sp.rotation.z = a - Math.PI/2; g.add(sp); }
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff3b3b, transparent:true, opacity:0.2, blending:THREE.AdditiveBlending, depthWrite:false })); halo.scale.set(2.2,2.2,1); g.add(halo);
+      it.spin = (Math.random() - 0.5) * 1.2;
+    } else if (def.type === 'laser') {
+      it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true;
+      for (const [x, y] of [def.a, def.b]) { const node = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.36, 16), itemMats.laserNode); node.position.set(x, y, 0); g.add(node);
+        const lens = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), itemMats.laserNode); lens.position.set(x, y, 0.18); g.add(lens); }
+      const len = Math.hypot(it.bx - it.ax, it.by - it.ay);
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, len, 8), itemMats.laserBeam.clone());
+      beam.position.set((it.ax + it.bx)/2, (it.ay + it.by)/2, 0); beam.rotation.z = Math.atan2(it.by - it.ay, it.bx - it.ax) + Math.PI/2; g.add(beam); it.beam = beam;
+      const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, len, 8), new THREE.MeshBasicMaterial({ color:0xff3b3b, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
+      glow.position.copy(beam.position); glow.rotation.copy(beam.rotation); g.add(glow); it.glow = glow;
+    }
+    if (def.type !== 'laser') g.position.set(it.x, it.y, 0);
+    scene.add(g); S.items.push(it);
+  });
+}
+// Fizik tarafı (sabit adımda çağrılır). Dönüş: 'shatter' → kapsül parçalandı
+export function stepItems(dt) {
+  let lifted = false;
+  for (const it of S.items) {
+    if (it.type === 'balloon') {
+      if (it.popped) continue;
+      if (!it.attached && Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.balloonAttachR) { it.attached = true; buzz(15); sfx.attach(); }
+      if (it.attached) { it.x = S.capsulePt.x; it.y = S.capsulePt.y + 1.0; lifted = true; }
+    } else if (it.type === 'jet') {
+      if (it.timer > 0) { it.timer -= dt;
+        const rx = S.capsulePt.x - it.x, ry = S.capsulePt.y - it.y, along = rx*it.dx + ry*it.dy, perp = Math.abs(rx*it.dy - ry*it.dx);
+        if (along > 0 && along < ITEM.jetRange && perp < 0.8 + along * 0.3) {   // jet akımı: hızı akım yönüne doğru harmanla ("akıma binme")
+          const k = Math.min(1, ITEM.jetBlend * dt), vx = S.capsulePt.x - S.capsulePt.px, vy = S.capsulePt.y - S.capsulePt.py;
+          const tx = it.dx * ITEM.jetSpeed * dt, ty = it.dy * ITEM.jetSpeed * dt;
+          S.capsulePt.px = S.capsulePt.x - (vx + (tx - vx) * k); S.capsulePt.py = S.capsulePt.y - (vy + (ty - vy) * k); } }
+    } else if (it.type === 'spike') {
+      if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
+    } else if (it.type === 'laser') {
+      it.timer += dt; const cyc = it.on + it.off; it.active = (it.timer % cyc) < it.on;
+      if (it.active && segDist(S.capsulePt, { x: it.ax, y: it.ay }, { x: it.bx, y: it.by }) < ITEM.laserR) return 'shatter';
+    }
+  }
+  return lifted ? 'lifted' : null;
+}
+// Dokunma: balon patlat / jet ateşle (48 px dokunma alanı ≈ ITEM.tapR dünya birimi)
+export function tapItem(w) {
+  let best = null, bd = Infinity;
+  for (const it of S.items) {
+    if (it.type !== 'balloon' && it.type !== 'jet') continue;
+    if (it.type === 'balloon' && it.popped) continue;
+    const tapR = Math.max(ITEM.tapR, 30 * worldUnitsPerPixel() + 0.5);   // 48 px'lik parmak alanı + nesne yarıçapı
+    const d = Math.hypot(w.x - it.x, w.y - it.y); if (d < tapR && d < bd) { bd = d; best = it; }
+  }
+  if (!best) return false;
+  if (best.type === 'balloon') { best.popped = true; best.group.visible = false; best.string.visible = false; fx.popBurst(best.x, best.y); buzz(25); sfx.pop(); }
+  else if (best.type === 'jet') { best.timer = ITEM.jetTime; buzz(20); sfx.jet(); }
+  return true;
+}
+// Görsel tarafı (her karede)
+export function renderItems(t, dt) {
+  for (const it of S.items) {
+    if (it.type === 'balloon') {
+      if (it.popped) continue;
+      const bob = it.attached ? 0 : Math.sin(t * 1.6 + it.phase) * 0.12;
+      it.group.position.set(it.x, it.y + bob, 0); it.group.rotation.y = t * 0.4; it.rim.rotation.x = t * 0.7;
+      const sc = 1 + Math.sin(t * 3 + it.phase) * 0.03; it.group.scale.set(sc, 1/sc * 1.02, sc);
+      if (it.attached) { it.string.visible = true; it.string.geometry.dispose(); it.string.geometry = buildTube([{ x: it.x, y: it.y - 0.5 }, { x: capsule.position.x, y: capsule.position.y + 0.5 }], 0.02); }
+    } else if (it.type === 'jet') {
+      const on = it.timer > 0; it.ring.material = on ? itemMats.jetGlow : itemMats.jetGlow; it.ring.scale.setScalar(on ? 1.25 : 1);
+      it.flames.forEach((sp, k) => { if (!on) { sp.material.opacity *= 0.85; return; }
+        const d = 0.9 + ((t * 6 + k * 0.4) % 3.2); sp.position.set(it.x + it.dx * d + (Math.random()-0.5)*0.2, it.y + it.dy * d + (Math.random()-0.5)*0.2, 0.1);
+        sp.scale.setScalar(0.35 + d * 0.18); sp.material.opacity = Math.max(0, 0.9 - d * 0.25); });
+    } else if (it.type === 'spike') {
+      it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
+    } else if (it.type === 'laser') {
+      const k = it.active ? 0.85 + Math.sin(t * 40) * 0.15 : 0; it.beam.material.opacity = k; it.glow.material.opacity = k * 0.3;
+      const warn = !it.active && ((it.timer % (it.on + it.off)) > it.on + it.off - 0.35);   // açılmadan önce uyarı titremesi
+      it.beam.material.opacity = warn ? 0.25 + Math.sin(t * 50) * 0.2 : it.beam.material.opacity;
+      if (warn && !it.warned) { it.warned = true; sfx.laserWarn(); } if (!warn) it.warned = false;
+    }
+  }
+}
+

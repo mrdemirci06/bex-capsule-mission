@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1030">
+<meta name="description" content="Capsule — cut the ropes, guide the energy capsule to Roko.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Capsule</title>
+<link rel="stylesheet" href="./css/ui.css">
+</head>
+<body>
+<div id="hud"><span class="letters"><span class="t3d" data-text="CAPSULE">CAPSULE</span></span><small id="hudSub">Step 6 · Two ropes</small></div>
+<div id="stars"><span>★</span><span>★</span><span>★</span></div>
+<button id="restart" class="btn" aria-label="Restart">↻</button>
+<button id="levelsBtn" class="btn" aria-label="Levels">▦</button>
+<button id="muteBtn" class="btn" aria-label="Sound">🔊</button>
+<div id="rotate"><div><span class="letters"><span class="t3d" data-text="ROTATE">ROTATE</span></span><p>Capsule plays best in portrait — turn your phone upright</p></div></div>
+<div id="hint"></div>
+<div id="select"><div id="selectCard"><div class="selTitle"><span class="letters"><span class="t3d" data-text="LEVELS">LEVELS</span></span></div><div id="levelGrid"></div><button id="selectClose">Close</button></div></div>
+<div id="flash"></div>
+<div id="toast"><div class="starFlash"></div><div id="toastText"></div><div class="particles" id="toastParticles"></div></div>
+<div id="panel"><div id="card">
+  <div class="particles" id="cardParticles"></div>
+  <div id="cardKicker">Level complete</div>
+  <div id="cardTitle"></div>
+  <div id="cardStars"><span style="--i:0">★</span><span style="--i:1">★</span><span style="--i:2">★</span></div>
+  <div id="cardSub"></div>
+  <p class="subPlain" id="cardNote"></p>
+  <button id="cardBtn">Play again</button>
+</div></div>
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

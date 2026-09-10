@@ -1,0 +1,165 @@
+import * as THREE from 'three';
+import { WORLD_W, WORLD_H, FIXED_DT, ROPE, ITEM, STAR_RADIUS } from './config.js';
+import { LEVELS } from './levels.js';
+import { S } from './state.js';
+import { progress, saveProgress, bestStars } from './save.js';
+import { sfx, buzz } from './audio.js';
+import { makePoint, Rope, integratePoint } from './physics.js';
+import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko } from './scene.js';
+import { buildStars, collectStar, updateStars } from './stars.js';
+import { buildItems, stepItems, tapItem, renderItems } from './items.js';
+import { ui, uiHint, uiShowWin, uiShowLose, showLevelSelect, selectEl } from './ui.js';
+import { isPointerActive } from './input.js';
+
+function loadLevel(i) {
+  S.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, i)); S.LEVEL = LEVELS[S.levelIndex];
+  S.STAR_POS = S.LEVEL.stars; buildHooks(); applyLevelGoal();
+  document.getElementById('hudSub').textContent = `Level ${S.levelIndex + 1} · ${S.LEVEL.name}`;
+  resetLevel();
+  uiHint(S.LEVEL.hint);
+  S.game.zoomIn = 1;   // seviye başı: kameradan yumuşak yaklaşma
+}
+function resetLevel() {
+  for (const m of S.ropeMeshes) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
+  S.ropes = []; S.ropeMeshes = [];
+  for (const it of S.items) { if (it.string) scene.remove(it.string); if (it.flames) it.flames.forEach(f => scene.remove(f)); }
+  buildItems();
+  S.capsulePt = makePoint(S.LEVEL.capsule[0], S.LEVEL.capsule[1]);
+  for (const r of S.LEVEL.ropes) { const [hx, hy] = S.LEVEL.hooks[r.hook]; addRope(new Rope({ x: hx, y: hy }, S.capsulePt, r.len)); }
+  S.prev = { x: S.capsulePt.x, y: S.capsulePt.y };
+  capsule.visible = true;
+  buildStars();
+  S.game.state = 'play'; S.game.timer = 0;
+  ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
+}
+function winLevel() {
+  S.game.state = 'win'; S.game.timer = 0;
+  capsule.visible = false;                       // kapsül bölmeye girdi
+  fx.confetti(S.GOAL.x, S.GOAL.y);
+  const n = S.stars.filter(s => s.taken).length;
+  buzz([40, 40, 80]); sfx.win(n); S.game.zoomPunch = 1;
+  progress[S.levelIndex] = Math.max(bestStars(S.levelIndex), n); progress['done' + S.levelIndex] = true; saveProgress();
+  uiShowWin(n);
+  setTimeout(() => { if (S.game.state === 'win') ui.panel.classList.add('show'); }, 700);
+}
+function shatterCapsule() {
+  capsule.visible = false; fx.shatter(S.capsulePt.x, S.capsulePt.y); sfx.shatter();
+  loseLevel('shatter');
+}
+function loseLevel(reason) {
+  S.game.state = 'lose'; S.game.timer = 0; S.game.shake = 1; S.game.loseReason = reason || 'drift';
+  ui.flash.style.transition = 'none'; ui.flash.style.opacity = 0.35;
+  requestAnimationFrame(() => { ui.flash.style.transition = 'opacity .5s'; ui.flash.style.opacity = 0; });
+  buzz(120); if (reason !== 'shatter') sfx.lose();
+  uiShowLose();
+  setTimeout(() => { if (S.game.state === 'lose') ui.panel.classList.add('show'); }, 400);
+}
+ui.btn.addEventListener('click', () => {
+  if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) loadLevel(S.levelIndex + 1);
+  else if (S.game.state === 'win') showLevelSelect(loadLevel);
+  else resetLevel();
+});
+document.getElementById('restart').addEventListener('click', resetLevel);
+document.getElementById('levelsBtn').addEventListener('click', () => showLevelSelect(loadLevel));
+const muteBtn = document.getElementById('muteBtn');
+function syncMute() { muteBtn.textContent = sfx.muted ? '🔇' : '🔊'; muteBtn.classList.toggle('off', sfx.muted); }
+muteBtn.addEventListener('click', () => { sfx.unlock(); sfx.toggle(); syncMute(); }); syncMute();
+document.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', () => { sfx.unlock(); sfx.tap(); }));
+document.getElementById('selectClose').addEventListener('click', () => { selectEl.classList.remove('show'); if (S.game.state !== 'play') resetLevel(); });
+function addRope(r) {
+  S.ropes.push(r);
+  const m = new THREE.Mesh(new THREE.BufferGeometry(), ropeMat.clone()); m.material.transparent = true; scene.add(m); S.ropeMeshes.push(m);
+}
+
+function step(dt) {
+  S.game.timer += dt;
+  if (S.game.state !== 'play') return;
+  const lifted = S.items.some(it => it.type === 'balloon' && it.attached && !it.popped);
+  if (lifted) {   // balon: sabit hızla yukarı, yatayda yavaşlama, yerçekimi yok
+    const vx = (S.capsulePt.x - S.capsulePt.px) * 0.985;
+    S.capsulePt.px = S.capsulePt.x; S.capsulePt.py = S.capsulePt.y;
+    S.capsulePt.x += vx; S.capsulePt.y += ITEM.balloonRise * dt;
+  } else integratePoint(S.capsulePt, dt);
+  const ev = stepItems(dt);
+  if (ev === 'shatter') { shatterCapsule(); return; }
+  for (const r of S.ropes) r.integrate(dt);
+  for (const r of S.ropes) r.slingshot(dt);
+  for (let k = 0; k < ROPE.iterations; k++) for (const r of S.ropes) r.satisfy();
+  // Kesik ipler solar ve kaldırılır
+  for (let i = S.ropes.length-1; i >= 0; i--) {
+    const r = S.ropes[i]; if (r.alive) continue;
+    r.fade -= dt * 0.9;
+    if (r.fade <= 0) { scene.remove(S.ropeMeshes[i]); S.ropeMeshes[i].geometry.dispose(); S.ropeMeshes.splice(i,1); S.ropes.splice(i,1); }
+  }
+  // Yıldız toplama
+  S.stars.forEach((s, i) => { if (!s.taken && Math.hypot(S.capsulePt.x - s.x, S.capsulePt.y - s.y) < STAR_RADIUS) collectStar(s, i); });
+  // Teslim kontrolü: kapsül Roko'nun bölmesine girdi mi?
+  if (Math.hypot(S.capsulePt.x - S.GOAL.x, S.capsulePt.y - S.GOAL.y) < S.GOAL.radius) { winLevel(); return; }
+  // Ekran dışına düştü → kayıp
+  if (S.capsulePt.y < -2 || S.capsulePt.y > WORLD_H + 2.5 || S.capsulePt.x < -3 || S.capsulePt.x > WORLD_W + 3) loseLevel('drift');
+}
+
+// ---------- DÖNGÜ ----------
+loadLevel(0);
+// Test kancaları (tests/levels.test.mjs kullanır; oyuna etkisi yok)
+window.__capsule = {
+  dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex }),
+  load: i => loadLevel(i),
+  cut: i => { const r = S.ropes[i]; if (r && r.alive) { r.cut(Math.floor(ROPE.segments / 2)); fx.cutBurst(S.capsulePt.x, S.capsulePt.y); } },
+  waitCut: (i, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
+    (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');
+      if (f(S.capsulePt, S.items)) { (Array.isArray(i) ? i : [i]).forEach(j => window.__capsule.cut(j)); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
+  waitTap: (x, y, cond) => new Promise(res => { const f = new Function('c', 'return ' + cond); const t0 = performance.now();
+    (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');
+      if (f(S.capsulePt)) { tapItem({ x, y }); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
+};
+
+let acc = 0, last = performance.now();
+// Kalite otomatiği: ilk 3 sn'de ortalama FPS'i ölç; 45'in altındaysa piksel oranını ve efektleri azalt (bir kez)
+function decideQuality(dt) {
+  if (S.perf.decided) return; S.perf.frames++; S.perf.time += dt;
+  if (S.perf.time < 3) return; S.perf.decided = true;
+  const fps = S.perf.frames / S.perf.time;
+  if (fps < 45) { S.perf.low = true; renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25)); fitCamera();
+    capFx.trail.forEach((sp, i) => { if (i % 2) sp.visible = false; });   // iz yarıya
+    starLayers[2].visible = false; }                                      // en uzak yıldız katmanı kapalı
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (document.hidden) { last = now; return; }        // arka planda: çizme, pil harca
+  let dt = Math.min((now - last) / 1000, 0.1); last = now;
+  decideQuality(dt);
+  acc += dt;
+  while (acc >= FIXED_DT) { S.prev = { x: S.capsulePt.x, y: S.capsulePt.y }; step(FIXED_DT); acc -= FIXED_DT; }
+  const a = acc / FIXED_DT;
+  capsule.position.set(S.prev.x + (S.capsulePt.x - S.prev.x)*a, S.prev.y + (S.capsulePt.y - S.prev.y)*a, 0);
+  capsule.rotation.y += 0.02;
+  const held = S.ropes.find(r => r.alive);
+  if (held) { const q = held.points[held.points.length-2];
+    capsule.rotation.z = Math.atan2(S.capsulePt.y - q.y, S.capsulePt.x - q.x) + Math.PI/2; }
+  else if (S.items.some(it => it.type === 'balloon' && it.attached && !it.popped)) capsule.rotation.z *= 0.9;   // balonda: dikleşir
+  else capsule.rotation.z += (S.capsulePt.x - S.capsulePt.px) * 0.6;   // serbest düşüşte hafif takla
+  S.ropes.forEach((r, i) => updateRopeMesh(r, S.ropeMeshes[i]));
+  swipe.update(dt, isPointerActive()); fx.update(dt);
+  const t = now / 1000;
+  hookMeshes.forEach((h, i) => { h.userData.ring.rotation.y = t * 1.2 + i; });
+  starLayers.forEach((s, i) => { s.position.x = Math.sin(t*0.05 + i) * (0.3 + i*0.2); });
+  updateRoko(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt);
+  // Kayıpta kamera sarsıntısı
+  if (S.game.shake > 0) { S.game.shake -= dt * 3; const s = S.game.shake * 0.12;
+    camera.position.x = WORLD_W/2 + (Math.random()-0.5)*s; camera.position.y = WORLD_H/2 + (Math.random()-0.5)*s; }
+  else { camera.position.x = WORLD_W/2; camera.position.y = WORLD_H/2; }
+  // Kamera "juice": seviye başı yaklaşma (1.06x → 1x), teslimde kısa zoom vuruşu
+  let zoom = 1;
+  if (S.game.zoomIn > 0) { S.game.zoomIn = Math.max(0, S.game.zoomIn - dt * 1.8); zoom *= 1 + S.game.zoomIn * S.game.zoomIn * 0.06; }
+  if (S.game.zoomPunch > 0) { S.game.zoomPunch = Math.max(0, S.game.zoomPunch - dt * 2.5); zoom *= 1 + Math.sin(S.game.zoomPunch * Math.PI) * 0.04; }
+  if (camera.zoom !== zoom) { camera.zoom = zoom; camera.updateProjectionMatrix(); }
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+document.addEventListener('visibilitychange', () => { last = performance.now(); acc = 0; });
+
+// PWA: service worker (yalnızca üretim derlemesinde; geliştirmede önbellek karışıklığı olmasın)
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {}));
+}

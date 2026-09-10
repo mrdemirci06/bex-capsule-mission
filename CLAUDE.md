@@ -1,0 +1,66 @@
+# CLAUDE.md — Capsule (Oyun Proje 2)
+
+Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
+
+## Proje nedir
+Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
+Oyuncu ipleri keserek enerji kapsülünü robot **Roko**'ya teslim eder, yolda 3 yıldız toplar.
+Referans ve tasarım kararları: `docs/tasarim-dokumani.md`. Yapılanların günlüğü: `docs/ilerleme.md`.
+
+## Sahibi ve çalışma biçimi (önemli)
+- Proje sahibi Emre; kod bilmeyen bir başlangıç seviyesi. **Bütün iletişim Türkçe**, sade ve adım adım.
+- Oyun içi metinler **İngilizce** (UI, kart, ipucu). Kod yorumları Türkçe.
+- Her değişiklikte **tek bir şeyi** değiştir, çalışan halini göster, onay almadan sonraki adıma geçme.
+- "**Yapıldı ≠ kaydedildi**": her çalışan adımdan sonra `git commit` at ve `docs/ilerleme.md`'ye bir satır ekle.
+- Fiziğe (`js/physics.js`), kesme/dokunma girdisine (`js/input.js`) veya nesne davranışına (`js/items.js`) dokunduysan **mutlaka** `npm run build && npm test` çalıştır; 5 seviyenin hâlâ 3 yıldızla çözüldüğünü doğrula.
+- Görsel dil: koyu lacivert uzay + turkuaz / mor / pembe / altın. Soluk ve sıkıcı olmasın. Kapsül magenta çekirdekli cam kapsül; yıldızlar altın; ip turkuaz, gerilince turuncu.
+
+## Komutlar
+```
+npm install          # bir kez
+npm run dev          # geliştirme sunucusu (telefonda da açılır: --host, LAN adresini terminalde gösterir)
+npm run build        # dist/ üretir (PWA dosyaları dahil)
+npm run preview      # dist/'i sunar
+npm test             # dist/ üzerinde 5 seviyenin çözülebilirlik testi (önce build)
+```
+Testler Playwright'ın kendi Chromium'unu ister: ilk kez `npx playwright install chromium`.
+
+## Dosya haritası
+```
+index.html          iskelet + HUD/kart/seviye ekranı işaretlemesi
+css/ui.css          arayüz stilleri, 3B neon yazı (.t3d), animasyonlar, seviye ekranı
+css/fonts.css       Baloo 2 / Fredoka (kendi sunumumuz, çevrimdışı çalışır)
+js/config.js        tüm sabitler (dünya boyutu, yerçekimi, ip, nesne, dokunma toleransları)
+js/levels.js        SEVİYE VERİSİ — seviye eklemek = bu listeye satır eklemek
+js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.ropes, S.game ...)
+js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
+js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Roko, ip görseli, parçacıklar
+js/stars.js         yıldızlar (kur/topla/animasyon)
+js/items.js         balon, jet nozulu, diken, lazer kapısı (buildItems / stepItems / tapItem / renderItems)
+js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
+js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
+js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
+js/save.js          localStorage ilerleme
+js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı
+public/             manifest.webmanifest, sw.js, ikonlar
+tests/levels.test.mjs   seviye çözüm planları; yeni seviye eklersen buraya plan ekle
+```
+
+## Mimari notlar
+- Fizik sabit adım (1/120 s), render interpolasyonlu. Dünya 9×16 birim, kamera her ekrana sığdırır.
+- Ip: 14 nokta, 8 tur mesafe kısıtı; kapsül ucu ağır (0.25 ağırlık). Sapan etkisi yalnızca 0.3 birim üstü gerilmede (aksi halde sarkaç enerji kazanır — yaşandı, düzeltildi).
+- Kesme: parmağın önceki→şimdiki doğru parçası ile ip parçaları kesişimi + 22 px tolerans; 4 px altı titreme sayılmaz; ikinci parmak yok sayılır.
+- Tap: 10 px'den az hareket = tap; balon/jet dokunma alanı en az 48 px.
+- Kalite otomatiği: ilk 3 sn FPS < 45 → DPR 1.25, iz yarı, uzak yıldız katmanı kapalı.
+- Test kancaları `window.__capsule` (dbg/load/cut/waitCut/waitTap) — oyuna etkisi yok, silme.
+
+## Yol haritası (docs/tasarim-dokumani.md Bölüm 10)
+- Adım 13: yeni mekanikler — manyetik ped, mini gezegen (yerçekimi kuyusu), portal, hırsız dron
+- Adım 14: 10 seviye + "Kusursuz" rozeti (tek kesimle bitirme)
+- Adım 15: zaman yavaşlatma (basılı tut), günlük seviye, seviye editörü
+- Mobil: PWA hazır (manifest + sw). Android için Capacitor: bkz. README "Android uygulaması".
+
+## Yapma
+- Framework ekleme (React vb.). Sade HTML/CSS/JS + Three.js.
+- Ses dosyası ekleme; sesler `js/audio.js`'de sentezleniyor.
+- Google Fonts CDN'e dönme; yazı tipleri `css/fonts/` içinde.

@@ -1,0 +1,43 @@
+// Seviye çözülebilirlik testi: derlenmiş oyunu (dist/) başsız Chromium'da açar,
+// her seviyeyi sayfa içi kancalarla (window.__capsule) çözer ve 3 yıldız bekler.
+// Çalıştırma:  npm run build && npm test
+import { chromium } from 'playwright';
+import http from 'http'; import fs from 'fs'; import path from 'path';
+const DIST = path.resolve('dist');
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const srv = http.createServer((q, r) => {
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/index.html';
+  const f = path.join(DIST, p); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); }
+  r.setHeader('Content-Type', MIME[path.extname(f)] || 'application/octet-stream'); r.end(fs.readFileSync(f));
+}).listen(0);
+const port = srv.address().port;
+
+// Her seviye için çözüm planı: ["cut", ipIndeksi | [indeksler], koşul] | ["tap", x, y, koşul]
+// Koşul: kapsül noktası c (x,y,px,py) ve items dizisi üzerinden JS ifadesi.
+const PLANS = [
+  [['cut', 0, 'c.y < 8.7']],
+  [['cut', 1, 'true'], ['cut', 0, 'c.x < 2.0 && c.x > c.px']],
+  [['cut', 0, 'true'], ['tap', 6.6, 13.9, 'c.y > 12.8']],
+  [['cut', 0, 'true'], ['tap', 1.3, 6.4, 'c.y < 7.6']],
+  [['cut', [0, 1], '(items[2].timer % 2.6) > 0.6 && (items[2].timer % 2.6) < 0.9']],
+];
+const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
+const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+const errors = []; page.on('pageerror', e => errors.push(e.message));
+await page.goto(`http://localhost:${port}/`); await page.waitForTimeout(500);
+let failed = 0;
+for (let i = 0; i < PLANS.length; i++) {
+  await page.evaluate(i => window.__capsule.load(i), i); await page.waitForTimeout(250);
+  for (const st of PLANS[i]) {
+    if (st[0] === 'cut') await page.evaluate(([a, c]) => window.__capsule.waitCut(a, c), [st[1], st[2]]);
+    else await page.evaluate(([x, y, c]) => window.__capsule.waitTap(x, y, c), [st[1], st[2], st[3]]);
+  }
+  let r; for (let k = 0; k < 120; k++) { await page.waitForTimeout(50); r = await page.evaluate(() => window.__capsule.dbg()); if (r.state !== 'play') break; }
+  const ok = r.state === 'win' && r.stars === 3;
+  if (!ok) failed++;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  Level ${i + 1}: ${r.state}, ${r.stars} stars`);
+}
+if (errors.length) { failed++; console.log('Page errors:', [...new Set(errors)]); }
+await browser.close(); srv.close();
+process.exit(failed ? 1 : 0);

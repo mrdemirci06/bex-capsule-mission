@@ -1,0 +1,21 @@
+// ---------- SEVİYELER (veri: seviye eklemek = bu listeye satır eklemek) ----------
+export const LEVELS = [
+  { name: 'First delivery', hint: 'Swipe across the rope to cut it',
+    hooks: [[4.5, 12.4]], capsule: [4.5, 8.6], ropes: [{ hook: 0, len: 3.8 }],
+    stars: [[4.5, 7.3], [4.5, 5.8], [4.5, 4.3]], goal: [4.5, 2.6], items: [] },
+  { name: 'Two ropes', hint: 'Cut one rope, wait for the swing, then the other',
+    hooks: [[3.4, 13.4], [7.3, 12.7]], capsule: [5.6, 9.6], ropes: [{ hook: 0, len: 4.3 }, { hook: 1, len: 3.4 }],
+    stars: [[1.5, 9.5], [1.9, 7.0], [2.2, 4.8]], goal: [2.3, 2.6], items: [] },
+  { name: 'Lift off', hint: 'Balloons lift the capsule — tap to pop',
+    hooks: [[6.6, 13.6]], capsule: [6.6, 10.4], ropes: [{ hook: 0, len: 3.2 }],
+    stars: [[6.6, 5.0], [6.6, 9.2], [6.6, 12.6]], goal: [6.6, 2.6],
+    items: [{ type: 'balloon', pos: [6.6, 7.2] }] },
+  { name: 'Jet stream', hint: 'Tap the jet to push the capsule',
+    hooks: [[2.4, 13.6]], capsule: [2.4, 10.2], ropes: [{ hook: 0, len: 3.4 }],
+    stars: [[2.4, 8.2], [4.6, 7.4], [6.2, 5.1]], goal: [6.9, 2.6],
+    items: [{ type: 'jet', pos: [1.3, 6.4], dir: [1, 0.35] }] },
+  { name: 'Danger zone', hint: 'Spikes shatter the capsule · lasers blink',
+    hooks: [[2.2, 13.6], [6.8, 13.6]], capsule: [4.5, 10.6], ropes: [{ hook: 0, len: 3.9 }, { hook: 1, len: 3.9 }],
+    stars: [[4.5, 8.6], [4.5, 6.6], [4.5, 3.9]], goal: [4.5, 2.6],
+    items: [{ type: 'spike', pos: [2.6, 6.0] }, { type: 'spike', pos: [6.4, 6.0] }, { type: 'laser', a: [1.4, 4.8], b: [7.6, 4.8], on: 1.2, off: 1.4 }] },
+];

@@ -1,0 +1,79 @@
+import { LEVELS } from './levels.js';
+import { S } from './state.js';
+import { bestStars, isUnlocked } from './save.js';
+
+export const ui = {
+  panel: document.getElementById('panel'), card: document.getElementById('card'),
+  kicker: document.getElementById('cardKicker'), title: document.getElementById('cardTitle'), sub: document.getElementById('cardSub'),
+  note: document.getElementById('cardNote'), btn: document.getElementById('cardBtn'), flash: document.getElementById('flash'),
+  toast: document.getElementById('toast'), toastText: document.getElementById('toastText'),
+};
+// ---------- UI METİN EFEKTLERİ (yalnızca arayüz; oyun mantığına dokunmaz) ----------
+// 3B parlak yazı + harf harf iniş animasyonu
+export function uiText(el, text, cls = '', delayMs = 0) {
+  const span = document.createElement('span');
+  span.className = 'letters glowPulse ' + cls;
+  text.split('').forEach((ch, i) => {
+    const c = document.createElement('span'); c.className = 't3d ch ' + cls + (ch === ' ' ? ' sp' : '');
+    c.textContent = ch === ' ' ? '\u00a0' : ch; c.setAttribute('data-text', ch === ' ' ? '' : ch);
+    c.style.setProperty('--i', i); c.style.setProperty('--d', delayMs + 'ms'); span.appendChild(c);
+  });
+  el.replaceChildren(span);
+  return span;
+}
+// CSS parçacıklar: dışa doğru süzülüp solan yıldız tozu / konfeti
+export function uiParticles(container, kind = 'burst', n = 18) {
+  container.replaceChildren();
+  const colors = kind === 'gold' ? ['#ffd54a','#fff1b0','#ff9f1c','#ffffff'] : kind === 'coral' ? ['#ff6b6b','#ff4fa3','#ffb3b3'] : ['#39e6ff','#8a7cff','#ff4fa3','#ffd54a','#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement('i');
+    const a = (kind === 'up') ? (-Math.PI/2 + (Math.random()-0.5)*1.2) : Math.random()*Math.PI*2, r = 60 + Math.random()*110;
+    p.style.setProperty('--dx', Math.cos(a)*r + 'px'); p.style.setProperty('--dy', Math.sin(a)*r + (kind==='up' ? -40 : 20) + 'px');
+    p.style.setProperty('--c', colors[i % colors.length]); p.style.setProperty('--t', (1.1 + Math.random()*0.9) + 's');
+    p.style.setProperty('--d', (Math.random()*0.35) + 's'); p.style.setProperty('--r', (Math.random()*360|0) + 'deg');
+    if (i % 3 === 0) p.classList.add('star');
+    container.appendChild(p);
+  }
+}
+let toastTimer = 0, hintTimer = 0;
+export function uiHint(text) { const h = document.getElementById('hint'); h.textContent = text || ''; h.classList.toggle('show', !!text); clearTimeout(hintTimer); hintTimer = setTimeout(() => h.classList.remove('show'), 3800); }
+export function uiToast(text, cls = 'gold') {
+  uiText(ui.toastText, text, cls); uiParticles(document.getElementById('toastParticles'), 'up', 12);
+  ui.toast.classList.remove('show'); void ui.toast.offsetWidth; ui.toast.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => ui.toast.classList.remove('show'), 1950);
+}
+export function uiShowWin(n) {
+  ui.card.classList.remove('lose'); ui.card.classList.add('win');
+  ui.kicker.textContent = 'Level complete';
+  uiText(ui.title, n === 3 ? 'PERFECT!' : 'DELIVERED!', n === 3 ? 'gold' : '', 150);
+  ui.sub.replaceChildren();
+  const dots = () => Object.assign(document.createElement('span'), { className: 'rokoDots', innerHTML: '<i></i><i></i><i></i>' });
+  const txt = document.createElement('span'); ui.sub.append(dots(), txt, dots()); uiText(txt, 'ROKO IS HAPPY!', 'pinkish', 650);
+  ui.note.textContent = n === 3 ? 'Three stars — flawless delivery' : n > 0 ? `${n} star${n > 1 ? 's' : ''} collected · try for three` : 'Grab the stars on the way next time';
+  document.querySelectorAll('#cardStars span').forEach((el, i) => el.classList.toggle('on', i < n));
+  ui.btn.textContent = S.levelIndex < LEVELS.length - 1 ? 'Next level' : 'All levels';
+  uiParticles(document.getElementById('cardParticles'), n === 3 ? 'gold' : 'burst', n === 3 ? 26 : 18);
+}
+export function uiShowLose() {
+  ui.card.classList.remove('win'); ui.card.classList.add('lose');
+  ui.kicker.textContent = 'Capsule lost';
+  const t = uiText(ui.title, 'TRY AGAIN', 'coral', 250); t.classList.remove('glowPulse'); t.classList.add('shakeIn');
+  ui.sub.replaceChildren(); ui.note.textContent = S.game.loseReason === 'shatter' ? 'The capsule shattered' : 'The capsule drifted into space';
+  document.querySelectorAll('#cardStars span').forEach(el => el.classList.remove('on'));
+  ui.btn.textContent = 'Retry';
+  uiParticles(document.getElementById('cardParticles'), 'coral', 10);
+}
+// ---------- SEVİYE SEÇME EKRANI ----------
+export const selectEl = document.getElementById('select');
+export function showLevelSelect(onPick) {
+  const grid = document.getElementById('levelGrid'); grid.replaceChildren();
+  LEVELS.forEach((lv, i) => {
+    const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked');
+    const st = bestStars(i);
+    b.innerHTML = `<b>${i + 1}</b><small>${lv.name}</small><em>${'★'.repeat(st)}${'<i>★</i>'.repeat(3 - st)}</em>`;
+    if (isUnlocked(i)) b.addEventListener('click', () => { selectEl.classList.remove('show'); onPick(i); });
+    grid.appendChild(b);
+  });
+  ui.panel.classList.remove('show');
+  selectEl.classList.add('show');
+}

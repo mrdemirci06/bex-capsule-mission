@@ -1,0 +1,16 @@
+// Oyun sabitleri — ayar değiştirmek için ilk bakılacak yer
+// ---------- SABİTLER (ayarlanabilir) ----------
+export const WORLD_W = 9, WORLD_H = 16;         // dünya birimi (dikey 9x16 tasarım)
+export const GRAVITY = -22;                     // birim/sn²
+export const FIXED_DT = 1/120;                  // fizik adımı
+export const COLORS = {
+  bgTop: 0x1a0f3d, bgBot: 0x0b1030,
+  capsule: 0xffd54a, capsuleGlow: 0xffb300,
+  fill: 0x39e6ff, key: 0xfff1d6,
+  rope: 0x39e6ff, ropeTense: 0xff7a3d, hook: 0x8a7cff,
+};
+export const ROPE = { segments: 14, iterations: 8, damping: 0.995, radius: 0.045, elastic: 8 };
+
+export const ITEM = { balloonRise: 2.6, balloonAttachR: 0.75, tapR: 0.85, jetSpeed: 5.2, jetBlend: 40, jetTime: 0.8, jetRange: 2.6, spikeR: 0.62, laserR: 0.38 };
+export const INPUT = { minMovePx: 4, cutTolerancePx: 22, tapMaxPx: 10 };
+export const STAR_RADIUS = 0.6;
