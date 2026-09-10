@@ -41,5 +41,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - [x] 15b Günlük seviye: tarihten (yyyyaagg) türeyen sabit rastgele diziyle üretilir — aynı gün herkeste aynı bölüm. Üç kalıp: (A) düz düşüş + yanıp sönen lazer kapısı + kenarlarda dikenler, (B) mıknatıs tutar, lazer kapalıyken bırakırsın, (C) portaldan geçip öbür taraftan inersin. Her üretilen seviye kendi çözüm planını taşıyor; `tests/daily.test.mjs` 21 günü (istenirse DAILY_DAYS=90) oynayıp 3 yıldız bekliyor — 90/90 geçti. Seviye ekranında altın "Daily challenge" butonu (tarih + o günün yıldızları), kayıt `dly<tarih>`. Not: ilk sürümde B kalıbında dokunuş kapsül daha düşerken tetiklenip lazere yakalanıyordu; koşula "pede yerleşmiş olmalı" eklendi. (11 Eyl 2026)
   - [x] 15a Zaman yavaşlatma: parmak ekrandayken dünya 0.35× hızda akar (nişan almak kolaylaşır). Sınırsız değil: enerji 2.6 sn'de biter, bırakınca 5 sn'de dolar (SLOW sabitleri). HUD altında ince çubuk (yavaşlatırken altın-pembe), ekran kenarında hafif parlama. Sadece fizik yavaşlar; arayüz ve efektler normal hızda. Ölçüm: aynı gerçek sürede fizik 1.38 sn yerine 0.43 sn ilerledi. (11 Eyl 2026) — bkz. tasarım dokümanı Bölüm 10
 
+## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
+- [ ] Adım 16 — Bölüm 11–20: mevcut mekanikleri harmanlayan 10 yeni seviye (+ tests/levels.test.mjs'e çözüm planları)
+- [ ] Adım 17 — Menü ekranı + müzik (ses dosyası yok; müzik js/audio.js içinde sentezlenecek)
+- [ ] Adım 18 — Android uygulaması (Capacitor) — proje bununla bitecek
+
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.

@@ -63,6 +63,11 @@ tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürett
 - Adım 13: TAMAM — manyetik ped, mini gezegen (yerçekimi kuyusu), portal, hırsız dron (Seviye 6–9)
 - Adım 14: TAMAM — 10 seviye + "Kusursuz" rozeti (3 yıldız + seviyenin `par` hamlesini aşmamak; hamle = kesim + nesneye dokunuş)
 - Adım 15: TAMAM — zaman yavaşlatma (basılı tut), günlük seviye, seviye editörü
+
+### SIRADAKİ İŞLER (Emre'nin 11 Eyl 2026'da verdiği sıra — bu sırayla yapılacak)
+1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
+2. **Adım 17 — Menü ekranı + müzik**: açılış/ana menü ekranı ve müzik (ses dosyası yok kuralı geçerli → `js/audio.js` içinde sentez döngü müziği).
+3. **Adım 18 — Android uygulaması**: Capacitor ile paketleme (bkz. README "Android uygulaması"). Proje bununla bitecek.
 - Mobil: PWA hazır (manifest + sw). Android için Capacitor: bkz. README "Android uygulaması".
 
 ## Yapma
