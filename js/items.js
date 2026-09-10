@@ -87,6 +87,26 @@ export function buildItems() {
       it.well = new THREE.Mesh(new THREE.TorusGeometry(it.range, 0.025, 6, 72),   // kuyunun sınırı
         new THREE.MeshBasicMaterial({ color:0x39e6ff, transparent:true, opacity:0.18, blending:THREE.AdditiveBlending, depthWrite:false }));
       g.add(it.well);
+    } else if (def.type === 'portal') {
+      it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.cool = 0;
+      const mouth = (x, y, color) => {   // bir portal ağzı: halka + dönen girdap + hale
+        const m = new THREE.Group(); m.position.set(x, y, 0);
+        m.add(new THREE.Mesh(new THREE.TorusGeometry(ITEM.portalR, 0.09, 12, 40),
+          new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.9, metalness: 0.6, roughness: 0.3 })));
+        const disc = new THREE.Mesh(new THREE.CircleGeometry(ITEM.portalR - 0.05, 32),
+          new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false }));
+        disc.position.z = -0.02; m.add(disc);
+        const swirl = [];
+        for (let k = 0; k < 3; k++) {
+          const r = new THREE.Mesh(new THREE.TorusGeometry(ITEM.portalR * (0.28 + k * 0.22), 0.022, 8, 32),
+            new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.45, blending:THREE.AdditiveBlending, depthWrite:false }));
+          m.add(r); swirl.push(r);
+        }
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color, transparent:true, opacity:0.3, blending:THREE.AdditiveBlending, depthWrite:false }));
+        halo.scale.set(2.2, 2.2, 1); m.add(halo);
+        g.add(m); return { m, swirl };
+      };
+      it.A = mouth(it.ax, it.ay, 0x39e6ff); it.B = mouth(it.bx, it.by, 0xff4fa3);
     } else if (def.type === 'laser') {
       it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true;
       for (const [x, y] of [def.a, def.b]) { const node = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.36, 16), itemMats.laserNode); node.position.set(x, y, 0); g.add(node);
@@ -97,7 +117,7 @@ export function buildItems() {
       const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, len, 8), new THREE.MeshBasicMaterial({ color:0xff3b3b, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
       glow.position.copy(beam.position); glow.rotation.copy(beam.rotation); g.add(glow); it.glow = glow;
     }
-    if (def.type !== 'laser') g.position.set(it.x, it.y, 0);
+    if (def.type !== 'laser' && def.type !== 'portal') g.position.set(it.x, it.y, 0);
     scene.add(g); S.items.push(it);
   });
 }
@@ -135,6 +155,17 @@ export function stepItems(dt) {
         c.x -= (nx0 / d) * a * dt * dt; c.y -= (ny0 / d) * a * dt * dt;
       }
       if (d < it.r + 0.3) return 'shatter';   // yüzeye çarpmak = kayıp (gezegen hem araç hem tehlike)
+    } else if (it.type === 'portal') {
+      if (it.cool > 0) { it.cool -= dt; continue; }
+      if (S.ropes.some(r => r.alive)) continue;          // ipe asılıyken portal çalışmaz (önce ipi kes)
+      const c = S.capsulePt;
+      for (const [fx0, fy0, tx, ty] of [[it.ax, it.ay, it.bx, it.by], [it.bx, it.by, it.ax, it.ay]]) {
+        if (Math.hypot(c.x - fx0, c.y - fy0) > ITEM.portalR) continue;
+        const vx = c.x - c.px, vy = c.y - c.py;          // hız korunur, yalnızca konum değişir
+        c.x = tx; c.y = ty; c.px = tx - vx; c.py = ty - vy;
+        it.cool = ITEM.portalCool; fx.popBurst(fx0, fy0); fx.popBurst(tx, ty); buzz(20); sfx.portal();
+        break;
+      }
     } else if (it.type === 'spike') {
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
     } else if (it.type === 'laser') {
@@ -189,6 +220,11 @@ export function renderItems(t, dt) {
       const inside = Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < it.range;
       it.well.material.opacity = inside ? 0.3 + Math.sin(t * 3) * 0.1 : 0.16;   // kapsül kuyudayken sınır parlar
       it.well.rotation.z = t * 0.15;
+    } else if (it.type === 'portal') {
+      for (const end of [it.A, it.B]) {
+        end.swirl.forEach((r, k) => { r.rotation.z = t * (1.6 + k * 0.9) * (k % 2 ? -1 : 1); r.scale.setScalar(1 + Math.sin(t * 3 + k) * 0.12); });
+        end.m.rotation.z = Math.sin(t * 0.6) * 0.15;
+      }
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
     } else if (it.type === 'laser') {

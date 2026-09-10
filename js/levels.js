@@ -26,4 +26,8 @@ export const LEVELS = [
     hooks: [[2.5, 13.4]], capsule: [2.5, 10.6], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[2.55, 8.8], [3.3, 5.6], [4.45, 3.3]], goal: [4.9, 2.6],
     items: [{ type: 'planet', pos: [6.0, 6.0], pull: 40, range: 5.0 }] },
+  { name: 'Wormhole', hint: 'Portals move the capsule — speed is kept',
+    hooks: [[2.2, 13.2]], capsule: [2.2, 10.4], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[2.2, 8.6], [6.8, 7.8], [6.8, 5.0]], goal: [6.8, 2.6],
+    items: [{ type: 'portal', a: [2.2, 6.4], b: [6.8, 9.2] }] },
 ];

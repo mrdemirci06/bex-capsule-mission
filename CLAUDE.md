@@ -36,7 +36,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Roko, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         balon, jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen (buildItems / stepItems / tapItem / renderItems)
+js/items.js         balon, jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen, portal (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
