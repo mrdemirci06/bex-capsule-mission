@@ -26,6 +26,7 @@ export const sfx = (() => {
   }
   return {
     unlock() { ensure(); },
+    core()    { return ensure() ? { ctx, master } : null; },   // muzik motoru ayni ctx/master'i kullanir
     get muted() { return muted; },
     toggle() { muted = !muted; try { localStorage.setItem('capsule.muted', muted ? '1' : '0'); } catch (e) {} if (ensure()) master.gain.value = muted ? 0 : 0.5; return muted; },
     cut()     { noise(0.09, { vol: 0.5, hp: 1500, lp: 9000 }); tone(1800, 0.06, { type: 'square', vol: 0.08, slide: 600 }); },
@@ -48,8 +49,102 @@ export const sfx = (() => {
     magnet(on) { tone(on ? 180 : 620, 0.18, { type: 'sawtooth', vol: 0.10, slide: on ? 620 : 150 }); tone(on ? 720 : 360, 0.12, { type: 'sine', vol: 0.08, delay: 0.03 }); },
   };
 })();
-window.addEventListener('pointerdown', () => sfx.unlock(), { once: true });
-window.addEventListener('touchend', () => sfx.unlock(), { once: true });
+
+// ---------- MÜZİK: sentezlenen döngü (ses dosyası yok) ----------
+// Tek akor dizisi (Am – F – C – G) menüde ve oyunda çalar; sadece doku değişir:
+// menü = geniş ped + akan arpej, oyun = seyrek ve daha sessiz (oyun seslerini bastırmasın).
+// Sustur düğmesi müziği de kapatır (ikisi de aynı master'a bağlı).
+export const music = (() => {
+  const f = m => 440 * Math.pow(2, m / 12);   // m = A4'ten yarım ton uzaklık
+  const PROG = [   // her akor bir ölçü = 8 adım (sekizlik)
+    { bass: f(-24), pad: [f(-12), f(-9), f(-5)], arp: [f(0),  f(3),  f(7),  f(12)] },   // Am
+    { bass: f(-28), pad: [f(-16), f(-12), f(-9)], arp: [f(-4), f(0),  f(3),  f(8)]  },   // F
+    { bass: f(-21), pad: [f(-9),  f(-5),  f(-2)], arp: [f(-9), f(-5), f(-2), f(3)]  },   // C
+    { bass: f(-26), pad: [f(-14), f(-10), f(-7)], arp: [f(-2), f(2),  f(5),  f(10)] },   // G
+  ];
+  // Doku: hangi adımda arpej çalar, ses seviyeleri
+  const TRACKS = {
+    menu: { gain: 0.20, arpOn: [1,0,1,0,1,0,1,1], arpVol: 0.075, padVol: 0.055, bassOn: [1,0,0,0,1,0,0,0], bassVol: 0.13 },
+    game: { gain: 0.13, arpOn: [1,0,0,0,1,0,0,1], arpVol: 0.055, padVol: 0.045, bassOn: [1,0,0,0,0,0,0,0], bassVol: 0.11 },
+  };
+  const BPM = 76, STEP = 30 / BPM;   // sekizlik nota süresi (sn)
+  let ctx = null, out = null, chainIn = null, timer = 0, next = 0, step = 0, name = null, hidden = false;
+
+  function build() {
+    if (out) return true;
+    const core = sfx.core(); if (!core) return false;
+    ctx = core.ctx;
+    out = ctx.createGain(); out.gain.value = 0;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+    // Uzay hissi: geri beslemeli gecikme (yankı yerine — kısa ve ucuz)
+    const dly = ctx.createDelay(1.0); dly.delayTime.value = STEP * 1.5;
+    const fb = ctx.createGain(); fb.gain.value = 0.34;
+    const wet = ctx.createGain(); wet.gain.value = 0.38;
+    lp.connect(out); lp.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(wet); wet.connect(out);
+    out.connect(core.master);
+    chainIn = lp;
+    return true;
+  }
+  // Tek nota: belirtilen mutlak zamanda başlar
+  function note(freq, t, dur, { type = 'sine', vol = 0.1, atk = 0.01, det = 0 } = {}) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq; o.detune.value = det;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + atk);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(chainIn); o.start(t); o.stop(t + dur + 0.05);
+  }
+  function schedule(i, t) {
+    const tr = TRACKS[name]; if (!tr) return;
+    const bar = (i >> 3) & 3, s = i & 7, ch = PROG[bar];
+    if (s === 0) {   // ölçü başı: yumuşak ped (üç ses, hafif detune ile genişlik)
+      ch.pad.forEach((fq, k) => {
+        note(fq, t, STEP * 7.6, { type: 'triangle', vol: tr.padVol, atk: 0.55, det: (k - 1) * 6 });
+        note(fq * 2, t, STEP * 6.0, { type: 'sine', vol: tr.padVol * 0.35, atk: 0.8 });
+      });
+    }
+    if (tr.bassOn[s]) note(ch.bass, t, STEP * 2.6, { type: 'sine', vol: tr.bassVol, atk: 0.02 });
+    if (tr.arpOn[s]) {
+      const fq = ch.arp[(i * 3 + (i >> 3)) % 4];   // dolaşan arpej (aynı sırayı tekrarlamasın)
+      note(fq, t, STEP * 1.7, { type: 'triangle', vol: tr.arpVol, atk: 0.012 });
+    }
+  }
+  function tick() {
+    if (!out || ctx.state !== 'running') return;
+    const t = ctx.currentTime;
+    if (next < t) next = t + 0.06;                     // sekmeden dönüldüyse zamanı toparla
+    while (next < t + 0.25) { schedule(step, next); next += STEP; step = (step + 1) & 31; }
+  }
+  function run() {
+    if (timer || !out) return;
+    next = ctx.currentTime + 0.08; timer = setInterval(tick, 60); tick();
+  }
+  function pause() { clearInterval(timer); timer = 0; }
+  function fade(to, sec = 1.2) {
+    if (!out) return; const t = ctx.currentTime;
+    out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(to, t + sec);
+  }
+  return {
+    // play('menu' | 'game'): parça değişse de akor dizisi kesilmez, sadece doku ve ses seviyesi geçer
+    play(n) {
+      if (!build()) { music._want = n; return; }
+      music._want = null; name = n; run();
+      if (!hidden) fade(TRACKS[n].gain, 1.0);
+    },
+    stop(sec = 0.8) { fade(0, sec); name = null; setTimeout(pause, sec * 1000 + 100); },
+    // sekme arka plana alınınca sus (pil), dönünce geri gel
+    _visible(v) { hidden = !v; if (!out || !name) return;
+      if (hidden) { fade(0, 0.25); setTimeout(() => { if (hidden) pause(); }, 400); }   // arka planda zamanlayici da dursun
+      else { run(); fade(TRACKS[name].gain, 0.8); } },
+    _resume() { if (music._want) music.play(music._want); else if (name) { run(); if (!hidden) fade(TRACKS[name].gain, 0.8); } },
+    _want: null,
+  };
+})();
+document.addEventListener('visibilitychange', () => music._visible(!document.hidden));
+
+// Tarayıcı kuralı: ses ancak ilk dokunuştan sonra başlayabilir
+const kick = () => { sfx.unlock(); music._resume(); };
+window.addEventListener('pointerdown', kick, { once: true });
+window.addEventListener('touchend', kick, { once: true });
 
 // Titreşim: yalnızca kullanıcı ekrana dokunduktan sonra (tarayıcı kuralı), destek yoksa sessizce atla
 let userTouched = false;

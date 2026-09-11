@@ -5,7 +5,7 @@ import { makeDaily, dailyKey, dailyLabel } from './daily.js';
 import { initEditor, openEditor, savedLevel } from './editor.js';
 import { S } from './state.js';
 import { progress, saveProgress, bestStars, dailyStars } from './save.js';
-import { sfx, buzz } from './audio.js';
+import { sfx, buzz, music } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
@@ -35,7 +35,7 @@ initEditor({
   stop: () => loadLevel(S.levelIndex),
 });
 function startLevel(hudText) {
-  hideMenu();   // bolum acilinca menu kapanir
+  hideMenu(); music.play('game');   // bolum acilinca menu kapanir, muzik oyun dokusuna gecer
   S.STAR_POS = S.LEVEL.stars; buildHooks(); applyLevelGoal();
   document.getElementById('hudSub').textContent = hudText;
   resetLevel();
@@ -77,7 +77,7 @@ function winLevel() {
 }
 // Final sahnesi: dev tebrik yazisi + Roko tam enerjiyle dolup uzaya suzuluyor
 function startFinale() {
-  S.game.finale = 0; sfx.finale(); buzz([40, 60, 40, 60, 140]);
+  S.game.finale = 0; music.stop(1.2); sfx.finale(); buzz([40, 60, 40, 60, 140]);
   let total = 0; for (let i = 0; i < LEVELS.length; i++) total += bestStars(i);
   uiShowFinale(total, LEVELS.length * 3);
   setTimeout(() => { if (S.game.finale >= 0) sfx.charge(); }, 250);                      // enerji dolumu
@@ -89,7 +89,7 @@ let fromMenu = false;   // seviye ekrani menuden mi acildi (Close nereye donecek
 function openLevels() { showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false)); }
 function openMenu() {
   loadLevel(0);                      // arka plan sahnesi (donuk)
-  S.game.state = 'menu'; fromMenu = false;
+  S.game.state = 'menu'; fromMenu = false; music.play('menu');
   ui.panel.classList.remove('show'); selectEl.classList.remove('show'); uiHideFinale(); uiHint('');
   showMenu({
     onPlay: i => loadLevel(i),

@@ -57,7 +57,7 @@ tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürett
 - Tap: 10 px'den az hareket = tap; balon/jet dokunma alanı en az 48 px.
 - Kalite otomatiği: ilk 3 sn FPS < 45 → DPR 1.25, iz yarı, uzak yıldız katmanı kapalı.
 - Test kancaları `window.__capsule` (dbg/load/daily/cut/waitCut/waitTap) — oyuna etkisi yok, silme.
-- Oyun durumu `S.game.state`: play | win | lose | **edit** (editörde fizik durur, dokunuşlar editöre gider).
+- Oyun durumu `S.game.state`: play | win | lose | **edit** (editörde fizik durur, dokunuşlar editöre gider) | **menu** (ana menü açık, fizik durur, sahne arkada donuk durur).
 
 ## Yol haritası (docs/tasarim-dokumani.md Bölüm 10)
 - Adım 13: TAMAM — manyetik ped, mini gezegen (yerçekimi kuyusu), portal, hırsız dron (Seviye 6–9)
@@ -66,7 +66,7 @@ tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürett
 
 ### SIRADAKİ İŞLER (Emre'nin 11 Eyl 2026'da verdiği sıra — bu sırayla yapılacak)
 1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
-2. **Adım 17 — Menü ekranı + müzik**: açılış/ana menü ekranı ve müzik (ses dosyası yok kuralı geçerli → `js/audio.js` içinde sentez döngü müziği).
+2. **Adım 17 — Menü ekranı + müzik**: TAMAM — ana menü (PLAY/CONTINUE · Daily · Levels · Editor, arkada donmuş sahne) + `js/audio.js` içinde sentez döngü müziği (menü/oyun dokusu).
 3. **Adım 18 — Android uygulaması**: Capacitor ile paketleme (bkz. README "Android uygulaması"). Proje bununla bitecek.
 - Mobil: PWA hazır (manifest + sw). Android için Capacitor: bkz. README "Android uygulaması".
 
