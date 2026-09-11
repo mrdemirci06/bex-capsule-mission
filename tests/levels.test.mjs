@@ -35,7 +35,7 @@ const PLANS = [
   [['cut', 0, 'true'], ['tap', 6.0, 8.8, 'Math.abs(c.y - 8.8) < 0.25 && items[1].x < 2.0']],
   [['cut', 0, '(items[1].timer % 3) > 0.05 && (items[1].timer % 3) < 0.3'], ['tap', 6.6, 14.0, 'c.y > 12.9']],
   [['cut', 0, 'true'], ['tap', 1.2, 7.6, 'c.y < 8.2']],
-  [['cut', 0, 'true'], ['tap', 2.2, 8.8, 'Math.abs(c.y - 8.8) < 0.25 && items[2].x < 1.4 && (items[3].timer % 2.6) > 0.4 && (items[3].timer % 2.6) < 0.7']],
+  [['cut', 0, 'true'], ['tap', 2.2, 8.8, 'Math.abs(c.y - 8.8) < 0.25 && items[2].x < 1.8 && (items[3].timer % 2.5) > 0.95 && (items[3].timer % 2.5) < 1.1']],   // iki lazerin birlikte karardigi dar aralik
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});
