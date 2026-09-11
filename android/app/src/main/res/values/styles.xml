@@ -17,6 +17,11 @@
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <!-- Android 11 ve oncesi: tam ekran splash gorseli -->
         <item name="android:background">@drawable/splash</item>
+        <!-- Android 12+: sistem acilis ekrani (zemin rengi + ortada uygulama ikonu) -->
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>

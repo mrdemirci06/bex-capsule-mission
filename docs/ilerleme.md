@@ -87,8 +87,15 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - **Düzeltme 2 — tam ekran (immersive)**: Android 16 uygulamaları kenardan kenara açtığı için durum ve gezinme çubukları sahnenin üstüne biniyordu. `MainActivity.java` içinde `WindowCompat` + `WindowInsetsControllerCompat` ile sistem çubukları gizlendi (`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE` — kenardan kaydırınca geçici olarak gelirler) ve `onWindowFocusChanged`'de yeniden gizleniyor (bildirim panelinden dönünce geri gelmesin diye).
   - Test: `npm test` — 21 bölüm + 21 günlük bölüm 3 yıldızla geçti.
 
+- [x] **Adım 18c — uygulama ikonu + açılış ekranı** (12 Eyl 2026)
+  - Kaynak görsel Emre'den geldi: kapsülü havaya kaldırmış Roko, uzay arka planı, altın çerçeve (1254×1254). Depoda `docs/icon-src.png` (public/ içinde bırakılsaydı 2,1 MB'lık haliyle APK'ya da girecekti).
+  - **Uyarlanabilir ikon**: ön katman 108dp tuvalde görselin **%72**'si, arka plan `#0B1030`. Neden küçültüldü: Android ikonu daire/yuvarlak kare maskeyle kırpıyor ve yalnız ortadaki 72/108'lik alanı garanti gösteriyor; görsel kenardan kenara konsaydı paletler ve kaldırdığı kapsül kesilecekti. Boyutlar mdpi→xxxhdpi (108/162/216/324/432) üretildi; Android 7 için eski kare + yuvarlak ikonlar da (48→192) yenilendi.
+  - **Açılış ekranı**: `drawable*/splash.png`'lerin hepsi yeniden çizildi (dikey gradyan `#231a4d`→`#0b1030`, ortada görselin kısa kenarın %52'si kadarı) — eskisi beyaz zeminde Capacitor logosuydu. Android 12+ kendi sistem açılış ekranını kullandığı için `styles.xml`'e ayrıca `windowSplashScreenBackground` (oyun zemini), `windowSplashScreenAnimatedIcon` (@mipmap/ic_launcher) ve `postSplashScreenTheme` eklendi.
+  - **PWA**: `icon-192.png` / `icon-512.png` yeni görselle yenilendi; manifest'te "any maskable" ikiye ayrıldı — telefon ana ekranında kırpılan sürüm için paylı `icon-maskable-512.png` eklendi.
+  - Telefonda doğrulandı: açılışta Roko'lu yuvarlak kare açılış ekranı çıkıyor, uygulama çekmecesinde ikon doğru maskeleniyor (Roko tam görünüyor).
+  - Üretim betikleri (tek seferlik, depoda değil): `make-icons.ps1` / `make-splash.ps1` — System.Drawing ile ölçekleme.
+
 ## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
-- [ ] Adım 18c — uygulama ikonu (Emre kendi görselini verecek: `public/icon-src.png`) + açılış ekranı
 - [ ] Adım 18d — imzalı sürüm (APK/AAB)
 
 ## Test notu
