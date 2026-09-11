@@ -1,5 +1,5 @@
 node_modules/
 dist/
-android/
+.vite/
 ios/
 .DS_Store

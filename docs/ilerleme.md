@@ -72,8 +72,17 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Alt yazı artık **"Cut the ropes · bring the capsule to ROKO"**; ROKO altın renkte ve harf aralıklı. Satır dengeli bölünsün diye `#menuTag`'e `max-width:290px` + `text-wrap:balance`.
   - Ses: tarayıcılar (Chrome/Safari) sesin kullanıcı dokunmadan başlamasını **yasaklıyor** — bu bizim hatamız değil, kaldırılamaz. Yapılan: ilk 2 saniye boyunca 250 ms'de bir `ctx.resume()` kendiliğinden denenir; **ana ekrana eklenmiş PWA'da ve Android uygulamasında (Adım 18) izin veriliyor ve müzik dokunmadan başlıyor** (izinli ortamda doğrulandı: hiç dokunmadan 52 nota çalındı). Tarayıcıda izin çıkmazsa menüde küçük, nabız gibi yanıp sönen bir ipucu belirir: "♪ Tap anywhere to turn the sound on" — ilk dokunuşta kaybolur, sessize alınmışsa hiç çıkmaz. Dinleme kancası `audioState.ok` / `audioState.onchange`; dokunuş dinleyicileri `pointerdown`, `touchstart`, `keydown` olarak genişletildi.
 
+- [x] **Adım 18a — Android projesi kuruldu ve ilk APK derlendi** (12 Eyl 2026)
+  - Kurulanlar: Android Studio (2026.1.4.7), **Temurin JDK 21** (Android Studio'nun kendi JDK 25'i Gradle 8.14 ile çalışmıyor — bu yüzden ayrı JDK şart), Android SDK (platform 36, build-tools 36.0.0, platform-tools/adb), lisanslar kabul edildi.
+  - `npm install @capacitor/core @capacitor/cli @capacitor/android` (8.5.2) → `npm run build` → `npx cap add android`. Hazır `capacitor.config.json` kullanıldı (appId `com.emre.capsule`, webDir `dist`).
+  - `AndroidManifest.xml`: uygulama **dikeye kilitlendi** (`android:screenOrientation="portrait"`) — oyun 9:16, yatayda zaten "ROTATE" uyarısı çıkıyordu.
+  - `android/gradle.properties`: `org.gradle.java.home` = Temurin 21 yolu (Android Studio da bunu kullanır, aksi halde JDK 25 ile derleme patlıyor). `android/local.properties`: `sdk.dir` (git'e girmez).
+  - `android/` klasörü artık sürüm takibinde (kök `.gitignore`'dan çıkarıldı) — manifest düzenlemesi ve ikonlar kaybolmasın diye. Capacitor'ın kendi `android/.gitignore`'u derleme çıktılarını ve kopyalanan web dosyalarını zaten dışarıda bırakıyor.
+  - Çıktı: `android/app/build/outputs/apk/debug/app-debug.apk` (4,4 MB), `gradlew assembleDebug` BUILD SUCCESSFUL.
+  - Tuzaklar (not): (a) Yeni Android CLI paket adlarında `;` yerine `/` kullanıyor (`platforms/android-36`), eski `sdkmanager "platforms;android-36"` yazımı "Package not found" veriyor. (b) `gradlew` betiğinin kendisi `JAVA_HOME` ister; `org.gradle.java.home` yalnız Gradle sürecine geçerli.
+
 ## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
-- [ ] Adım 18 — Android uygulaması (Capacitor) — proje bununla bitecek
+- [ ] Adım 18b — telefonda/emülatörde çalıştığını doğrula, uygulama ikonu + açılış ekranı, imzalı sürüm (APK/AAB)
 
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.
