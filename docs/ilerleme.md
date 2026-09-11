@@ -41,8 +41,13 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - [x] 15b Günlük seviye: tarihten (yyyyaagg) türeyen sabit rastgele diziyle üretilir — aynı gün herkeste aynı bölüm. Üç kalıp: (A) düz düşüş + yanıp sönen lazer kapısı + kenarlarda dikenler, (B) mıknatıs tutar, lazer kapalıyken bırakırsın, (C) portaldan geçip öbür taraftan inersin. Her üretilen seviye kendi çözüm planını taşıyor; `tests/daily.test.mjs` 21 günü (istenirse DAILY_DAYS=90) oynayıp 3 yıldız bekliyor — 90/90 geçti. Seviye ekranında altın "Daily challenge" butonu (tarih + o günün yıldızları), kayıt `dly<tarih>`. Not: ilk sürümde B kalıbında dokunuş kapsül daha düşerken tetiklenip lazere yakalanıyordu; koşula "pede yerleşmiş olmalı" eklendi. (11 Eyl 2026)
   - [x] 15a Zaman yavaşlatma: parmak ekrandayken dünya 0.35× hızda akar (nişan almak kolaylaşır). Sınırsız değil: enerji 2.6 sn'de biter, bırakınca 5 sn'de dolar (SLOW sabitleri). HUD altında ince çubuk (yavaşlatırken altın-pembe), ekran kenarında hafif parlama. Sadece fizik yavaşlar; arayüz ve efektler normal hızda. Ölçüm: aynı gerçek sürede fizik 1.38 sn yerine 0.43 sn ilerledi. (11 Eyl 2026) — bkz. tasarım dokümanı Bölüm 10
 
+- [x] Adım 16 — Bölüm 11–20: mevcut mekanikleri harmanlayan 10 yeni seviye (11 Eyl 2026)
+  - 11 Sky ferry (balon + jet: yükselirken jetle sağa sür, Roko'nun üstünde patlat) · 12 Cross draft (jet + mıknatıs + lazer) · 13 Slingshot (gezegen + diken) · 14 Blink gate (portal + lazer) · 15 Night watch (dron + iki diken) · 16 Orbit hop (gezegen + portal) · 17 Guard post (mıknatıs + dron) · 18 Updraft (balon + lazer: aynı karanlık arada hem çık hem in) · 19 Escape route (jet + portal + diken) · 20 Final run (mıknatıs + portal + dron + lazer).
+  - Her seviyenin çözüm planı `tests/levels.test.mjs`'e eklendi; 20 seviye + 21 günlük seviye 3 yıldızla geçiyor (üç kez üst üste çalıştırıldı, kararlı).
+  - Seviye ekranı: 20 bölüm tek ekrana sığmıyordu → `#levelGrid` kendi içinde kayan liste (max-height 44vh), başlık ve Close hep görünür.
+  - Notlar: (a) kanca–kapsül mesafesi ip boyundan farklı olursa seviye gergin başlıyor ve her açılışta başka bir salınım veriyor (Orbit hop'ta yaşandı) — ip boyu mesafeye eşitlendi, çözüm tekrarlanabilir oldu. (b) Portal ağzını jetin ittiği yolun **üstüne** koymak gerekti; 1 birim yanda kalınca kimse portala girmiyordu. (c) Portal çıkışı girişin arkasına bakarsa kapsül iki ağız arasında gidip geliyor — çıkış, dönüş yayının dışına alındı. (d) Hırsız dron ipi kesilmiş kapsülü 3.6 birimden görüyor; mıknatıs pedi devriyeden 4+ birim yukarı alınmazsa kapsülü pedde asılıyken kapıyor.
+
 ## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
-- [ ] Adım 16 — Bölüm 11–20: mevcut mekanikleri harmanlayan 10 yeni seviye (+ tests/levels.test.mjs'e çözüm planları)
 - [ ] Adım 17 — Menü ekranı + müzik (ses dosyası yok; müzik js/audio.js içinde sentezlenecek)
 - [ ] Adım 18 — Android uygulaması (Capacitor) — proje bununla bitecek
 
