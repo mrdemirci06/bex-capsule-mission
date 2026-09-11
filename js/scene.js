@@ -168,113 +168,154 @@ export function applyLevelGoal() { S.GOAL.x = S.LEVEL.goal[0]; S.GOAL.y = S.LEVE
 export const roko = new THREE.Group();
 export const rokoParts = {};
 {
-  // ---- PALET (koyu uzayda okunakli olsun diye canli ve acik tonlar) ----
-  const PURPLE = 0x8b5cf6, LAVENDER = 0xc9b6ff, FACE = 0xece7ff, SILVER = 0xd3daf0, CYAN = 0x39e6ff;
-  const bodyMat  = new THREE.MeshStandardMaterial({ color:PURPLE,   metalness:0.35, roughness:0.35, emissive:0x5b3ad0, emissiveIntensity:0.4 });
-  const panelMat = new THREE.MeshStandardMaterial({ color:LAVENDER, metalness:0.3,  roughness:0.4,  emissive:0x7a68e0, emissiveIntensity:0.3 });
-  const faceMat  = new THREE.MeshStandardMaterial({ color:FACE,     metalness:0.1,  roughness:0.45, emissive:0xa99bff, emissiveIntensity:0.35 });
-  const metalMat = new THREE.MeshStandardMaterial({ color:SILVER,   metalness:0.85, roughness:0.22 });
-  const coreMat  = new THREE.MeshStandardMaterial({ color:CYAN, emissive:CYAN, emissiveIntensity:1.8 });
-  // Kenar isigi: ayni seklin biraz buyuk, icten gorunen kopyasi -> siluetin cevresinde yumusak parilti
-  const rimShell = (geo, sc) => {
-    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:0x9fd8ff, transparent:true, opacity:0.3,
+  // ---- PALET: yipranmis altin-amber govde, koyu bronz paneller, kizil gozler (bkz. docs/roko-ref.png) ----
+  const AMBER = 0xe8a930, BRONZE = 0x7d5228, DARKB = 0x2e1e10, TRACK = 0x5d3d22, LAMP = 0xffd54a, RED = 0xff2a12;
+  const bodyMat  = new THREE.MeshStandardMaterial({ color:AMBER,  metalness:0.4,  roughness:0.45, emissive:0x8a5c10, emissiveIntensity:0.55 });
+  const panelMat = new THREE.MeshStandardMaterial({ color:BRONZE, metalness:0.5,  roughness:0.55, emissive:0x4a3010, emissiveIntensity:0.45 });
+  const darkMat  = new THREE.MeshStandardMaterial({ color:DARKB,  metalness:0.45, roughness:0.65, emissive:0x140c06, emissiveIntensity:0.4 });
+  const trackMat = new THREE.MeshStandardMaterial({ color:TRACK,  metalness:0.35, roughness:0.8,  emissive:0x36210e, emissiveIntensity:0.45 });
+  const boltMat  = new THREE.MeshStandardMaterial({ color:0xb8862f, metalness:0.8, roughness:0.35 });
+  const lampMat  = new THREE.MeshStandardMaterial({ color:LAMP, emissive:LAMP, emissiveIntensity:1.9, metalness:0.2, roughness:0.3 });
+  const rustMat  = new THREE.MeshStandardMaterial({ color:0x7a5320, roughness:0.95, metalness:0.1, emissive:0x241705, emissiveIntensity:0.3 });
+  const eyeMat = () => new THREE.MeshStandardMaterial({ color:RED, emissive:RED, emissiveIntensity:2.6, transparent:true, opacity:1, depthWrite:false });
+  // Kenar isigi: seklin biraz buyuk, icten gorunen kopyasi -> koyu lacivert fonda siluet ayrisir
+  const rim = (geo, sc, parent) => {
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:0xffc46a, transparent:true, opacity:0.28,
       blending:THREE.AdditiveBlending, side:THREE.BackSide, depthWrite:false }));
-    m.scale.setScalar(sc); return m;
+    m.scale.setScalar(sc); parent.add(m); return m;
+  };
+  // Paslı leke / cizik: yuzeye yapisik ince kutucuk (isci robot dokusu, resim yok)
+  let rs = 7;
+  const rnd = () => (rs = (rs * 16807) % 2147483647) / 2147483647;   // tekrarlanabilir rastgele
+  const speck = (parent, w, h, x, y, z) => {
+    const s = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.012), rustMat);
+    s.position.set(x, y, z); s.rotation.z = (rnd() - 0.5) * 1.2; parent.add(s); return s;
   };
 
-  // ---- BACAKLAR + MANYETIK BOTLAR ----
-  for (const sx of [-0.18, 0.18]) {
-    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.09, 0.14, 6, 14), metalMat); leg.position.set(sx, -0.28, 0); roko.add(leg);
-    const boot = new THREE.Mesh(new THREE.CapsuleGeometry(0.155, 0.16, 6, 16), panelMat);
-    boot.rotation.z = Math.PI/2; boot.position.set(sx, -0.45, 0.06); roko.add(boot);
-    const sole = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.028, 8, 24), new THREE.MeshBasicMaterial({ color:CYAN }));
-    sole.rotation.x = Math.PI/2; sole.position.set(sx, -0.55, 0.06); roko.add(sole);   // miknatisli taban isigi
+  // ---- PALETLER (iki tank paleti: robotun durusu bunlarin uzerinde) ----
+  rokoParts.wheels = [];
+  for (const sx of [-1, 1]) {
+    const tg = new THREE.Group(); tg.position.set(sx * 0.46, -0.48, 0); roko.add(tg);
+    const belt = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.32, 0.56), trackMat); tg.add(belt);
+    for (const sy of [-1, 1]) {   // ust ve alt makara: yandan bakinca palet ovali
+      const r = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.34, 20), trackMat);
+      r.rotation.x = Math.PI / 2; r.rotation.z = Math.PI / 2; r.position.set(0, sy * 0.16, 0); tg.add(r);
+    }
+    for (let k = 0; k < 10; k++) {   // palet dilleri (cevrede kucuk cikintilar)
+      const a = k / 10 * Math.PI * 2;
+      const cleat = new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.06, 0.11), panelMat);
+      cleat.position.set(0, Math.sin(a) * 0.18, Math.cos(a) * 0.31); cleat.rotation.x = -a; tg.add(cleat);
+    }
+    const hubG = new THREE.Group(); hubG.rotation.z = Math.PI / 2; tg.add(hubG);   // disli gobek (donuyor)
+    hubG.add(new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.34, 16), boltMat));
+    for (let k = 0; k < 6; k++) {
+      const a = k / 6 * Math.PI * 2;
+      const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.35, 0.05), boltMat);
+      tooth.position.set(Math.cos(a) * 0.08, 0, Math.sin(a) * 0.08); hubG.add(tooth);
+    }
+    rokoParts.wheels.push(hubG);
+    speck(tg, 0.07, 0.05, sx * 0.16, 0.05, 0.27); speck(tg, 0.05, 0.04, sx * 0.16, -0.1, 0.27);
   }
   // ---- GOVDE ----
-  const torsoGeo = new THREE.CapsuleGeometry(0.26, 0.16, 8, 24);
-  const torso = new THREE.Mesh(torsoGeo, bodyMat); torso.position.y = -0.02; roko.add(torso);
-  const torsoRim = rimShell(torsoGeo, 1.14); torsoRim.position.copy(torso.position); roko.add(torsoRim);
-  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), panelMat);
-  chest.scale.set(1, 1.05, 0.5); chest.position.set(0, -0.02, 0.2); roko.add(chest);
-  const core = new THREE.Mesh(new THREE.SphereGeometry(0.105, 20, 20), coreMat); core.position.set(0, -0.02, 0.32); roko.add(core); rokoParts.core = core;
-  const coreHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:CYAN, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false }));
-  coreHalo.scale.set(0.7, 0.7, 1); coreHalo.position.set(0, -0.02, 0.36); roko.add(coreHalo); rokoParts.coreHalo = coreHalo;
-  // ---- KOLLAR (omuzdan doner; kapsulu karsilamak icin havada) ----
+  const torsoGeo = new THREE.BoxGeometry(0.56, 0.46, 0.4);
+  const torso = new THREE.Mesh(torsoGeo, bodyMat); torso.position.y = -0.06; roko.add(torso);
+  rim(torsoGeo, 1.1, torso);
+  const belly = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.42), panelMat); belly.position.set(0, -0.26, 0); roko.add(belly);
+  const chestPanel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.04), panelMat); chestPanel.position.set(0, -0.06, 0.21); roko.add(chestPanel);
+  rokoParts.core = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.075, 0.03), lampMat);   // gogus isik cubugu
+  rokoParts.core.position.set(0, -0.06, 0.235); roko.add(rokoParts.core);
+  speck(torso, 0.06, 0.05, -0.2, 0.06, 0.212); speck(torso, 0.05, 0.04, 0.22, -0.08, 0.212);
+  // ---- OMUZLAR + IKI EKLEMLI KOLLAR (uclarinda C kanca) ----
   rokoParts.arms = [];
   for (const sx of [-1, 1]) {
-    const arm = new THREE.Group(); arm.position.set(sx * 0.3, 0.04, 0.02); roko.add(arm);
-    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.078, 0.3, 6, 14), bodyMat); upper.position.y = 0.22; arm.add(upper);
-    const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.088, 14, 14), metalMat); elbow.position.y = 0.44; arm.add(elbow);
-    const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.072, 0.26, 6, 14), panelMat); fore.position.y = 0.64; arm.add(fore);
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.135, 16, 16), panelMat); hand.position.y = 0.88; arm.add(hand);
-    const palm = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.024, 8, 20), new THREE.MeshBasicMaterial({ color:CYAN }));
-    palm.position.set(0, 0.9, 0.11); palm.rotation.x = 0.5; arm.add(palm);   // kapsulu tutan turkuaz avuc halkasi
-    arm.rotation.z = -sx * 0.5;
-    rokoParts.arms.push({ arm, sign: sx });
+    const sh = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), panelMat);
+    sh.position.set(sx * 0.4, 0.06, 0.04); roko.add(sh);
+    const arm = new THREE.Group(); arm.position.set(sx * 0.46, 0.04, 0.12); roko.add(arm);
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.28, 0.145), bodyMat); upper.position.y = -0.15; arm.add(upper);
+    const fore = new THREE.Group(); fore.position.y = -0.28; arm.add(fore);
+    const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.082, 14, 12), panelMat); fore.add(elbow);
+    const lower = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.22, 0.115), bodyMat); lower.position.y = -0.12; fore.add(lower);
+    const hook = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.048, 8, 22, 4.3), panelMat);   // C biciminde kanca el
+    hook.position.y = -0.3; hook.rotation.z = -sx * 1.2; fore.add(hook);
+    arm.rotation.z = sx * 0.22;
+    rokoParts.arms.push({ arm, fore, hook, sign: sx });
   }
-  // ---- KAFA (buyuk, yuvarlak kask) ----
-  const head = new THREE.Group(); head.position.y = 0.56; roko.add(head); rokoParts.head = head;
-  const helmetGeo = new THREE.SphereGeometry(0.42, 32, 32);
-  const helmet = new THREE.Mesh(helmetGeo, bodyMat); helmet.scale.set(1.06, 1, 0.95); head.add(helmet);
-  const helmetRim = rimShell(helmetGeo, 1.09); helmetRim.scale.set(1.06 * 1.09, 1.09, 0.95 * 1.09); head.add(helmetRim);
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.425, 32, 20, 0, Math.PI * 2, 0, 0.95), panelMat);
-  cap.scale.set(1.06, 1, 0.95); head.add(cap);   // acik lavanta tepe paneli
-  const visor = new THREE.Mesh(new THREE.SphereGeometry(0.35, 28, 28), faceMat);
-  visor.scale.set(1, 0.92, 0.34); visor.position.set(0, 0.02, 0.28); head.add(visor);   // yuz plakasi: govdeden belirgin acik
-  // Yakalama halkasi: kapsulun girecegi yer (kafanin ustunde, iki elin arasinda)
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.05, 12, 36),
-    new THREE.MeshStandardMaterial({ color:CYAN, emissive:CYAN, emissiveIntensity:1.4, metalness:0.5, roughness:0.2 }));
-  mouth.position.set(0, 1.2, 0.05); mouth.rotation.x = -0.25; roko.add(mouth); rokoParts.mouth = mouth;
-  const catchGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:CYAN, transparent:true, opacity:0.28, blending:THREE.AdditiveBlending, depthWrite:false }));
-  catchGlow.scale.set(1.1, 1.1, 1); catchGlow.position.set(0, 1.2, 0.02); roko.add(catchGlow); rokoParts.catchGlow = catchGlow;
-  // ---- YUZ ----
-  const eyeW = new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffffff, emissiveIntensity:1.0 });
-  const irisM = new THREE.MeshStandardMaterial({ color:CYAN, emissive:0x2aa8d0, emissiveIntensity:0.9 });
-  const pupilM = new THREE.MeshStandardMaterial({ color:0x14183a });
-  const shineM = new THREE.MeshBasicMaterial({ color:0xffffff });
-  const inkMat = new THREE.MeshStandardMaterial({ color:0x4a2f7a, roughness:0.6, metalness:0.1 });   // yuz cizgileri
-  rokoParts.eyes = []; rokoParts.brows = [];
-  for (const sx of [-0.17, 0.17]) {
-    const eye = new THREE.Group();
-    const white = new THREE.Mesh(new THREE.SphereGeometry(0.145, 22, 22), eyeW); white.scale.set(1, 1.1, 0.6); eye.add(white);
-    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.085, 18, 18), irisM); iris.scale.set(1, 1, 0.6); iris.position.z = 0.07; eye.add(iris);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.05, 14, 14), pupilM); pupil.position.z = 0.11; eye.add(pupil);
-    const shine = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 10), shineM); shine.position.set(0.045, 0.055, 0.13); eye.add(shine);
-    eye.position.set(sx, 0.05, 0.4); head.add(eye);
-    rokoParts.eyes.push({ eye, pupil, iris });
-    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.05, 0.05), inkMat);
-    brow.position.set(sx, 0.26, 0.4); head.add(brow);
-    rokoParts.brows.push({ brow, sign: Math.sign(sx), baseY: 0.26 });
+  // ---- KAFA (amber kutu + koyu cam ekran) ----
+  const head = new THREE.Group(); head.position.y = 0.52; roko.add(head); rokoParts.head = head;
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.16, 14), darkMat); neck.position.y = -0.36; head.add(neck);
+  const headGeo = new THREE.BoxGeometry(0.98, 0.68, 0.56);
+  const skull = new THREE.Mesh(headGeo, bodyMat); head.add(skull); rim(headGeo, 1.07, skull);
+  for (const sx of [-1, 1]) {   // yan kulak blogu
+    const ear = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.3, 0.32), panelMat); ear.position.set(sx * 0.53, 0.02, 0); head.add(ear);
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.12, 10), boltMat);
+    bolt.rotation.z = Math.PI / 2; bolt.position.set(sx * 0.59, 0.02, 0); head.add(bolt);
   }
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.038, 8, 24, Math.PI),
-    new THREE.MeshStandardMaterial({ color:0x4a2f7a, roughness:0.6, metalness:0.1, side:THREE.DoubleSide }));
-  smile.position.set(0, -0.15, 0.4); smile.rotation.z = Math.PI; head.add(smile); rokoParts.smile = smile;
-  rokoParts.cheeks = [];
-  for (const sx of [-0.3, 0.3]) {
-    const ch = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff4fa3, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
-    ch.scale.set(0.36, 0.36, 1); ch.position.set(sx, -0.08, 0.34); head.add(ch); rokoParts.cheeks.push(ch);
-  }
-  // ---- ANTENLER (iki tane; ifadeye gore kalkar/duser) ----
-  rokoParts.antennae = [];
+  speck(skull, 0.07, 0.05, -0.33, 0.2, 0.271); speck(skull, 0.05, 0.05, 0.36, -0.18, 0.271); speck(skull, 0.06, 0.04, 0.1, 0.26, 0.271);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.5, 0.04), panelMat); frame.position.z = 0.28; head.add(frame);
+  const screen = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.42, 0.03),
+    new THREE.MeshStandardMaterial({ color:0x1a0d0a, metalness:0.3, roughness:0.25, emissive:0x2a0603, emissiveIntensity:0.5 }));
+  screen.position.z = 0.31; head.add(screen); rokoParts.screen = screen;
+  // ---- GOZLER: ucu de duruyor, ifadeye gore biri gorunuyor ----
+  rokoParts.eyes = [];
   for (const sx of [-1, 1]) {
-    const ant = new THREE.Group(); ant.position.set(sx * 0.2, 0.34, -0.02); head.add(ant);
-    const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.34, 10), metalMat); rod.position.y = 0.17; ant.add(rod);
-    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16),
-      new THREE.MeshStandardMaterial({ color:CYAN, emissive:CYAN, emissiveIntensity:1.6 })); bulb.position.y = 0.37; ant.add(bulb);
-    ant.rotation.z = -sx * 0.3;
-    rokoParts.antennae.push({ ant, bulb, sign: sx });
+    const g = new THREE.Group(); g.position.set(sx * 0.17, 0.02, 0.335); head.add(g);
+    const idle = new THREE.Group(); g.add(idle);                       // BEKLIYOR: ic ice halkalar
+    const mats = [];
+    const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.082, 0.016, 8, 26), eyeMat()); idle.add(r1); mats.push(r1.material);
+    const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.013, 8, 22), eyeMat()); idle.add(r2); mats.push(r2.material);
+    const dot = new THREE.Mesh(new THREE.CircleGeometry(0.022, 14), eyeMat()); dot.position.z = 0.004; idle.add(dot); mats.push(dot.material);
+    const joy = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.019, 8, 20, Math.PI), eyeMat());   // MUTLU: yukari kavis
+    joy.position.y = -0.01; g.add(joy);
+    const sadG = new THREE.Group(); g.add(sadG);                       // UZGUN: asagi kavis + kas
+    const sadArc = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.018, 8, 20, Math.PI), eyeMat());
+    sadArc.rotation.z = Math.PI; sadArc.position.y = 0.015; sadG.add(sadArc);
+    const brow = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.022, 0.012), eyeMat());
+    brow.position.set(sx * 0.012, 0.085, 0); brow.rotation.z = -sx * 0.42; sadG.add(brow);
+    rokoParts.eyes.push({ g, idle, joy, sadG, idleMats: mats, joyMat: joy.material, sadMats: [sadArc.material, brow.material] });
   }
-  rokoParts.bulb = rokoParts.antennae[0].bulb;   // eski ad (geri uyum)
-  // ---- PLATFORM ----
-  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.05, 0.18, 32),
-    new THREE.MeshStandardMaterial({ color:0x2a2f7a, metalness:0.6, roughness:0.4, emissive:0x1a2270, emissiveIntensity:0.5 }));
-  pad.position.y = -0.68; roko.add(pad);
-  const padRing = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.03, 8, 48), new THREE.MeshBasicMaterial({ color:CYAN }));
-  padRing.rotation.x = Math.PI/2; padRing.position.y = -0.59; roko.add(padRing);
-  const bodyHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x8fb8ff, transparent:true, opacity:0.22, blending:THREE.AdditiveBlending, depthWrite:false }));
-  bodyHalo.scale.set(3.0, 3.0, 1); bodyHalo.position.set(0, 0.15, -0.5); roko.add(bodyHalo);   // koyu fonda ayrisma
+  rokoParts.eyeLight = new THREE.PointLight(0xff3a1a, 0.9, 1.4, 2);
+  rokoParts.eyeLight.position.set(0, 0.02, 0.5); head.add(rokoParts.eyeLight);
+  // ---- TASMA: sari-siyah tehlike seritleri ----
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.14, 24), darkMat);
+  collar.position.y = 0.39; head.add(collar);
+  for (let k = 0; k < 10; k++) {   // egik sari seritler
+    const a = k / 10 * Math.PI * 2;
+    const st = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.13, 0.03), lampMat.clone());
+    st.material.emissiveIntensity = 0.35; st.material.color.set(0xf0b429); st.material.emissive.set(0x8a5c00);
+    st.position.set(Math.sin(a) * 0.365, 0.39, Math.cos(a) * 0.365); st.rotation.y = a; st.rotation.z = 0.3; head.add(st);
+  }
+  // ---- FENER YUVASI + CAM KUBBE (teslim edilen kapsulun oturdugu yer) ----
+  const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.35, 0.12, 22), panelMat);
+  socket.position.y = 0.50; head.add(socket);
+  rokoParts.beacon = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.2, 8, 18),   // kubbe icindeki amber fener
+    new THREE.MeshStandardMaterial({ color:LAMP, emissive:LAMP, emissiveIntensity:0.25, transparent:true, opacity:0.55 }));
+  rokoParts.beacon.position.y = 0.70; head.add(rokoParts.beacon);
+  const glassMat = new THREE.MeshPhysicalMaterial({ color:0xd6f0ff, transparent:true, opacity:0.16, metalness:0, roughness:0.05,
+    clearcoat:1, emissive:0x6fa8d0, emissiveIntensity:0.25, depthWrite:false, side:THREE.DoubleSide });
+  const domeTop = new THREE.Mesh(new THREE.SphereGeometry(0.29, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), glassMat);
+  domeTop.position.y = 0.74; head.add(domeTop);
+  const domeWall = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.24, 24, 1, true), glassMat);
+  domeWall.position.y = 0.62; head.add(domeWall);
+  rokoParts.domeRing = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.022, 8, 30), boltMat);
+  rokoParts.domeRing.rotation.x = Math.PI / 2; rokoParts.domeRing.position.y = 0.55; head.add(rokoParts.domeRing);
+  rokoParts.rays = [];   // MUTLU halinde kubbenin cevresinde kisa isinlar
+  for (let k = 0; k < 8; k++) {
+    const a = -Math.PI * 0.12 + (k / 7) * Math.PI * 1.24;
+    const ray = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.02),
+      new THREE.MeshBasicMaterial({ color:LAMP, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+    ray.position.set(Math.cos(a) * 0.44, 0.72 + Math.sin(a) * 0.44, 0.1); ray.rotation.z = a; head.add(ray);
+    rokoParts.rays.push({ ray, a });
+  }
+  rokoParts.domeLight = new THREE.PointLight(0xffb020, 0, 2.6, 2);
+  rokoParts.domeLight.position.y = 0.7; head.add(rokoParts.domeLight);
+  // ---- INIS PLATFORMU (uzayda dursun diye; paletler bunun uzerinde) ----
+  const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.92, 0.14, 28),
+    new THREE.MeshStandardMaterial({ color:0x241a3e, metalness:0.6, roughness:0.5, emissive:0x171238, emissiveIntensity:0.5 }));
+  pad.position.y = -0.86; roko.add(pad);
+  const padRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.028, 8, 48), new THREE.MeshBasicMaterial({ color:LAMP }));
+  padRing.rotation.x = Math.PI / 2; padRing.position.y = -0.79; roko.add(padRing); rokoParts.padRing = padRing;
   roko.position.set(S.GOAL.x, S.GOAL.y - 1.2, 0);
-  roko.rotation.y = 0.15;
+  roko.rotation.y = 0.12;
   scene.add(roko);
 }
 
@@ -409,20 +450,20 @@ export const fx = (() => {
 })();
 
 // ---------- ROKO ANİMASYONU ----------
-// Yuz/beden ifadesi: mutlu (teslim), uzgun (kayip), sasirmis (tehlike yaklasti) - hepsi yumusak gecer
-let moodH = 0, moodS = 0, moodX = 0;
-export function rokoHoldPoint() {   // kutlamada kapsulun durdugu yer: iki elin arasi
-  return { x: roko.position.x, y: roko.position.y + 1.2, z: 0.12 };
+// Uc hal (bkz. docs/roko-ref.png): BEKLIYOR (bosta) · MUTLU (win) · UZGUN (lose).
+// Gozler ekranda sekil degistirir: halka / yukari kavis / asagi kavis + kas. Gecisler yumusak.
+let moodH = 0, moodS = 0, alarm = 0, wasState = '';
+export function rokoHoldPoint() {   // teslim edilen kapsul kafadaki cam kubbeye oturur
+  return { x: roko.position.x, y: roko.position.y + 1.22, z: 0 };
 }
-export function rokoCorePoint() {   // finalde kapsulun emildigi yer: gogus cekirdegi
-  return { x: roko.position.x, y: roko.position.y - 0.02, z: 0.32 };
+export function rokoCorePoint() {   // finalde kapsul kubbenin icinde erir
+  return { x: roko.position.x, y: roko.position.y + 1.2, z: 0 };
 }
 // Final: once tam enerji yuklemesi (titreyerek dolar), sonra uzaya suzulerek uzaklasir
 let launchSpark = 0;
 const CHARGE_T = 1.5;
 export function resetRokoLaunch() {
-  roko.visible = true; roko.scale.set(1, 1, 1); roko.rotation.z = 0;
-  rokoParts.coreHalo.scale.set(0.7, 0.7, 1); launchSpark = 0;
+  roko.visible = true; roko.scale.set(1, 1, 1); roko.rotation.z = 0; launchSpark = 0;
 }
 function rokoFinale(dt) {
   const f = S.game.finale, baseY = S.GOAL.y - 1.2;
@@ -433,10 +474,12 @@ function rokoFinale(dt) {
     roko.position.y = baseY - 0.14 * u + Math.sin(f * 28) * 0.03 * u;
     const sc = 1 + Math.sin(f * 16) * 0.045 * u;
     roko.scale.set(sc, 1 / sc, sc);
-    rokoParts.core.material.emissiveIntensity = 1.5 + u * u * 13;
-    rokoParts.coreHalo.material.opacity = 0.5 + u * 0.5;
-    rokoParts.coreHalo.scale.setScalar(0.7 + u * u * 2.2);
-    for (const { bulb } of rokoParts.antennae) bulb.material.emissiveIntensity = 1.6 + u * 5;
+    rokoParts.core.material.emissiveIntensity = 1.6 + u * u * 13;
+    rokoParts.beacon.material.emissiveIntensity = 0.3 + u * u * 15;
+    rokoParts.beacon.material.opacity = 0.55 + u * 0.45;
+    rokoParts.domeLight.intensity = 0.4 + u * u * 10;
+    rokoParts.rays.forEach(({ ray }) => { ray.material.opacity = 0.3 + u * 0.7; });
+    for (const w of rokoParts.wheels) w.rotation.y += dt * (3 + u * 34);   // paletler bosa doner
     if (launchSpark <= 0) { launchSpark = 0.16 - u * 0.1; fx.popBurst(S.GOAL.x + (Math.random() - 0.5) * 1.6, baseY + Math.random() * 1.6); }
   } else {                                             // ---- KALKIS ----
     const u = f - CHARGE_T, sc = 1 / (1 + u * 1.9);
@@ -445,7 +488,8 @@ function rokoFinale(dt) {
     roko.scale.set(sc, sc, sc);
     roko.rotation.z = -0.18 * Math.min(1, u * 2.5);
     rokoParts.core.material.emissiveIntensity = 14;
-    rokoParts.coreHalo.material.opacity = 1;
+    rokoParts.beacon.material.emissiveIntensity = 16;
+    rokoParts.domeLight.intensity = 10;
     if (launchSpark <= 0 && u < 1.1) { launchSpark = 0.045; fx.popBurst(roko.position.x, roko.position.y - 0.7 * sc); }   // itki izi
     if (u > 2.4) roko.visible = false;
   }
@@ -454,65 +498,72 @@ export function updateRoko(t, dt) {
   const baseY = S.GOAL.y - 1.2;
   const k = Math.min(1, dt * 7);
   const win = S.game.state === 'win', lose = S.game.state === 'lose';
-  // Sasirma tetigi: kapsul bir tehlikeye cok yaklastiysa ya da cok hizlandiysa
-  let surprise = 0;
-  if (!win && !lose) {
-    const c = S.capsulePt, sp = Math.hypot(c.x - c.px, c.y - c.py) * 120;
-    if (sp > 15) surprise = 1;
-    for (const it of S.items) {
-      if (it.type === 'spike' && Math.hypot(c.x - it.x, c.y - it.y) < 2.0) surprise = 1;
-      else if (it.type === 'planet' && Math.hypot(c.x - it.x, c.y - it.y) < it.r + 1.3) surprise = 1;
-      else if (it.type === 'laser' && it.active && segDist(c, { x: it.ax, y: it.ay }, { x: it.bx, y: it.by }) < 1.2) surprise = 1;
-    }
-  }
   moodH += ((win ? 1 : 0) - moodH) * k;
   moodS += ((lose ? 1 : 0) - moodS) * k;
-  moodX += (surprise - moodX) * Math.min(1, dt * (surprise ? 14 : 4));
-  // ---- BEDEN ----
-  let y = baseY + Math.sin(t * 2.2) * 0.05, sc = 1;
-  if (win) { const w = Math.min(S.game.timer, 0.9); y += Math.abs(Math.sin(w * Math.PI * 3.3)) * 0.6 * (1 - w / 0.9); sc = 1 + Math.sin(w * Math.PI * 3.3) * 0.06; }
-  y -= moodS * 0.12;                                  // uzgunken coker
+  // Tehlike yakinsa gozler kizil kizil cakar (sekil degismez, sadece parlar)
+  let danger = 0;
+  if (!win && !lose) {
+    const c = S.capsulePt, sp = Math.hypot(c.x - c.px, c.y - c.py) * 120;
+    if (sp > 15) danger = 1;
+    for (const it of S.items) {
+      if (it.type === 'spike' && Math.hypot(c.x - it.x, c.y - it.y) < 2.0) danger = 1;
+      else if (it.type === 'planet' && Math.hypot(c.x - it.x, c.y - it.y) < it.r + 1.3) danger = 1;
+      else if (it.type === 'laser' && it.active && segDist(c, { x: it.ax, y: it.ay }, { x: it.bx, y: it.by }) < 1.2) danger = 1;
+    }
+  }
+  alarm += (danger - alarm) * Math.min(1, dt * (danger ? 12 : 4));
+  // Durum degisince kisa kivilcim (teslim aninda kubbede)
+  if (S.game.state !== wasState) {
+    if (S.game.state === 'win' && S.game.finale < 0) fx.cutBurst(roko.position.x, roko.position.y + 1.25);
+    wasState = S.game.state;
+  }
+  // ---- BEDEN: bosta yaylanir, mutluda ziplar, uzgunce coker ----
+  let y = baseY + Math.sin(t * 2.2) * 0.045, sc = 1;
+  if (win) { const w = Math.min(S.game.timer, 1); y += Math.abs(Math.sin(w * Math.PI * 3)) * 0.5 * (1 - w); sc = 1 + Math.sin(w * Math.PI * 3) * 0.05; }
+  y -= moodS * 0.14;
   roko.position.y = y; roko.scale.set(sc, 1 / sc, sc);
-  roko.rotation.x = moodS * 0.1 - moodX * 0.18;      // uzgun: one egilir, sasirmis: geri yaslanir
-  rokoParts.head.rotation.x = moodS * 0.16 - moodX * 0.1;
-  rokoParts.head.position.y = 0.56 - moodS * 0.04;
-  // ---- GOGUS CEKIRDEGI ----
-  const flash = moodX * (Math.sin(t * 26) > 0 ? 1.2 : 0);
-  rokoParts.core.material.emissiveIntensity = 1.5 + Math.sin(t * 3) * 0.3 + moodH * 1.8 - moodS * 1.1 + flash;
-  rokoParts.coreHalo.material.opacity = 0.5 + moodH * 0.4 - moodS * 0.3 + flash * 0.2;
-  rokoParts.mouth.material.emissiveIntensity = 1.2 + Math.sin(t * 3) * 0.4 + moodH * 0.8;
-  rokoParts.catchGlow.material.opacity = 0.28 + Math.sin(t * 3) * 0.06 + moodH * 0.3;
-  // ---- ANTENLER ----
-  for (const { ant, bulb, sign } of rokoParts.antennae) {
-    const idle = -sign * 0.3 + Math.sin(t * 2.6 + sign) * 0.05;
-    ant.rotation.z = idle + (-sign * 0.04 - idle) * Math.max(moodH, moodX) + (-sign * 1.15 - idle) * moodS;
-    bulb.material.emissiveIntensity = 1.6 + moodH * 1.4 - moodS * 1.1;
+  roko.rotation.x = moodS * 0.12;                                          // uzgun: one egilir
+  roko.rotation.z = Math.sin(t * (1.1 - moodS * 0.6)) * (0.012 + moodS * 0.02);   // yavas salinim
+  for (const w of rokoParts.wheels) w.rotation.y += dt * (0.5 + moodH * 4) * (1 - moodS * 0.85);
+  // ---- KAFA: kapsulu hafif izler; uzgunce one duser ----
+  const dx = S.capsulePt.x - S.GOAL.x, dy = S.capsulePt.y - S.GOAL.y;
+  const clamp = (v, a2) => Math.max(-a2, Math.min(a2, v));
+  rokoParts.head.rotation.y = clamp(dx / 5, 0.26) * (1 - moodS) * (1 - moodH * 0.6);
+  rokoParts.head.rotation.x = moodS * 0.2 - clamp(dy / 16, 0.12) * (1 - moodS);
+  rokoParts.head.position.y = 0.52 - moodS * 0.07;
+  // ---- GOZLER: halka (bekliyor) / yukari kavis (mutlu) / asagi kavis + kas (uzgun) ----
+  const idleA = Math.max(0, 1 - moodH - moodS), blink = (t % 4.2) < 0.12 ? 0.14 : 1;
+  const em = 2.6 + Math.sin(t * 3) * 0.3 + moodH * 1.8 - moodS * 1.5 + alarm * (Math.sin(t * 22) > 0 ? 2.4 : 0);
+  for (const e of rokoParts.eyes) {
+    e.idle.visible = idleA > 0.02; e.joy.visible = moodH > 0.02; e.sadG.visible = moodS > 0.02;
+    for (const m of e.idleMats) { m.opacity = idleA; m.emissiveIntensity = em; }
+    e.joyMat.opacity = moodH; e.joyMat.emissiveIntensity = em;
+    for (const m of e.sadMats) { m.opacity = moodS; m.emissiveIntensity = em; }
+    e.idle.scale.set(1, blink, 1); e.idle.rotation.z += dt * 1.2;          // hedef halkasi yavasca doner
+    e.g.position.y = 0.02 - moodS * 0.012 + moodH * 0.01;
   }
-  // ---- KOLLAR (bosta karsilama pozu, kutlamada uzayip kapsulu kaldirir, uzgunce yana duser) ----
-  for (const { arm, sign } of rokoParts.arms) {
-    const idle = -sign * 0.5 + Math.sin(t * 2.0 + sign) * 0.05;
-    arm.rotation.z = idle + (-sign * 0.28 - idle) * moodH + (-sign * 2.9 - idle) * moodS + (-sign * 0.9 - idle) * moodX;
-    arm.scale.y = 1 + moodH * 0.12 - moodS * 0.06;    // kutlamada hafifce uzanir
+  rokoParts.eyeLight.intensity = 0.8 + moodH * 0.9 - moodS * 0.55 + alarm * 0.9;
+  rokoParts.screen.material.emissiveIntensity = 0.5 + alarm * 0.5 - moodS * 0.25;
+  // ---- GOGUS ISIK CUBUGU ----
+  rokoParts.core.material.emissiveIntensity = 1.6 + Math.sin(t * 2.4) * 0.35 + moodH * 2.8 - moodS * 1.35;
+  // ---- KOLLAR: bosta hafif sallanir, mutluda kancalar havaya kalkar, uzgunce sarkar ----
+  for (const { arm, fore, sign } of rokoParts.arms) {
+    const idleZ = sign * 0.14 + Math.sin(t * 1.8 + sign) * 0.05;
+    arm.rotation.z = idleZ + (sign * 2.45 - idleZ) * moodH + (-sign * 0.03 - idleZ) * moodS;
+    fore.rotation.z = (-sign * 0.3) * Math.max(0, 1 - moodH - moodS) + (sign * 0.45) * moodH;
   }
-  // ---- GOZLER ----
-  const dx = S.capsulePt.x - S.GOAL.x, dy = S.capsulePt.y - S.GOAL.y, d = Math.hypot(dx, dy) || 1;
-  const blink = (t % 3.1) < 0.12 ? 0.15 : 1;
-  for (const { eye, pupil, iris } of rokoParts.eyes) {
-    eye.scale.set(1 + moodX * 0.45 + moodS * 0.05, Math.min(blink, 1 - moodH * 0.6) * (1 + moodX * 0.5), 1);
-    pupil.position.x = (dx / d) * 0.06; pupil.position.y = (dy / d) * 0.06 - moodS * 0.03;
-    pupil.scale.setScalar(1 - moodX * 0.3 + moodS * 0.12);
-    iris.material.emissiveIntensity = 0.9 + moodH * 1.5;
-  }
-  // ---- KASLAR ----
-  for (const { brow, sign, baseY: by } of rokoParts.brows) {
-    brow.position.y = by + moodH * 0.07 - moodS * 0.04 + moodX * 0.13;
-    brow.rotation.z = sign * (moodH * 0.22 - moodS * 0.5);
-  }
-  // ---- AGIZ: gulumseme (+) / duz (0) / uzgun (-) ; sasirinca kuculur ----
-  rokoParts.smile.scale.set((1 + moodH * 0.4) * (1 - moodS * 0.25) * (1 - moodX * 0.5),
-    (1 + moodH * 0.7) * (1 - moodS * 2) * (1 + moodX * 0.2), 1);
-  rokoParts.smile.position.y = -0.15 - moodS * 0.03;
-  for (const ch of rokoParts.cheeks) ch.material.opacity = 0.25 + moodH * 0.55 - moodS * 0.15;
+  // ---- KUBBE FENERI: bosta sonuk nabiz, teslimde amber kapsul gibi yanar ----
+  const pulse = 0.6 + Math.sin(t * 2) * 0.4;
+  rokoParts.beacon.material.emissiveIntensity = (0.22 + pulse * 0.18) * (1 - moodS * 0.7) + moodH * 3.4;
+  rokoParts.beacon.material.opacity = 0.5 + moodH * 0.5 - moodS * 0.15;
+  rokoParts.beacon.scale.setScalar(1 + moodH * (0.08 + Math.sin(t * 7) * 0.04));
+  rokoParts.domeLight.intensity = (0.22 + pulse * 0.25) * (1 - moodS * 0.8) + moodH * 3.2;
+  rokoParts.rays.forEach(({ ray, a }, i) => {
+    ray.material.opacity = moodH * (0.7 + Math.sin(t * 8 + i) * 0.3);
+    ray.scale.set(1 + moodH * 0.35, 1, 1);
+    const r2 = 0.44 + moodH * 0.08 + Math.sin(t * 7 + i) * 0.02;
+    ray.position.set(Math.cos(a) * r2, 0.72 + Math.sin(a) * r2, 0.1);
+  });
   if (S.game.finale >= 0) rokoFinale(dt);   // final: beden hareketini devralir
 }
 
