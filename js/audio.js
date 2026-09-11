@@ -36,13 +36,14 @@ export const sfx = (() => {
     get muted() { return muted; },
     toggle() { muted = !muted; try { localStorage.setItem('capsule.muted', muted ? '1' : '0'); } catch (e) {} if (ensure()) master.gain.value = muted ? 0 : VOL; return muted; },
     cut()     { noise(0.09, { vol: 0.5, hp: 1500, lp: 9000 }); tone(1800, 0.06, { type: 'square', vol: 0.08, slide: 600 }); },
-    star(i)   { const base = [880, 1108, 1318][i % 3]; tone(base, 0.25, { type: 'triangle', vol: 0.25 }); tone(base * 2, 0.35, { type: 'sine', vol: 0.12, delay: 0.04 }); },
+    star(i)   { const base = [880, 1108, 1318][i % 3]; tone(base, 0.28, { type: 'triangle', vol: 0.48 }); tone(base * 2, 0.38, { type: 'sine', vol: 0.24, delay: 0.04 }); tone(base * 3, 0.3, { type: 'sine', vol: 0.10, delay: 0.02 }); },
     pop()     { tone(520, 0.12, { type: 'sine', vol: 0.3, slide: 180 }); noise(0.06, { vol: 0.25, hp: 400, lp: 3000 }); },
     attach()  { tone(400, 0.15, { type: 'sine', vol: 0.15, slide: 700 }); },
     jet()     { noise(0.7, { vol: 0.35, hp: 200, lp: 2400, slideLp: 500 }); tone(90, 0.6, { type: 'sawtooth', vol: 0.06, slide: 40 }); },
-    shatter() { noise(0.35, { vol: 0.5, hp: 300, lp: 5000, slideLp: 400 }); tone(220, 0.35, { type: 'square', vol: 0.12, slide: 60 }); },
-    win(n)    { const seq = [523, 659, 784, 1047]; seq.forEach((f, i) => tone(f, 0.22, { type: 'triangle', vol: 0.22, delay: i * 0.09 })); if (n === 3) [1319, 1568, 2093].forEach((f, i) => tone(f, 0.4, { type: 'sine', vol: 0.15, delay: 0.45 + i * 0.1 })); },
-    lose()    { tone(330, 0.3, { type: 'triangle', vol: 0.2, slide: 160 }); tone(220, 0.5, { type: 'sine', vol: 0.15, slide: 90, delay: 0.15 }); },
+    shatter() { noise(0.4, { vol: 0.8, hp: 300, lp: 5000, slideLp: 400 }); tone(220, 0.4, { type: 'square', vol: 0.3, slide: 60 }); tone(110, 0.5, { type: 'sawtooth', vol: 0.22, slide: 45 }); },
+    win(n)    { const seq = [523, 659, 784, 1047]; seq.forEach((f, i) => { tone(f, 0.26, { type: 'triangle', vol: 0.42, delay: i * 0.09 }); tone(f * 2, 0.2, { type: 'sine', vol: 0.14, delay: i * 0.09 }); });
+                if (n === 3) [1319, 1568, 2093].forEach((f, i) => tone(f, 0.45, { type: 'sine', vol: 0.3, delay: 0.45 + i * 0.1 })); },
+    lose()    { tone(330, 0.34, { type: 'triangle', vol: 0.52, slide: 160 }); tone(220, 0.55, { type: 'sine', vol: 0.4, slide: 90, delay: 0.15 }); tone(165, 0.6, { type: 'sawtooth', vol: 0.2, slide: 70, delay: 0.15 }); },
     tap()     { tone(1200, 0.05, { type: 'sine', vol: 0.1, slide: 900 }); },
     laserWarn(){ tone(1400, 0.05, { type: 'square', vol: 0.03 }); },
     steal()   { tone(300, 0.18, { type: 'square', vol: 0.10, slide: 900 }); tone(600, 0.22, { type: 'sawtooth', vol: 0.07, slide: 1500, delay: 0.06 }); },
@@ -71,10 +72,12 @@ export const music = (() => {
   const ARP = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 4, 5, 3, 1];   // 16 adımlık yükselip inen desen
   const TRACKS = {
     // gain: parçanın toplam sesi · arpEvery: kaç adımda bir arpej notası · bass/kick/hat: hangi adımlarda
+    // oct: arpej/ped kaç oktav aşağı · bright: süzgeç açıklığı (1 = parlak, <1 = koyu/boğuk ton)
     menu: { gain: 1.15, arpEvery: 1, arpVol: 0.085, bass: [0, 3, 6, 8, 11, 14], bassVol: 0.34, padVol: 0.075,
-            kick: [0, 8], hat: [2, 6, 10, 14], blip: true },
-    game: { gain: 1.05, arpEvery: 2, arpVol: 0.060, bass: [0, 6, 8, 14], bassVol: 0.26, padVol: 0.065,
-            kick: [], hat: [], blip: false },
+            kick: [0, 8], hat: [2, 6, 10, 14], blip: true, oct: 0, bright: 1 },
+    // Oyun: bir oktav aşağı, koyu ton ve kısık — oyun sesleri (yıldız/kayıp/kazanma) önde kalsın
+    game: { gain: 0.62, arpEvery: 2, arpVol: 0.055, bass: [0, 6, 8, 14], bassVol: 0.22, padVol: 0.060,
+            kick: [], hat: [], blip: false, oct: -1, bright: 0.5 },
   };
   const BPM = 104, STEP = 15 / BPM;   // 16'lık nota süresi (sn) ~ 0.144
   let ctx = null, out = null, dry = null, timer = 0, next = 0, step = 0, name = null, hidden = false, noiseBuf = null;
@@ -126,17 +129,18 @@ export const music = (() => {
   }
   function schedule(i, t) {
     const tr = TRACKS[name]; if (!tr) return;
-    const bar = (i >> 4) & 3, s = i & 15, ch = PROG[bar], arpBase = ch.bass * 8;   // arpej, basın 3 oktav üstü
+    const bar = (i >> 4) & 3, s = i & 15, ch = PROG[bar];
+    const arpBase = ch.bass * 8 * Math.pow(2, tr.oct), br = tr.bright;   // arpej basın 3 oktav üstü (oyunda 1 oktav aşağı)
     if (s === 0) {   // ölçü başı: geniş ped (üç detune testere, ağır süzgeç)
       [0, 1, 2].forEach(k => {
         const fq = arpBase / 2 * Math.pow(2, ch.tones[k] / 12);
-        note(fq, t, STEP * 15, { type: 'sawtooth', vol: tr.padVol, atk: 0.45, det: (k - 1) * 8, cut: 1500, cutTo: 700, q: 1 });
+        note(fq, t, STEP * 15, { type: 'sawtooth', vol: tr.padVol, atk: 0.45, det: (k - 1) * 8, cut: 1500 * br, cutTo: 700 * br, q: 1 });
       });
     }
-    if (tr.bass.includes(s)) note(ch.bass, t, STEP * 2.2, { type: 'sawtooth', vol: tr.bassVol, atk: 0.004, cut: 1100, cutTo: 220, q: 8 });
+    if (tr.bass.includes(s)) note(ch.bass, t, STEP * 2.2, { type: 'sawtooth', vol: tr.bassVol, atk: 0.004, cut: 1100 * br, cutTo: 220 * br, q: 8 });
     if (s % tr.arpEvery === 0) {
       const fq = arpBase * Math.pow(2, ch.tones[ARP[s]] / 12);
-      note(fq, t, STEP * 1.8, { type: 'square', vol: tr.arpVol, atk: 0.004, cut: 4200, cutTo: 1300, q: 5 });
+      note(fq, t, STEP * 1.8, { type: 'square', vol: tr.arpVol, atk: 0.004, cut: 4200 * br, cutTo: 1300 * br, q: 5 });
     }
     if (tr.kick.includes(s)) hit(t, 'kick');
     if (tr.hat.includes(s)) hit(t, 'hat');

@@ -64,6 +64,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - **Ses yükseltildi**: master 0.5 → **0.75** (`VOL` sabiti) ve master çıkışına **limiter** eklendi (DynamicsCompressor, eşik −3 dB, oran 14) — müzik ve oyun sesleri üst üste binince çatırtı olmasın. Müzik ayrıca kendi sıkıştırıcısından geçiyor. Ölçülen tepe seviye: menü **0.86**, oyun **0.51** (1.0 = kırpma sınırı); eskiden 0.27/0.22 idi.
   - Ölçüm yöntemi: sayfada limiter çıkışına `AnalyserNode` takılıp tepe genlik okundu; müzik ayrıca `MediaRecorder` ile kaydedilip dinlendi.
 
+- [x] **Ses dengesi** (11 Eyl 2026, Emre: "müzik menüde bu tonda çalsın, oyun oynanırken daha düşük tona geçsin, oyun içi sesler daha yüksek çıksın"): menü müziği aynen bırakıldı; oyun parçasına `oct: -1` (arpej ve ped bir oktav aşağı) ve `bright: 0.5` (tüm süzgeç kesim noktaları yarıya → koyu/boğuk ton) eklendi, sesi de düşürüldü. Oyun sesleri yükseltildi: **yıldız** (üçüncü bir harmonik eklendi), **kazanma** (her notaya oktav üstü eşlik), **kayıp** ve **kapsül kırılması** (alçak testere gümbürtüsü eklendi).
+  - Ölçülen tepe seviyeler: menü müziği **0.86**, oyun müziği **0.26**, yıldız **0.42**, kayıp **0.46**, kazanma **0.53**, kırılma **0.80** — yani oyun içi sesler müziğin 1.6–3 katı, hiçbiri 1.0'ı (kırpma) geçmiyor.
+  - Ölçüm tuzağı (not): oyun müziğinin seviyesini geçişten hemen sonra ölçmek yanıltıyor — menü pedi (2.2 sn) ve gecikme kuyruğu (~3 sn) hâlâ çalıyor. Ölçüme geçişten **5 sn sonra** başlamak gerekti.
+
 ## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
 - [ ] Adım 18 — Android uygulaması (Capacitor) — proje bununla bitecek
 
