@@ -95,8 +95,16 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Telefonda doğrulandı: açılışta Roko'lu yuvarlak kare açılış ekranı çıkıyor, uygulama çekmecesinde ikon doğru maskeleniyor (Roko tam görünüyor).
   - Üretim betikleri (tek seferlik, depoda değil): `make-icons.ps1` / `make-splash.ps1` — System.Drawing ile ölçekleme.
 
-## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
-- [ ] Adım 18d — imzalı sürüm (APK/AAB)
+- [x] **Adım 18d — imzalı yayın sürümü (APK + AAB)** (12 Eyl 2026) — **Adım 18 ve yol haritası tamamlandı**
+  - İmzalama anahtarı: `android/capsule-release.jks` (PKCS12, RSA 4096, alias `capsule`, 10000 gün). Parolayı Emre kendi PowerShell penceresinde girdi — `android/make-keystore.ps1` parolayı `Read-Host -AsSecureString` ile alıyor, böylece konuşmaya/geçmişe yazılmıyor. Anahtar ve `keystore.properties` `android/.gitignore`'da; ikisi de yedeklenmeli, kaybolursa mağazadaki uygulama bir daha güncellenemez.
+  - `app/build.gradle`: `keystore.properties` varsa okuyup `signingConfigs.release`'i kuruyor ve release derlemesine bağlıyor; dosya yoksa derleme yine çalışıyor (sadece imzasız kalıyor) — başka bir bilgisayarda depo çekildiğinde patlamasın diye.
+  - Çıktılar: `Capsule-1.0.apk` (8,6 MB, telefona doğrudan kurulur) ve `Capsule-1.0.aab` (8,4 MB, Play Store'a yüklenir) — depo klasörünün bir üstünde. İmza doğrulandı: `apksigner verify` → CN=Capsule, SHA-256 85f53d4d…
+  - Telefonda doğrulandı: hata ayıklama sürümü kaldırılıp imzalı sürüm kuruldu, Bölüm 1 oynandı ve 3 yıldızla bitti (menüde CONTINUE · LEVEL 2, 1/21 bölüm, ★3/63).
+  - Tuzak (not): ekran görüntüsü siyah çıkarsa panik yok — telefonun ekranı uyumuşsa `screencap` siyah verir, uygulama arkada çalışmaya devam eder. `adb shell input keyevent KEYCODE_WAKEUP` ile uyandırıp tekrar bakmak gerekiyor.
+  - `versionCode` 1 / `versionName` 1.0. Mağazaya her yeni yüklemede `versionCode` bir artmalı (`android/app/build.gradle`).
+
+## Durum
+Yol haritasındaki bütün adımlar (1–18) bitti. Oyun: 21 bölüm + final sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.

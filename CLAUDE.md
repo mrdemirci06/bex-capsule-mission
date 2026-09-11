@@ -67,8 +67,10 @@ tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürett
 ### SIRADAKİ İŞLER (Emre'nin 11 Eyl 2026'da verdiği sıra — bu sırayla yapılacak)
 1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
 2. **Adım 17 — Menü ekranı + müzik**: TAMAM — ana menü (PLAY/CONTINUE · Daily · Levels · Editor, arkada donmuş sahne) + `js/audio.js` içinde sentez döngü müziği (menü/oyun dokusu).
-3. **Adım 18 — Android uygulaması**: Capacitor ile paketleme (bkz. README "Android uygulaması"). Proje bununla bitecek.
-- Mobil: PWA hazır (manifest + sw). Android için Capacitor: bkz. README "Android uygulaması".
+3. **Adım 18 — Android uygulaması**: TAMAM — Capacitor ile paketlendi, gerçek telefonda doğrulandı, imzalı APK/AAB üretildi (bkz. README "Android uygulaması").
+- Mobil: PWA hazır (manifest + sw). Android uygulaması `android/` klasöründe; her web değişikliğinden sonra `npm run build && npx cap copy android`.
+- Android derlemesi **Temurin JDK 21** ister (Android Studio'nun JDK 25'i Gradle 8.14 ile çalışmaz); yol `android/gradle.properties`'te sabit.
+- İmzalama anahtarı ve parolası depoda **yok** (`android/capsule-release.jks`, `android/keystore.properties` — .gitignore'da). Yeni bir bilgisayarda `android/make-keystore.ps1` ile üretilir; mevcut anahtar kaybolursa mağazadaki uygulama güncellenemez.
 
 ## Yapma
 - Framework ekleme (React vb.). Sade HTML/CSS/JS + Three.js.

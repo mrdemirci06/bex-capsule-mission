@@ -26,20 +26,37 @@ Claude Code ile çalışırken: klasörde `claude` yaz; `CLAUDE.md` kuralları o
 Yeni sürüm çıkarınca `public/sw.js` içindeki `CACHE` adını değiştir (`capsule-v2`), eski önbellek temizlenir.
 
 ## Android uygulaması (Capacitor)
-Aynı web derlemesi Android uygulamasına sarılır; yeniden yazmak gerekmez.
-1. Android Studio kur (Windows'ta yeterli; iOS için Mac + Xcode gerekir).
-2. Projede:
-   ```
-   npm install @capacitor/core @capacitor/cli @capacitor/android
-   npx cap init Capsule com.emre.capsule --web-dir=dist
-   npm run build
-   npx cap add android
-   npx cap copy
-   npx cap open android
-   ```
-3. Android Studio'da telefonu bağla → Run. Mağaza için: Build → Generate Signed Bundle (AAB).
-Her web değişikliğinden sonra: `npm run build && npx cap copy`.
-Hazır `capacitor.config.json` klasörde; `appId`'yi kendi adınla değiştir.
+Aynı web derlemesi Android uygulamasına sarılır; yeniden yazmak gerekmez. Kurulum **yapıldı**, `android/` klasörü depoda.
+
+### Gerekenler (bir kez, bu bilgisayarda kurulu)
+- Android Studio — telefonda çalıştırmak / arayüzden derlemek için.
+- **Temurin JDK 21** — Android Studio'nun kendi JDK'sı (25) Gradle 8.14 ile çalışmıyor. Yolu `android/gradle.properties` içinde `org.gradle.java.home` ile sabitlendi.
+- Android SDK (platform 36, build-tools 36.0.0, platform-tools). Yolu `android/local.properties` (git'e girmez).
+
+### Her web değişikliğinden sonra
+```
+npm run build
+npx cap copy android
+```
+
+### Telefonda deneme (hata ayıklama sürümü)
+```
+cd android && ./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+Telefonda önce Geliştirici seçenekleri → **USB hata ayıklama** açık olmalı.
+
+### Yayın sürümü (imzalı)
+Anahtar bir kez oluşturulur: `powershell -File android/make-keystore.ps1` (parolayı sorar).
+Ürettiği `android/capsule-release.jks` ve `android/keystore.properties` **git'e girmez** — ikisini de yedekle, kaybedersen uygulamayı bir daha güncelleyemezsin.
+```
+cd android
+./gradlew assembleRelease    # app/build/outputs/apk/release/app-release.apk  (telefona doğrudan kurulur)
+./gradlew bundleRelease      # app/build/outputs/bundle/release/app-release.aab (Play Store'a yüklenir)
+```
+Sürüm numarası: `android/app/build.gradle` içinde `versionCode` / `versionName`. Mağazaya her yeni yüklemede `versionCode` bir artmalı.
+
+Uygulama dikeye kilitli ve tam ekran (sistem çubukları gizli, kenardan kaydırınca gelir).
 
 ## Klasör yapısı
 `CLAUDE.md` içindeki dosya haritasına bak. Seviye eklemek için `js/levels.js`, ayarlar için `js/config.js`.
