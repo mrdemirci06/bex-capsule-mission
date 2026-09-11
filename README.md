@@ -25,6 +25,10 @@ Claude Code ile çalışırken: klasörde `claude` yaz; `CLAUDE.md` kuralları o
 `npm run build` sonrası `dist/` klasörünü herhangi bir statik barındırmaya (GitHub Pages, Netlify, Vercel, okul sitesi) yükle. Telefonda tarayıcıdan "Ana ekrana ekle" → tam ekran, çevrimdışı çalışan uygulama.
 Yeni sürüm çıkarınca `public/sw.js` içindeki `CACHE` adını değiştir (`capsule-v2`), eski önbellek temizlenir.
 
+## Belgeler
+- [`docs/proje-ve-yayin-rehberi.md`](docs/proje-ve-yayin-rehberi.md) — oyunun tanıtımı, teknik künye ve **Google Play'e yükleme rehberi** (ilk kez yayınlayan için adım adım)
+- [`docs/tasarim-dokumani.md`](docs/tasarim-dokumani.md) — tasarım kararları · [`docs/ilerleme.md`](docs/ilerleme.md) — günlük
+
 ## Android uygulaması (Capacitor)
 Aynı web derlemesi Android uygulamasına sarılır; yeniden yazmak gerekmez. Kurulum **yapıldı**, `android/` klasörü depoda.
 

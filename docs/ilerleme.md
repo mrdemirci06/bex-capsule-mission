@@ -103,6 +103,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Tuzak (not): ekran görüntüsü siyah çıkarsa panik yok — telefonun ekranı uyumuşsa `screencap` siyah verir, uygulama arkada çalışmaya devam eder. `adb shell input keyevent KEYCODE_WAKEUP` ile uyandırıp tekrar bakmak gerekiyor.
   - `versionCode` 1 / `versionName` 1.0. Mağazaya her yeni yüklemede `versionCode` bir artmalı (`android/app/build.gradle`).
 
+- [x] **Proje künyesi ve yayın rehberi** (12 Eyl 2026, Emre'nin isteği): `docs/proje-ve-yayin-rehberi.md` — oyunun tanıtımı (mekanikler, 21 bölüm, içerik), teknik künye (Three.js 0.160 / Vite 5 / Capacitor 8.5.2, ~2.600 satır, minSdk 24–targetSdk 36) ve **ilk kez uygulama yayınlayacak biri için adım adım Google Play rehberi**: hesap açma ve 25 $ ücret, bireysel hesaplarda 12 testçi × 14 gün kapalı test zorunluluğu, hazırlanacak metin/görsel ölçüleri, gizlilik politikası, Play App Signing'in ne olduğu, AAB yükleme, güncelleme akışı (`versionCode`), sık yapılan hatalar ve Play dışı dağıtım (doğrudan APK / PWA).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–18) bitti. Oyun: 21 bölüm + final sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

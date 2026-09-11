@@ -6,6 +6,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
 Oyuncu ipleri keserek enerji kapsülünü robot **Roko**'ya teslim eder, yolda 3 yıldız toplar.
 Referans ve tasarım kararları: `docs/tasarim-dokumani.md`. Yapılanların günlüğü: `docs/ilerleme.md`.
+Oyunun tanıtımı, teknik künye ve Play Store yayın rehberi: `docs/proje-ve-yayin-rehberi.md`.
 
 ## Sahibi ve çalışma biçimi (önemli)
 - Proje sahibi Emre; kod bilmeyen bir başlangıç seviyesi. **Bütün iletişim Türkçe**, sade ve adım adım.
