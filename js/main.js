@@ -5,7 +5,7 @@ import { makeDaily, dailyKey, dailyLabel } from './daily.js';
 import { initEditor, openEditor, savedLevel } from './editor.js';
 import { S } from './state.js';
 import { progress, saveProgress, bestStars, dailyStars } from './save.js';
-import { sfx, buzz, music } from './audio.js';
+import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
@@ -124,8 +124,12 @@ const menuMute = document.getElementById('menuMute');
 function syncMute() { const t = sfx.muted ? '🔇' : '🔊';
   muteBtn.textContent = t; muteBtn.classList.toggle('off', sfx.muted);
   menuMute.textContent = t; menuMute.classList.toggle('off', sfx.muted); }
-const toggleMute = () => { sfx.unlock(); sfx.toggle(); syncMute(); };
+const toggleMute = () => { sfx.unlock(); sfx.toggle(); syncMute(); syncSoundHint(); };
 muteBtn.addEventListener('click', toggleMute); menuMute.addEventListener('click', toggleMute); syncMute();
+// Tarayici sesi engellediyse menude kucuk bir "dokun" ipucu goster (sessize alinmissa gosterme)
+const soundHint = document.getElementById('menuSoundHint');
+function syncSoundHint() { soundHint.classList.toggle('show', !audioState.ok && !sfx.muted); }
+audioState.onchange = syncSoundHint; syncSoundHint();
 document.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', () => { sfx.unlock(); sfx.tap(); }));
 document.getElementById('selectClose').addEventListener('click', () => {
   selectEl.classList.remove('show');

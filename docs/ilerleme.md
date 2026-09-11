@@ -68,6 +68,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Ölçülen tepe seviyeler: menü müziği **0.86**, oyun müziği **0.26**, yıldız **0.42**, kayıp **0.46**, kazanma **0.53**, kırılma **0.80** — yani oyun içi sesler müziğin 1.6–3 katı, hiçbiri 1.0'ı (kırpma) geçmiyor.
   - Ölçüm tuzağı (not): oyun müziğinin seviyesini geçişten hemen sonra ölçmek yanıltıyor — menü pedi (2.2 sn) ve gecikme kuyruğu (~3 sn) hâlâ çalıyor. Ölçüme geçişten **5 sn sonra** başlamak gerekti.
 
+- [x] **Menü: otomatik ses başlatma + "ROKO" yazısı** (11 Eyl 2026, Emre: "menüde müzik direkt başlamıyor, tıklamam gerekiyor" ve "'home' yerine ROKO yazsak"):
+  - Alt yazı artık **"Cut the ropes · bring the capsule to ROKO"**; ROKO altın renkte ve harf aralıklı. Satır dengeli bölünsün diye `#menuTag`'e `max-width:290px` + `text-wrap:balance`.
+  - Ses: tarayıcılar (Chrome/Safari) sesin kullanıcı dokunmadan başlamasını **yasaklıyor** — bu bizim hatamız değil, kaldırılamaz. Yapılan: ilk 2 saniye boyunca 250 ms'de bir `ctx.resume()` kendiliğinden denenir; **ana ekrana eklenmiş PWA'da ve Android uygulamasında (Adım 18) izin veriliyor ve müzik dokunmadan başlıyor** (izinli ortamda doğrulandı: hiç dokunmadan 52 nota çalındı). Tarayıcıda izin çıkmazsa menüde küçük, nabız gibi yanıp sönen bir ipucu belirir: "♪ Tap anywhere to turn the sound on" — ilk dokunuşta kaybolur, sessize alınmışsa hiç çıkmaz. Dinleme kancası `audioState.ok` / `audioState.onchange`; dokunuş dinleyicileri `pointerdown`, `touchstart`, `keydown` olarak genişletildi.
+
 ## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
 - [ ] Adım 18 — Android uygulaması (Capacitor) — proje bununla bitecek
 

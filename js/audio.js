@@ -179,10 +179,28 @@ export const music = (() => {
 })();
 document.addEventListener('visibilitychange', () => music._visible(!document.hidden));
 
-// Tarayıcı kuralı: ses ancak ilk dokunuştan sonra başlayabilir
-const kick = () => { sfx.unlock(); music._resume(); };
-window.addEventListener('pointerdown', kick, { once: true });
-window.addEventListener('touchend', kick, { once: true });
+// ---------- SESİ BAŞLATMA ----------
+// Tarayıcı kuralı: ses ancak kullanıcı bir kez ekrana dokunduktan sonra başlayabilir.
+// Yine de kendiliğinden denenir: ana ekrana eklenmiş PWA'da ve Android uygulamasında
+// (Capacitor) izin veriliyor, orada müzik dokunmadan başlar. Tarayıcıda başlamazsa
+// menüde küçük bir "dokun" ipucu gösterilir (audioState.onchange).
+export const audioState = { ok: false, onchange: null };
+let audioDecided = false;
+function markAudio(ok) {
+  if (audioDecided && audioState.ok === ok) return;
+  audioDecided = true; audioState.ok = ok;
+  if (audioState.onchange) audioState.onchange(ok);
+}
+const kick = () => { sfx.unlock(); music._resume(); setTimeout(() => markAudio(true), 80); };
+['pointerdown', 'touchstart', 'keydown'].forEach(ev => window.addEventListener(ev, kick, { once: true, passive: true }));
+// İlk 2 saniye boyunca kendiliğinden açmayı dene; olmazsa "engellendi" de
+let audioTries = 0;
+const audioTimer = setInterval(() => {
+  const c = sfx.core(); if (!c) { clearInterval(audioTimer); return; }
+  if (c.ctx.state === 'running') { clearInterval(audioTimer); music._resume(); markAudio(true); return; }
+  try { c.ctx.resume(); } catch (e) {}
+  if (++audioTries >= 8) { clearInterval(audioTimer); markAudio(false); }
+}, 250);
 
 // Titreşim: yalnızca kullanıcı ekrana dokunduktan sonra (tarayıcı kuralı), destek yoksa sessizce atla
 let userTouched = false;
