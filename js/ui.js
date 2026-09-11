@@ -87,6 +87,34 @@ export function uiShowFinale(total, max) {
 }
 export function uiHideFinale() { document.getElementById('finale').classList.remove('show', 'done'); document.body.classList.remove('finaleOn'); }
 
+// ---------- ANA MENÜ (açılış ekranı) ----------
+// Arkada donmuş sahne durur; menü onun üstünde açılır. Oyun mantığına dokunmaz.
+export const menuEl = document.getElementById('menu');
+// Kaldığın yer: sırayla açılan bölümlerin en sonuncusu
+export function continueIndex() { let i = 0; while (i + 1 < LEVELS.length && isUnlocked(i + 1)) i++; return i; }
+export function showMenu({ onPlay, onDaily, onLevels, onEditor }) {
+  const i = continueIndex(), fresh = i === 0 && bestStars(0) === 0;
+  uiText(document.getElementById('menuTitle'), 'CAPSULE', '', 250);
+  const play = document.getElementById('menuPlay');
+  play.querySelector('b').textContent = fresh ? 'PLAY' : 'CONTINUE';
+  play.querySelector('small').textContent = fresh ? 'Start the first delivery' : `Level ${i + 1} · ${LEVELS[i].name}`;
+  play.onclick = () => onPlay(i);
+  const key = dailyKey(), ds = dailyStars(key);
+  const daily = document.getElementById('menuDaily');
+  daily.querySelector('small').textContent = `${dailyLabel(key)} · ${'★'.repeat(ds)}${'☆'.repeat(3 - ds)}`;
+  daily.onclick = () => onDaily();
+  let total = 0, done = 0;
+  for (let k = 0; k < LEVELS.length; k++) { total += bestStars(k); if (bestStars(k) > 0) done++; }
+  document.getElementById('menuLevels').querySelector('small').textContent = `${done} / ${LEVELS.length} done`;
+  document.getElementById('menuLevels').onclick = () => onLevels();
+  document.getElementById('menuEditor').onclick = () => onEditor();
+  document.getElementById('menuScore').textContent = `★ ${total} / ${LEVELS.length * 3}`;
+  uiParticles(document.getElementById('menuParticles'), 'burst', 16);
+  document.body.classList.add('menuOn');
+  menuEl.classList.add('show');
+}
+export function hideMenu() { menuEl.classList.remove('show'); document.body.classList.remove('menuOn'); }
+
 // ---------- SEVİYE SEÇME EKRANI ----------
 export const selectEl = document.getElementById('select');
 export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {

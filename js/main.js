@@ -10,7 +10,7 @@ import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
-import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl } from './ui.js';
+import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
 import { isPointerActive } from './input.js';
 
 function loadLevel(i) {
@@ -35,6 +35,7 @@ initEditor({
   stop: () => loadLevel(S.levelIndex),
 });
 function startLevel(hudText) {
+  hideMenu();   // bolum acilinca menu kapanir
   S.STAR_POS = S.LEVEL.stars; buildHooks(); applyLevelGoal();
   document.getElementById('hudSub').textContent = hudText;
   resetLevel();
@@ -82,9 +83,22 @@ function startFinale() {
   setTimeout(() => { if (S.game.finale >= 0) sfx.charge(); }, 250);                      // enerji dolumu
   setTimeout(() => { if (S.game.finale >= 0) { sfx.launch(); buzz([30, 40, 180]); } }, 1500);   // kalkis
 }
-document.getElementById('finaleBtn').addEventListener('click', () => {
-  uiHideFinale(); showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
-});
+// ---------- ANA MENÜ ----------
+// Menude fizik durur (S.game.state = 'menu'); arkada bolum 1 donmus halde durur.
+let fromMenu = false;   // seviye ekrani menuden mi acildi (Close nereye donecek)
+function openLevels() { showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false)); }
+function openMenu() {
+  loadLevel(0);                      // arka plan sahnesi (donuk)
+  S.game.state = 'menu'; fromMenu = false;
+  ui.panel.classList.remove('show'); selectEl.classList.remove('show'); uiHideFinale(); uiHint('');
+  showMenu({
+    onPlay: i => loadLevel(i),
+    onDaily: () => loadDaily(),
+    onLevels: () => { fromMenu = true; hideMenu(); openLevels(); },
+    onEditor: () => { hideMenu(); openEditor(); },
+  });
+}
+document.getElementById('finaleBtn').addEventListener('click', () => { uiHideFinale(); openMenu(); });
 function shatterCapsule() {
   capsule.visible = false; fx.shatter(S.capsulePt.x, S.capsulePt.y); sfx.shatter();
   loseLevel('shatter');
@@ -104,12 +118,20 @@ ui.btn.addEventListener('click', () => {
   else resetLevel();
 });
 document.getElementById('restart').addEventListener('click', () => { const ed = S.game.state === 'edit'; resetLevel(); if (ed) S.game.state = 'edit'; });
-document.getElementById('levelsBtn').addEventListener('click', () => showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false)));
+document.getElementById('levelsBtn').addEventListener('click', () => { fromMenu = false; openLevels(); });
 const muteBtn = document.getElementById('muteBtn');
-function syncMute() { muteBtn.textContent = sfx.muted ? '🔇' : '🔊'; muteBtn.classList.toggle('off', sfx.muted); }
-muteBtn.addEventListener('click', () => { sfx.unlock(); sfx.toggle(); syncMute(); }); syncMute();
+const menuMute = document.getElementById('menuMute');
+function syncMute() { const t = sfx.muted ? '🔇' : '🔊';
+  muteBtn.textContent = t; muteBtn.classList.toggle('off', sfx.muted);
+  menuMute.textContent = t; menuMute.classList.toggle('off', sfx.muted); }
+const toggleMute = () => { sfx.unlock(); sfx.toggle(); syncMute(); };
+muteBtn.addEventListener('click', toggleMute); menuMute.addEventListener('click', toggleMute); syncMute();
 document.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', () => { sfx.unlock(); sfx.tap(); }));
-document.getElementById('selectClose').addEventListener('click', () => { selectEl.classList.remove('show'); if (S.game.state !== 'play') resetLevel(); });
+document.getElementById('selectClose').addEventListener('click', () => {
+  selectEl.classList.remove('show');
+  if (fromMenu) openMenu(); else if (S.game.state !== 'play') resetLevel();
+});
+document.getElementById('selectMenu').addEventListener('click', () => { selectEl.classList.remove('show'); openMenu(); });
 function addRope(r) {
   S.ropes.push(r);
   const m = new THREE.Mesh(new THREE.BufferGeometry(), ropeMat.clone()); m.material.transparent = true; scene.add(m); S.ropeMeshes.push(m);
@@ -144,7 +166,7 @@ function step(dt) {
 }
 
 // ---------- DÖNGÜ ----------
-loadLevel(0);
+openMenu();   // oyun ana menuyle acilir
 // Test kancaları (tests/levels.test.mjs kullanır; oyuna etkisi yok)
 window.__capsule = {
   dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,

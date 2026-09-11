@@ -56,8 +56,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] Seviye kilidi geri açıldı (11 Eyl 2026): test için `js/save.js` içinde `isUnlocked()` hep `true` dönüyordu; bölümler yeniden sırayla açılıyor (bir önceki bölüm en az 1 yıldızla bitince sonraki açılır). `docs/roko-ref.png` referans görseli de depoya eklendi.
 
+- [x] **Adım 17a — Ana menü ekranı** (11 Eyl 2026): oyun artık doğrudan Bölüm 1'e değil, bir açılış menüsüne açılıyor. Arkada Bölüm 1 sahnesi donmuş halde durur (`S.game.state = 'menu'` → fizik işlemez), üstünde hafif bulanık cam katman. İçerik: dönen turkuaz/altın halka içinde magenta çekirdek (kapsül rozeti, saf CSS), dev 3B **CAPSULE** yazısı (harf harf iner), "cut the ropes · bring the capsule home" alt yazısı, **PLAY/CONTINUE** (kaldığın bölümü adıyla gösterir), **Daily challenge** (tarih + kazanılan yıldız), **Levels** (kaç bölüm bitti) ve **Editor** düğmeleri, en altta toplam yıldız sayacı + ses aç/kapa. Seviye ekranına **Menu** düğmesi eklendi; menüden açıldıysa **Close** de menüye döner. Ses düğmesi menüde ve HUD'da aynı anda güncellenir. Yeni dosya yok: `index.html` + `css/ui.css` + `js/ui.js` (showMenu/hideMenu/continueIndex) + `js/main.js` (openMenu). Test: 21 bölüm + 21 günlük bölüm 3 yıldız, konsol hatası yok.
+
 ## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
-- [ ] Adım 17 — Menü ekranı + müzik (ses dosyası yok; müzik js/audio.js içinde sentezlenecek)
+- [ ] Adım 17b — Müzik (ses dosyası yok; döngü müziği js/audio.js içinde sentezlenecek)
 - [ ] Adım 18 — Android uygulaması (Capacitor) — proje bununla bitecek
 
 ## Test notu
