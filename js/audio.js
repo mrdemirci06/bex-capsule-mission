@@ -41,6 +41,10 @@ export const sfx = (() => {
     steal()   { tone(300, 0.18, { type: 'square', vol: 0.10, slide: 900 }); tone(600, 0.22, { type: 'sawtooth', vol: 0.07, slide: 1500, delay: 0.06 }); },
     drop()    { tone(900, 0.16, { type: 'square', vol: 0.10, slide: 200 }); noise(0.12, { vol: 0.2, hp: 300, lp: 2500 }); },
     portal()  { tone(220, 0.22, { type: 'sine', vol: 0.16, slide: 1400 }); noise(0.22, { vol: 0.18, hp: 600, lp: 4000, slideLp: 9000 }); },
+    charge()  { tone(110, 1.4, { type: 'sawtooth', vol: 0.07, slide: 900 }); tone(220, 1.4, { type: 'sine', vol: 0.05, slide: 1800 }); },   // enerji dolumu: yukselen vinlama
+    launch()  { noise(1.2, { vol: 0.4, hp: 150, lp: 900, slideLp: 7000 }); tone(160, 1.0, { type: 'sawtooth', vol: 0.11, slide: 1500 }); },  // kalkis
+    finale()  { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.5, { type: 'triangle', vol: 0.19, delay: i * 0.13 }));
+                [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.9, { type: 'sine', vol: 0.11, delay: 0.72 + i * 0.12 })); },
     magnet(on) { tone(on ? 180 : 620, 0.18, { type: 'sawtooth', vol: 0.10, slide: on ? 620 : 150 }); tone(on ? 720 : 360, 0.12, { type: 'sine', vol: 0.08, delay: 0.03 }); },
   };
 })();

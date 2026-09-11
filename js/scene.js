@@ -414,6 +414,42 @@ let moodH = 0, moodS = 0, moodX = 0;
 export function rokoHoldPoint() {   // kutlamada kapsulun durdugu yer: iki elin arasi
   return { x: roko.position.x, y: roko.position.y + 1.2, z: 0.12 };
 }
+export function rokoCorePoint() {   // finalde kapsulun emildigi yer: gogus cekirdegi
+  return { x: roko.position.x, y: roko.position.y - 0.02, z: 0.32 };
+}
+// Final: once tam enerji yuklemesi (titreyerek dolar), sonra uzaya suzulerek uzaklasir
+let launchSpark = 0;
+const CHARGE_T = 1.5;
+export function resetRokoLaunch() {
+  roko.visible = true; roko.scale.set(1, 1, 1); roko.rotation.z = 0;
+  rokoParts.coreHalo.scale.set(0.7, 0.7, 1); launchSpark = 0;
+}
+function rokoFinale(dt) {
+  const f = S.game.finale, baseY = S.GOAL.y - 1.2;
+  launchSpark -= dt;
+  if (f < CHARGE_T) {                                  // ---- ENERJI YUKLEME ----
+    const u = f / CHARGE_T;
+    roko.position.x = S.GOAL.x + (Math.random() - 0.5) * 0.06 * u;
+    roko.position.y = baseY - 0.14 * u + Math.sin(f * 28) * 0.03 * u;
+    const sc = 1 + Math.sin(f * 16) * 0.045 * u;
+    roko.scale.set(sc, 1 / sc, sc);
+    rokoParts.core.material.emissiveIntensity = 1.5 + u * u * 13;
+    rokoParts.coreHalo.material.opacity = 0.5 + u * 0.5;
+    rokoParts.coreHalo.scale.setScalar(0.7 + u * u * 2.2);
+    for (const { bulb } of rokoParts.antennae) bulb.material.emissiveIntensity = 1.6 + u * 5;
+    if (launchSpark <= 0) { launchSpark = 0.16 - u * 0.1; fx.popBurst(S.GOAL.x + (Math.random() - 0.5) * 1.6, baseY + Math.random() * 1.6); }
+  } else {                                             // ---- KALKIS ----
+    const u = f - CHARGE_T, sc = 1 / (1 + u * 1.9);
+    roko.position.x = S.GOAL.x + 1.2 * u * u;
+    roko.position.y = baseY - 0.14 + 16 * u * u;
+    roko.scale.set(sc, sc, sc);
+    roko.rotation.z = -0.18 * Math.min(1, u * 2.5);
+    rokoParts.core.material.emissiveIntensity = 14;
+    rokoParts.coreHalo.material.opacity = 1;
+    if (launchSpark <= 0 && u < 1.1) { launchSpark = 0.045; fx.popBurst(roko.position.x, roko.position.y - 0.7 * sc); }   // itki izi
+    if (u > 2.4) roko.visible = false;
+  }
+}
 export function updateRoko(t, dt) {
   const baseY = S.GOAL.y - 1.2;
   const k = Math.min(1, dt * 7);
@@ -477,5 +513,6 @@ export function updateRoko(t, dt) {
     (1 + moodH * 0.7) * (1 - moodS * 2) * (1 + moodX * 0.2), 1);
   rokoParts.smile.position.y = -0.15 - moodS * 0.03;
   for (const ch of rokoParts.cheeks) ch.material.opacity = 0.25 + moodH * 0.55 - moodS * 0.15;
+  if (S.game.finale >= 0) rokoFinale(dt);   // final: beden hareketini devralir
 }
 

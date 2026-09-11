@@ -7,25 +7,25 @@ import { S } from './state.js';
 import { progress, saveProgress, bestStars, dailyStars } from './save.js';
 import { sfx, buzz } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
-import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint } from './scene.js';
+import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
-import { ui, uiHint, uiShowWin, uiShowLose, showLevelSelect, selectEl } from './ui.js';
+import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl } from './ui.js';
 import { isPointerActive } from './input.js';
 
 function loadLevel(i) {
-  S.daily = null;
+  S.daily = null; S.custom = false;
   S.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, i)); S.LEVEL = LEVELS[S.levelIndex];
   startLevel(`Level ${S.levelIndex + 1} · ${S.LEVEL.name}`);
 }
 // Günlük seviye: tarihten üretilir, o gün herkeste aynıdır
 function loadDaily(key = dailyKey()) {
-  S.daily = key; S.LEVEL = makeDaily(key);
+  S.daily = key; S.custom = false; S.LEVEL = makeDaily(key);
   startLevel(`Daily · ${dailyLabel(key)}`);
 }
 // Kendi bolumun: editorden gelen ya da kaydedilmis seviye
 function loadCustom(lv, editing) {
-  S.daily = null; S.LEVEL = lv;
+  S.daily = null; S.custom = true; S.LEVEL = lv;
   startLevel(editing ? 'Editor' : 'My level');
   if (editing) S.game.state = 'edit';   // fizik dursun, dokunuslar editore gitsin
 }
@@ -49,7 +49,8 @@ function resetLevel() {
   S.capsulePt = makePoint(S.LEVEL.capsule[0], S.LEVEL.capsule[1]);
   for (const r of S.LEVEL.ropes) { const [hx, hy] = S.LEVEL.hooks[r.hook]; addRope(new Rope({ x: hx, y: hy }, S.capsulePt, r.len)); }
   S.prev = { x: S.capsulePt.x, y: S.capsulePt.y };
-  capsule.visible = true;
+  capsule.visible = true; capsule.scale.setScalar(1);
+  S.game.finale = -1; uiHideFinale(); resetRokoLaunch();   // final sahnesi kapali baslar
   buildStars();
   S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0; S.game.slow = false; S.game.slowE = 1;
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
@@ -63,15 +64,27 @@ function winLevel() {
   const par = S.LEVEL.par || 1;                      // gereken en az hamle (kesim + dokunus)
   const flawless = n === 3 && S.game.acts <= par;   // 3 yildiz + fazladan hamle yok
   if (S.daily) progress['dly' + S.daily] = Math.max(dailyStars(S.daily), n);
-  else {
+  else if (!S.custom) {   // kendi bolumun: ilerlemeye yazilmaz
     progress[S.levelIndex] = Math.max(bestStars(S.levelIndex), n); progress['done' + S.levelIndex] = true;
     if (flawless) progress['flaw' + S.levelIndex] = true;
   }
   saveProgress();
+  if (!S.daily && !S.custom && S.levelIndex === LEVELS.length - 1) { startFinale(); return; }   // son bolum: kart yerine final
   uiShowWin(n, flawless);
   if (S.daily) ui.btn.textContent = 'All levels';
   setTimeout(() => { if (S.game.state === 'win') ui.panel.classList.add('show'); }, 700);
 }
+// Final sahnesi: dev tebrik yazisi + Roko tam enerjiyle dolup uzaya suzuluyor
+function startFinale() {
+  S.game.finale = 0; sfx.finale(); buzz([40, 60, 40, 60, 140]);
+  let total = 0; for (let i = 0; i < LEVELS.length; i++) total += bestStars(i);
+  uiShowFinale(total, LEVELS.length * 3);
+  setTimeout(() => { if (S.game.finale >= 0) sfx.charge(); }, 250);                      // enerji dolumu
+  setTimeout(() => { if (S.game.finale >= 0) { sfx.launch(); buzz([30, 40, 180]); } }, 1500);   // kalkis
+}
+document.getElementById('finaleBtn').addEventListener('click', () => {
+  uiHideFinale(); showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
+});
 function shatterCapsule() {
   capsule.visible = false; fx.shatter(S.capsulePt.x, S.capsulePt.y); sfx.shatter();
   loseLevel('shatter');
@@ -134,7 +147,7 @@ function step(dt) {
 loadLevel(0);
 // Test kancaları (tests/levels.test.mjs kullanır; oyuna etkisi yok)
 window.__capsule = {
-  dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
+  dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
     items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer })) }),
   load: i => loadLevel(i),
   daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
@@ -188,12 +201,15 @@ function frame(now) {
     capsule.rotation.z = Math.atan2(S.capsulePt.y - q.y, S.capsulePt.x - q.x) + Math.PI/2; }
   else if (S.items.some(it => it.type === 'balloon' && it.attached && !it.popped)) capsule.rotation.z *= 0.9;   // balonda: dikleşir
   else capsule.rotation.z += (S.capsulePt.x - S.capsulePt.px) * 0.6;   // serbest düşüşte hafif takla
-  if (S.game.state === 'win') {   // teslim: kapsul Roko'nun ellerine suzulur
-    const h = rokoHoldPoint(), q = 1 - Math.pow(0.002, dt);
+  if (S.game.finale >= 0) S.game.finale += dt;   // final sahnesinin saati (gercek zaman)
+  if (S.game.state === 'win') {   // teslim: kapsul Roko'nun ellerine suzulur (finalde cekirdege emilir)
+    const fin = S.game.finale >= 0, h = fin ? rokoCorePoint() : rokoHoldPoint();
+    const q = 1 - Math.pow(fin ? 0.0004 : 0.002, dt);
     capsule.position.x += (h.x - capsule.position.x) * q;
     capsule.position.y += (h.y - capsule.position.y) * q;
     capsule.position.z += (h.z - capsule.position.z) * q;
     capsule.rotation.z *= 0.86;
+    if (fin) { const k2 = Math.max(0, 1 - S.game.finale / 1.15); capsule.scale.setScalar(k2); if (k2 <= 0.02) capsule.visible = false; }
   }
   S.ropes.forEach((r, i) => updateRopeMesh(r, S.ropeMeshes[i]));
   swipe.update(dt, isPointerActive()); fx.update(dt);
