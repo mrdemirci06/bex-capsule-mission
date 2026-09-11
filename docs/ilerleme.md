@@ -81,8 +81,15 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Çıktı: `android/app/build/outputs/apk/debug/app-debug.apk` (4,4 MB), `gradlew assembleDebug` BUILD SUCCESSFUL.
   - Tuzaklar (not): (a) Yeni Android CLI paket adlarında `;` yerine `/` kullanıyor (`platforms/android-36`), eski `sdkmanager "platforms;android-36"` yazımı "Package not found" veriyor. (b) `gradlew` betiğinin kendisi `JAVA_HOME` ister; `org.gradle.java.home` yalnız Gradle sürecine geçerli.
 
+- [x] **Adım 18b — telefonda doğrulandı + iki ekran düzeltmesi** (12 Eyl 2026)
+  - Gerçek cihaz: Samsung Galaxy M34 5G (SM-M346B2), Android 16, 1080×2340. APK `adb install` ile kuruldu; menü açıldı, Bölüm 1 oynandı: ip kaydırmayla kesildi, 3 yıldız toplandı, **PERFECT! / FLAWLESS RUN** kartı çıktı. Fizik, dokunma, kayıt ve kart gerçek cihazda doğru çalışıyor; çökme ya da konsol hatası yok.
+  - **Düzeltme 1 — HUD çakışması**: uzun bölüm adları ("LEVEL 1 · FIRST DELIVERY") iki satıra kırılınca alt satır, üstten sabit 58 px'e konmuş yavaşlatma enerji çubuğunun (`#slowbar`) altında kalıyordu (üstü çizilmiş gibi görünüyordu). Çubuk `index.html`'de `#hud`'un içine son çocuk olarak alındı ve CSS'te `position:fixed` yerine `margin-top:6px` ile akışa sokuldu — artık yazı kaç satır olursa olsun çubuk hep altında.
+  - **Düzeltme 2 — tam ekran (immersive)**: Android 16 uygulamaları kenardan kenara açtığı için durum ve gezinme çubukları sahnenin üstüne biniyordu. `MainActivity.java` içinde `WindowCompat` + `WindowInsetsControllerCompat` ile sistem çubukları gizlendi (`BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE` — kenardan kaydırınca geçici olarak gelirler) ve `onWindowFocusChanged`'de yeniden gizleniyor (bildirim panelinden dönünce geri gelmesin diye).
+  - Test: `npm test` — 21 bölüm + 21 günlük bölüm 3 yıldızla geçti.
+
 ## Sıradaki (Emre'nin verdiği sıra — 11 Eyl 2026)
-- [ ] Adım 18b — telefonda/emülatörde çalıştığını doğrula, uygulama ikonu + açılış ekranı, imzalı sürüm (APK/AAB)
+- [ ] Adım 18c — uygulama ikonu (Emre kendi görselini verecek: `public/icon-src.png`) + açılış ekranı
+- [ ] Adım 18d — imzalı sürüm (APK/AAB)
 
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.
