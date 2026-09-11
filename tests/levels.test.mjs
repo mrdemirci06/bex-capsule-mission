@@ -36,6 +36,12 @@ const PLANS = [
   [['cut', 0, '(items[1].timer % 3) > 0.05 && (items[1].timer % 3) < 0.3'], ['tap', 6.6, 14.0, 'c.y > 12.9']],
   [['cut', 0, 'true'], ['tap', 1.2, 7.6, 'c.y < 8.2']],
   [['cut', 0, 'true'], ['tap', 2.2, 8.8, 'Math.abs(c.y - 8.8) < 0.25 && items[2].x < 1.8 && (items[3].timer % 2.5) > 0.95 && (items[3].timer % 2.5) < 1.1']],   // iki lazerin birlikte karardigi dar aralik
+  // 21 FINAL: ped -> lazer -> ped -> balon (yukari, lazeri ikinci kez gec) -> portal -> yandaki ped -> son dusus
+  [['cut', 0, 'true'],
+   ['tap', 6.3, 10.7, 'Math.abs(c.y - 10.7) < 0.25 && (items[2].timer % 2.2) > 0.75 && (items[2].timer % 2.2) < 0.9'],
+   ['tap', 6.3, 7.3, 'Math.abs(c.y - 7.3) < 0.25 && (items[2].timer % 2.2) > 1.65 && (items[2].timer % 2.2) < 1.75'],
+   ['tap', 3.0, 9.9, 'c.x < 4 && c.y > 8.85 && c.y < 9.15'],
+   ['tap', 3.0, 8.8, 'Math.abs(c.y - 8.8) < 0.2 && c.x < 4 && (items[5].timer % 2.3) > 1.15 && (items[5].timer % 2.3) < 1.25']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

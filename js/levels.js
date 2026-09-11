@@ -94,4 +94,19 @@ export const LEVELS = [
       { type: 'laser', a: [4.6, 5.2], b: [8.6, 5.2], on: 1.2, off: 1.3 },
       { type: 'laser', a: [4.4, 3.4], b: [8.6, 3.4], on: 0.9, off: 1.2 },
       { type: 'spike', pos: [0.95, 5.8] }, { type: 'spike', pos: [3.45, 5.8] }] },
+
+  // ---------- 21: FINAL — pedden pede tutunarak; portal, balon ve lazerler ----------
+  // Rota: sag sutunda pedden pede in -> balon seni ayni sutundan yukari tasir (lazeri
+  // iki kez gecersin) -> tepedeki portal sol sutunun dibine birakir, hala yukselirsin
+  // -> yandaki pedin altinda balonu patlat, ped seni yana cekip yakalar -> son dusus.
+  { name: 'Homecoming', hint: 'Pad to pad, beam to beam — bring Roko home', par: 5,
+    hooks: [[6.3, 13.0]], capsule: [6.3, 12.0], ropes: [{ hook: 0, len: 1.0 }],
+    stars: [[6.3, 8.3], [2.0, 5.2], [3.0, 4.6]], goal: [3.0, 2.6],
+    items: [{ type: 'portal', a: [6.3, 14.4], b: [2.0, 3.8] },
+      { type: 'magnet', pos: [6.3, 10.7] },
+      { type: 'laser', a: [3.7, 9.2], b: [8.8, 9.2], on: 0.7, off: 1.5 },
+      { type: 'magnet', pos: [6.3, 7.3] },
+      { type: 'balloon', pos: [6.3, 5.1] },
+      { type: 'laser', a: [0.4, 6.4], b: [4.4, 6.4], on: 0.9, off: 1.4 },
+      { type: 'magnet', pos: [3.0, 8.8] }] },
 ];
