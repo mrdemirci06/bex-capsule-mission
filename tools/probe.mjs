@@ -25,7 +25,11 @@ console.log('Bolum', lvl, '| nesneler:', info.items.join('  '));
 await page.evaluate(() => { window.__trail = [];
   const t0 = performance.now();
   (function tick(){ const r = window.__capsule.dbg();
-    window.__trail.push([+( (performance.now()-t0)/1000 ).toFixed(2), +r.c.x.toFixed(2), +r.c.y.toFixed(2), r.stars, r.state]);
+    const dr = r.items.filter(i => i.type === 'drone').map(i => `${i.x.toFixed(1)},${i.y.toFixed(1)}${i.mode ? '/' + i.mode : ''}`).join(' ');
+    // Isinlarin faz bilgisi: "faz/dongu" (faz < on ise ISIN YANIK)
+    const ls = r.items.map((i, k) => [i, k]).filter(([i]) => i.type === 'laser')
+      .map(([i, k]) => `#${k}:${i.timer.toFixed(2)}`).join(' ');
+    window.__trail.push([+( (performance.now()-t0)/1000 ).toFixed(2), +r.c.x.toFixed(2), +r.c.y.toFixed(2), r.stars, r.state, dr, ls]);
     if (r.state === 'play' && performance.now()-t0 < 14000) requestAnimationFrame(tick); })(); });
 
 for (const st of plan) {
@@ -39,7 +43,7 @@ const trail = await page.evaluate(() => window.__trail);
 const fin = await page.evaluate(() => ({ ...window.__capsule.dbg(), reason: window.__capsule.dbg().state }));
 // Yolu seyrelterek yaz (her ~0.1 sn)
 let last = -1;
-for (const [t,x,y,st,state] of trail) { if (t - last < 0.1 && state === 'play') continue; last = t;
-  console.log(`  t=${t.toFixed(2)}  x=${x.toFixed(2)}  y=${y.toFixed(2)}  yildiz=${st}  ${state}`); }
+for (const [t,x,y,st,state,dr,ls] of trail) { if (t - last < 0.1 && state === 'play') continue; last = t;
+  console.log(`  t=${t.toFixed(2)}  x=${x.toFixed(2)}  y=${y.toFixed(2)}  yildiz=${st}  ${state}${dr ? '   dron: ' + dr : ''}${ls ? '   isin: ' + ls : ''}`); }
 console.log('SONUC:', fin.state, '| yildiz:', fin.stars);
 await browser.close(); srv.close();

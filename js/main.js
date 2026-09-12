@@ -5,13 +5,14 @@ import { makeDaily, dailyKey, dailyLabel } from './daily.js';
 import { initEditor, openEditor, savedLevel } from './editor.js';
 import { S } from './state.js';
 import { progress, saveProgress, bestStars, dailyStars } from './save.js';
+import { statsSession, statsStart, statsEnd, statsReport, statsReset } from './stats.js';
 import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
-import { isPointerActive } from './input.js';
+import { isPointerActive, worldToScreen } from './input.js';
 
 function loadLevel(i) {
   S.daily = null; S.custom = false;
@@ -36,6 +37,7 @@ initEditor({
   stop: () => loadLevel(S.levelIndex),
 });
 function startLevel(hudText) {
+  if (!S.daily && !S.custom && !menuBackdrop) statsStart(S.levelIndex);   // istatistik: deneme (menü arka planı sayılmaz)
   hideMenu(); music.play('game');   // bolum acilinca menu kapanir, muzik oyun dokusuna gecer
   S.STAR_POS = S.LEVEL.stars; buildHooks(); applyLevelGoal();
   document.getElementById('hudSub').textContent = hudText;
@@ -69,8 +71,10 @@ function winLevel() {
   else if (!S.custom) {   // kendi bolumun: ilerlemeye yazilmaz
     progress[S.levelIndex] = Math.max(bestStars(S.levelIndex), n); progress['done' + S.levelIndex] = true;
     if (flawless) progress['flaw' + S.levelIndex] = true;
+    if (S.levelIndex === 0) progress.tutorDone = true;   // hareketi öğrendi, el bir daha çıkmaz
   }
   saveProgress();
+  if (!S.daily && !S.custom) statsEnd(S.levelIndex, true, n);
   const chEnd = (!S.daily && !S.custom) ? chapterEndAt(S.levelIndex) : null;
   if (chEnd) { startFinale(chEnd); return; }   // evrenin son bolumu: kart yerine kapanis sahnesi
   uiShowWin(n, flawless);
@@ -90,8 +94,9 @@ function startFinale(ch) {
 // Menude fizik durur (S.game.state = 'menu'); arkada bolum 1 donmus halde durur.
 let fromMenu = false;   // seviye ekrani menuden mi acildi (Close nereye donecek)
 function openLevels() { showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false)); }
+let menuBackdrop = false;   // menu arka planinda Bolum 1 yukleniyor; bu bir "deneme" degil
 function openMenu() {
-  loadLevel(0);                      // arka plan sahnesi (donuk)
+  menuBackdrop = true; loadLevel(0); menuBackdrop = false;   // arka plan sahnesi (donuk)
   S.game.state = 'menu'; fromMenu = false; music.play('menu');
   ui.panel.classList.remove('show'); selectEl.classList.remove('show'); uiHideFinale(); uiHint('');
   showMenu({
@@ -112,6 +117,7 @@ function shatterCapsule() {
 }
 function loseLevel(reason) {
   S.game.state = 'lose'; S.game.timer = 0; S.game.shake = 1; S.game.loseReason = reason || 'drift';
+  if (!S.daily && !S.custom) statsEnd(S.levelIndex, false, 0);   // istatistik: kayip
   ui.flash.style.transition = 'none'; ui.flash.style.opacity = 0.35;
   requestAnimationFrame(() => { ui.flash.style.transition = 'opacity .5s'; ui.flash.style.opacity = 0; });
   buzz(120); if (reason !== 'shatter') sfx.lose();
@@ -148,6 +154,58 @@ document.getElementById('selectMenu').addEventListener('click', () => { selectEl
 function addRope(r) {
   S.ropes.push(r);
   const m = new THREE.Mesh(new THREE.BufferGeometry(), ropeMat.clone()); m.material.transparent = true; scene.add(m); S.ropeMeshes.push(m);
+}
+
+// ---------- GİZLİ İSTATİSTİK EKRANI ----------
+// Firebase yerine: veriler yalnızca cihazda. Ana menüde yıldız sayacına 5 kez dokun.
+// Testçi bu ekranın görüntüsünü gönderince hangi bölümde takıldığı görülür.
+const statsEl = document.getElementById('stats');
+function fmtMs(ms) { const t = Math.round(ms / 1000); return t < 60 ? t + 's' : Math.floor(t / 60) + 'd' + (t % 60) + 's'; }
+function openStats() {
+  const r = statsReport(LEVELS.map(l => l.name));
+  const d = x => x ? new Date(x).toLocaleDateString() : '-';
+  document.getElementById('statsHead').textContent =
+    `${r.sessions} oturum · ${d(r.firstSeen)} → ${d(r.lastSeen)} · en son Bölüm ${r.lastLevel + 1}`;
+  const rows = ['<div class="r h"><span>BÖLÜM</span><span>DENEME</span><span>KAYIP</span><span>SÜRE</span></div>'];
+  for (const x of r.rows) {
+    const hot = x.losses >= 3 ? ' hot' : '';   // 3+ kayıp: burada takılmışlar
+    rows.push(`<div class="r${hot}"><span>${x.i + 1} ${x.name}</span><span>${x.tries}</span><span>${x.losses}</span><span>${fmtMs(x.ms)}</span></div>`);
+  }
+  document.getElementById('statsTable').innerHTML = rows.join('');
+  statsEl.classList.add('show');
+}
+document.getElementById('statsClose').addEventListener('click', () => statsEl.classList.remove('show'));
+document.getElementById('statsReset').addEventListener('click', () => { statsReset(); openStats(); });
+document.getElementById('statsCopy').addEventListener('click', () => {
+  const r = statsReport(LEVELS.map(l => l.name));
+  const NL = String.fromCharCode(10);
+  const txt = [`sessions=${r.sessions} lastLevel=${r.lastLevel + 1}`,
+    ...r.rows.map(x => `${x.i + 1} · ${x.name} · tries=${x.tries} · lost=${x.losses} · ${fmtMs(x.ms)}`)].join(NL);
+  navigator.clipboard?.writeText(txt).catch(() => {});
+});
+// Menüdeki yıldız sayacına 5 kez dokun
+let statsTaps = 0, statsTapAt = 0;
+document.getElementById('menuScore').addEventListener('click', () => {
+  const now = Date.now();
+  statsTaps = (now - statsTapAt < 1200) ? statsTaps + 1 : 1; statsTapAt = now;   // parmakla rahat yetissin
+  if (statsTaps >= 5) { statsTaps = 0; openStats(); }
+});
+
+// ---------- ÖĞRETİCİ (Bölüm 1) ----------
+// Yeni oyuncu "ipi kes" hareketini bilmiyor: ipin üzerinde kaydırmayı gösteren bir el.
+// Bölüm 1 ilk kez bitirilince bir daha çıkmaz; parmak ekrandayken de gizlenir.
+const tutorEl = document.getElementById('tutor');
+const TUTOR_A = { x: 3.0, y: 10.6 }, TUTOR_B = { x: 6.0, y: 10.6 };   // ip x=4.5'te, yatay kaydırma
+function updateTutor() {
+  const on = S.levelIndex === 0 && !S.daily && !S.custom && S.game.state === 'play'
+    && !progress.tutorDone && !isPointerActive() && S.ropes.some(r => r.alive);
+  tutorEl.classList.toggle('show', on);
+  if (!on) return;
+  const a = worldToScreen(TUTOR_A.x, TUTOR_A.y), b = worldToScreen(TUTOR_B.x, TUTOR_B.y);
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
+  tutorEl.style.transform = `translate(${a.x}px, ${a.y}px) rotate(${Math.atan2(dy, dx)}rad)`;
+  tutorEl.style.setProperty('--len', len + 'px');
+  tutorEl.firstElementChild.style.width = len + 'px';
 }
 
 function step(dt) {
@@ -251,7 +309,7 @@ function frame(now) {
   const t = now / 1000;
   hookMeshes.forEach((h, i) => { h.userData.ring.rotation.y = t * 1.2 + i; });
   starLayers.forEach((s, i) => { s.position.x = Math.sin(t*0.05 + i) * (0.3 + i*0.2); });
-  updateRoko(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt);
+  updateRoko(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor();
   // Kayıpta kamera sarsıntısı
   if (S.game.shake > 0) { S.game.shake -= dt * 3; const s = S.game.shake * 0.12;
     camera.position.x = WORLD_W/2 + (Math.random()-0.5)*s; camera.position.y = WORLD_H/2 + (Math.random()-0.5)*s; }
@@ -265,6 +323,8 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 document.addEventListener('visibilitychange', () => { last = performance.now(); acc = 0; });
+
+statsSession();   // oturum sayaci (yalnizca cihazda)
 
 // PWA: service worker — yalnızca WEB sürümünde, yalnızca üretim derlemesinde.
 // Capacitor uygulamasında kaydetmiyoruz: dosyalar zaten cihazda ve önbellek yüzünden

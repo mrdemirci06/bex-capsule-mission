@@ -2,7 +2,7 @@
 
 Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 
-**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.2 (versionCode 3).**
+**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.4 (versionCode 5).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
@@ -47,12 +47,13 @@ js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dön�
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
 js/save.js          localStorage ilerleme
+js/stats.js         oynanış istatistikleri (yalnızca cihazda; menüde yıldız sayacına 5 dokunuş)
 js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı
 public/             manifest.webmanifest, sw.js, ikonlar
 tests/levels.test.mjs   seviye çözüm planları; yeni seviye eklersen buraya plan ekle
 tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürettiğini doğrular (DAILY_DAYS=90 ile geniş tarama)
 tools/screenshots.mjs   Play Store kareleri (npm run shots) -> docs/store/
-tools/probe.mjs         bölüm ayıklama: bir bölümü planla oynayıp kapsülün yolunu yazar
+tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün yolunu + dron/ışın durumunu yazar
 ```
 
 ## Mimari notlar
@@ -81,6 +82,15 @@ tools/probe.mjs         bölüm ayıklama: bir bölümü planla oynayıp kapsül
 - Mobil: PWA hazır (manifest + sw). Android uygulaması `android/` klasöründe; her web değişikliğinden sonra `npm run build && npx cap copy android`.
 - Android derlemesi **Temurin JDK 21** ister (Android Studio'nun JDK 25'i Gradle 8.14 ile çalışmaz); yol `android/gradle.properties`'te sabit.
 - İmzalama anahtarı ve parolası depoda **yok** (`android/capsule-release.jks`, `android/keystore.properties` — .gitignore'da). Yeni bir bilgisayarda `android/make-keystore.ps1` ile üretilir; mevcut anahtar kaybolursa mağazadaki uygulama güncellenemez.
+
+## Bölüm tasarımında ışın/ped/dron kuralları (hepsi yaşandı)
+- **Ped bırakıldıktan sonra** kapsül, pedin 2,8 birimlik alanının kenarına kadar SÜRÜNÜR (`magnetDrag`). O alana yakın ışın, kapsülü yavaş geçirir ve zamanlama ne olursa olsun yakar. Işın pedin **en az 3,6 birim** altında olsun; daha da iyisi pedden sonra ışın koyma.
+- **Işına varış anı karanlık fazın ortasına denk gelmeli**, sınırına değil. Önce `tools/probe.mjs` ile "bırakma/kesim → ışın" süresini ÖLÇ, sonra pencereyi ona göre seç. Sınırda bırakılan pencere testte bazen geçip bazen kalıyor.
+- **Balonla çıkılıp aynı ışından inilen** kurgudan kaçın (iki geçiş): ya ışını yalnızca son düşüşe koy, ya karanlık fazı iki geçişin toplamından bol tut.
+- **Patlatma/bırakma penceresi**, ışın döngüsünden kısa olmamalı; yoksa oyuncu karanlık vuruşu hiç yakalayamadan kapsül tavandan çıkıp kaybolur (Bölüm 46'da yaşandı).
+- **Hırsız dron** serbest kapsülü kovalar (kovalama 3,2 birim/sn) ve balondan (2,6) hızlıdır: balonla yükselen kapsülü mutlaka yakalar. Karşı hamle **dronun üstüne dokunup sersemletmek** (1,1 sn). Pedde bekleyen kapsülü de görür — devriye pedden 3,6 birimden uzak olsun.
+- Test planında pedden bırakma **kapsül tam durduktan sonra** olmalı: `Math.abs(c.y - Y) < 0.05 && Math.abs(c.y - c.py) < 0.004`. Gevşek koşul yolu kaydırıp yıldız ıskalatıyor.
+- Yıldız ve Roko'yu **ölçülen yola** koy (probe çıktısı), göz kararıyla değil.
 
 ## Arayüz katmanları (z-index)
 `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#editor` 30.

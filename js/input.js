@@ -13,6 +13,11 @@ export function screenToWorld(cx, cy) {
   ray.setFromCamera(_ndc, camera); ray.ray.intersectPlane(planeZ, _v3);
   return { x: _v3.x, y: _v3.y };
 }
+// Dunya noktasi -> ekran pikseli (ogretici el, ipin uzerinde dursun diye)
+export function worldToScreen(wx, wy) {
+  _v3.set(wx, wy, 0).project(camera);
+  return { x: (_v3.x * 0.5 + 0.5) * window.innerWidth, y: (-_v3.y * 0.5 + 0.5) * window.innerHeight };
+}
 export function worldUnitsPerPixel() {   // tolerans: piksel → dünya birimi
   const a = screenToWorld(0, 0), b = screenToWorld(100, 0);
   return Math.abs(b.x - a.x) / 100;

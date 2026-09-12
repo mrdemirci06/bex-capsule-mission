@@ -160,6 +160,15 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - İpucu balonu çubuğun üzerinde duruyor (3,8 sn sonra kayboluyor, `pointer-events:none` olduğu için altındaki çubuk basılabilir kalıyor); ikonlar arkadan görünmesin diye zemini matlaştırıldı.
   - Ölçüldü: telefon oranında (9:19,5) ipucu 732-790, çubuk 798-866 px; Roko'nun üstüne binmiyor.
 
+- [x] **Sürüm 1.4 — oynanış geri bildirimi, öğretici ve istatistik** (12 Eyl 2026, Emre'nin oynayarak verdiği notlar):
+  - **Bölüm düzenlemeleri:** 22 (iki ışın + dikenler) · 23 Bölüm 4'e benziyordu → yeni "Sky gate" (balon + çift yönlü geçit; uzaktaki yıldızı alıp aynı geçitten geri dönüyorsun) · 29 (dron) · 32 (ikinci ışın + dikenler) · 42, 43 (dron) · 44 (balon **ilk yıldızla** alınıyor + dron; dron balonu kovaladığı için dronu sersemletmek gerekiyor) · 45 (son düşüşte ışın) · 47 (geçit çıkışında ışın) · 48 (Roko'nun yanına dron) · 50 (dron + dikenler).
+  - **46 bir hata değildi, fazla affediciydi:** ışın 0,9 sn yanık / 3,1 sn sönüktü (zamanın %78'i zararsız) — bu değerleri test kararlılığı için ben koymuştum. Işın son düşüşe alınıp gerçek tehdit yapıldı.
+  - **Öğretici (Bölüm 1):** ipin üzerinde kaydırmayı gösteren el simgesi (`#tutor`, dünya koordinatından ipe oturtuluyor). Bölüm 1 ilk kez bitince bir daha çıkmaz; parmak ekrandayken gizlenir.
+  - **İstatistik — Firebase yerine cihazda:** `js/stats.js` + gizli ekran (ana menüde yıldız sayacına 5 dokunuş). Bölüm bölüm deneme/kayıp/süre, en çok takılınan üstte ve kırmızı; "Copy" ile metin olarak kopyalanıp gönderilebilir. Üçüncü taraf yok → gizlilik politikası ve Play "Veri güvenliği" beyanı gerekmiyor. (Emre'ye soruldu, Firebase olmazsa olmaz değil dedi.)
+  - **Yol boyunca çıkan iki hata:** menü arka planı için yüklenen Bölüm 1 istatistiklere sahte "deneme" yazıyordu; istatistik kartı uzun bölüm adlarında ekrandan taşıyordu. İkisi de düzeltildi.
+  - Tasarım kuralları CLAUDE.md'ye yazıldı (ped alanı–ışın mesafesi, karanlık faza varışın ortalanması, iki kez geçilen ışın, dronun balonu yakalaması vb.). `tools/probe.mjs` artık dron konumu/modu ve ışın sayacını da yazıyor.
+  - `npm test`: **71/71**, dört tur üst üste 50/50. Sürüm 1.4 (versionCode 5).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
