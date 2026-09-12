@@ -286,15 +286,14 @@ export const LEVELS = [
       { type: 'laser', a: [3.0, 4.4], b: [8.6, 4.4], on: 1.1, off: 1.9 }] },
 
   // ---------- 50: EVREN 2 FINALI — ped, gecit, ped, isin ve son olarak yercekimi kuyusu ----------
-  { name: "Ember's end", hint: 'Pad, gate, pad — thread the rocks and beat the thief home', par: 3,
-    hooks: [[4.5, 13.8]], capsule: [4.5, 12.6], ropes: [{ hook: 0, len: 1.2 }],
-    stars: [[4.5, 12.0], [7.6, 9.0], [7.1, 3.9]], goal: [6.6, 2.6],
-    items: [{ type: 'magnet', pos: [4.5, 11.4] },
-      { type: 'portal', a: [4.5, 8.6], b: [7.6, 9.6] },
-      { type: 'magnet', pos: [7.6, 8.4] },
-      { type: 'drone', a: [1.2, 3.6], b: [4.6, 3.6], speed: 2.6 },
-      { type: 'spike', pos: [5.8, 5.4] }, { type: 'spike', pos: [8.7, 5.4] },
-      { type: 'planet', pos: [4.0, 3.8], pull: 34, range: 5.0 }] },
+  { name: "Ember's end", hint: 'Three beams, one cut — time it',
+    hooks: [[3.0, 14.0]], capsule: [3.0, 12.2], ropes: [{ hook: 0, len: 1.8 }],
+    stars: [[3.0, 11.0], [7.4, 8.2], [7.4, 4.4]], goal: [7.4, 2.6],
+    items: [{ type: 'laser', a: [0.4, 9.8], b: [6.0, 9.8], on: 1.2, off: 1.8 },
+      { type: 'laser', a: [0.4, 6.6], b: [6.0, 6.6], on: 1.4, off: 1.6 },
+      { type: 'portal', a: [3.0, 4.4], b: [7.4, 11.6] },
+      { type: 'spike', pos: [6.0, 9.2] }, { type: 'spike', pos: [8.8, 9.2] },
+      { type: 'laser', a: [5.6, 6.4], b: [8.8, 6.4], on: 1.0, off: 2.0 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------

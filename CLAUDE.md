@@ -2,7 +2,7 @@
 
 Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 
-**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.5 (versionCode 6).**
+**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.6 (versionCode 7).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
@@ -85,6 +85,7 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 
 ## Bölüm tasarımında ışın/ped/dron kuralları (hepsi yaşandı)
 - **Ped bırakıldıktan sonra** kapsül, pedin 2,8 birimlik alanının kenarına kadar SÜRÜNÜR (`magnetDrag`). O alana yakın ışın, kapsülü yavaş geçirir ve zamanlama ne olursa olsun yakar. Işın pedin **en az 3,6 birim** altında olsun; daha da iyisi pedden sonra ışın koyma.
+- **Işınlar kısmi genişlikte olabilir** (`a`–`b` uçları): bir şeridi kesip diğerine dokunmayan ışın, ped/geçit çakışmalarını tamamen çözer (Bölüm 50'de böyle yapıldı).
 - **Işına varış anı karanlık fazın ortasına denk gelmeli**, sınırına değil. Önce `tools/probe.mjs` ile "bırakma/kesim → ışın" süresini ÖLÇ, sonra pencereyi ona göre seç. Sınırda bırakılan pencere testte bazen geçip bazen kalıyor.
 - **Balonla çıkılıp aynı ışından inilen** kurgudan kaçın (iki geçiş): ya ışını yalnızca son düşüşe koy, ya karanlık fazı iki geçişin toplamından bol tut.
 - **Patlatma/bırakma penceresi**, ışın döngüsünden kısa olmamalı; yoksa oyuncu karanlık vuruşu hiç yakalayamadan kapsül tavandan çıkıp kaybolur (Bölüm 46'da yaşandı).

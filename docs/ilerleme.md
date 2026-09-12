@@ -174,6 +174,13 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Öğretici el, Bölüm 1'i çoktan bitirmiş oyuncuya da çıkıyordu (kayıtta `tutorDone` yoktu). Koşula `!progress.done0` eklendi: bölümü daha önce bitirmiş olan hiç görmez.
   - Sürüm 1.5 (versionCode 6), telefona kurulup doğrulandı.
 
+- [x] **Sürüm 1.6 — Bölüm 50 ışınlarla yeniden kuruldu** (12 Eyl 2026, Emre: "50'yi daha zor yap, ışınlar kullan"):
+  - Eski hali ped → geçit → ped → kuyu idi. Oraya ışın konamıyordu: **manyetik ped bırakıldıktan sonra kapsülü kendi 2,8 birimlik alanında frenliyor**, kapsül ışına yavaş girip zamanlamadan bağımsız yanıyordu (1.4'te yaşandı).
+  - Çözüm: ışınlar **kısmi genişlikte** olabiliyor (uçlar `a`–`b`). Her ışın yalnızca kendi şeridini kesiyor → pedlere gerek kalmadı, "sürünme" sorunu tamamen ortadan kalktı.
+  - Yeni kurgu — **tek kesim, üç ışın**: 1. şerit (x=3.0) ipten düşüş → ışın A (9.8) → ışın B (6.6) → geçit; 2. şerit (x=7.4) geçit çıkışı → iki diken arası → ışın C (6.4) → Roko.
+  - Üç ışının yanma süreleri farklı (1,2/1,8 · 1,4/1,6 · 1,0/2,0) ama **aynı sayacı paylaşıyorlar**, yani tek kesim anı üçünü birden belirliyor. Ölçüldü: kesimden varış 0,48 / 0,71 / 1,10 sn; üç karanlık fazın kesiştiği ortak pencere 1,0–1,3.
+  - `npm test` 71/71, dört tur üst üste 50/50. Sürüm 1.6 (versionCode 7), telefona kuruldu.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
