@@ -189,11 +189,19 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Menü: büyük **BEX** logosu, altında **CAPSULE MISSION**. HUD'da kısa "BEX".
   - Öne çıkan görsel ve ekran görüntüleri yeni kimlikle yeniden üretildi.
 
-- [ ] **AÇIK SORU — telefonda ilerleme geri gitti mi?** (12 Eyl 2026): Sürüm 1.4 kurulduğunda menüde "50/50 · ★144/150" yazıyordu; 1.7 kurulduğunda aynı ekranda "21/50 · ★58/150" (yani 1. evren sonu hali) görünüyor.
+- [x] **KAPANDI — telefonda ilerleme geri gitti mi?** (Emre denedi: kaydetmede sıkıntı yok, kendisinden kaynaklanmış.) Eski not: (12 Eyl 2026): Sürüm 1.4 kurulduğunda menüde "50/50 · ★144/150" yazıyordu; 1.7 kurulduğunda aynı ekranda "21/50 · ★58/150" (yani 1. evren sonu hali) görünüyor.
   - Kodda ilerlemeyi silen yer **yok**: `js/save.js` sadece okuyup yazıyor, service worker temizliği (`js/main.js`) yalnızca Cache API'ye dokunuyor, localStorage'a değil.
   - İki ihtimal: (a) Emre test için kendisi sıfırladı, (b) `android:allowBackup="true"` ile Android otomatik yedeklemesi eski veriyi geri yükledi.
   - **Ayırt etme yolu:** bir bölüm oyna, yıldız sayısını not et → uygulamayı görev listesinden tamamen kapat → yeniden aç. Sayı duruyorsa sorun yok.
   - (b) çıkarsa mağazaya çıkmadan önce çözülmeli (oyuncu ilerlemesini kaybeder). Emre denedikten sonra netleşecek.
+
+- [x] **Ara film malzemesi hazırlandı** (12 Eyl 2026, Emre'nin isteği: 21-22 arasına kısa animasyon, videoyu kendisi yapacak):
+  - `docs/anim-kit/` — saydam zeminli nesne kesitleri (bex, capsule, star, portal, planet, balloon, spike), iki evrenin 1080×1920 göğü, saydam BEX logosu.
+  - `docs/anim-kit/ARA-FILM.md` — 12 sahnelik senaryo, teknik ölçüler (1080×1920, 12-18 sn, 4 MB altı), renk kodları, hangi sahnede hangi dosya.
+  - Yeni araçlar: `tools/animkit.mjs` (bölüm verisindeki koordinatlardan nesne kesiti), `tools/cutout.py` (zemini kenardan taşırma ile ayırır — parlaklık eşiği robotun koyu hatlarını da siliyordu), `tools/logoshot.mjs`, `tools/logo.html`.
+  - `window.__capsule.w2s` kancası eklendi (dünya → ekran; kesitleri bölüm koordinatından hesaplamak için).
+  - **Hırsız dron pakete girmedi:** devriyede hareket ettiği için ölçümle çekim arasında kayıyor, temiz kesit vermiyor. Ara film için gerekli değil.
+  - Video hazır olunca oyuna bağlanacak: 21'in kapanışından sonra tam ekran, "Skip" düğmeli, bir kez izlenince bir daha çıkmayacak.
 
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.

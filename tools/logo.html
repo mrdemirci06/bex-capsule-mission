@@ -1,0 +1,56 @@
+<meta charset="utf-8">
+<link rel="stylesheet" href="../css/fonts.css">
+<style>
+  :root { --cyan:#39e6ff; --violet:#8a7cff; --gold:#ffd54a; --pink:#ff4fa3;
+    --font-display:'Baloo 2', system-ui, sans-serif; --font-ui:'Fredoka', system-ui, sans-serif; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:transparent; display:grid; place-items:center; height:520px; }
+
+  /* Yildiz tozu: oyundaki arka planin duz karsiligi */
+  .dust i { position:absolute; background:#fff; border-radius:50%; opacity:.75; }
+
+  /* Sol yarida yumusak mor/turkuaz isiklar */
+  .glow { position:absolute; border-radius:50%; filter:blur(60px); }
+  .g1 { width:420px; height:420px; left:-90px; top:-120px; background:rgba(138,124,255,.45); }
+  .g2 { width:380px; height:380px; left:250px; top:240px; background:rgba(57,230,255,.22); }
+  .g3 { width:360px; height:360px; right:-60px; top:80px; background:rgba(255,79,163,.20); }
+
+  .wrap { position:absolute; inset:0; display:grid; grid-template-columns:1fr 380px; align-items:center; padding:0 54px; }
+
+  /* Baslik: oyundaki 3B neon yazinin aynisi. Sozde-element yerine iki acik katman
+     kullaniliyor (::before bu sayfada yazinin altinda kaliyordu) - ust katman gradyan. */
+  .t3d { position:relative; display:inline-block; font-family:var(--font-display); font-weight:800;
+    font-size:128px; letter-spacing:.06em; line-height:1; }
+  .sub { margin-top:4px; }
+  .t3d.s2 { font-size:38px; letter-spacing:.22em; }
+  .t3d .base { color:#1b2a7a;
+    text-shadow:0 2px 0 #16205e,0 4px 0 #131b52,0 6px 0 #101646,0 8px 0 #0d123a,0 12px 22px rgba(0,0,0,.6),
+      0 0 34px rgba(57,230,255,.4),-2px -2px 0 rgba(255,79,163,.45); }
+  .t3d .fill, .t3d .shine { position:absolute; left:0; top:0; color:transparent; }
+  .t3d .fill { background:linear-gradient(180deg,#ffffff 0%,#dffbff 26%,var(--cyan) 55%,var(--violet) 100%);
+    -webkit-background-clip:text; background-clip:text; }
+  .t3d .shine { background:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.22) 22%,rgba(255,255,255,0) 46%);
+    -webkit-background-clip:text; background-clip:text; }
+  .title { filter:drop-shadow(0 0 18px rgba(57,230,255,.5)) drop-shadow(0 0 40px rgba(138,124,255,.4)); }
+
+  .tag { margin-top:18px; font:700 25px/1.35 var(--font-ui); letter-spacing:.14em; text-transform:uppercase;
+    color:#bfe4ff; text-shadow:0 2px 12px rgba(0,0,0,.6); }
+  .tag b { color:var(--gold); }
+  .bits { margin-top:22px; display:flex; gap:10px; }
+  .bits span { font:700 16px/1 var(--font-ui); letter-spacing:.08em; color:#eaf4ff;
+    background:rgba(255,255,255,.09); border:1px solid rgba(159,216,255,.3);
+    border-radius:999px; padding:9px 16px; text-shadow:0 1px 6px rgba(0,0,0,.5); }
+
+  /* Sag: gercek oyun kesitleri */
+  .art { position:relative; height:100%; }
+  .art img { position:absolute; }
+  .art .cap { width:215px; right:118px; top:20px; filter:drop-shadow(0 0 30px rgba(255,120,220,.5)); }
+  .art .bex { width:250px; right:20px; bottom:24px; filter:drop-shadow(0 10px 30px rgba(0,0,0,.55)); }
+  /* Kesitlerin dikdortgen kenari belli olmasin diye kenarlardan silinir */
+
+
+</style>
+<div id="lock" class="title" style="text-align:center">
+  <span class="t3d"><span class="base">BEX</span><span class="fill">BEX</span><span class="shine">BEX</span></span>
+  <div class="sub"><span class="t3d s2"><span class="base">CAPSULE MISSION</span><span class="fill">CAPSULE MISSION</span></span></div>
+</div>

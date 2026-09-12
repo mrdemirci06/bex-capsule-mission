@@ -243,6 +243,7 @@ window.__capsule = {
   dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
     items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer })) }),
   load: i => loadLevel(i),
+  w2s: (x, y) => worldToScreen(x, y),   // dunya -> ekran (tanitim/ara film kesitleri icin)
   daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
   cut: i => { const r = S.ropes[i]; if (r && r.alive) { r.cut(Math.floor(ROPE.segments / 2)); S.game.acts++; fx.cutBurst(S.capsulePt.x, S.capsulePt.y); } },
   waitCut: (i, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
