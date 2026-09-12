@@ -1,0 +1,53 @@
+# Buradan devam
+
+**Son durum: 12 Eyl 2026 · Sürüm 1.8 (versionCode 9) · `npm test` 71/71**
+
+Oyun bitmiş durumda ve telefonda çalışıyor. Mağazaya yükleme için acele yok —
+Emre önce oyunu geliştirmeye devam etmek istiyor.
+
+---
+
+## Oyun ne durumda
+
+- **50 bölüm, iki evren.** 1–21 lacivert "Home orbit", 22–50 kızıl "Ember reach".
+- 21'in sonunda kapanış sahnesi → **ara film** → Bölüm 22. 50'nin sonunda "TO BE CONTINUED".
+- Günlük bölüm, seviye editörü, Bölüm 1 öğreticisi (el simgesi), gizli istatistik ekranı.
+- Kahraman **BEX**, oyun adı **BEX: Capsule Mission**.
+- Kumanda çubuğu (seviyeler/yenile/ses) BEX'in altında; bitiş kartında X kapatma tuşu.
+
+## Elde hazır olanlar
+
+| Ne | Nerede |
+|---|---|
+| Paketler | `BEX-1.8.apk`, `BEX-1.8.aab` (depo klasörünün bir üstünde) |
+| Mağaza kareleri | `docs/store/01..07-*.png` (1080×1920) |
+| Öne çıkan görsel | `docs/store/feature-graphic.png` (1024×500) |
+| Mağaza metinleri | `docs/store/magaza-metinleri.md` |
+| Ara film malzemesi | `docs/anim-kit/` (senaryo + saydam PNG'ler) |
+
+## Sırada ne var
+
+1. **Emre'den bekleyen tek zorunlu şey: gizlilik politikası bağlantısı.**
+   Metin `docs/store/magaza-metinleri.md` içinde hazır; GitHub Pages / Google Sites /
+   Notion herkese açık sayfaya yapıştırıp linki vermesi yeterli.
+2. **Ara filmin çözünürlüğü.** Gelen video 416×752; telefonda 2,6 kat büyütülüyor ve
+   yumuşak görünüyor. Emre aynı projeden **1080×1920** dışa aktarırsa
+   `public/cutscene-1.mp4` ile değiştirip yeniden paketlemek yeterli.
+3. **Test geri bildirimi.** APK başka telefonlara dağıtıldı; gelen zorluk/hata
+   notlarına göre bölüm ayarı yapılacak.
+4. İsteğe bağlı: Play Console **iç test** kanalı (testçi sayısı artarsa APK
+   paylaşmaktan rahat), kapalı test için 12 testçi × 14 gün zorunluluğu.
+
+## Çalışırken hatırlanacaklar
+
+- Bölüm tasarım kuralları ve testteki tuzaklar **CLAUDE.md**'de derli toplu duruyor
+  (ışın–ped mesafesi, karanlık faza varışın ortalanması, dronun balonu yakalaması vb.).
+- Bölüm eklerken/değiştirirken `tools/probe.mjs` ile kapsülün yolunu ÖLÇ, göz kararı verme.
+- Zamanlamaya dokunduysan `npm run test:levels` birkaç tur çalıştır; tek tur yanıltıyor.
+- Her web değişikliğinden sonra: `npm run build && npx cap copy android`.
+- Mağaza kareleri arayüz değişince eskir: `npm run shots`.
+
+## Kapanan konular
+
+- İlerleme kaydı sorunu yokmuş (Emre kendisi sıfırlamış).
+- Service worker önbelleği yüzünden güncellemelerin görünmemesi sorunu çözüldü (Sürüm 1.2).
