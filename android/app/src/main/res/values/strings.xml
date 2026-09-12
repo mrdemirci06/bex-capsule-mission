@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Capsule</string>
-    <string name="title_activity_main">Capsule</string>
+    <string name="app_name">BEX</string>
+    <string name="title_activity_main">BEX</string>
     <string name="package_name">com.emre.capsule</string>
     <string name="custom_url_scheme">com.emre.capsule</string>
 </resources>

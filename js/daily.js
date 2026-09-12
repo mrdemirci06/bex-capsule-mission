@@ -64,7 +64,7 @@ export function makeDaily(key = dailyKey()) {
              ['tap', x, magY, `Math.abs(c.y - ${magY}) < 0.2 && Math.abs(c.y - c.py) < 0.004 && `
                + laserCut(on, off, fallTime(magY - laserY), 1)]] };
   }
-  // C: portaldan geç, öbür taraftan Roko'ya in
+  // C: portaldan geç, öbür taraftan Bex'ya in
   const ay = +(6.0 + r() * 1.6).toFixed(2);
   const x2 = x < 4.5 ? +(x + 2.6 + r() * 1.4).toFixed(2) : +(x - 2.6 - r() * 1.4).toFixed(2);
   const by = +(8.4 + r() * 1.4).toFixed(2);

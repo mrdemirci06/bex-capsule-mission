@@ -65,7 +65,7 @@ Referansı kopyalamıyoruz; **mantığını** alıp bileşenleri, temayı ve his
 ## 3. Yeni oyun konsepti — 3 seçenek
 
 ### Seçenek A (önerim): **"Kapsül"** — Uzay kargo teslimatı
-- **Kurgu:** Küçük bir enerji kapsülü, istasyonda bekleyen tatlı bir robot **Roko**'ya teslim edilmeli. Kapsül çekim kirişleriyle (ip) asılı; kirişleri keserek Roko'nun bölmesine düşürürsün.
+- **Kurgu:** Küçük bir enerji kapsülü, istasyonda bekleyen tatlı bir robot **Bex**'ya teslim edilmeli. Kapsül çekim kirişleriyle (ip) asılı; kirişleri keserek Bex'nun bölmesine düşürürsün.
 - **Atmosfer:** Koyu lacivert uzay + neon turkuaz/magenta/sarı. Yıldız tozu parçacıkları, hafif bloom.
 - **Bileşenler:** Çekim kirişi (ip), jet nozulu (hava yastığı), anti-gravite balonu, solucan deliği (portal), manyetik ped, mini gezegen (yerçekimi kuyusu), asteroit dikeni, lazer kapısı (açılıp kapanır), hırsız dron.
 - **Neden:** Robot/uzay teması Proje 1 ve AI Galaxy ile aynı evrende; canlı renkler ve ışık için en uygun tema; 3B'de "yerçekimi kuyusu" çok etkileyici.
@@ -108,23 +108,23 @@ Hedef süre: seviye başına 5–20 sn; yeniden deneme tek dokunuş.
 | Asteroit dikeni | Temas = kayıp | — | — |
 | Hırsız dron | Kesilmemiş kirişten kapsüle 3 sn'de ulaşır | — | — |
 | Yıldız | 3 adet; bazıları zamanlı (halka küçülür) | Kapsül temas | — |
-| Roko (hedef) | Ağız açık bölge; gözleri kapsülü izler; teslimde zıplar | — | — |
+| Bex (hedef) | Ağız açık bölge; gözleri kapsülü izler; teslimde zıplar | — | — |
 | Zaman yavaşlatma | Boş alana basılı tut → oyun %30 hıza iner (seviye başına 3 sn "şarj") | Basılı tut | Boş alan |
 
 ---
 
 ## 6. Görsel dil ve "juice" (canlı, soluk olmayan atmosfer)
 
-- **Renk paleti (Seçenek A):** Arka plan #0b1030 → #1a0f3d gradyan; kapsül #ffd54a (sıcak sarı, emissive); kiriş #39e6ff (turkuaz), gerilince #ff4fa3; tehlike #ff3b3b; yıldız #ffffff + sarı halo; Roko #7c5cff (mor) + #ffffff gözler.
+- **Renk paleti (Seçenek A):** Arka plan #0b1030 → #1a0f3d gradyan; kapsül #ffd54a (sıcak sarı, emissive); kiriş #39e6ff (turkuaz), gerilince #ff4fa3; tehlike #ff3b3b; yıldız #ffffff + sarı halo; Bex #7c5cff (mor) + #ffffff gözler.
 - **Işık:** 1 ana yönlü ışık (hafif sıcak), 1 dolgu (soğuk, karşı taraftan), kapsülde nokta ışık (etrafını aydınlatır → "kapsül ışık taşıyor" hissi). Tone mapping: ACES; **UnrealBloomPass** (düşük yoğunluk, mobilde kapatılabilir).
 - **Malzeme:** MeshStandardMaterial, hafif metalik; kapsülde emissive; kirişte gerilmeye göre emissive yoğunluğu.
 - **Kamera:** Perspektif, sahneye tam karşıdan; fizik z=0 düzleminde (aslında 2B), arka planda 3B yıldız/asteroit katmanları parallax yapar. Seviye "dünya birimi" olarak 9 × 16 (dikey) tasarlanır; kamera mesafesi ekrana göre otomatik hesaplanır → her telefonda aynı oynanış.
 - **Animasyon "juice":**
   - Kesim: kısa beyaz flaş + kıvılcım parçacıkları + 40 ms titreşim (navigator.vibrate).
   - Kapsül: hız izine göre uzayan parlak iz (trail), ekrana çarpınca "squash".
-  - Teslim: Roko zıplar, konfeti patlaması, kamera 0,2 sn hafif zoom, yıldızlar tek tek "ding" ile sayılır.
+  - Teslim: Bex zıplar, konfeti patlaması, kamera 0,2 sn hafif zoom, yıldızlar tek tek "ding" ile sayılır.
   - Kayıp: ekran 0,15 sn kırmızıya çalar, kamera 4 px sallanır.
-  - Bekleme (idle): kancalar hafif nefes alır, Roko göz kırpar.
+  - Bekleme (idle): kancalar hafif nefes alır, Bex göz kırpar.
 - **Ses:** Dosya yüklemeden, Web Audio ile sentez (kesim "tık", yıldız "ding", teslim "arpej"). Böylece tek HTML dosyası kalır.
 - **UI:** Minimal, dokunmaya uygun: sol üst yeniden başlat (56 px), sağ üst duraklat, üstte 3 yıldız yuvası, yumuşak köşeli yarı saydam paneller, büyük yazı tipi (min 16 px, başlık 28 px).
 
@@ -200,7 +200,7 @@ index.html
 | 1 | Three.js sahne: arka plan, ışık, yerçekimiyle düşen kapsül | Kapsül düşüyor, canlı renkli |
 | 2 | Bir kanca + Verlet ip; kapsül salınıyor | Sarkaç hareketi |
 | 3 | Kaydırarak kesme (fare + dokunma) | Kes → düşer |
-| 4 | Hedef (Roko) + teslim/kayıp durumu + yeniden başlat | Tam bir tur oynanıyor |
+| 4 | Hedef (Bex) + teslim/kayıp durumu + yeniden başlat | Tam bir tur oynanıyor |
 | 5 | 3 yıldız + sayaç | Yıldız toplama |
 | 6 | İkinci ip + gerilme/sapan görseli | İki ipli ilk gerçek bulmaca |
 | 7 | Balon (dokun → patlat) | |

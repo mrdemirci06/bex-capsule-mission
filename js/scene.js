@@ -170,12 +170,12 @@ export function buildHooks() {
   });
 }
 
-// ---------- ROKO (hedef robot) ----------
-export function applyLevelGoal() { S.GOAL.x = S.LEVEL.goal[0]; S.GOAL.y = S.LEVEL.goal[1]; roko.position.set(S.GOAL.x, S.GOAL.y - 1.2, 0); }
-export const roko = new THREE.Group();
-export const rokoParts = {};
+// ---------- BEX (hedef robot) ----------
+export function applyLevelGoal() { S.GOAL.x = S.LEVEL.goal[0]; S.GOAL.y = S.LEVEL.goal[1]; bex.position.set(S.GOAL.x, S.GOAL.y - 1.2, 0); }
+export const bex = new THREE.Group();
+export const bexParts = {};
 {
-  // ---- PALET: yipranmis altin-amber govde, koyu bronz paneller, kizil gozler (bkz. docs/roko-ref.png) ----
+  // ---- PALET: yipranmis altin-amber govde, koyu bronz paneller, kizil gozler (bkz. docs/bex-ref.png) ----
   const AMBER = 0xe8a930, BRONZE = 0x7d5228, DARKB = 0x2e1e10, TRACK = 0x5d3d22, LAMP = 0xffd54a, RED = 0xff2a12;
   const bodyMat  = new THREE.MeshStandardMaterial({ color:AMBER,  metalness:0.4,  roughness:0.45, emissive:0x8a5c10, emissiveIntensity:0.55 });
   const panelMat = new THREE.MeshStandardMaterial({ color:BRONZE, metalness:0.5,  roughness:0.55, emissive:0x4a3010, emissiveIntensity:0.45 });
@@ -200,9 +200,9 @@ export const rokoParts = {};
   };
 
   // ---- PALETLER (iki tank paleti: robotun durusu bunlarin uzerinde) ----
-  rokoParts.wheels = [];
+  bexParts.wheels = [];
   for (const sx of [-1, 1]) {
-    const tg = new THREE.Group(); tg.position.set(sx * 0.46, -0.48, 0); roko.add(tg);
+    const tg = new THREE.Group(); tg.position.set(sx * 0.46, -0.48, 0); bex.add(tg);
     const belt = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.32, 0.56), trackMat); tg.add(belt);
     for (const sy of [-1, 1]) {   // ust ve alt makara: yandan bakinca palet ovali
       const r = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, 0.34, 20), trackMat);
@@ -220,24 +220,24 @@ export const rokoParts = {};
       const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.35, 0.05), boltMat);
       tooth.position.set(Math.cos(a) * 0.08, 0, Math.sin(a) * 0.08); hubG.add(tooth);
     }
-    rokoParts.wheels.push(hubG);
+    bexParts.wheels.push(hubG);
     speck(tg, 0.07, 0.05, sx * 0.16, 0.05, 0.27); speck(tg, 0.05, 0.04, sx * 0.16, -0.1, 0.27);
   }
   // ---- GOVDE ----
   const torsoGeo = new THREE.BoxGeometry(0.56, 0.46, 0.4);
-  const torso = new THREE.Mesh(torsoGeo, bodyMat); torso.position.y = -0.06; roko.add(torso);
+  const torso = new THREE.Mesh(torsoGeo, bodyMat); torso.position.y = -0.06; bex.add(torso);
   rim(torsoGeo, 1.1, torso);
-  const belly = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.42), panelMat); belly.position.set(0, -0.26, 0); roko.add(belly);
-  const chestPanel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.04), panelMat); chestPanel.position.set(0, -0.06, 0.21); roko.add(chestPanel);
-  rokoParts.core = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.075, 0.03), lampMat);   // gogus isik cubugu
-  rokoParts.core.position.set(0, -0.06, 0.235); roko.add(rokoParts.core);
+  const belly = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.42), panelMat); belly.position.set(0, -0.26, 0); bex.add(belly);
+  const chestPanel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.2, 0.04), panelMat); chestPanel.position.set(0, -0.06, 0.21); bex.add(chestPanel);
+  bexParts.core = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.075, 0.03), lampMat);   // gogus isik cubugu
+  bexParts.core.position.set(0, -0.06, 0.235); bex.add(bexParts.core);
   speck(torso, 0.06, 0.05, -0.2, 0.06, 0.212); speck(torso, 0.05, 0.04, 0.22, -0.08, 0.212);
   // ---- OMUZLAR + IKI EKLEMLI KOLLAR (uclarinda C kanca) ----
-  rokoParts.arms = [];
+  bexParts.arms = [];
   for (const sx of [-1, 1]) {
     const sh = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), panelMat);
-    sh.position.set(sx * 0.4, 0.06, 0.04); roko.add(sh);
-    const arm = new THREE.Group(); arm.position.set(sx * 0.46, 0.04, 0.12); roko.add(arm);
+    sh.position.set(sx * 0.4, 0.06, 0.04); bex.add(sh);
+    const arm = new THREE.Group(); arm.position.set(sx * 0.46, 0.04, 0.12); bex.add(arm);
     const upper = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.28, 0.145), bodyMat); upper.position.y = -0.15; arm.add(upper);
     const fore = new THREE.Group(); fore.position.y = -0.28; arm.add(fore);
     const elbow = new THREE.Mesh(new THREE.SphereGeometry(0.082, 14, 12), panelMat); fore.add(elbow);
@@ -245,10 +245,10 @@ export const rokoParts = {};
     const hook = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.048, 8, 22, 4.3), panelMat);   // C biciminde kanca el
     hook.position.y = -0.3; hook.rotation.z = -sx * 1.2; fore.add(hook);
     arm.rotation.z = sx * 0.22;
-    rokoParts.arms.push({ arm, fore, hook, sign: sx });
+    bexParts.arms.push({ arm, fore, hook, sign: sx });
   }
   // ---- KAFA (amber kutu + koyu cam ekran) ----
-  const head = new THREE.Group(); head.position.y = 0.52; roko.add(head); rokoParts.head = head;
+  const head = new THREE.Group(); head.position.y = 0.52; bex.add(head); bexParts.head = head;
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 0.16, 14), darkMat); neck.position.y = -0.36; head.add(neck);
   const headGeo = new THREE.BoxGeometry(0.98, 0.68, 0.56);
   const skull = new THREE.Mesh(headGeo, bodyMat); head.add(skull); rim(headGeo, 1.07, skull);
@@ -261,9 +261,9 @@ export const rokoParts = {};
   const frame = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.5, 0.04), panelMat); frame.position.z = 0.28; head.add(frame);
   const screen = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.42, 0.03),
     new THREE.MeshStandardMaterial({ color:0x1a0d0a, metalness:0.3, roughness:0.25, emissive:0x2a0603, emissiveIntensity:0.5 }));
-  screen.position.z = 0.31; head.add(screen); rokoParts.screen = screen;
+  screen.position.z = 0.31; head.add(screen); bexParts.screen = screen;
   // ---- GOZLER: ucu de duruyor, ifadeye gore biri gorunuyor ----
-  rokoParts.eyes = [];
+  bexParts.eyes = [];
   for (const sx of [-1, 1]) {
     const g = new THREE.Group(); g.position.set(sx * 0.17, 0.02, 0.335); head.add(g);
     const idle = new THREE.Group(); g.add(idle);                       // BEKLIYOR: ic ice halkalar
@@ -278,10 +278,10 @@ export const rokoParts = {};
     sadArc.rotation.z = Math.PI; sadArc.position.y = 0.015; sadG.add(sadArc);
     const brow = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.022, 0.012), eyeMat());
     brow.position.set(sx * 0.012, 0.085, 0); brow.rotation.z = -sx * 0.42; sadG.add(brow);
-    rokoParts.eyes.push({ g, idle, joy, sadG, idleMats: mats, joyMat: joy.material, sadMats: [sadArc.material, brow.material] });
+    bexParts.eyes.push({ g, idle, joy, sadG, idleMats: mats, joyMat: joy.material, sadMats: [sadArc.material, brow.material] });
   }
-  rokoParts.eyeLight = new THREE.PointLight(0xff3a1a, 0.9, 1.4, 2);
-  rokoParts.eyeLight.position.set(0, 0.02, 0.5); head.add(rokoParts.eyeLight);
+  bexParts.eyeLight = new THREE.PointLight(0xff3a1a, 0.9, 1.4, 2);
+  bexParts.eyeLight.position.set(0, 0.02, 0.5); head.add(bexParts.eyeLight);
   // ---- TASMA: sari-siyah tehlike seritleri ----
   const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.14, 24), darkMat);
   collar.position.y = 0.39; head.add(collar);
@@ -294,36 +294,36 @@ export const rokoParts = {};
   // ---- FENER YUVASI + CAM KUBBE (teslim edilen kapsulun oturdugu yer) ----
   const socket = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.35, 0.12, 22), panelMat);
   socket.position.y = 0.50; head.add(socket);
-  rokoParts.beacon = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.2, 8, 18),   // kubbe icindeki amber fener
+  bexParts.beacon = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.2, 8, 18),   // kubbe icindeki amber fener
     new THREE.MeshStandardMaterial({ color:LAMP, emissive:LAMP, emissiveIntensity:0.25, transparent:true, opacity:0.55 }));
-  rokoParts.beacon.position.y = 0.70; head.add(rokoParts.beacon);
+  bexParts.beacon.position.y = 0.70; head.add(bexParts.beacon);
   const glassMat = new THREE.MeshPhysicalMaterial({ color:0xd6f0ff, transparent:true, opacity:0.16, metalness:0, roughness:0.05,
     clearcoat:1, emissive:0x6fa8d0, emissiveIntensity:0.25, depthWrite:false, side:THREE.DoubleSide });
   const domeTop = new THREE.Mesh(new THREE.SphereGeometry(0.29, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2), glassMat);
   domeTop.position.y = 0.74; head.add(domeTop);
   const domeWall = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.24, 24, 1, true), glassMat);
   domeWall.position.y = 0.62; head.add(domeWall);
-  rokoParts.domeRing = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.022, 8, 30), boltMat);
-  rokoParts.domeRing.rotation.x = Math.PI / 2; rokoParts.domeRing.position.y = 0.55; head.add(rokoParts.domeRing);
-  rokoParts.rays = [];   // MUTLU halinde kubbenin cevresinde kisa isinlar
+  bexParts.domeRing = new THREE.Mesh(new THREE.TorusGeometry(0.29, 0.022, 8, 30), boltMat);
+  bexParts.domeRing.rotation.x = Math.PI / 2; bexParts.domeRing.position.y = 0.55; head.add(bexParts.domeRing);
+  bexParts.rays = [];   // MUTLU halinde kubbenin cevresinde kisa isinlar
   for (let k = 0; k < 8; k++) {
     const a = -Math.PI * 0.12 + (k / 7) * Math.PI * 1.24;
     const ray = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.035, 0.02),
       new THREE.MeshBasicMaterial({ color:LAMP, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
     ray.position.set(Math.cos(a) * 0.44, 0.72 + Math.sin(a) * 0.44, 0.1); ray.rotation.z = a; head.add(ray);
-    rokoParts.rays.push({ ray, a });
+    bexParts.rays.push({ ray, a });
   }
-  rokoParts.domeLight = new THREE.PointLight(0xffb020, 0, 2.6, 2);
-  rokoParts.domeLight.position.y = 0.7; head.add(rokoParts.domeLight);
+  bexParts.domeLight = new THREE.PointLight(0xffb020, 0, 2.6, 2);
+  bexParts.domeLight.position.y = 0.7; head.add(bexParts.domeLight);
   // ---- INIS PLATFORMU (uzayda dursun diye; paletler bunun uzerinde) ----
   const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.92, 0.14, 28),
     new THREE.MeshStandardMaterial({ color:0x241a3e, metalness:0.6, roughness:0.5, emissive:0x171238, emissiveIntensity:0.5 }));
-  pad.position.y = -0.86; roko.add(pad);
+  pad.position.y = -0.86; bex.add(pad);
   const padRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.028, 8, 48), new THREE.MeshBasicMaterial({ color:LAMP }));
-  padRing.rotation.x = Math.PI / 2; padRing.position.y = -0.79; roko.add(padRing); rokoParts.padRing = padRing;
-  roko.position.set(S.GOAL.x, S.GOAL.y - 1.2, 0);
-  roko.rotation.y = 0.12;
-  scene.add(roko);
+  padRing.rotation.x = Math.PI / 2; padRing.position.y = -0.79; bex.add(padRing); bexParts.padRing = padRing;
+  bex.position.set(S.GOAL.x, S.GOAL.y - 1.2, 0);
+  bex.rotation.y = 0.12;
+  scene.add(bex);
 }
 
 
@@ -456,52 +456,52 @@ export const fx = (() => {
   };
 })();
 
-// ---------- ROKO ANİMASYONU ----------
-// Uc hal (bkz. docs/roko-ref.png): BEKLIYOR (bosta) · MUTLU (win) · UZGUN (lose).
+// ---------- BEX ANİMASYONU ----------
+// Uc hal (bkz. docs/bex-ref.png): BEKLIYOR (bosta) · MUTLU (win) · UZGUN (lose).
 // Gozler ekranda sekil degistirir: halka / yukari kavis / asagi kavis + kas. Gecisler yumusak.
 let moodH = 0, moodS = 0, alarm = 0, wasState = '';
-export function rokoHoldPoint() {   // teslim edilen kapsul kafadaki cam kubbeye oturur
-  return { x: roko.position.x, y: roko.position.y + 1.22, z: 0 };
+export function bexHoldPoint() {   // teslim edilen kapsul kafadaki cam kubbeye oturur
+  return { x: bex.position.x, y: bex.position.y + 1.22, z: 0 };
 }
-export function rokoCorePoint() {   // finalde kapsul kubbenin icinde erir
-  return { x: roko.position.x, y: roko.position.y + 1.2, z: 0 };
+export function bexCorePoint() {   // finalde kapsul kubbenin icinde erir
+  return { x: bex.position.x, y: bex.position.y + 1.2, z: 0 };
 }
 // Final: once tam enerji yuklemesi (titreyerek dolar), sonra uzaya suzulerek uzaklasir
 let launchSpark = 0;
 const CHARGE_T = 1.5;
-export function resetRokoLaunch() {
-  roko.visible = true; roko.scale.set(1, 1, 1); roko.rotation.z = 0; launchSpark = 0;
+export function resetBexLaunch() {
+  bex.visible = true; bex.scale.set(1, 1, 1); bex.rotation.z = 0; launchSpark = 0;
 }
-function rokoFinale(dt) {
+function bexFinale(dt) {
   const f = S.game.finale, baseY = S.GOAL.y - 1.2;
   launchSpark -= dt;
   if (f < CHARGE_T) {                                  // ---- ENERJI YUKLEME ----
     const u = f / CHARGE_T;
-    roko.position.x = S.GOAL.x + (Math.random() - 0.5) * 0.06 * u;
-    roko.position.y = baseY - 0.14 * u + Math.sin(f * 28) * 0.03 * u;
+    bex.position.x = S.GOAL.x + (Math.random() - 0.5) * 0.06 * u;
+    bex.position.y = baseY - 0.14 * u + Math.sin(f * 28) * 0.03 * u;
     const sc = 1 + Math.sin(f * 16) * 0.045 * u;
-    roko.scale.set(sc, 1 / sc, sc);
-    rokoParts.core.material.emissiveIntensity = 1.6 + u * u * 13;
-    rokoParts.beacon.material.emissiveIntensity = 0.3 + u * u * 15;
-    rokoParts.beacon.material.opacity = 0.55 + u * 0.45;
-    rokoParts.domeLight.intensity = 0.4 + u * u * 10;
-    rokoParts.rays.forEach(({ ray }) => { ray.material.opacity = 0.3 + u * 0.7; });
-    for (const w of rokoParts.wheels) w.rotation.y += dt * (3 + u * 34);   // paletler bosa doner
+    bex.scale.set(sc, 1 / sc, sc);
+    bexParts.core.material.emissiveIntensity = 1.6 + u * u * 13;
+    bexParts.beacon.material.emissiveIntensity = 0.3 + u * u * 15;
+    bexParts.beacon.material.opacity = 0.55 + u * 0.45;
+    bexParts.domeLight.intensity = 0.4 + u * u * 10;
+    bexParts.rays.forEach(({ ray }) => { ray.material.opacity = 0.3 + u * 0.7; });
+    for (const w of bexParts.wheels) w.rotation.y += dt * (3 + u * 34);   // paletler bosa doner
     if (launchSpark <= 0) { launchSpark = 0.16 - u * 0.1; fx.popBurst(S.GOAL.x + (Math.random() - 0.5) * 1.6, baseY + Math.random() * 1.6); }
   } else {                                             // ---- KALKIS ----
     const u = f - CHARGE_T, sc = 1 / (1 + u * 1.9);
-    roko.position.x = S.GOAL.x + 1.2 * u * u;
-    roko.position.y = baseY - 0.14 + 16 * u * u;
-    roko.scale.set(sc, sc, sc);
-    roko.rotation.z = -0.18 * Math.min(1, u * 2.5);
-    rokoParts.core.material.emissiveIntensity = 14;
-    rokoParts.beacon.material.emissiveIntensity = 16;
-    rokoParts.domeLight.intensity = 10;
-    if (launchSpark <= 0 && u < 1.1) { launchSpark = 0.045; fx.popBurst(roko.position.x, roko.position.y - 0.7 * sc); }   // itki izi
-    if (u > 2.4) roko.visible = false;
+    bex.position.x = S.GOAL.x + 1.2 * u * u;
+    bex.position.y = baseY - 0.14 + 16 * u * u;
+    bex.scale.set(sc, sc, sc);
+    bex.rotation.z = -0.18 * Math.min(1, u * 2.5);
+    bexParts.core.material.emissiveIntensity = 14;
+    bexParts.beacon.material.emissiveIntensity = 16;
+    bexParts.domeLight.intensity = 10;
+    if (launchSpark <= 0 && u < 1.1) { launchSpark = 0.045; fx.popBurst(bex.position.x, bex.position.y - 0.7 * sc); }   // itki izi
+    if (u > 2.4) bex.visible = false;
   }
 }
-export function updateRoko(t, dt) {
+export function updateBex(t, dt) {
   const baseY = S.GOAL.y - 1.2;
   const k = Math.min(1, dt * 7);
   const win = S.game.state === 'win', lose = S.game.state === 'lose';
@@ -521,27 +521,27 @@ export function updateRoko(t, dt) {
   alarm += (danger - alarm) * Math.min(1, dt * (danger ? 12 : 4));
   // Durum degisince kisa kivilcim (teslim aninda kubbede)
   if (S.game.state !== wasState) {
-    if (S.game.state === 'win' && S.game.finale < 0) fx.cutBurst(roko.position.x, roko.position.y + 1.25);
+    if (S.game.state === 'win' && S.game.finale < 0) fx.cutBurst(bex.position.x, bex.position.y + 1.25);
     wasState = S.game.state;
   }
   // ---- BEDEN: bosta yaylanir, mutluda ziplar, uzgunce coker ----
   let y = baseY + Math.sin(t * 2.2) * 0.045, sc = 1;
   if (win) { const w = Math.min(S.game.timer, 1); y += Math.abs(Math.sin(w * Math.PI * 3)) * 0.5 * (1 - w); sc = 1 + Math.sin(w * Math.PI * 3) * 0.05; }
   y -= moodS * 0.14;
-  roko.position.y = y; roko.scale.set(sc, 1 / sc, sc);
-  roko.rotation.x = moodS * 0.12;                                          // uzgun: one egilir
-  roko.rotation.z = Math.sin(t * (1.1 - moodS * 0.6)) * (0.012 + moodS * 0.02);   // yavas salinim
-  for (const w of rokoParts.wheels) w.rotation.y += dt * (0.5 + moodH * 4) * (1 - moodS * 0.85);
+  bex.position.y = y; bex.scale.set(sc, 1 / sc, sc);
+  bex.rotation.x = moodS * 0.12;                                          // uzgun: one egilir
+  bex.rotation.z = Math.sin(t * (1.1 - moodS * 0.6)) * (0.012 + moodS * 0.02);   // yavas salinim
+  for (const w of bexParts.wheels) w.rotation.y += dt * (0.5 + moodH * 4) * (1 - moodS * 0.85);
   // ---- KAFA: kapsulu hafif izler; uzgunce one duser ----
   const dx = S.capsulePt.x - S.GOAL.x, dy = S.capsulePt.y - S.GOAL.y;
   const clamp = (v, a2) => Math.max(-a2, Math.min(a2, v));
-  rokoParts.head.rotation.y = clamp(dx / 5, 0.26) * (1 - moodS) * (1 - moodH * 0.6);
-  rokoParts.head.rotation.x = moodS * 0.2 - clamp(dy / 16, 0.12) * (1 - moodS);
-  rokoParts.head.position.y = 0.52 - moodS * 0.07;
+  bexParts.head.rotation.y = clamp(dx / 5, 0.26) * (1 - moodS) * (1 - moodH * 0.6);
+  bexParts.head.rotation.x = moodS * 0.2 - clamp(dy / 16, 0.12) * (1 - moodS);
+  bexParts.head.position.y = 0.52 - moodS * 0.07;
   // ---- GOZLER: halka (bekliyor) / yukari kavis (mutlu) / asagi kavis + kas (uzgun) ----
   const idleA = Math.max(0, 1 - moodH - moodS), blink = (t % 4.2) < 0.12 ? 0.14 : 1;
   const em = 2.6 + Math.sin(t * 3) * 0.3 + moodH * 1.8 - moodS * 1.5 + alarm * (Math.sin(t * 22) > 0 ? 2.4 : 0);
-  for (const e of rokoParts.eyes) {
+  for (const e of bexParts.eyes) {
     e.idle.visible = idleA > 0.02; e.joy.visible = moodH > 0.02; e.sadG.visible = moodS > 0.02;
     for (const m of e.idleMats) { m.opacity = idleA; m.emissiveIntensity = em; }
     e.joyMat.opacity = moodH; e.joyMat.emissiveIntensity = em;
@@ -549,28 +549,28 @@ export function updateRoko(t, dt) {
     e.idle.scale.set(1, blink, 1); e.idle.rotation.z += dt * 1.2;          // hedef halkasi yavasca doner
     e.g.position.y = 0.02 - moodS * 0.012 + moodH * 0.01;
   }
-  rokoParts.eyeLight.intensity = 0.8 + moodH * 0.9 - moodS * 0.55 + alarm * 0.9;
-  rokoParts.screen.material.emissiveIntensity = 0.5 + alarm * 0.5 - moodS * 0.25;
+  bexParts.eyeLight.intensity = 0.8 + moodH * 0.9 - moodS * 0.55 + alarm * 0.9;
+  bexParts.screen.material.emissiveIntensity = 0.5 + alarm * 0.5 - moodS * 0.25;
   // ---- GOGUS ISIK CUBUGU ----
-  rokoParts.core.material.emissiveIntensity = 1.6 + Math.sin(t * 2.4) * 0.35 + moodH * 2.8 - moodS * 1.35;
+  bexParts.core.material.emissiveIntensity = 1.6 + Math.sin(t * 2.4) * 0.35 + moodH * 2.8 - moodS * 1.35;
   // ---- KOLLAR: bosta hafif sallanir, mutluda kancalar havaya kalkar, uzgunce sarkar ----
-  for (const { arm, fore, sign } of rokoParts.arms) {
+  for (const { arm, fore, sign } of bexParts.arms) {
     const idleZ = sign * 0.14 + Math.sin(t * 1.8 + sign) * 0.05;
     arm.rotation.z = idleZ + (sign * 2.45 - idleZ) * moodH + (-sign * 0.03 - idleZ) * moodS;
     fore.rotation.z = (-sign * 0.3) * Math.max(0, 1 - moodH - moodS) + (sign * 0.45) * moodH;
   }
   // ---- KUBBE FENERI: bosta sonuk nabiz, teslimde amber kapsul gibi yanar ----
   const pulse = 0.6 + Math.sin(t * 2) * 0.4;
-  rokoParts.beacon.material.emissiveIntensity = (0.22 + pulse * 0.18) * (1 - moodS * 0.7) + moodH * 3.4;
-  rokoParts.beacon.material.opacity = 0.5 + moodH * 0.5 - moodS * 0.15;
-  rokoParts.beacon.scale.setScalar(1 + moodH * (0.08 + Math.sin(t * 7) * 0.04));
-  rokoParts.domeLight.intensity = (0.22 + pulse * 0.25) * (1 - moodS * 0.8) + moodH * 3.2;
-  rokoParts.rays.forEach(({ ray, a }, i) => {
+  bexParts.beacon.material.emissiveIntensity = (0.22 + pulse * 0.18) * (1 - moodS * 0.7) + moodH * 3.4;
+  bexParts.beacon.material.opacity = 0.5 + moodH * 0.5 - moodS * 0.15;
+  bexParts.beacon.scale.setScalar(1 + moodH * (0.08 + Math.sin(t * 7) * 0.04));
+  bexParts.domeLight.intensity = (0.22 + pulse * 0.25) * (1 - moodS * 0.8) + moodH * 3.2;
+  bexParts.rays.forEach(({ ray, a }, i) => {
     ray.material.opacity = moodH * (0.7 + Math.sin(t * 8 + i) * 0.3);
     ray.scale.set(1 + moodH * 0.35, 1, 1);
     const r2 = 0.44 + moodH * 0.08 + Math.sin(t * 7 + i) * 0.02;
     ray.position.set(Math.cos(a) * r2, 0.72 + Math.sin(a) * r2, 0.1);
   });
-  if (S.game.finale >= 0) rokoFinale(dt);   // final: beden hareketini devralir
+  if (S.game.finale >= 0) bexFinale(dt);   // final: beden hareketini devralir
 }
 

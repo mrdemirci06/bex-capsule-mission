@@ -1,12 +1,12 @@
-# CLAUDE.md — Capsule (Oyun Proje 2)
+# CLAUDE.md — BEX: Capsule Mission (Oyun Proje 2)
 
 Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 
-**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.6 (versionCode 7).**
+**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.7 (versionCode 8).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
-Oyuncu ipleri keserek enerji kapsülünü robot **Roko**'ya teslim eder, yolda 3 yıldız toplar.
+Oyuncu ipleri keserek enerji kapsülünü robot **Bex**'ya teslim eder, yolda 3 yıldız toplar.
 Referans ve tasarım kararları: `docs/tasarim-dokumani.md`. Yapılanların günlüğü: `docs/ilerleme.md`.
 Oyunun tanıtımı, teknik künye ve Play Store yayın rehberi: `docs/proje-ve-yayin-rehberi.md`.
 
@@ -31,7 +31,7 @@ Testler Playwright'ın kendi Chromium'unu ister: ilk kez `npx playwright install
 
 ## Dosya haritası
 ```
-index.html          iskelet + HUD/kart/seviye ekranı işaretlemesi + #dock (Roko'nun altındaki kumanda çubuğu)
+index.html          iskelet + HUD/kart/seviye ekranı işaretlemesi + #dock (Bex'nun altındaki kumanda çubuğu)
 css/ui.css          arayüz stilleri, 3B neon yazı (.t3d), animasyonlar, seviye ekranı
 css/fonts.css       Baloo 2 / Fredoka (kendi sunumumuz, çevrimdışı çalışır)
 js/config.js        tüm sabitler (dünya boyutu, yerçekimi, ip, nesne, dokunma toleransları)
@@ -40,7 +40,7 @@ js/daily.js         günlük seviye üreteci (tarihten türeyen sabit rastgele; 
 js/editor.js        seviye editörü (araç çubuğu, yerleştir/sürükle/sil, test, localStorage kaydı)
 js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.ropes, S.game ...)
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
-js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Roko, ip görseli, parçacıklar
+js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Bex, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
 js/items.js         balon, jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
@@ -91,7 +91,7 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 - **Patlatma/bırakma penceresi**, ışın döngüsünden kısa olmamalı; yoksa oyuncu karanlık vuruşu hiç yakalayamadan kapsül tavandan çıkıp kaybolur (Bölüm 46'da yaşandı).
 - **Hırsız dron** serbest kapsülü kovalar (kovalama 3,2 birim/sn) ve balondan (2,6) hızlıdır: balonla yükselen kapsülü mutlaka yakalar. Karşı hamle **dronun üstüne dokunup sersemletmek** (1,1 sn). Pedde bekleyen kapsülü de görür — devriye pedden 3,6 birimden uzak olsun.
 - Test planında pedden bırakma **kapsül tam durduktan sonra** olmalı: `Math.abs(c.y - Y) < 0.05 && Math.abs(c.y - c.py) < 0.004`. Gevşek koşul yolu kaydırıp yıldız ıskalatıyor.
-- Yıldız ve Roko'yu **ölçülen yola** koy (probe çıktısı), göz kararıyla değil.
+- Yıldız ve Bex'yu **ölçülen yola** koy (probe çıktısı), göz kararıyla değil.
 
 ## Arayüz katmanları (z-index)
 `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#editor` 30.

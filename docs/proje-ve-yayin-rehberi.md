@@ -11,13 +11,13 @@ Bu dosya iki işe yarar:
 # BÖLÜM 1 — OYUN
 
 ## Tek cümlelik tanıtım
-**Capsule**, ipleri keserek enerji kapsülünü robot Roko'ya ulaştırdığın, uzayda geçen bir fizik-bulmaca oyunudur.
+**Capsule**, ipleri keserek enerji kapsülünü robot Bex'ya ulaştırdığın, uzayda geçen bir fizik-bulmaca oyunudur.
 
 ## Mağaza için kısa tanıtım (taslak, İngilizce)
-> Cut the ropes and bring the energy capsule home to Roko. Swing it past lasers, ride jet streams, fall through wormholes and outsmart a thief drone across 21 handcrafted levels — plus a new challenge every day.
+> Cut the ropes and bring the energy capsule home to Bex. Swing it past lasers, ride jet streams, fall through wormholes and outsmart a thief drone across 21 handcrafted levels — plus a new challenge every day.
 
 ## Oynanış
-Kapsül bir ya da birkaç ipe asılıdır. Parmağını ipin üzerinden kaydırarak keserim; kapsül serbest kalır ve yerçekimiyle düşer, salınır, savrulur. Amaç kapsülü Roko'nun kafasındaki cam kubbeye ulaştırmak, yolda 3 yıldız toplamaktır.
+Kapsül bir ya da birkaç ipe asılıdır. Parmağını ipin üzerinden kaydırarak keserim; kapsül serbest kalır ve yerçekimiyle düşer, salınır, savrulur. Amaç kapsülü Bex'nun kafasındaki cam kubbeye ulaştırmak, yolda 3 yıldız toplamaktır.
 
 - **Kesmek** = parmağı ipin üzerinden kaydırmak.
 - **Dokunmak** = balon, jet, mıknatıs gibi nesneleri tetiklemek.
@@ -45,10 +45,10 @@ Kapsül bir ya da birkaç ipe asılıdır. Parmağını ipin üzerinden kaydıra
 - **"Flawless run" rozeti**: 3 yıldızı alıp bölümün `par` hamle sayısını aşmamak (hamle = kesim + nesneye dokunuş).
 - **Günlük bölüm**: tarihten türeyen sabit rastgele üretim — aynı gün herkeste aynı bölüm çıkar.
 - **Seviye editörü**: kendi bölümünü kurup oynayabilirsin (cihazda saklanır).
-- **Final sahnesi**: Bölüm 21 bitince Roko enerjiyle dolup uzaya süzülür.
+- **Final sahnesi**: Bölüm 21 bitince Bex enerjiyle dolup uzaya süzülür.
 
 ## Görsel ve ses dili
-Koyu lacivert uzay; turkuaz, mor, pembe ve altın vurgular. Kapsül magenta çekirdekli cam kapsül, yıldızlar altın, ip turkuaz (gerilince turuncu). Roko yıpranmış altın-amber paletli bir kargo robotu; gözleri duruma göre şekil değiştirir (bekliyor / mutlu / üzgün / şaşkın).
+Koyu lacivert uzay; turkuaz, mor, pembe ve altın vurgular. Kapsül magenta çekirdekli cam kapsül, yıldızlar altın, ip turkuaz (gerilince turuncu). Bex yıpranmış altın-amber paletli bir kargo robotu; gözleri duruma göre şekil değiştirir (bekliyor / mutlu / üzgün / şaşkın).
 
 **Ses dosyası yoktur** — bütün sesler ve müzik tarayıcıda Web Audio ile anlık sentezlenir. Müzik Am–F–C–G ilerlemesinde, 104 BPM dijital uzay synth'i; menüde parlak ve vuruşlu, oyunda bir oktav aşağıda ve daha boğuk çalar. Tek ses düğmesi hepsini birden kapatır.
 
@@ -94,7 +94,7 @@ capsule/
   js/daily.js           günlük bölüm üreteci
   js/editor.js          seviye editörü
   js/physics.js         Verlet nokta, ip, kesişim
-  js/scene.js           Three.js sahnesi (kapsül, Roko, ipler, efektler)
+  js/scene.js           Three.js sahnesi (kapsül, Bex, ipler, efektler)
   js/items.js           balon, jet, diken, lazer, mıknatıs, gezegen, portal, dron
   js/input.js           dokunma/fare girdisi
   js/ui.js              kart, ipucu, menü, seviye ekranı
@@ -151,7 +151,7 @@ Bunları önceden hazırla, yükleme sırasında istenecek:
 | Alan | Sınır | Bizim taslak |
 |---|---|---|
 | Uygulama adı | 30 karakter | `Capsule` (alınmışsa `Capsule: Rope Puzzle` gibi bir varyant dene) |
-| Kısa açıklama | 80 karakter | `Cut the ropes and bring the energy capsule home to Roko.` |
+| Kısa açıklama | 80 karakter | `Cut the ropes and bring the energy capsule home to Bex.` |
 | Tam açıklama | 4.000 karakter | ✅ Hazır: `docs/store/magaza-metinleri.md` (50 bölüm, iki evren, günlük bölüm, editör) |
 
 **Görseller**

@@ -51,8 +51,8 @@ export function uiShowWin(n, flawless) {
   ui.kicker.textContent = 'Level complete';
   uiText(ui.title, n === 3 ? 'PERFECT!' : 'DELIVERED!', n === 3 ? 'gold' : '', 150);
   ui.sub.replaceChildren();
-  const dots = () => Object.assign(document.createElement('span'), { className: 'rokoDots', innerHTML: '<i></i><i></i><i></i>' });
-  const txt = document.createElement('span'); ui.sub.append(dots(), txt, dots()); uiText(txt, 'ROKO IS HAPPY!', 'pinkish', 650);
+  const dots = () => Object.assign(document.createElement('span'), { className: 'bexDots', innerHTML: '<i></i><i></i><i></i>' });
+  const txt = document.createElement('span'); ui.sub.append(dots(), txt, dots()); uiText(txt, 'BEX IS HAPPY!', 'pinkish', 650);
   ui.note.textContent = flawless ? 'Three stars, not one wasted move' : n === 3 ? 'Three stars — great delivery' : n > 0 ? `${n} star${n > 1 ? 's' : ''} collected · try for three` : 'Grab the stars on the way next time';
   ui.badge.classList.toggle('show', !!flawless);   // Kusursuz rozeti
   document.querySelectorAll('#cardStars span').forEach((el, i) => el.classList.toggle('on', i < n));
@@ -69,7 +69,7 @@ export function uiShowLose() {
   uiParticles(document.getElementById('cardParticles'), 'coral', 10);
 }
 // ---------- FİNAL EKRANI (son bölüm bitince) ----------
-// Dev harflerle tebrik; Roko sahnede enerjisini doldurup uzaklaşırken üstte durur.
+// Dev harflerle tebrik; Bex sahnede enerjisini doldurup uzaklaşırken üstte durur.
 export function uiShowFinale(ch, total, max) {
   const el = document.getElementById('finale'), e = ch.end;
   el.classList.remove('done'); el.classList.add('show');
@@ -96,7 +96,8 @@ export const menuEl = document.getElementById('menu');
 export function continueIndex() { let i = 0; while (i + 1 < LEVELS.length && isUnlocked(i + 1)) i++; return i; }
 export function showMenu({ onPlay, onDaily, onLevels, onEditor }) {
   const i = continueIndex(), fresh = i === 0 && bestStars(0) === 0;
-  uiText(document.getElementById('menuTitle'), 'CAPSULE', '', 250);
+  uiText(document.getElementById('menuTitle'), 'BEX', '', 250);
+  uiText(document.getElementById('menuTitle2'), 'CAPSULE MISSION', '', 560);
   const play = document.getElementById('menuPlay');
   play.querySelector('b').textContent = fresh ? 'PLAY' : 'CONTINUE';
   play.querySelector('small').textContent = fresh ? 'Start the first delivery' : `Level ${i + 1} · ${LEVELS[i].name}`;

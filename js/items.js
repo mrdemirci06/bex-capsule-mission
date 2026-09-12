@@ -189,7 +189,7 @@ export function stepItems(dt) {
       const free = !S.ropes.some(r => r.alive);          // ipe asili kapsulu calamaz
       const tx = it.ax + (it.bx - it.ax) * it.t, ty = it.ay + (it.by - it.ay) * it.t;
       const gx = c.x, gy = c.y + 0.55, gd = Math.hypot(gx - it.x, gy - it.y) || 1e-6;
-      if (it.mode === 'hold') {                          // calip YANA kaciyor (Roko'dan uzaga), ekrandan cikarsa kayip
+      if (it.mode === 'hold') {                          // calip YANA kaciyor (Bex'dan uzaga), ekrandan cikarsa kayip
         it.x += it.fleeDir * ITEM.droneFlee * dt;
         it.y += Math.sin(S.game.timer * 6) * 0.25 * dt;  // hafif salinim (canli dursun)
       } else if (it.stun > 0) {

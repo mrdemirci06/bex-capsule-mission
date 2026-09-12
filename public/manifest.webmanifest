@@ -1,6 +1,6 @@
 {
-  "name": "Capsule",
-  "short_name": "Capsule",
+  "name": "BEX: Capsule Mission",
+  "short_name": "BEX",
   "description": "Cut the ropes, guide the energy capsule to Roko.",
   "start_url": "./",
   "scope": "./",

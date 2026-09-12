@@ -8,7 +8,7 @@ import { progress, saveProgress, bestStars, dailyStars } from './save.js';
 import { statsSession, statsStart, statsEnd, statsReport, statsReset } from './stats.js';
 import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
-import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
+import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
@@ -54,14 +54,14 @@ function resetLevel() {
   for (const r of S.LEVEL.ropes) { const [hx, hy] = S.LEVEL.hooks[r.hook]; addRope(new Rope({ x: hx, y: hy }, S.capsulePt, r.len)); }
   S.prev = { x: S.capsulePt.x, y: S.capsulePt.y };
   capsule.visible = true; capsule.scale.setScalar(1);
-  S.game.finale = -1; uiHideFinale(); resetRokoLaunch();   // final sahnesi kapali baslar
+  S.game.finale = -1; uiHideFinale(); resetBexLaunch();   // final sahnesi kapali baslar
   buildStars();
   S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0; S.game.slow = false; S.game.slowE = 1;
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
 }
 function winLevel() {
   S.game.state = 'win'; S.game.timer = 0;
-  // kapsul kaybolmuyor: Roko onu yakaliyor ve kutlamada havaya kaldiriyor (bkz. frame)
+  // kapsul kaybolmuyor: Bex onu yakaliyor ve kutlamada havaya kaldiriyor (bkz. frame)
   fx.confetti(S.GOAL.x, S.GOAL.y);
   const n = S.stars.filter(s => s.taken).length;
   buzz([40, 40, 80]); sfx.win(n); S.game.zoomPunch = 1;
@@ -81,7 +81,7 @@ function winLevel() {
   if (S.daily) ui.btn.textContent = 'All levels';
   setTimeout(() => { if (S.game.state === 'win') ui.panel.classList.add('show'); }, 700);
 }
-// Final sahnesi: dev tebrik yazisi + Roko tam enerjiyle dolup uzaya suzuluyor
+// Final sahnesi: dev tebrik yazisi + Bex tam enerjiyle dolup uzaya suzuluyor
 function startFinale(ch) {
   S.game.finale = 0; S.game.finaleCh = ch; music.stop(1.2); sfx.finale(); buzz([40, 60, 40, 60, 140]);
   const last = Math.min(ch.to, LEVELS.length - 1);
@@ -230,7 +230,7 @@ function step(dt) {
   }
   // Yıldız toplama
   S.stars.forEach((s, i) => { if (!s.taken && Math.hypot(S.capsulePt.x - s.x, S.capsulePt.y - s.y) < STAR_RADIUS) collectStar(s, i); });
-  // Teslim kontrolü: kapsül Roko'nun bölmesine girdi mi?
+  // Teslim kontrolü: kapsül Bex'nun bölmesine girdi mi?
   if (Math.hypot(S.capsulePt.x - S.GOAL.x, S.capsulePt.y - S.GOAL.y) < S.GOAL.radius) { winLevel(); return; }
   // Ekran dışına düştü → kayıp
   if (S.capsulePt.y < -2 || S.capsulePt.y > WORLD_H + 2.5 || S.capsulePt.x < -3 || S.capsulePt.x > WORLD_W + 3) loseLevel('drift');
@@ -295,8 +295,8 @@ function frame(now) {
   else if (S.items.some(it => it.type === 'balloon' && it.attached && !it.popped)) capsule.rotation.z *= 0.9;   // balonda: dikleşir
   else capsule.rotation.z += (S.capsulePt.x - S.capsulePt.px) * 0.6;   // serbest düşüşte hafif takla
   if (S.game.finale >= 0) S.game.finale += dt;   // final sahnesinin saati (gercek zaman)
-  if (S.game.state === 'win') {   // teslim: kapsul Roko'nun ellerine suzulur (finalde cekirdege emilir)
-    const fin = S.game.finale >= 0, h = fin ? rokoCorePoint() : rokoHoldPoint();
+  if (S.game.state === 'win') {   // teslim: kapsul Bex'nun ellerine suzulur (finalde cekirdege emilir)
+    const fin = S.game.finale >= 0, h = fin ? bexCorePoint() : bexHoldPoint();
     const q = 1 - Math.pow(fin ? 0.0004 : 0.002, dt);
     capsule.position.x += (h.x - capsule.position.x) * q;
     capsule.position.y += (h.y - capsule.position.y) * q;
@@ -309,7 +309,7 @@ function frame(now) {
   const t = now / 1000;
   hookMeshes.forEach((h, i) => { h.userData.ring.rotation.y = t * 1.2 + i; });
   starLayers.forEach((s, i) => { s.position.x = Math.sin(t*0.05 + i) * (0.3 + i*0.2); });
-  updateRoko(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor();
+  updateBex(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor();
   // Kayıpta kamera sarsıntısı
   if (S.game.shake > 0) { S.game.shake -= dt * 3; const s = S.game.shake * 0.12;
     camera.position.x = WORLD_W/2 + (Math.random()-0.5)*s; camera.position.y = WORLD_H/2 + (Math.random()-0.5)*s; }

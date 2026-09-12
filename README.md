@@ -1,6 +1,6 @@
-# Capsule
+# BEX: Capsule Mission
 
-Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli neon uzay bulmacası. İpleri kes, enerji kapsülünü Roko'ya teslim et, üç yıldızı topla.
+Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli neon uzay bulmacası. İpleri kes, enerji kapsülünü Bex'ya teslim et, üç yıldızı topla.
 
 ## Kurulum (Windows, VS Code)
 1. Node.js kurulu olsun (LTS).

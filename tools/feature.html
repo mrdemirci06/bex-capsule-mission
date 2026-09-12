@@ -24,7 +24,9 @@
   /* Baslik: oyundaki 3B neon yazinin aynisi. Sozde-element yerine iki acik katman
      kullaniliyor (::before bu sayfada yazinin altinda kaliyordu) - ust katman gradyan. */
   .t3d { position:relative; display:inline-block; font-family:var(--font-display); font-weight:800;
-    font-size:104px; letter-spacing:.04em; line-height:1; }
+    font-size:128px; letter-spacing:.06em; line-height:1; }
+  .sub { margin-top:4px; }
+  .t3d.s2 { font-size:38px; letter-spacing:.22em; }
   .t3d .base { color:#1b2a7a;
     text-shadow:0 2px 0 #16205e,0 4px 0 #131b52,0 6px 0 #101646,0 8px 0 #0d123a,0 12px 22px rgba(0,0,0,.6),
       0 0 34px rgba(57,230,255,.4),-2px -2px 0 rgba(255,79,163,.45); }
@@ -47,7 +49,7 @@
   .art { position:relative; height:100%; }
   .art img { position:absolute; }
   .art .cap { width:215px; right:118px; top:20px; filter:drop-shadow(0 0 30px rgba(255,120,220,.5)); }
-  .art .roko { width:250px; right:20px; bottom:24px; filter:drop-shadow(0 10px 30px rgba(0,0,0,.55)); }
+  .art .bex { width:250px; right:20px; bottom:24px; filter:drop-shadow(0 10px 30px rgba(0,0,0,.55)); }
   /* Kesitlerin dikdortgen kenari belli olmasin diye kenarlardan silinir */
 
 
@@ -58,13 +60,14 @@
 
 <div class="wrap">
   <div>
-    <div class="title"><span class="t3d"><span class="base">CAPSULE</span><span class="fill">CAPSULE</span><span class="shine">CAPSULE</span></span></div>
-    <div class="tag">Cut the ropes · bring the capsule to <b>ROKO</b></div>
+    <div class="title"><span class="t3d"><span class="base">BEX</span><span class="fill">BEX</span><span class="shine">BEX</span></span>
+      <div class="sub"><span class="t3d s2"><span class="base">CAPSULE MISSION</span><span class="fill">CAPSULE MISSION</span></span></div></div>
+    <div class="tag">Cut the ropes · bring the capsule to <b>BEX</b></div>
     <div class="bits"><span>50 LEVELS</span><span>DAILY CHALLENGE</span><span>LEVEL EDITOR</span></div>
   </div>
   <div class="art">
     <img class="cap" src="../docs/store/_capsule.png" alt="">
-    <img class="roko" src="../docs/store/_roko.png" alt="">
+    <img class="bex" src="../docs/store/_bex.png" alt="">
   </div>
 </div>
 

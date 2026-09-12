@@ -99,7 +99,7 @@ await page.evaluate(() => window.__capsule.load(0));
 await wait(500);
 await page.evaluate(() => window.__capsule.waitCut(0, 'c.y < 8.7'));
 for (let k = 0; k < 120; k++) { await wait(50); const r = await page.evaluate(() => window.__capsule.dbg()); if (r.state !== 'play') break; }
-await wait(2300);   // "ROKO IS HAPPY!" 650ms gecikmeli basliyor + ~1.2 sn harf inisi
+await wait(2300);   // "BEX IS HAPPY!" 650ms gecikmeli basliyor + ~1.2 sn harf inisi
 await shot('06-perfect');
 
 // 7) Final sahnesi — Bolum 21 cozulur, MISSION COMPLETE
@@ -118,7 +118,7 @@ for (const st of PLAN21) {
 }
 let fin; for (let k = 0; k < 160; k++) { await wait(50); fin = await page.evaluate(() => window.__capsule.dbg()); if (fin.state !== 'play') break; }
 console.log('  (bolum 21 sonucu:', fin.state, fin.stars, 'yildiz)');
-await wait(1700);   // yazi insin ama Roko daha sahnede parlarken yakala
+await wait(1700);   // yazi insin ama Bex daha sahnede parlarken yakala
 await shot('07-finale');
 
 if (errors.length) console.log('SAYFA HATALARI:', errors);

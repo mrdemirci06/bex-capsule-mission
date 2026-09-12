@@ -42,7 +42,7 @@ export const LEVELS = [
       { type: 'drone', a: [0.9, 4.2], b: [4.2, 4.2], speed: 1.9 }] },
 
   // ---------- Bölüm 11-20: mevcut mekanikleri harmanlayan seviyeler ----------
-  { name: 'Sky ferry', hint: 'Ride the balloon, steer with the jet, pop it over Roko', par: 3,
+  { name: 'Sky ferry', hint: 'Ride the balloon, steer with the jet, pop it over Bex', par: 3,
     hooks: [[2.2, 13.6]], capsule: [2.2, 10.6], ropes: [{ hook: 0, len: 3.0 }],
     stars: [[2.2, 9.4], [3.6, 12.0], [6.4, 10.0]], goal: [6.6, 2.6],
     items: [{ type: 'balloon', pos: [2.2, 8.4] }, { type: 'jet', pos: [0.8, 11.6], dir: [1, 0] }] },
@@ -99,7 +99,7 @@ export const LEVELS = [
   // Rota: sag sutunda pedden pede in -> balon seni ayni sutundan yukari tasir (lazeri
   // iki kez gecersin) -> tepedeki portal sol sutunun dibine birakir, hala yukselirsin
   // -> yandaki pedin altinda balonu patlat, ped seni yana cekip yakalar -> son dusus.
-  { name: 'Homecoming', hint: 'Pad to pad, beam to beam — bring Roko home', par: 5,
+  { name: 'Homecoming', hint: 'Pad to pad, beam to beam — bring Bex home', par: 5,
     hooks: [[6.3, 13.0]], capsule: [6.3, 12.0], ropes: [{ hook: 0, len: 1.0 }],
     stars: [[6.3, 8.3], [2.0, 5.2], [3.0, 4.6]], goal: [3.0, 2.6],
     items: [{ type: 'portal', a: [6.3, 14.4], b: [2.0, 3.8] },
@@ -181,7 +181,7 @@ export const LEVELS = [
     stars: [[6.6, 9.4], [2.4, 8.0], [2.4, 4.2]], goal: [2.4, 2.6],
     items: [{ type: 'portal', a: [6.6, 7.0], b: [2.4, 9.4] },
       { type: 'drone', a: [4.2, 6.0], b: [7.8, 6.0], speed: 2.4 }] },
-  { name: 'Ember climb', hint: 'Up on the balloon, steer left, pop it over Roko', par: 3,
+  { name: 'Ember climb', hint: 'Up on the balloon, steer left, pop it over Bex', par: 3,
     hooks: [[6.8, 13.6]], capsule: [6.8, 10.6], ropes: [{ hook: 0, len: 3.0 }],
     stars: [[6.8, 9.4], [5.4, 12.0], [2.6, 10.0]], goal: [2.4, 2.6],
     items: [{ type: 'balloon', pos: [6.8, 8.4] },
@@ -216,7 +216,7 @@ export const LEVELS = [
     stars: [[6.5, 8.8], [5.4, 6.2], [3.9, 3.6]], goal: [2.8, 2.6],
     items: [{ type: 'planet', pos: [3.2, 7.4], pull: 34, range: 4.6 },
       { type: 'drone', a: [0.6, 4.8], b: [3.0, 4.8], speed: 2.2 }] },
-  { name: 'Ferry line', hint: 'Ride up through the beam, steer, pop it over Roko', par: 3,
+  { name: 'Ferry line', hint: 'Ride up through the beam, steer, pop it over Bex', par: 3,
     hooks: [[2.2, 13.6]], capsule: [2.2, 10.6], ropes: [{ hook: 0, len: 3.0 }],
     stars: [[2.2, 9.4], [3.6, 12.0], [6.4, 10.0]], goal: [6.6, 2.6],
     items: [{ type: 'balloon', pos: [2.2, 8.4] },
@@ -303,13 +303,13 @@ export const LEVELS = [
 export const CHAPTERS = [
   { name: 'Home orbit', from: 0, to: 20,
     sky: ['#1a0f3d', '#0d1440', '#0b1030'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xffc6f2],
-    end: { kicker: 'Chapter one · final delivery', title: 'MISSION', title2: 'COMPLETE', sub: 'YOU BROUGHT ROKO HOME',
-      note: t => `Every capsule delivered — ${t}. Roko's core is full and he flies home at last. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
+    end: { kicker: 'Chapter one · final delivery', title: 'MISSION', title2: 'COMPLETE', sub: 'YOU BROUGHT BEX HOME',
+      note: t => `Every capsule delivered — ${t}. Bex's core is full and he flies home at last. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
       btn: 'Next chapter' } },
   { name: 'Ember reach', from: 21, to: 49,
     sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
-    end: { kicker: 'Chapter two · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'ROKO FLIES ON',
-      note: t => `${t}. The ember sky closes behind Roko and a colder, brighter one opens ahead. Rest here, captain — the next run is already waiting.`,
+    end: { kicker: 'Chapter two · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'BEX FLIES ON',
+      note: t => `${t}. The ember sky closes behind Bex and a colder, brighter one opens ahead. Rest here, captain — the next run is already waiting.`,
       btn: 'All levels' } },
 ];
 // Bir bölüm hangi evrene ait? (liste kısayken sonraki evren boş olabilir — o zaman ilkine düşer)

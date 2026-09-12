@@ -1,4 +1,4 @@
-# Play Store metinleri — Capsule (kopyala-yapıştır)
+# Play Store metinleri — BEX: Capsule Mission (kopyala-yapıştır)
 
 Oyun içi dil İngilizce olduğu için mağaza kaydının **varsayılan dili İngilizce**.
 Türkçe'yi sonradan ek dil olarak ekleyebilirsin; Türkçe karşılıkları da aşağıda.
@@ -8,29 +8,34 @@ Türkçe'yi sonradan ek dil olarak ekleyebilirsin; Türkçe karşılıkları da 
 ## Uygulama adı (en fazla 30 karakter)
 
 ```
-Capsule
+BEX: Capsule Mission
+```
+20 karakter. ✔
+
+Alınmışsa sırayla dene:
+
+```
+BEX — Capsule Mission
+BEX: Rope & Capsule
+BEX Capsule Run
 ```
 
-`Capsule` alınmışsa sırayla dene (hepsi 30 karakterin altında):
-
-```
-Capsule: Rope Puzzle
-Capsule — Cut & Deliver
-Capsule Drop
-```
+> Telefonun ana ekranında simgenin altında yalnızca **BEX** yazar
+> (`android/app/src/main/res/values/strings.xml` → `app_name`). Mağaza kaydındaki
+> uzun ad bundan bağımsız; ikisinin farklı olması normal.
 
 ---
 
 ## Kısa açıklama (en fazla 80 karakter)
 
 ```
-Cut the ropes, dodge the beams, bring the energy capsule home to Roko.
+Cut the ropes, dodge the beams, bring the energy capsule home to Bex.
 ```
 70 karakter. ✔
 
 **Türkçe karşılığı:**
 ```
-İpleri kes, ışınlardan kaç, enerji kapsülünü Roko'ya ulaştır.
+İpleri kes, ışınlardan kaç, enerji kapsülünü Bex'e ulaştır.
 ```
 
 ---
@@ -38,7 +43,7 @@ Cut the ropes, dodge the beams, bring the energy capsule home to Roko.
 ## Tam açıklama (en fazla 4.000 karakter)
 
 ```
-Roko is out of power. The only thing that can bring him home is an energy capsule
+Bex is out of power. The only thing that can bring him home is an energy capsule
 dangling from a rope somewhere above him — and the only tool you have is your finger.
 
 Swipe to cut the rope and let physics do the rest. Sounds simple. It is, for about
@@ -51,7 +56,7 @@ exactly where you need it. Three stars hang on the way down — reaching all thr
 usually a different solution than simply finishing.
 
 50 LEVELS ACROSS TWO SKIES
-The first 21 levels take place in the deep blue space around Roko's home. Deliver the
+The first 21 levels take place in the deep blue space around Bex's home. Deliver the
 last capsule and the sky tears open: chapter two plays out in the red Ember Reach,
 where the same tools are combined in nastier ways.
 
@@ -79,7 +84,7 @@ The built-in level editor lets you place hooks, ropes, stars and every hazard, t
 test your level immediately.
 
 NO ADS. NO ACCOUNT. NO INTERNET NEEDED.
-Capsule collects nothing. Your progress is saved on your own device and never leaves
+BEX collects nothing. Your progress is saved on your own device and never leaves
 it. There are no ads, no trackers, no sign-ups, and the whole game works offline.
 ```
 
@@ -127,9 +132,9 @@ Play, hiç veri toplamayan uygulamalardan bile bir **bağlantı** ister. Ücrets
 sayfa aç (GitHub Pages / Google Sites / Notion herkese açık sayfa) ve şunu koy:
 
 ```
-Capsule — Privacy Policy
+BEX: Capsule Mission — Privacy Policy
 
-Capsule does not collect, store, or share any personal data.
+BEX: Capsule Mission does not collect, store, or share any personal data.
 
 Your level progress and playtest statistics are saved only on your own device
 (browser local storage) and never leave it. The game contains no advertising,
@@ -163,6 +168,6 @@ Last updated: <tarih>
 
 ## Yüklenecek paket
 
-**`Capsule-1.6.aab`** (APK değil — mağaza AAB ister).
-`versionCode 7` / `versionName 1.6`. Her yeni yüklemede `versionCode` bir artmalı
+**`BEX-1.7.aab`** (APK değil — mağaza AAB ister).
+`versionCode 8` / `versionName 1.7`. Her yeni yüklemede `versionCode` bir artmalı
 (`android/app/build.gradle`).

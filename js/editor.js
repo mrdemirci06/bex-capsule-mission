@@ -21,7 +21,7 @@ const TOOLS = [
   { id: 'move',    icon: '✥',  label: 'Move' },
   { id: 'hook',    icon: '⊙',  label: 'Hook' },
   { id: 'capsule', icon: '⬮',  label: 'Capsule' },
-  { id: 'goal',    icon: '🤖', label: 'Roko' },
+  { id: 'goal',    icon: '🤖', label: 'Bex' },
   { id: 'star',    icon: '★',  label: 'Star' },
   { id: 'balloon', icon: '◯',  label: 'Balloon' },
   { id: 'jet',     icon: '➤',  label: 'Jet' },
@@ -91,7 +91,7 @@ function backToEdit() { testing = false; el.play.textContent = '▶ Test'; el.ro
 function validate() {
   if (!lv.hooks.length) return 'Add at least one hook';
   if (!lv.ropes.length) return 'The capsule needs a rope';
-  if (dist(lv.capsule[0], lv.capsule[1], lv.goal[0], lv.goal[1]) < 1.5) return 'Roko is too close to the capsule';
+  if (dist(lv.capsule[0], lv.capsule[1], lv.goal[0], lv.goal[1]) < 1.5) return 'Bex is too close to the capsule';
   return null;
 }
 function rebuild(now = true) {
@@ -138,7 +138,7 @@ function erase(ref) {
   if (ref.kind === 'hook') { lv.hooks.splice(ref.i, 1); refreshRopes(); }
   else if (ref.kind === 'star') lv.stars.splice(ref.i, 1);
   else if (ref.kind === 'item') lv.items.splice(ref.i, 1);
-  else { say('The capsule and Roko stay'); return false; }
+  else { say('The capsule and Bex stay'); return false; }
   return true;
 }
 function place(w) {
