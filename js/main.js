@@ -264,7 +264,16 @@ function frame(now) {
 requestAnimationFrame(frame);
 document.addEventListener('visibilitychange', () => { last = performance.now(); acc = 0; });
 
-// PWA: service worker (yalnızca üretim derlemesinde; geliştirmede önbellek karışıklığı olmasın)
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {}));
+// PWA: service worker — yalnızca WEB sürümünde, yalnızca üretim derlemesinde.
+// Capacitor uygulamasında kaydetmiyoruz: dosyalar zaten cihazda ve önbellek yüzünden
+// mağazadan gelen güncelleme görünmüyordu (yaşandı). Eski sürümlerden kalan kaydı da
+// burada temizliyoruz, yoksa o telefonlar eski oyunda takılı kalır.
+const isNativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if ('serviceWorker' in navigator) {
+  if (isNativeApp) {
+    navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});
+    if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
+  } else if (import.meta.env.PROD) {
+    window.addEventListener('load', () => navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {}));
+  }
 }

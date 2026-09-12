@@ -2,7 +2,7 @@
 
 Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 
-**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.1 (versionCode 2).**
+**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.2 (versionCode 3).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
@@ -81,6 +81,11 @@ tools/probe.mjs         bölüm ayıklama: bir bölümü planla oynayıp kapsül
 - Mobil: PWA hazır (manifest + sw). Android uygulaması `android/` klasöründe; her web değişikliğinden sonra `npm run build && npx cap copy android`.
 - Android derlemesi **Temurin JDK 21** ister (Android Studio'nun JDK 25'i Gradle 8.14 ile çalışmaz); yol `android/gradle.properties`'te sabit.
 - İmzalama anahtarı ve parolası depoda **yok** (`android/capsule-release.jks`, `android/keystore.properties` — .gitignore'da). Yeni bir bilgisayarda `android/make-keystore.ps1` ile üretilir; mevcut anahtar kaybolursa mağazadaki uygulama güncellenemez.
+
+## Service worker (dikkat)
+- `public/sw.js` **yalnızca web/PWA** içindir. Capacitor uygulamasında `js/main.js` onu kaydetmez, hatta eski kaydı siler — dosyalar zaten cihazda.
+- Sayfanın kendisi **önce ağdan** alınır. Bunu cache-first'e çevirme: eskiden öyleydi ve yeni sürüm telefonda hiç görünmüyordu (yaşandı, Sürüm 1.2'de düzeltildi).
+- Önbellek adına damgayı `vite.config.js`'teki `sw-build-stamp` eklentisi basar. Elle sürüm yazma adımı yok, ekleme.
 
 ## Yapma
 - Framework ekleme (React vb.). Sade HTML/CSS/JS + Three.js.

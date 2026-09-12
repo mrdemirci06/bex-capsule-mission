@@ -143,6 +143,15 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - İmza 1.0 ile **aynı anahtar** (SHA-256 85f53d4d…) — mağazadaki uygulama bu paketle güncellenebilir.
   - Telefona `adb install -r` ile kuruldu, kurulu sürüm versionCode=2 / versionName=1.1 olarak doğrulandı. Aynı imza + artan versionCode olduğu için oyuncunun ilerlemesi (localStorage) silinmiyor.
 
+- [x] **Sürüm 1.2 — service worker önbellek hatası düzeltildi** (12 Eyl 2026, Emre: "yüklemeyi göremiyorum, 21 seviye var"):
+  - **Hata:** `public/sw.js` dosyaları *önce önbellekten* sunuyordu ve önbellek adı (`capsule-v1`) sabitti. Yeni APK telefona kurulsa bile uygulama eski dosyaları açıyordu. Bu haliyle **mağazadan gelecek her güncelleme de oyuncuya görünmezdi** — yayına çıkmadan yakalandığı iyi oldu.
+  - **Düzeltme 1 (`js/main.js`):** Capacitor uygulamasında service worker artık hiç kaydedilmiyor — dosyalar zaten cihazda. Ayrıca eski sürümlerden kalan kayıt ve önbellek temizleniyor, böylece takılı kalmış kurulumlar kendini toparlıyor.
+  - **Düzeltme 2 (`public/sw.js`):** web/PWA sürümünde sayfa (navigate) artık **önce ağdan**, olmazsa önbellekten geliyor. Hash'li dosyalar önbellekten sunulmaya devam ediyor.
+  - **Düzeltme 3 (`vite.config.js`):** `sw-build-stamp` eklentisi önbellek adına her derlemede damga basıyor (`capsule-20260912082212`). Eskiden "yeni sürümde elle v2 yaz" adımı vardı; unutulduğu için bu hata oluştu, artık o adım yok.
+  - Telefonda doğrulandı: kurulumdan sonra **ilk açılışta hâlâ eski sürüm** görünüyor (eski SW o açılışta yenisini indirip önbelleği siliyor), **ikinci açılışta** menü "21 / 50 DONE · CONTINUE LEVEL 22 · ★ 58/150" oldu ve Bölüm 22 kızıl gökle açıldı. Oyuncunun ilerlemesi korundu.
+  - Ayrıca testte arada düşen iki bölüm sağlamlaştırıldı: **37** (dron devriyesi kısaltılıp yavaşlatıldı), **48** (ışının karanlık aralığı bollaştırıldı), **35** (pedden bırakma + uzun kuyu eğrisi her turda biraz farklı yol veriyordu → Bölüm 27'nin kararlı "ipten düş + kuyu" kalıbına geçildi). 4 tur üst üste 50/50.
+  - `versionCode` 3 / `versionName` 1.2. Çıktılar: **`Capsule-1.2.apk`**, **`Capsule-1.2.aab`** (1.1 dosyaları silindi — o sürümde hata vardı).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
