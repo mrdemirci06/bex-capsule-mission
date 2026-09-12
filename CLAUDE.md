@@ -2,6 +2,8 @@
 
 Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 
+**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test.**
+
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
 Oyuncu ipleri keserek enerji kapsülünü robot **Roko**'ya teslim eder, yolda 3 yıldız toplar.
@@ -70,7 +72,7 @@ tools/probe.mjs         bölüm ayıklama: bir bölümü planla oynayıp kapsül
 ### SIRADAKİ İŞLER (Emre'nin 11 Eyl 2026'da verdiği sıra — bu sırayla yapılacak)
 1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
 2. **Adım 17 — Menü ekranı + müzik**: TAMAM — ana menü (PLAY/CONTINUE · Daily · Levels · Editor, arkada donmuş sahne) + `js/audio.js` içinde sentez döngü müziği (menü/oyun dokusu).
-3. **Adım 19 — Evren 2 (hedef en az 50 bölüm)**: SÜRÜYOR — 42 bölüm hazır (22- kızıl "Ember reach" göğünde). Kalan: 43-50 + 50'nin sonunda "TO BE CONTINUED" kapanışı.
+3. **Adım 19 — Evren 2**: TAMAM — **50 bölüm, iki evren**. 1-21 "Home orbit" (lacivert), 22-50 "Ember reach" (kızıl). 21'in sonu bölüm sonu ("Next chapter"), 50'nin sonu "TO BE CONTINUED".
    - Evrenler `js/levels.js` içindeki `CHAPTERS`'ta; bölüm ekleyince o evrenin `to` değerini büyüt.
    - Yeni bölüm = `js/levels.js`'e satır + `tests/levels.test.mjs`'e çözüm planı. **Plan olmadan bölüm eklenmiş sayılmaz.**
    - Bölüm neden kaybediliyor görmek için: `node tools/probe.mjs <bolumNo> '<plan>'`

@@ -131,8 +131,14 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 - [x] **Adım 19c — Bölüm 36-42** (12 Eyl 2026): 36 Relay (ped+iki portal), 37 Ember run (jet+ped+dron), 38 Dark beat (üç lazer), 39 Deep well (gezegen+dron), 40 Ferry line (balon+jet+lazer), 41 Gate keeper (ped+portal+lazer), 42 Rock garden (iki katlı diken labirenti+portal). 7'nin 6'sı ilk denemede geçti.
   - Yeni tuzak: hırsız dron **pedde bekleyen** kapsülü de fark ediyor (algılama 3,6 birim, devriye çizgisinden her yöne). Ped kullanılan bölümde devriye çizgisi pedden 3,6 birimden uzak olmalı, yoksa oyuncu bırakmayı beklerken dron gelip kapsülü kaçırıyor.
 
+- [x] **Adım 19d — Bölüm 43-50 + "TO BE CONTINUED"** (12 Eyl 2026): 43 Gauntlet (lazer+iki sıra diken), 44 Split second (farklı saatli iki lazer), 45 Ember chain (üç portal), 46 High wire (balon+lazer+diken), 47 Blind spot (portal+dron+diken), 48 Crosswind (jet+ped+lazer), 49 Last gate (ped+portal+iki lazer), 50 **Ember's end** (ped → geçit → ped → yerçekimi kuyusu).
+  - 50'yi bitiren "CHAPTER TWO · FINAL DELIVERY / **TO BE CONTINUED** / ROKO FLIES ON" ekranını görüyor; düğme menüye döner. Evren 2 yıldız toplamı 87 (29 bölüm × 3).
+  - **En önemli yeni tuzak:** manyetik ped bırakıldıktan **sonra da** 2,8 birimlik alanı içinde kapsülü frenliyor (`magnetDrag`). Bu alanın içine lazer koyulursa kapsül ışının içinde sürünüyor ve zamanlama ne olursa olsun yanıyor. **Kural: lazer, pedin y'sinden en az 2,8 birim aşağıda olmalı.** (30, 48 ve 50 bu yüzden yeniden düzenlendi.)
+  - Pedden bırakma anı, kapsül tam durduktan sonra olmalı (`Math.abs(c.y - c.py) < 0.004`); yoksa yol her turda kayıp yıldız ıskalatıyor.
+  - **Adım 19 tamamlandı: 50 bölüm, iki evren.** `npm test` → 50 bölüm + 21 günlük = **71 test, hepsi 3 yıldız**.
+
 ## Durum
-Adımlar 1–18 bitti; **Adım 19 (Evren 2, hedef 50 bölüm) sürüyor** — şu an 42 bölüm. Oyun: iki evren, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
+Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.
