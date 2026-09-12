@@ -189,6 +189,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Menü: büyük **BEX** logosu, altında **CAPSULE MISSION**. HUD'da kısa "BEX".
   - Öne çıkan görsel ve ekran görüntüleri yeni kimlikle yeniden üretildi.
 
+- [ ] **AÇIK SORU — telefonda ilerleme geri gitti mi?** (12 Eyl 2026): Sürüm 1.4 kurulduğunda menüde "50/50 · ★144/150" yazıyordu; 1.7 kurulduğunda aynı ekranda "21/50 · ★58/150" (yani 1. evren sonu hali) görünüyor.
+  - Kodda ilerlemeyi silen yer **yok**: `js/save.js` sadece okuyup yazıyor, service worker temizliği (`js/main.js`) yalnızca Cache API'ye dokunuyor, localStorage'a değil.
+  - İki ihtimal: (a) Emre test için kendisi sıfırladı, (b) `android:allowBackup="true"` ile Android otomatik yedeklemesi eski veriyi geri yükledi.
+  - **Ayırt etme yolu:** bir bölüm oyna, yıldız sayısını not et → uygulamayı görev listesinden tamamen kapat → yeniden aç. Sayı duruyorsa sorun yok.
+  - (b) çıkarsa mağazaya çıkmadan önce çözülmeli (oyuncu ilerlemesini kaybeder). Emre denedikten sonra netleşecek.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
