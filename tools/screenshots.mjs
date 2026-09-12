@@ -59,7 +59,7 @@ await wait(400);
 
 // 3) Bolum 5 "Danger zone" — lazer + dikenler; lazer YANIKKEN yakala
 await page.evaluate(() => window.__capsule.load(4));
-await wait(1200);
+await wait(4400);   // ipucu balonu sonsun, alttaki kumanda cubugu acikta kalsin
 // Lazer dongusu: 1.2 sn acik + 1.4 sn kapali = 2.6 sn. dbg() `active` vermiyor
 // (`on` alani ACIK KALMA SURESI, durum degil) - bu yuzden timer'dan hesapliyoruz.
 // Acik fazin hemen basini yakala ki ekran goruntusu alinana kadar sonmesin.
@@ -76,7 +76,7 @@ await shot('03-danger-zone');
 // yazi hep yarim kaliyordu. Balonu bu kare boyunca tamamen gizliyoruz —
 // gecici bir bildirim; HUD'daki yildiz sayaci gercegi zaten gosteriyor.
 await page.evaluate(() => window.__capsule.load(12));
-await wait(600);
+await wait(4400);   // ipucu balonu sonsun
 await page.addStyleTag({ content: '#toast{display:none!important}' }).then(t => (hideToast = t));
 await page.evaluate(() => window.__capsule.waitCut(0, 'true'));
 // Kapsul gezegenin cekimiyle yayin ortasina gelsin diye kosulu tarayicinin
@@ -91,7 +91,7 @@ await page.evaluate(el => el.remove(), hideToast);
 // 5) Bolum 45 "Ember chain" — ikinci evrenin kizil gogu + uc portal, duran kare.
 // Magazada iki evren de gorunsun diye bu kare bilerek Evren 2'den seciliyor.
 await page.evaluate(() => window.__capsule.load(44));
-await wait(1200);
+await wait(4400);   // ipucu balonu sonsun
 await shot('05-ember-chain');
 
 // 6) "PERFECT! / FLAWLESS RUN" karti — Bolum 1

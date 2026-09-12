@@ -152,15 +152,18 @@ Bunları önceden hazırla, yükleme sırasında istenecek:
 |---|---|---|
 | Uygulama adı | 30 karakter | `Capsule` (alınmışsa `Capsule: Rope Puzzle` gibi bir varyant dene) |
 | Kısa açıklama | 80 karakter | `Cut the ropes and bring the energy capsule home to Roko.` |
-| Tam açıklama | 4.000 karakter | Bölüm 1'deki tanıtım metnini genişlet: mekanikler, 21 bölüm, günlük bölüm, editör |
+| Tam açıklama | 4.000 karakter | ✅ Hazır: `docs/store/magaza-metinleri.md` (50 bölüm, iki evren, günlük bölüm, editör) |
 
 **Görseller**
 | Ne | Ölçü | Durum |
 |---|---|---|
 | Uygulama ikonu | **512×512 PNG** (şeffaflık olabilir, en fazla 1 MB) | ✅ Hazır: `public/icon-512.png` |
-| Öne çıkan görsel (feature graphic) | **1024×500 PNG/JPG** | ❌ **Yapılacak** — zorunlu. Roko + oyun adı yeterli |
-| Telefon ekran görüntüleri | En az 2, en fazla 8. Kenar 320–3840 px, oran 16:9 ile 9:16 arası | ❌ **Yapılacak** — 4-6 tane öner |
+| Öne çıkan görsel (feature graphic) | **1024×500 PNG/JPG** | ✅ Hazır: `docs/store/feature-graphic.png` (üretim: `node tools/feature.mjs`) |
+| Telefon ekran görüntüleri | En az 2, en fazla 8. Kenar 320–3840 px, oran 16:9 ile 9:16 arası | ✅ Hazır: `docs/store/01..07-*.png`, 1080×1920 (üretim: `npm run shots`) |
 | Tanıtım videosu | YouTube bağlantısı | İsteğe bağlı |
+
+> Bütün mağaza metinleri ve kontrol listesi kopyala-yapıştır halinde:
+> **`docs/store/magaza-metinleri.md`**
 
 Ekran görüntüsünü telefonda **ses kısma + güç** tuşlarına birlikte basarak alabilirsin. Bilgisayardan almak istersen, telefon USB ile bağlıyken:
 ```bash
