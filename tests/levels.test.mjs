@@ -76,6 +76,11 @@ const PLANS = [
   [['cut', 0, 'true'], ['tap', 0.6, 8.0, 'c.y < 8.6'], ['tap', 4.6, 8.2, 'Math.abs(c.y - 8.2) < 0.05 && Math.abs(c.y - c.py) < 0.004 && items[4].x < 1.2 && items[4].dir < 0']],
   [['cut', 0, 'true'], ['tap', 2.0, 9.8, 'Math.abs(c.y - 9.8) < 0.08 && (items[2].timer % 3.0) > 0.3 && (items[2].timer % 3.0) < 0.6']],
   [['cut', 0, '(items[0].timer % 3.0) > 1.0 && (items[0].timer % 3.0) < 1.3']],
+  // --- Evren 3 · Bolum 51+ ---
+  // 51: dus -> balona takil -> YUKSELIRKEN jeti atesle (dusarken atesleme: balonu isakalar)
+  //     -> saga suzul, Bex'in ustune gelince balonu patlat -> dumduz Bex'e dus
+  [['cut', 0, 'true'], ['tap', 2.2, 6.9, 'c.y > 6.8 && c.y - c.py > 0.01'],
+   ['tap', 7.45, 12.4, 'c.x > 7.3 && c.y > 10.6']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

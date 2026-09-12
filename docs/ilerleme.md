@@ -231,6 +231,14 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Bölüm 50'nin kartı ("All levels") Bölüm 51 eklendiğinde "Next chapter"a dönecek — o adımda yapılacak.
   - Sürüklenen moloz ve uzak şimşek henüz yok; plandaki sıraya göre bölümlerden sonra gelecek.
 
+- [x] **Bölüm 51 "Wrong way up"** (12 Eyl 2026, Dalga 1 · adım 2): Evren 3'ün ilk bölümü. Yeni mekanik yok; kırılan tek şey alışkanlık — **Bex aşağıda değil, sağ ortada** (`goal: [7.5, 6.8]`).
+  - Çözüm: ipi kes → kapsül düşüp balona takılır → **yükselirken** jeti ateşle → kapsül sağa süzülür → Bex'in üstüne gelince balonu patlat → dümdüz Bex'e düşer. `par: 3`, üç yıldız yolun üstünde.
+  - Ölçüm notları (`tools/probe.mjs`): jet akıntısı kapsülü en fazla **menzil (2,6) + savrulma (~2,7) ≈ 5,3 birim** yana taşıyor; balon takılıyken dikey hız sabit (2,6/sn) ve yatay hız hızlı sönüyor. Kapsül x≈7,5'te dikleşiyor, Bex oraya kondu.
+  - **Tuzak:** jeti kapsül *düşerken* ateşlersen balonu ıskalıyor. Test planındaki koşul bu yüzden "yükseliyor" şartı taşıyor (`c.y - c.py > 0.01`).
+  - Patlatma penceresi bilerek geniş: kapsül Bex'in üstünde ~2,5 sn boyunca yükseliyor, ne zaman patlatırsan dümdüz düşüyor (cömert süre ilkesi).
+  - Bölüm 50'nin kapanış kartı da güncellendi: "TO BE CONTINUED / All levels" → **"EMBER CLEARED / Next chapter"**; "TO BE CONTINUED" artık evren 3'ün sonunda.
+  - Doğrulandı: `npm test` **72/72** (Bölüm 51 iki ayrı turda da 3 yıldız).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

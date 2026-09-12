@@ -294,6 +294,14 @@ export const LEVELS = [
       { type: 'portal', a: [3.0, 4.4], b: [7.4, 11.6] },
       { type: 'spike', pos: [6.0, 9.2] }, { type: 'spike', pos: [8.8, 9.2] },
       { type: 'laser', a: [5.6, 6.4], b: [8.8, 6.4], on: 1.0, off: 2.0 }] },
+
+  // ---------- Evren 3 · Bölüm 51+ (kaotik) ----------
+  // 51: Bex artık aşağıda değil — yanda. Balon yukarı taşır, jet akıntısı yana savurur,
+  // balonu Bex'in üstünde patlatırsın. Yeni mekanik yok, alışkanlık kırılıyor.
+  { name: 'Wrong way up', hint: 'Bex waits to the side — ride the jet stream, pop the balloon over him', par: 3,
+    hooks: [[3.4, 13.4]], capsule: [3.4, 10.6], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[3.4, 8.6], [5.6, 8.1], [7.5, 8.6]], goal: [7.5, 6.8],
+    items: [{ type: 'balloon', pos: [3.4, 5.6] }, { type: 'jet', pos: [2.2, 6.9], dir: [1, 0] }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------
@@ -308,9 +316,9 @@ export const CHAPTERS = [
       btn: 'Next chapter' } },
   { name: 'Ember reach', from: 21, to: 49,
     sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
-    end: { kicker: 'Chapter two · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'BEX FLIES ON',
-      note: t => `${t}. The ember sky closes behind Bex and a colder, brighter one opens ahead. Rest here, captain — the next run is already waiting.`,
-      btn: 'All levels' } },
+    end: { kicker: 'Chapter two · final delivery', title: 'EMBER', title2: 'CLEARED', sub: 'BEX FLIES ON',
+      note: t => `${t}. The ember sky closes behind Bex — but the seam he tore open is still there, and the signal from the far side is louder now. Something is waiting in the static.`,
+      btn: 'Next chapter' } },
   // Evren 3 — kaotik. Bölüm 51'den başlar; bölüm eklendikçe burası kendiliğinden dolar
   // (motor kapanışı son VAR OLAN bölümde gösteriyor, yarım evren sorun değil).
   // Yol haritası: docs/evren-3-plani.md
