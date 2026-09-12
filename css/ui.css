@@ -281,6 +281,35 @@
   #finale.done #finaleBtn { animation:subIn .5s .2s forwards; pointer-events:auto; }
   #finaleBtn:active { transform:scale(.96); }
 
+  /* ===== Uyarı sahnesi (Bölüm 50 -> 51): siyah ekran, sis, satır satır yazı ===== */
+  #gate { position:fixed; inset:0; z-index:16; display:none; place-items:center; overflow:hidden;
+    background:#05070a; padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px); }
+  #gate.show { display:grid; }
+  /* İki sis perdesi: yavaşça birbirinin tersine kayar, kaotik evrenin yeşili */
+  .gateFog { position:absolute; width:180%; height:70%; left:-40%; pointer-events:none; filter:blur(42px); opacity:.45; }
+  .gateFog.f1 { top:2%;  background:radial-gradient(60% 60% at 30% 50%, rgba(110,190,90,.5), rgba(5,7,10,0) 70%);
+    animation:gateFogA 19s linear infinite; }
+  .gateFog.f2 { top:38%; background:radial-gradient(60% 60% at 70% 50%, rgba(150,110,220,.45), rgba(5,7,10,0) 70%);
+    animation:gateFogB 25s linear infinite; }
+  @keyframes gateFogA { 0% { transform:translateX(-8%) } 50% { transform:translateX(10%) } 100% { transform:translateX(-8%) } }
+  @keyframes gateFogB { 0% { transform:translateX(9%) }  50% { transform:translateX(-9%) } 100% { transform:translateX(9%) } }
+  #gateInner { position:relative; text-align:center; width:100%; max-width:420px; }
+  #gateKicker { font:800 13px/1 var(--font-ui); letter-spacing:.34em; text-transform:uppercase; color:#9dff6a;
+    opacity:0; text-shadow:0 0 18px rgba(157,255,106,.55); }
+  #gateKicker.in { animation:gateIn .9s forwards; }
+  #gateLines { margin:22px auto 0; max-width:360px; }
+  #gateLines p { margin:0 0 14px; font:700 16px/1.6 var(--font-ui); color:#e6f6e0; opacity:0;
+    text-shadow:0 2px 14px rgba(0,0,0,.7); }
+  #gateLines p.in { animation:gateIn 1.1s forwards; }
+  #gateLines p.last { color:#ffd9f0; }
+  #gateBtn { margin-top:26px; opacity:0; pointer-events:none; border:0; border-radius:18px; padding:14px 30px; min-height:52px; cursor:pointer;
+    font:800 16px var(--font-ui); letter-spacing:.1em; text-transform:uppercase; color:#0c1a0c;
+    background:linear-gradient(180deg,#d6ffb0,#9dff6a 55%,#5fd12f); box-shadow:0 10px 26px rgba(120,220,80,.3);
+    -webkit-tap-highlight-color:transparent; }
+  #gateBtn.in { animation:gateIn .6s forwards; pointer-events:auto; }
+  #gateBtn:active { transform:scale(.96); }
+  @keyframes gateIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
   /* ===== Yıldız yuvaları (üst orta) ===== */
   #stars { position:fixed; right:14px; top:calc(env(safe-area-inset-top) + 12px); display:flex; gap:8px; pointer-events:none; }
   #stars span { width:34px; height:34px; display:grid; place-items:center; font-size:30px; line-height:1;

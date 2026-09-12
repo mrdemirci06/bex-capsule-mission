@@ -245,6 +245,13 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - **Tehlike sanılmasın diye** moloz sönük yeşil-gri, kırmızı ve parlama yok (dikenler kırmızı uçlu ve haleli); tamamen oynanış düzleminin arkasında, fizikle hiç etkileşmiyor.
   - Doğrulandı: `npm test` 72/72, konsol hatası yok.
 
+- [x] **Uyarı sahnesi: Bölüm 50 → 51** (12 Eyl 2026, Dalga 1 · adım 4): Emre'nin istediği "işler artık o kadar kolay değil" mesajı. `js/gate.js` + `#gate` katmanı.
+  - Siyah ekran, iki sürüklenen sis perdesi (yeşil + mor), satır satır beliren yazı, altta **PROCEED**. Arkada yeni kaotik müzik parçası (`storm`: yarım ses kayan kök + tritonlu akor, ağır ve seyrek).
+  - **Video değil** — tamamen oyunun kendi araçlarıyla; paket büyümüyor, takılma riski yok.
+  - Metin: *"SIGNAL LOST — The easy runs are over. Beyond this seam the sky is broken… And something out there wants the capsule more than Bex does."*
+  - Bir kez gösterilir (`progress.gate2`); ekrana dokunmak yazıyı hemen tamamlar; ne olursa olsun 9 sn'de düğme çıkar (oyun asla takılmaz).
+  - Doğrulandı (başsız tarayıcıda baştan sona): Bölüm 50 → 3 yıldız → kapanış kartı "Next chapter" → uyarı sahnesi → PROCEED → **Bölüm 51**; ikinci geçişte uyarı çıkmıyor, doğrudan 51 açılıyor. Konsol hatası yok. `npm test` 72/72.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

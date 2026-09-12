@@ -70,6 +70,13 @@ export const music = (() => {
     { bass: f(-35), tones: [0, 4, 7, 12, 16, 19] },   // G   (G1)
   ];
   const ARP = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1, 0, 2, 4, 5, 3, 1];   // 16 adımlık yükselip inen desen
+  // Uyarı sahnesinin kaotik dizisi: yarım ses kayan kök + tritonlu akor (tedirgin eder)
+  const STORM = [
+    { bass: f(-36), tones: [0, 3, 7, 12, 15, 19] },   // Am
+    { bass: f(-37), tones: [0, 3, 6, 12, 15, 18] },   // yarım ses aşağı + triton
+    { bass: f(-36), tones: [0, 3, 7, 12, 15, 19] },   // Am
+    { bass: f(-40), tones: [0, 4, 7, 12, 16, 19] },   // F
+  ];
   const TRACKS = {
     // gain: parçanın toplam sesi · arpEvery: kaç adımda bir arpej notası · bass/kick/hat: hangi adımlarda
     // oct: arpej/ped kaç oktav aşağı · bright: süzgeç açıklığı (1 = parlak, <1 = koyu/boğuk ton)
@@ -78,6 +85,9 @@ export const music = (() => {
     // Oyun: bir oktav aşağı, koyu ton ve kısık — oyun sesleri (yıldız/kayıp/kazanma) önde kalsın
     game: { gain: 0.62, arpEvery: 2, arpVol: 0.055, bass: [0, 6, 8, 14], bassVol: 0.22, padVol: 0.060,
             kick: [], hat: [], blip: false, oct: -1, bright: 0.5 },
+    // Uyarı sahnesi: ağır, koyu, seyrek — kendi akor dizisiyle (prog)
+    storm: { gain: 1.0, arpEvery: 4, arpVol: 0.05, bass: [0, 6, 10], bassVol: 0.40, padVol: 0.11,
+            kick: [0, 11], hat: [], blip: false, oct: -1, bright: 0.3, prog: STORM },
   };
   const BPM = 104, STEP = 15 / BPM;   // 16'lık nota süresi (sn) ~ 0.144
   let ctx = null, out = null, dry = null, timer = 0, next = 0, step = 0, name = null, hidden = false, noiseBuf = null;
@@ -129,7 +139,7 @@ export const music = (() => {
   }
   function schedule(i, t) {
     const tr = TRACKS[name]; if (!tr) return;
-    const bar = (i >> 4) & 3, s = i & 15, ch = PROG[bar];
+    const bar = (i >> 4) & 3, s = i & 15, ch = (tr.prog || PROG)[bar];   // parça kendi dizisini verebilir
     const arpBase = ch.bass * 8 * Math.pow(2, tr.oct), br = tr.bright;   // arpej basın 3 oktav üstü (oyunda 1 oktav aşağı)
     if (s === 0) {   // ölçü başı: geniş ped (üç detune testere, ağır süzgeç)
       [0, 1, 2].forEach(k => {

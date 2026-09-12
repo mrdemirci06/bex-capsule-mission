@@ -325,6 +325,11 @@ export const CHAPTERS = [
   { name: 'Storm reach', from: 50, to: 59,
     sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
     storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm)
+    // Bölüm 50'nin kapanışından sonra, 51 açılmadan önce bir kez gösterilir (js/gate.js)
+    gate: { kicker: 'Signal lost', btn: 'Proceed',
+      lines: ['The easy runs are over.',
+        'Beyond this seam the sky is broken — the rocks drift, the light flickers.',
+        'And something out there wants the capsule more than Bex does.'] },
     end: { kicker: 'Chapter three · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'THE STORM HOLDS',
       note: t => `${t}. Bex rides out the broken sky, but the seam is still open and the signal is still calling. Rest here, captain — the storm is not finished with you.`,
       btn: 'All levels' } },

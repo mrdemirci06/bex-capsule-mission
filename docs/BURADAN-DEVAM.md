@@ -1,6 +1,6 @@
 # Buradan devam
 
-**Son durum: 12 Eyl 2026 · Sürüm 1.8 (versionCode 9) · `npm test` 71/71**
+**Son durum: 12 Eyl 2026 · Sürüm 1.8 paketlendi (versionCode 9) · depoda 51 bölüm · `npm test` 72/72**
 
 Oyun bitmiş durumda ve telefonda çalışıyor. Mağazaya yükleme için acele yok —
 Emre önce oyunu geliştirmeye devam etmek istiyor.
@@ -9,7 +9,8 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 
 ## Oyun ne durumda
 
-- **50 bölüm, iki evren.** 1–21 lacivert "Home orbit", 22–50 kızıl "Ember reach".
+- **51 bölüm, üç evren.** 1–21 lacivert "Home orbit", 22–50 kızıl "Ember reach", 51+ kaotik "Storm reach"
+  (moloz + şimşek; 50'den sonra tam ekran uyarı sahnesi). Evren 3 Dalga 1 sürüyor: bkz. `docs/evren-3-plani.md`.
 - 21'in sonunda kapanış sahnesi → Bölüm 22. 50'nin sonunda "TO BE CONTINUED".
 - Günlük bölüm, seviye editörü, Bölüm 1 öğreticisi (el simgesi), gizli istatistik ekranı.
 - Kahraman **BEX**, oyun adı **BEX: Capsule Mission**.
@@ -28,7 +29,8 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 
 ## Sırada ne var
 
-0. **Evren 3 · Dalga 1 (Bölüm 51-55)** — üstünde anlaşıldı, yapılmayı bekliyor.
+0. **Evren 3 · Dalga 1 (Bölüm 51-55)** — 51 bitti (iskelet + kaotik ortam + uyarı sahnesi dahil);
+   sırada **Bölüm 52 "Short fuse"** (balon fitili, 6 sn) ve ardından 53-55.
    Tam plan: **`docs/evren-3-plani.md`**. Özet: kaotik yeni evren, 50'den sonra
    tam ekran uyarı sahnesi + kaotik müzik, gök cismi rozetleri (Ay/Dünya/Mars),
    Bex'in yeri değişiyor, balon fitili (6 sn), sürüklenen diken,

@@ -13,6 +13,7 @@ import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
 import { isPointerActive, worldToScreen } from './input.js';
+import { showGate } from './gate.js';
 
 function loadLevel(i) {
   S.daily = null; S.custom = false;
@@ -109,7 +110,15 @@ function openMenu() {
 document.getElementById('finaleBtn').addEventListener('click', () => {
   const next = S.game.finaleCh ? nextChapterStart(S.game.finaleCh) : null;
   uiHideFinale(); S.game.finale = -1;
-  if (next !== null) loadLevel(next); else openMenu();   // sıradaki evren, yoksa menü
+  if (next === null) { openMenu(); return; }
+  // Kaotik evrene geçişte uyarı sahnesi: bir kez, sonra doğrudan geçilir
+  const nch = CHAPTERS[CHAPTERS.indexOf(S.game.finaleCh) + 1], key = 'gate' + CHAPTERS.indexOf(nch);
+  if (nch && nch.gate && !progress[key]) {
+    progress[key] = true; saveProgress();
+    showGate(nch.gate, () => loadLevel(next));
+    return;
+  }
+  loadLevel(next);
 });
 function shatterCapsule() {
   capsule.visible = false; fx.shatter(S.capsulePt.x, S.capsulePt.y); sfx.shatter();
