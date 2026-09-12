@@ -225,6 +225,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Zorluk mekanikleri **dalga dalga** açılacak; Dalga 1 = Bölüm 51-55 (Bex'in yeri, balon fitili 6 sn, sürüklenen diken).
   - Emre'nin ilkesi: otomatik bekleme süreleri **cömert** tutulacak.
 
+- [x] **Evren 3 iskeleti: "Storm reach"** (12 Eyl 2026, Dalga 1 · adım 1): `CHAPTERS`'a üçüncü evren eklendi (Bölüm 51-60, `from: 50, to: 59`).
+  - Gök: üstte zehir yeşili → altta mor (`#3a7a42 / #31214d / #0b0814`), sis koyu mor, yıldız tozu yeşil+eflatun. Emre dört aday kare arasından **D "fırtına gözü"** paletini seçti.
+  - Kapanış kartı yazıldı (THE STORM HOLDS / TO BE CONTINUED); henüz Bölüm 51 olmadığı için evren **atıl**: oyun 1-50 için birebir eskisi gibi çalışıyor, `npm test` 71/71.
+  - Bölüm 50'nin kartı ("All levels") Bölüm 51 eklendiğinde "Next chapter"a dönecek — o adımda yapılacak.
+  - Sürüklenen moloz ve uzak şimşek henüz yok; plandaki sıraya göre bölümlerden sonra gelecek.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

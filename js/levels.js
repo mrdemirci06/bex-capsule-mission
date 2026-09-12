@@ -311,6 +311,14 @@ export const CHAPTERS = [
     end: { kicker: 'Chapter two · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'BEX FLIES ON',
       note: t => `${t}. The ember sky closes behind Bex and a colder, brighter one opens ahead. Rest here, captain — the next run is already waiting.`,
       btn: 'All levels' } },
+  // Evren 3 — kaotik. Bölüm 51'den başlar; bölüm eklendikçe burası kendiliğinden dolar
+  // (motor kapanışı son VAR OLAN bölümde gösteriyor, yarım evren sorun değil).
+  // Yol haritası: docs/evren-3-plani.md
+  { name: 'Storm reach', from: 50, to: 59,
+    sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
+    end: { kicker: 'Chapter three · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'THE STORM HOLDS',
+      note: t => `${t}. Bex rides out the broken sky, but the seam is still open and the signal is still calling. Rest here, captain — the storm is not finished with you.`,
+      btn: 'All levels' } },
 ];
 // Bir bölüm hangi evrene ait? (liste kısayken sonraki evren boş olabilir — o zaman ilkine düşer)
 export function chapterOf(i) {
