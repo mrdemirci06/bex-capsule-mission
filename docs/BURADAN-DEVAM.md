@@ -24,8 +24,15 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 | Öne çıkan görsel | `docs/store/feature-graphic.png` (1024×500) |
 | Mağaza metinleri | `docs/store/magaza-metinleri.md` |
 | Ara film malzemesi (film oyundan kaldırıldı, malzeme duruyor) | `docs/anim-kit/` |
+| Evren 3 yol haritası | `docs/evren-3-plani.md` |
 
 ## Sırada ne var
+
+0. **Evren 3 · Dalga 1 (Bölüm 51-55)** — üstünde anlaşıldı, yapılmayı bekliyor.
+   Tam plan: **`docs/evren-3-plani.md`**. Özet: kaotik yeni evren, 50'den sonra
+   tam ekran uyarı sahnesi + kaotik müzik, gök cismi rozetleri (Ay/Dünya/Mars),
+   Bex'in yeri değişiyor, balon fitili (6 sn), sürüklenen diken,
+   "Chapter 4 - coming soon" kartı. Zorluk aletlerinin geri kalanı sonraki dalgalarda.
 
 1. **Emre'den bekleyen tek zorunlu şey: gizlilik politikası bağlantısı.**
    Metin `docs/store/magaza-metinleri.md` içinde hazır; GitHub Pages / Google Sites /

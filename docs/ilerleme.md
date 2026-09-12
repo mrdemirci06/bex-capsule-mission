@@ -218,6 +218,13 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Doğrulandı: `npm run build && npm test` → **71/71 PASS**; ayrıca Bölüm 21 baştan sona çözülüp "Next chapter" tıklandı → doğrudan Bölüm 22 açıldı, konsol hatası yok.
   - **Eldeki BEX-1.8 paketi hâlâ filmli.** Filmsiz paket istenince yeniden derlenecek (`npm run build && npx cap copy android` + yeni versionCode).
 
+- [x] **Evren 3 yol haritası çıkarıldı** (12 Eyl 2026, Emre ile beyin fırtınası): `docs/evren-3-plani.md`.
+  - Sorun tespiti: 50 bölüm çabuk bitiyor; asıl risk zorluk değil, **içerik duvarı** ("bitti" deyip silme).
+  - Karar: 1-50 zorlaştırılmayacak (yeni oyuncuyu kaçırır + 71 testi bozar); zorluk **51'den sonra** başlayacak.
+  - Kaotik evren 3, gök cismi rozetleri (Ay/Dünya/Mars/Jüpiter/Satürn), 50 → 51 arası tam ekran uyarı sahnesi (video değil, oyunun kendi araçlarıyla + kaotik synth parçası).
+  - Zorluk mekanikleri **dalga dalga** açılacak; Dalga 1 = Bölüm 51-55 (Bex'in yeri, balon fitili 6 sn, sürüklenen diken).
+  - Emre'nin ilkesi: otomatik bekleme süreleri **cömert** tutulacak.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
