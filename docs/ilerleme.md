@@ -110,8 +110,22 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Menüde ilerleme dolu görünsün diye kayıt tohumlanıyor (10 bölüm 3 yıldız); ses açık bırakılıyor ki hoparlör simgesi üstü çizili çıkmasın.
   - Tuzak (not): harf harf inen yazılar (`.letters .ch`, 45 ms arayla, ~1,25 sn) kare alınırken yarım kalıyordu. Kart karesinde bekleme 2,3 sn'ye çıkarıldı; Bölüm 13 kesimden ~1 sn sonra bittiği için oradaki "STAR COLLECTED!" balonu o kare boyunca gizleniyor (geçici bildirim; HUD'daki yıldız sayacı zaten doğruyu gösteriyor).
 
+- [x] **Adım 19a — Evren 2 altyapısı + Bölüm 22-28** (12 Eyl 2026, Emre'nin isteği: "21'den sonra başka bir evrende devam etsin, en az 50 bölüm olsun"):
+  - `js/levels.js` içine **CHAPTERS** eklendi: her evrenin kendi göğü (`sky`/`fog`/`dust`) ve kapanış metni var. Evren 1 "Home orbit" (1-21, lacivert), Evren 2 "Ember reach" (22-, kızıl/erik).
+  - `js/scene.js`'e `setBackdrop()` — gök, sis ve yıldız tozu evren değişince yeniden boyanır (mesh kurulumu aynı kalır, bölüm değiştirmek bedava).
+  - 21. bölümün finali artık **bölüm sonu**: aynı sahne (Roko enerjisini doldurup uçuyor) ama metin devamı kuruyor ve düğme "Next chapter" → 22'ye geçiyor. Son evrenin sonunda düğme menüye döner.
+  - Yeni bölümler: 22 First light (ped+lazer), 23 Ember drift (jet+dron), 24 Twin gates (iki portal), 25 Thief's alley (ped+dron+diken), 26 Slow burn (balon+lazer+diken), 27 Long way down (gezegen+diken), 28 Ember gate (ped+portal+lazer).
+  - `npm test`: 28 bölüm + 21 günlük = **49 test, hepsi 3 yıldız**.
+  - Yeni araç `tools/probe.mjs`: bir bölümü verilen planla oynayıp kapsülün yolunu satır satır yazar (`node tools/probe.mjs 23 '[["cut",0,"true"]]'`). Bölüm tasarlarken neden kaybedildiğini görmek için.
+  - **Tasarım tuzakları (yaşandı, not edildi):**
+    - Mini gezegen, düşüş hattına **3,5 birimden yakınsa** kapsülü kendi üstüne çekip kırıyor. Kanıtlanmış mesafe: Bölüm 13'teki gibi ~3,6 birim.
+    - Manyetik ped, **1,5 birimden uzun** düşüşte kapsülü yakalayamıyor; kapsül pedin içinden geçip gidiyor. Ped düşüşü kısa tut (1,0-1,2).
+    - Gezegenin çekimi pedin tutuşunu yeniyor — ikisini aynı hatta koyma.
+    - Balonla lazerin **iki kez** geçildiği bölümde (çıkış + iniş) karanlık aralık, iki geçişin toplam süresinden bol olmalı; yoksa test bazen geçip bazen kalıyor.
+    - Hırsız dron, uçuş hattına yakın devriye atarsa kapsülü kapıp dünya dışına taşıyor (kayıp). Devriyeyi hattın kenarına al, kesimi dronun **uzaklaştığı** ana bağla.
+
 ## Durum
-Yol haritasındaki bütün adımlar (1–18) bitti. Oyun: 21 bölüm + final sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
+Adımlar 1–18 bitti; **Adım 19 (Evren 2, hedef 50 bölüm) sürüyor** — şu an 28 bölüm. Oyun: iki evren, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.

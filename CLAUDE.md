@@ -49,6 +49,8 @@ js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adım
 public/             manifest.webmanifest, sw.js, ikonlar
 tests/levels.test.mjs   seviye çözüm planları; yeni seviye eklersen buraya plan ekle
 tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürettiğini doğrular (DAILY_DAYS=90 ile geniş tarama)
+tools/screenshots.mjs   Play Store kareleri (npm run shots) -> docs/store/
+tools/probe.mjs         bölüm ayıklama: bir bölümü planla oynayıp kapsülün yolunu yazar
 ```
 
 ## Mimari notlar
@@ -68,7 +70,12 @@ tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürett
 ### SIRADAKİ İŞLER (Emre'nin 11 Eyl 2026'da verdiği sıra — bu sırayla yapılacak)
 1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
 2. **Adım 17 — Menü ekranı + müzik**: TAMAM — ana menü (PLAY/CONTINUE · Daily · Levels · Editor, arkada donmuş sahne) + `js/audio.js` içinde sentez döngü müziği (menü/oyun dokusu).
-3. **Adım 18 — Android uygulaması**: TAMAM — Capacitor ile paketlendi, gerçek telefonda doğrulandı, imzalı APK/AAB üretildi (bkz. README "Android uygulaması").
+3. **Adım 19 — Evren 2 (hedef en az 50 bölüm)**: SÜRÜYOR — 28 bölüm hazır (22-28 kızıl "Ember reach" göğünde). Kalan: 29-50 + 50'nin sonunda "TO BE CONTINUED" kapanışı.
+   - Evrenler `js/levels.js` içindeki `CHAPTERS`'ta; bölüm ekleyince o evrenin `to` değerini büyüt.
+   - Yeni bölüm = `js/levels.js`'e satır + `tests/levels.test.mjs`'e çözüm planı. **Plan olmadan bölüm eklenmiş sayılmaz.**
+   - Bölüm neden kaybediliyor görmek için: `node tools/probe.mjs <bolumNo> '<plan>'`
+   - Tasarım tuzakları (yaşandı): gezegen düşüş hattına 3,5 birimden yakın olmasın; ped 1,5 birimden uzun düşüşü yakalayamaz; gezegen çekimi pedi yener; iki kez geçilen lazerin karanlık aralığı bol olsun; dron uçuş hattına yakınsa kapsülü kaçırır.
+4. **Adım 18 — Android uygulaması**: TAMAM — Capacitor ile paketlendi, gerçek telefonda doğrulandı, imzalı APK/AAB üretildi (bkz. README "Android uygulaması").
 - Mobil: PWA hazır (manifest + sw). Android uygulaması `android/` klasöründe; her web değişikliğinden sonra `npm run build && npx cap copy android`.
 - Android derlemesi **Temurin JDK 21** ister (Android Studio'nun JDK 25'i Gradle 8.14 ile çalışmaz); yol `android/gradle.properties`'te sabit.
 - İmzalama anahtarı ve parolası depoda **yok** (`android/capsule-release.jks`, `android/keystore.properties` — .gitignore'da). Yeni bir bilgisayarda `android/make-keystore.ps1` ile üretilir; mevcut anahtar kaybolursa mağazadaki uygulama güncellenemez.

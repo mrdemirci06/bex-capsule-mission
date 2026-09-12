@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { WORLD_W, WORLD_H, GRAVITY, FIXED_DT, COLORS, ROPE } from './config.js';
+import { CHAPTERS } from './levels.js';
 import { S } from './state.js';
 import { segDist } from './physics.js';
 
@@ -38,15 +39,10 @@ let lastTouchEnd = 0;
 document.addEventListener('touchend', e => { const n = Date.now(); if (n - lastTouchEnd < 300) e.preventDefault(); lastTouchEnd = n; }, { passive: false });
 fitCamera();
 
-// ---------- ARKA PLAN: gradyan + yıldız tozu ----------
-{
-  const c = document.createElement('canvas'); c.width = 4; c.height = 256;
-  const g = c.getContext('2d'), grd = g.createLinearGradient(0,0,0,256);
-  grd.addColorStop(0, '#1a0f3d'); grd.addColorStop(0.6, '#0d1440'); grd.addColorStop(1, '#0b1030');
-  g.fillStyle = grd; g.fillRect(0,0,4,256);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  scene.background = tex;
-}
+// ---------- ARKA PLAN: gradyan + yıldız tozu (evrene göre yeniden boyanır) ----------
+const bgCanvas = document.createElement('canvas'); bgCanvas.width = 4; bgCanvas.height = 256;
+const bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace;
+scene.background = bgTex;
 export const starLayers = [];
 for (let layer = 0; layer < 3; layer++) {
   const n = 220, pos = new Float32Array(n*3);
@@ -56,10 +52,21 @@ for (let layer = 0; layer < 3; layer++) {
     pos[i*3+2] = -8 - layer*10 - Math.random()*4;
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
-  const mat = new THREE.PointsMaterial({ color:[0xffffff,0x9fd8ff,0xffc6f2][layer], size:0.06+layer*0.05,
+  const mat = new THREE.PointsMaterial({ color:0xffffff, size:0.06+layer*0.05,
     transparent:true, opacity:0.85-layer*0.2, sizeAttenuation:true });
   const pts = new THREE.Points(geo, mat); scene.add(pts); starLayers.push(pts);
 }
+// Evren değişince gök, sis ve yıldız tozu yeniden boyanır (mesh kurulumu aynı kalır).
+export function setBackdrop(ch) {
+  if (setBackdrop.last === ch) return;   // aynı evrende bölüm değiştirmek bedava
+  setBackdrop.last = ch;
+  const g = bgCanvas.getContext('2d'), grd = g.createLinearGradient(0, 0, 0, 256);
+  grd.addColorStop(0, ch.sky[0]); grd.addColorStop(0.6, ch.sky[1]); grd.addColorStop(1, ch.sky[2]);
+  g.fillStyle = grd; g.fillRect(0, 0, 4, 256); bgTex.needsUpdate = true;
+  scene.fog.color.setHex(ch.fog);
+  starLayers.forEach((p, i) => p.material.color.setHex(ch.dust[i]));
+}
+setBackdrop(CHAPTERS[0]);
 
 // ---------- IŞIKLAR ----------
 scene.add(new THREE.AmbientLight(0x6a7dff, 0.35));

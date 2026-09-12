@@ -109,4 +109,76 @@ export const LEVELS = [
       { type: 'balloon', pos: [6.3, 5.1] },
       { type: 'laser', a: [0.4, 6.4], b: [4.4, 6.4], on: 0.9, off: 1.4 },
       { type: 'magnet', pos: [3.0, 8.8] }] },
+
+  // ---------- EVREN 2 "Ember reach" · Bölüm 22-: kizil gokte harmanlanmis mekanikler ----------
+  { name: 'First light', hint: 'A new sky — the pad still holds you', par: 2,
+    hooks: [[4.5, 13.4]], capsule: [4.5, 11.0], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[4.5, 10.4], [4.5, 7.0], [4.5, 4.0]], goal: [4.5, 2.6],
+    items: [{ type: 'magnet', pos: [4.5, 9.8] },
+      { type: 'laser', a: [0.6, 5.8], b: [8.4, 5.8], on: 1.0, off: 1.6 }] },
+  { name: 'Ember drift', hint: 'Jet across while the thief is looking the other way', par: 2,
+    hooks: [[2.2, 13.4]], capsule: [2.2, 10.6], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[2.2, 9.0], [4.4, 7.4], [6.6, 4.2]], goal: [7.0, 2.6],
+    items: [{ type: 'jet', pos: [0.9, 7.9], dir: [1, 0.15] },
+      { type: 'drone', a: [0.8, 4.0], b: [3.6, 4.0], speed: 2.2 }] },
+  { name: 'Twin gates', hint: 'Two wormholes, one long fall',
+    hooks: [[2.0, 13.2]], capsule: [2.0, 10.4], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[2.0, 8.8], [7.0, 8.6], [2.8, 4.2]], goal: [2.8, 2.6],
+    items: [{ type: 'portal', a: [2.0, 7.4], b: [7.0, 10.0] },
+      { type: 'portal', a: [7.0, 6.8], b: [2.8, 5.6] }] },
+  { name: "Thief's alley", hint: 'Let go while the thief is at the far wall', par: 2,
+    hooks: [[6.4, 13.4]], capsule: [6.4, 11.0], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[6.4, 10.4], [6.4, 7.0], [6.4, 3.6]], goal: [6.4, 2.6],
+    items: [{ type: 'magnet', pos: [6.4, 9.8] },
+      { type: 'drone', a: [1.6, 6.0], b: [6.0, 6.0], speed: 2.6 },
+      { type: 'spike', pos: [4.8, 4.4] }, { type: 'spike', pos: [8.0, 4.4] }] },
+  { name: 'Slow burn', hint: 'Ride up through the beam, pop high, fall between the rocks', par: 2,
+    hooks: [[3.0, 11.4]], capsule: [3.0, 9.0], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[3.0, 8.0], [3.0, 10.4], [3.0, 12.9]], goal: [3.0, 2.6],
+    items: [{ type: 'balloon', pos: [3.0, 7.6] },
+      { type: 'laser', a: [0.4, 12.4], b: [8.6, 12.4], on: 0.9, off: 3.1 },
+      { type: 'spike', pos: [1.3, 5.0] }, { type: 'spike', pos: [4.7, 5.0] }] },
+  { name: 'Long way down', hint: 'The little world steers — the rock is waiting where you fall',
+    hooks: [[6.6, 13.4]], capsule: [6.6, 10.6], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[6.5, 8.8], [5.4, 6.2], [3.9, 3.6]], goal: [2.8, 2.6],
+    items: [{ type: 'planet', pos: [3.0, 7.4], pull: 34, range: 4.6 },
+      { type: 'spike', pos: [6.1, 4.6] }] },
+  { name: 'Ember gate', hint: 'Drop on the dark beat — the gate does the rest', par: 2,
+    hooks: [[2.2, 13.6]], capsule: [2.2, 11.0], ropes: [{ hook: 0, len: 2.6 }],
+    stars: [[2.2, 9.8], [7.0, 8.0], [7.0, 4.2]], goal: [7.0, 2.6],
+    items: [{ type: 'magnet', pos: [2.2, 8.8] },
+      { type: 'portal', a: [2.2, 5.8], b: [7.0, 9.4] },
+      { type: 'laser', a: [4.4, 5.6], b: [8.8, 5.6], on: 1.0, off: 1.6 }] },
 ];
+
+// ---------- EVRENLER (bölüm kümeleri) ----------
+// Her evrenin kendi göğü ve kapanış sahnesi var. Son bölümü biten oyuncu kapanışı
+// görür; arkadan başka evren geliyorsa "Next chapter" ile oraya geçer.
+// Bölüm eklerken yalnızca `to` değerini büyüt — gerisi kendiliğinden uyar.
+export const CHAPTERS = [
+  { name: 'Home orbit', from: 0, to: 20,
+    sky: ['#1a0f3d', '#0d1440', '#0b1030'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xffc6f2],
+    end: { kicker: 'Chapter one · final delivery', title: 'MISSION', title2: 'COMPLETE', sub: 'YOU BROUGHT ROKO HOME',
+      note: t => `Every capsule delivered — ${t}. Roko's core is full and he flies home at last. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
+      btn: 'Next chapter' } },
+  { name: 'Ember reach', from: 21, to: 49,
+    sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
+    end: { kicker: 'Chapter two · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'ROKO FLIES ON',
+      note: t => `${t}. The ember sky closes behind Roko and a colder, brighter one opens ahead. Rest here, captain — the next run is already waiting.`,
+      btn: 'All levels' } },
+];
+// Bir bölüm hangi evrene ait? (liste kısayken sonraki evren boş olabilir — o zaman ilkine düşer)
+export function chapterOf(i) {
+  for (const c of CHAPTERS) if (i >= c.from && i <= Math.min(c.to, LEVELS.length - 1)) return c;
+  return CHAPTERS[0];
+}
+// Bu bölüm bir evrenin sonu mu? (kart yerine kapanış sahnesi gelir)
+export function chapterEndAt(i) {
+  const c = chapterOf(i);
+  return i === Math.min(c.to, LEVELS.length - 1) ? c : null;
+}
+// Kapanıştaki "Next chapter" nereye gider? Sıradaki evrenin ilk bölümü, yoksa null.
+export function nextChapterStart(c) {
+  const n = CHAPTERS[CHAPTERS.indexOf(c) + 1];
+  return n && n.from <= LEVELS.length - 1 ? n.from : null;
+}

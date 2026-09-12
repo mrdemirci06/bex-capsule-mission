@@ -42,6 +42,14 @@ const PLANS = [
    ['tap', 6.3, 7.3, 'Math.abs(c.y - 7.3) < 0.25 && (items[2].timer % 2.2) > 1.65 && (items[2].timer % 2.2) < 1.75'],
    ['tap', 3.0, 9.9, 'c.x < 4 && c.y > 8.85 && c.y < 9.15'],
    ['tap', 3.0, 8.8, 'Math.abs(c.y - 8.8) < 0.2 && c.x < 4 && (items[5].timer % 2.3) > 1.15 && (items[5].timer % 2.3) < 1.25']],
+  // --- Evren 2 · Bolum 22-28 ---
+  [['cut', 0, 'true'], ['tap', 4.5, 9.8, 'Math.abs(c.y - 9.8) < 0.3 && (items[1].timer % 2.6) > 0.7 && (items[1].timer % 2.6) < 1.0']],
+  [['cut', 0, 'items[1].x < 1.2 && items[1].dir < 0'], ['tap', 0.9, 7.9, 'c.y < 8.6']],
+  [['cut', 0, 'true']],
+  [['cut', 0, 'true'], ['tap', 6.4, 9.8, 'Math.abs(c.y - 9.8) < 0.3 && items[1].x < 2.0 && items[1].dir < 0']],
+  [['cut', 0, '(items[1].timer % 4.0) > 0.95 && (items[1].timer % 4.0) < 1.15'], ['tap', 3.0, 14.0, 'c.y > 12.9']],
+  [['cut', 0, 'true']],
+  [['cut', 0, 'true'], ['tap', 2.2, 8.8, 'Math.abs(c.y - 8.8) < 0.3 && (items[2].timer % 2.6) > 0.3 && (items[2].timer % 2.6) < 0.6']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

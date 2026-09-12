@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { WORLD_W, WORLD_H, FIXED_DT, ROPE, ITEM, STAR_RADIUS, SLOW } from './config.js';
-import { LEVELS } from './levels.js';
+import { LEVELS, CHAPTERS, chapterOf, chapterEndAt, nextChapterStart } from './levels.js';
 import { makeDaily, dailyKey, dailyLabel } from './daily.js';
 import { initEditor, openEditor, savedLevel } from './editor.js';
 import { S } from './state.js';
 import { progress, saveProgress, bestStars, dailyStars } from './save.js';
 import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
-import { renderer, scene, camera, fitCamera, starLayers, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
+import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateRoko, rokoHoldPoint, rokoCorePoint, resetRokoLaunch } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
@@ -16,6 +16,7 @@ import { isPointerActive } from './input.js';
 function loadLevel(i) {
   S.daily = null; S.custom = false;
   S.levelIndex = Math.max(0, Math.min(LEVELS.length - 1, i)); S.LEVEL = LEVELS[S.levelIndex];
+  setBackdrop(chapterOf(S.levelIndex));   // evrenin göğü
   startLevel(`Level ${S.levelIndex + 1} · ${S.LEVEL.name}`);
 }
 // Günlük seviye: tarihten üretilir, o gün herkeste aynıdır
@@ -70,16 +71,18 @@ function winLevel() {
     if (flawless) progress['flaw' + S.levelIndex] = true;
   }
   saveProgress();
-  if (!S.daily && !S.custom && S.levelIndex === LEVELS.length - 1) { startFinale(); return; }   // son bolum: kart yerine final
+  const chEnd = (!S.daily && !S.custom) ? chapterEndAt(S.levelIndex) : null;
+  if (chEnd) { startFinale(chEnd); return; }   // evrenin son bolumu: kart yerine kapanis sahnesi
   uiShowWin(n, flawless);
   if (S.daily) ui.btn.textContent = 'All levels';
   setTimeout(() => { if (S.game.state === 'win') ui.panel.classList.add('show'); }, 700);
 }
 // Final sahnesi: dev tebrik yazisi + Roko tam enerjiyle dolup uzaya suzuluyor
-function startFinale() {
-  S.game.finale = 0; music.stop(1.2); sfx.finale(); buzz([40, 60, 40, 60, 140]);
-  let total = 0; for (let i = 0; i < LEVELS.length; i++) total += bestStars(i);
-  uiShowFinale(total, LEVELS.length * 3);
+function startFinale(ch) {
+  S.game.finale = 0; S.game.finaleCh = ch; music.stop(1.2); sfx.finale(); buzz([40, 60, 40, 60, 140]);
+  const last = Math.min(ch.to, LEVELS.length - 1);
+  let total = 0; for (let i = ch.from; i <= last; i++) total += bestStars(i);   // o evrenin yildizlari
+  uiShowFinale(ch, total, (last - ch.from + 1) * 3);
   setTimeout(() => { if (S.game.finale >= 0) sfx.charge(); }, 250);                      // enerji dolumu
   setTimeout(() => { if (S.game.finale >= 0) { sfx.launch(); buzz([30, 40, 180]); } }, 1500);   // kalkis
 }
@@ -98,7 +101,11 @@ function openMenu() {
     onEditor: () => { hideMenu(); openEditor(); },
   });
 }
-document.getElementById('finaleBtn').addEventListener('click', () => { uiHideFinale(); openMenu(); });
+document.getElementById('finaleBtn').addEventListener('click', () => {
+  const next = S.game.finaleCh ? nextChapterStart(S.game.finaleCh) : null;
+  uiHideFinale(); S.game.finale = -1;
+  if (next !== null) loadLevel(next); else openMenu();   // sıradaki evren, yoksa menü
+});
 function shatterCapsule() {
   capsule.visible = false; fx.shatter(S.capsulePt.x, S.capsulePt.y); sfx.shatter();
   loseLevel('shatter');

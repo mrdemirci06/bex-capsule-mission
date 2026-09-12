@@ -70,16 +70,18 @@ export function uiShowLose() {
 }
 // ---------- FİNAL EKRANI (son bölüm bitince) ----------
 // Dev harflerle tebrik; Roko sahnede enerjisini doldurup uzaklaşırken üstte durur.
-export function uiShowFinale(total, max) {
-  const el = document.getElementById('finale');
+export function uiShowFinale(ch, total, max) {
+  const el = document.getElementById('finale'), e = ch.end;
   el.classList.remove('done'); el.classList.add('show');
   ui.toast.classList.remove('show');                 // "star collected" balonu finale binmesin
   document.body.classList.add('finaleOn');           // HUD ve butonlar sahneden cekilir
-  uiText(ui.finaleTitle, 'MISSION', 'gold', 150);
-  uiText(ui.finaleTitle2, 'COMPLETE', 'gold', 480);
+  document.getElementById('finaleKicker').textContent = e.kicker;
+  document.getElementById('finaleBtn').textContent = e.btn;
+  uiText(ui.finaleTitle, e.title, 'gold', 150);
+  uiText(ui.finaleTitle2, e.title2, 'gold', 480);
   ui.finaleSub.replaceChildren();
-  setTimeout(() => uiText(ui.finaleSub, 'YOU BROUGHT ROKO HOME', 'pinkish', 0), 950);
-  ui.finaleNote.textContent = `Every capsule delivered — ${total} of ${max} stars. Roko's core is full and he can fly home at last. Brilliant flying, captain.`;
+  setTimeout(() => uiText(ui.finaleSub, e.sub, 'pinkish', 0), 950);
+  ui.finaleNote.textContent = e.note(`${total} of ${max} stars`);
   const parts = document.getElementById('finaleParticles');
   uiParticles(parts, 'gold', 34);
   setTimeout(() => uiParticles(parts, 'burst', 30), 1300);   // kalkış anında ikinci patlama
