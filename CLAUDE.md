@@ -70,11 +70,11 @@ tools/probe.mjs         bölüm ayıklama: bir bölümü planla oynayıp kapsül
 ### SIRADAKİ İŞLER (Emre'nin 11 Eyl 2026'da verdiği sıra — bu sırayla yapılacak)
 1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
 2. **Adım 17 — Menü ekranı + müzik**: TAMAM — ana menü (PLAY/CONTINUE · Daily · Levels · Editor, arkada donmuş sahne) + `js/audio.js` içinde sentez döngü müziği (menü/oyun dokusu).
-3. **Adım 19 — Evren 2 (hedef en az 50 bölüm)**: SÜRÜYOR — 28 bölüm hazır (22-28 kızıl "Ember reach" göğünde). Kalan: 29-50 + 50'nin sonunda "TO BE CONTINUED" kapanışı.
+3. **Adım 19 — Evren 2 (hedef en az 50 bölüm)**: SÜRÜYOR — 35 bölüm hazır (22- kızıl "Ember reach" göğünde). Kalan: 36-50 + 50'nin sonunda "TO BE CONTINUED" kapanışı.
    - Evrenler `js/levels.js` içindeki `CHAPTERS`'ta; bölüm ekleyince o evrenin `to` değerini büyüt.
    - Yeni bölüm = `js/levels.js`'e satır + `tests/levels.test.mjs`'e çözüm planı. **Plan olmadan bölüm eklenmiş sayılmaz.**
    - Bölüm neden kaybediliyor görmek için: `node tools/probe.mjs <bolumNo> '<plan>'`
-   - Tasarım tuzakları (yaşandı): gezegen düşüş hattına 3,5 birimden yakın olmasın; ped 1,5 birimden uzun düşüşü yakalayamaz; gezegen çekimi pedi yener; iki kez geçilen lazerin karanlık aralığı bol olsun; dron uçuş hattına yakınsa kapsülü kaçırır.
+   - Tasarım tuzakları (yaşandı): gezegen düşüş hattına 3,5 birimden yakın olmasın; ped 1,5 birimden uzun düşüşü yakalayamaz; gezegen çekimi pedi yener; iki kez geçilen lazerin karanlık aralığı bol olsun; dron uçuş hattına yakınsa kapsülü kaçırır; portal çift yönlüdür, çıkış ağzını düşüş hattının üstüne koyma; pedden bırakma anında tolerans dar olsun (`< 0.08`), yoksa yol kayar.
 4. **Adım 18 — Android uygulaması**: TAMAM — Capacitor ile paketlendi, gerçek telefonda doğrulandı, imzalı APK/AAB üretildi (bkz. README "Android uygulaması").
 - Mobil: PWA hazır (manifest + sw). Android uygulaması `android/` klasöründe; her web değişikliğinden sonra `npm run build && npx cap copy android`.
 - Android derlemesi **Temurin JDK 21** ister (Android Studio'nun JDK 25'i Gradle 8.14 ile çalışmaz); yol `android/gradle.properties`'te sabit.

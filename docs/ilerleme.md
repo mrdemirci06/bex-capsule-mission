@@ -124,8 +124,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
     - Balonla lazerin **iki kez** geçildiği bölümde (çıkış + iniş) karanlık aralık, iki geçişin toplam süresinden bol olmalı; yoksa test bazen geçip bazen kalıyor.
     - Hırsız dron, uçuş hattına yakın devriye atarsa kapsülü kapıp dünya dışına taşıyor (kayıp). Devriyeyi hattın kenarına al, kesimi dronun **uzaklaştığı** ana bağla.
 
+- [x] **Adım 19b — Bölüm 29-35** (12 Eyl 2026): 29 Dead drop (portal+diken), 30 Pad ladder (pedden pede+lazer), 31 Crossfire (iki lazer), 32 Gravity lane (gezegen+lazer), 33 Night shift (portal+dron), 34 Ember climb (balon+jet+diken), 35 Ember lock (ped+gezegen+lazer). 7 bölümün 5'i ilk denemede geçti — Adım 19a'daki tuzak listesi işe yaradı.
+  - Yeni tuzaklar: **portal çift yönlü** — çıkış ağzı düşüş hattının üstündeyse kapsül ters yönden girip kayboluyor. Gezegen menzili başlangıç noktasını kapsamalı (Bölüm 27'deki oran: uzaklık ~4,8 / menzil 4,6). Pedden bırakırken kapsül tam yerleşmemişse yol her seferinde biraz kayıyor — test planında tolerans dar tutulmalı (`< 0.08`).
+  - Yıldız/Roko yerleştirirken önce `tools/probe.mjs` ile kapsülün gerçek yolu ölçülüp öyle konuluyor.
+
 ## Durum
-Adımlar 1–18 bitti; **Adım 19 (Evren 2, hedef 50 bölüm) sürüyor** — şu an 28 bölüm. Oyun: iki evren, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
+Adımlar 1–18 bitti; **Adım 19 (Evren 2, hedef 50 bölüm) sürüyor** — şu an 35 bölüm. Oyun: iki evren, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.
