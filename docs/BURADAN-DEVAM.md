@@ -10,7 +10,7 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 ## Oyun ne durumda
 
 - **50 bölüm, iki evren.** 1–21 lacivert "Home orbit", 22–50 kızıl "Ember reach".
-- 21'in sonunda kapanış sahnesi → **ara film** → Bölüm 22. 50'nin sonunda "TO BE CONTINUED".
+- 21'in sonunda kapanış sahnesi → Bölüm 22. 50'nin sonunda "TO BE CONTINUED".
 - Günlük bölüm, seviye editörü, Bölüm 1 öğreticisi (el simgesi), gizli istatistik ekranı.
 - Kahraman **BEX**, oyun adı **BEX: Capsule Mission**.
 - Kumanda çubuğu (seviyeler/yenile/ses) BEX'in altında; bitiş kartında X kapatma tuşu.
@@ -23,19 +23,16 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 | Mağaza kareleri | `docs/store/01..07-*.png` (1080×1920) |
 | Öne çıkan görsel | `docs/store/feature-graphic.png` (1024×500) |
 | Mağaza metinleri | `docs/store/magaza-metinleri.md` |
-| Ara film malzemesi | `docs/anim-kit/` (senaryo + saydam PNG'ler) |
+| Ara film malzemesi (film oyundan kaldırıldı, malzeme duruyor) | `docs/anim-kit/` |
 
 ## Sırada ne var
 
 1. **Emre'den bekleyen tek zorunlu şey: gizlilik politikası bağlantısı.**
    Metin `docs/store/magaza-metinleri.md` içinde hazır; GitHub Pages / Google Sites /
    Notion herkese açık sayfaya yapıştırıp linki vermesi yeterli.
-2. **Ara filmin çözünürlüğü.** Gelen video 416×752; telefonda 2,6 kat büyütülüyor ve
-   yumuşak görünüyor. Emre aynı projeden **1080×1920** dışa aktarırsa
-   `public/cutscene-1.mp4` ile değiştirip yeniden paketlemek yeterli.
-3. **Test geri bildirimi.** APK başka telefonlara dağıtıldı; gelen zorluk/hata
+2. **Test geri bildirimi.** APK başka telefonlara dağıtıldı; gelen zorluk/hata
    notlarına göre bölüm ayarı yapılacak.
-4. İsteğe bağlı: Play Console **iç test** kanalı (testçi sayısı artarsa APK
+3. İsteğe bağlı: Play Console **iç test** kanalı (testçi sayısı artarsa APK
    paylaşmaktan rahat), kapalı test için 12 testçi × 14 gün zorunluluğu.
 
 ## Çalışırken hatırlanacaklar
@@ -51,3 +48,6 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 
 - İlerleme kaydı sorunu yokmuş (Emre kendisi sıfırlamış).
 - Service worker önbelleği yüzünden güncellemelerin görünmemesi sorunu çözüldü (Sürüm 1.2).
+- **Ara film (21 → 22 videosu) oyundan kaldırıldı** (Emre'nin isteği, 12 Eyl 2026). Malzeme
+  `docs/anim-kit/` içinde duruyor. Eldeki BEX-1.8 paketi hâlâ filmli; filmsiz paket
+  gerektiğinde yeniden derlenmeli (yeni versionCode).

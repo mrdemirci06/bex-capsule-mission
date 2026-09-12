@@ -49,7 +49,6 @@ js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dön�
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
 js/save.js          localStorage ilerleme
-js/cutscene.js      evrenler arası ara film (tam ekran video + Skip; hata/takılma olursa oyunu bloklamaz)
 js/stats.js         oynanış istatistikleri (yalnızca cihazda; menüde yıldız sayacına 5 dokunuş)
 js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı
 public/             manifest.webmanifest, sw.js, ikonlar

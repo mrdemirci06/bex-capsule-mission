@@ -211,6 +211,13 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Doğrulandı: akış testte baştan sona çalıştı (kapanış → film → Skip → Bölüm 22, bayrak kaydedildi). Başsız Chromium H.264 çözemediği için oynatma orada doğrulanamadı; telefonda donanım çözücü var (`c2.exynos.h264.decoder`), video APK içinde (`assets/public/cutscene-1.mp4`).
   - APK 8,6 MB → **10,7 MB**. Sürüm 1.8 (versionCode 9).
 
+- [x] **Ara film oyundan kaldırıldı** (12 Eyl 2026, Emre'nin isteği): Bölüm 21 → 22 geçişinde artık video oynamıyor.
+  - Silinenler: `js/cutscene.js`, `public/cutscene-1.mp4` (2,15 MB), `#cut` katmanı (index.html) ve CSS'i.
+  - `js/main.js`'teki "Next chapter" düğmesi filmden önceki haline döndü: doğrudan Bölüm 22'yi yüklüyor (`progress.cut0` bayrağı artık okunmuyor).
+  - Malzeme duruyor: `docs/anim-kit/` (senaryo + saydam PNG'ler) ve `tools/animkit.mjs` · `tools/cutout.py` · `tools/logoshot.mjs`. Film ileride geri istenirse yeniden bağlanabilir.
+  - Doğrulandı: `npm run build && npm test` → **71/71 PASS**; ayrıca Bölüm 21 baştan sona çözülüp "Next chapter" tıklandı → doğrudan Bölüm 22 açıldı, konsol hatası yok.
+  - **Eldeki BEX-1.8 paketi hâlâ filmli.** Filmsiz paket istenince yeniden derlenecek (`npm run build && npx cap copy android` + yeni versionCode).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

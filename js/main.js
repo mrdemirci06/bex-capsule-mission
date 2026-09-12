@@ -13,7 +13,6 @@ import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
 import { isPointerActive, worldToScreen } from './input.js';
-import { playCutscene } from './cutscene.js';
 
 function loadLevel(i) {
   S.daily = null; S.custom = false;
@@ -110,12 +109,7 @@ function openMenu() {
 document.getElementById('finaleBtn').addEventListener('click', () => {
   const next = S.game.finaleCh ? nextChapterStart(S.game.finaleCh) : null;
   uiHideFinale(); S.game.finale = -1;
-  if (next === null) { openMenu(); return; }
-  // Evrenler arası ara film: yalnızca ilk geçişte, bir kez
-  const key = 'cut' + CHAPTERS.indexOf(S.game.finaleCh);
-  if (progress[key]) { loadLevel(next); return; }
-  progress[key] = true; saveProgress();
-  playCutscene(import.meta.env.BASE_URL + 'cutscene-1.mp4', () => loadLevel(next));
+  if (next !== null) loadLevel(next); else openMenu();   // sıradaki evren, yoksa menü
 });
 function shatterCapsule() {
   capsule.visible = false; fx.shatter(S.capsulePt.x, S.capsulePt.y); sfx.shatter();
