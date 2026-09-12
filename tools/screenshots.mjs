@@ -29,7 +29,7 @@ let hideToast = null;   // 04 karesinde "star collected" balonunu gizleyen gecic
 
 // Menude ilerleme dolu gorunsun diye kayit tohumlanir (10 bolum 3 yildiz)
 await page.addInitScript(() => {
-  const p = {}; for (let i = 0; i < 10; i++) { p[i] = 3; p['flaw' + i] = 1; }
+  const p = {}; for (let i = 0; i < 30; i++) { p[i] = 3; p['flaw' + i] = 1; }
   localStorage.setItem('capsule.progress.v1', JSON.stringify(p));
 });   // sessize alma YOK: magaza karesinde ses dugmesi ustu cizili gorunmesin
 
@@ -88,10 +88,11 @@ await page.waitForFunction(() => {
 await shot('04-slingshot');
 await page.evaluate(el => el.remove(), hideToast);
 
-// 5) Bolum 8 "Wormhole" — portal, duran kare
-await page.evaluate(() => window.__capsule.load(7));
+// 5) Bolum 45 "Ember chain" — ikinci evrenin kizil gogu + uc portal, duran kare.
+// Magazada iki evren de gorunsun diye bu kare bilerek Evren 2'den seciliyor.
+await page.evaluate(() => window.__capsule.load(44));
 await wait(1200);
-await shot('05-wormhole');
+await shot('05-ember-chain');
 
 // 6) "PERFECT! / FLAWLESS RUN" karti — Bolum 1
 await page.evaluate(() => window.__capsule.load(0));
