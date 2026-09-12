@@ -105,6 +105,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Proje künyesi ve yayın rehberi** (12 Eyl 2026, Emre'nin isteği): `docs/proje-ve-yayin-rehberi.md` — oyunun tanıtımı (mekanikler, 21 bölüm, içerik), teknik künye (Three.js 0.160 / Vite 5 / Capacitor 8.5.2, ~2.600 satır, minSdk 24–targetSdk 36) ve **ilk kez uygulama yayınlayacak biri için adım adım Google Play rehberi**: hesap açma ve 25 $ ücret, bireysel hesaplarda 12 testçi × 14 gün kapalı test zorunluluğu, hazırlanacak metin/görsel ölçüleri, gizlilik politikası, Play App Signing'in ne olduğu, AAB yükleme, güncelleme akışı (`versionCode`), sık yapılan hatalar ve Play dışı dağıtım (doğrudan APK / PWA).
 
+- [x] **Play Store ekran görüntüleri** (12 Eyl 2026, Emre'nin isteği): `tools/screenshots.mjs` (`npm run shots`) — `dist/` üzerinden 7 kare üretir, `docs/store/` içine yazar. Hepsi 1080×1920 PNG (tam 9:16; Play'in "uzun kenar kısa kenarın 2 katını geçmesin" kuralına uyar), 0,3–0,8 MB.
+  - Kareler: ana menü · bölüm seçme · Bölüm 5 (lazer yanarken) · Bölüm 13 (mini gezegen) · Bölüm 8 (portal) · "PERFECT! / FLAWLESS RUN" kartı · final "MISSION COMPLETE".
+  - Menüde ilerleme dolu görünsün diye kayıt tohumlanıyor (10 bölüm 3 yıldız); ses açık bırakılıyor ki hoparlör simgesi üstü çizili çıkmasın.
+  - Tuzak (not): harf harf inen yazılar (`.letters .ch`, 45 ms arayla, ~1,25 sn) kare alınırken yarım kalıyordu. Kart karesinde bekleme 2,3 sn'ye çıkarıldı; Bölüm 13 kesimden ~1 sn sonra bittiği için oradaki "STAR COLLECTED!" balonu o kare boyunca gizleniyor (geçici bildirim; HUD'daki yıldız sayacı zaten doğruyu gösteriyor).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–18) bitti. Oyun: 21 bölüm + final sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

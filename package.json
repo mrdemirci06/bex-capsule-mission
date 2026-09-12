@@ -9,7 +9,8 @@
     "preview": "vite preview --host",
     "test": "node tests/levels.test.mjs && node tests/daily.test.mjs",
     "test:levels": "node tests/levels.test.mjs",
-    "test:daily": "node tests/daily.test.mjs"
+    "test:daily": "node tests/daily.test.mjs",
+    "shots": "node tools/screenshots.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",
