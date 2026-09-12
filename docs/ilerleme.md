@@ -137,6 +137,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Pedden bırakma anı, kapsül tam durduktan sonra olmalı (`Math.abs(c.y - c.py) < 0.004`); yoksa yol her turda kayıp yıldız ıskalatıyor.
   - **Adım 19 tamamlandı: 50 bölüm, iki evren.** `npm test` → 50 bölüm + 21 günlük = **71 test, hepsi 3 yıldız**.
 
+- [x] **Sürüm 1.1 paketlendi** (12 Eyl 2026): 50 bölümlük oyun Android'e alındı. `versionCode` 1 → **2**, `versionName` 1.0 → **1.1** (`android/app/build.gradle`).
+  - Akış: `npm run build && npx cap copy android` → `android/gradlew assembleRelease bundleRelease`.
+  - Çıktılar depo klasörünün bir üstünde: **`Capsule-1.1.apk`** (8,6 MB, telefona doğrudan kurulur) ve **`Capsule-1.1.aab`** (8,4 MB, Play Store'a yüklenir). 1.0 dosyaları da duruyor.
+  - İmza 1.0 ile **aynı anahtar** (SHA-256 85f53d4d…) — mağazadaki uygulama bu paketle güncellenebilir.
+  - Telefona `adb install -r` ile kuruldu, kurulu sürüm versionCode=2 / versionName=1.1 olarak doğrulandı. Aynı imza + artan versionCode olduğu için oyuncunun ilerlemesi (localStorage) silinmiyor.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
