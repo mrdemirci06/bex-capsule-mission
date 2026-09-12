@@ -169,6 +169,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Tasarım kuralları CLAUDE.md'ye yazıldı (ped alanı–ışın mesafesi, karanlık faza varışın ortalanması, iki kez geçilen ışın, dronun balonu yakalaması vb.). `tools/probe.mjs` artık dron konumu/modu ve ışın sayacını da yazıyor.
   - `npm test`: **71/71**, dört tur üst üste 50/50. Sürüm 1.4 (versionCode 5).
 
+- [x] **Sürüm 1.5 — telefonda görülen iki kusur** (12 Eyl 2026): 1.4'ü telefona kurup bakınca çıktı.
+  - Uzun bölüm adı ("LEVEL 50 · EMBER'S END") iki satıra düşüp ortadaki yıldız sırasına giriyordu. Butonlar kumanda çubuğuna taşındığı için **sağ üst köşe boşalmıştı** — yıldızlar oraya alındı, başlığa yer açıldı (`max-width` 40% → 58%). Artık çakışma yok.
+  - Öğretici el, Bölüm 1'i çoktan bitirmiş oyuncuya da çıkıyordu (kayıtta `tutorDone` yoktu). Koşula `!progress.done0` eklendi: bölümü daha önce bitirmiş olan hiç görmez.
+  - Sürüm 1.5 (versionCode 6), telefona kurulup doğrulandı.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

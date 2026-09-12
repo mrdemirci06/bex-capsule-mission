@@ -198,7 +198,7 @@ const tutorEl = document.getElementById('tutor');
 const TUTOR_A = { x: 3.0, y: 10.6 }, TUTOR_B = { x: 6.0, y: 10.6 };   // ip x=4.5'te, yatay kaydırma
 function updateTutor() {
   const on = S.levelIndex === 0 && !S.daily && !S.custom && S.game.state === 'play'
-    && !progress.tutorDone && !isPointerActive() && S.ropes.some(r => r.alive);
+    && !progress.tutorDone && !progress.done0 && !isPointerActive() && S.ropes.some(r => r.alive);
   tutorEl.classList.toggle('show', on);
   if (!on) return;
   const a = worldToScreen(TUTOR_A.x, TUTOR_A.y), b = worldToScreen(TUTOR_B.x, TUTOR_B.y);
