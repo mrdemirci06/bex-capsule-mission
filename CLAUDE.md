@@ -2,7 +2,7 @@
 
 Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 
-**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.7 (versionCode 8).**
+**Oyun şu an: 50 bölüm (iki evren) + günlük bölüm + seviye editörü. `npm test` = 71 test. Paketlenmiş sürüm: 1.8 (versionCode 9).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
@@ -47,6 +47,7 @@ js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dön�
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
 js/save.js          localStorage ilerleme
+js/cutscene.js      evrenler arası ara film (tam ekran video + Skip; hata/takılma olursa oyunu bloklamaz)
 js/stats.js         oynanış istatistikleri (yalnızca cihazda; menüde yıldız sayacına 5 dokunuş)
 js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı
 public/             manifest.webmanifest, sw.js, ikonlar

@@ -1,5 +1,13 @@
 # Ara film — Bölüm 21 ile 22 arası
 
+> **DURUM: oyuna bağlandı** (Sürüm 1.8). Emre'nin videosu `public/cutscene-1.mp4`.
+> 21'in kapanışında "Next chapter"a basınca tam ekran oynuyor, sağ üstte Skip var,
+> bir kez izlenince bir daha çıkmıyor (`progress.cut0`).
+> Video gelen hali: **10,04 sn · 416×752 · sesli · 2,15 MB**.
+> **Tek eksik: çözünürlük.** 416×752, 1080 genişlikteki telefonda 2,6 kat büyütülüyor
+> ve yumuşak görünüyor. Aynı projeden **1080×1920** dışa aktarılırsa netleşir.
+> (Aşağıdaki plan, yeni sürüm çekilecekse diye duruyor.)
+
 21'i bitirince oyuncu şu an **"MISSION COMPLETE / YOU BROUGHT BEX HOME"** ekranını görüyor,
 "Next chapter" düğmesine basınca kızıl evrene (Bölüm 22) geçiyor. Ara film tam bu iki an
 arasına giriyor: **düğmeye bastıktan sonra**, Bölüm 22 açılmadan önce.

@@ -203,6 +203,14 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - **Hırsız dron pakete girmedi:** devriyede hareket ettiği için ölçümle çekim arasında kayıyor, temiz kesit vermiyor. Ara film için gerekli değil.
   - Video hazır olunca oyuna bağlanacak: 21'in kapanışından sonra tam ekran, "Skip" düğmeli, bir kez izlenince bir daha çıkmayacak.
 
+- [x] **Ara film oyuna bağlandı** (12 Eyl 2026): Emre videoyu kendi hazırladı (`generated_video.mp4` → `public/cutscene-1.mp4`).
+  - Gelen video: **10,04 sn · 416×752 · sesli · 2,15 MB**. Süre, ses ve boyut hedeflere uygun. **Çözünürlük düşük**: 1080 genişlikteki telefonda 2,6 kat büyütülüyor, yumuşak görünüyor — aynı projeden 1080×1920 dışa aktarılırsa çözülür (Emre'ye söylendi).
+  - `js/cutscene.js` + `#cut` katmanı: 1. evren kapanışında "Next chapter"a basınca tam ekran oynar, sağ üstte **Skip**, bir kez izlenince bir daha çıkmaz (`progress.cut0`).
+  - **Oyun asla takılmaz:** video hata verirse, 30 sn'yi aşarsa ya da *oynuyor görünüp ilerlemezse* (çözücü yoksa böyle olur) 3 sn sonra kendiliğinden Bölüm 22'ye geçer.
+  - Telefon sesli otomatik oynatmayı engellerse sessize düşüp yine oynar.
+  - Doğrulandı: akış testte baştan sona çalıştı (kapanış → film → Skip → Bölüm 22, bayrak kaydedildi). Başsız Chromium H.264 çözemediği için oynatma orada doğrulanamadı; telefonda donanım çözücü var (`c2.exynos.h264.decoder`), video APK içinde (`assets/public/cutscene-1.mp4`).
+  - APK 8,6 MB → **10,7 MB**. Sürüm 1.8 (versionCode 9).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
