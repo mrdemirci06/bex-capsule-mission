@@ -1,6 +1,6 @@
-import { LEVELS } from './levels.js';
+import { LEVELS, CHAPTERS } from './levels.js';
 import { S } from './state.js';
-import { bestStars, isUnlocked, isFlawless, dailyStars } from './save.js';
+import { bestStars, isUnlocked, isFlawless, dailyStars, chapterMedal } from './save.js';
 import { dailyKey, dailyLabel } from './daily.js';
 import { savedLevel as customLevel } from './editor.js';
 
@@ -81,6 +81,14 @@ export function uiShowFinale(ch, total, max) {
   uiText(ui.finaleTitle2, e.title2, 'gold', 480);
   ui.finaleSub.replaceChildren();
   setTimeout(() => uiText(ui.finaleSub, e.sub, 'pinkish', 0), 950);
+  // Gök cismi rozeti: evreni bitiren oyuncu rozetini burada takar
+  const med = document.getElementById('finaleMedal');
+  if (med && ch.medal) {
+    const last = Math.min(ch.to, LEVELS.length - 1), m = chapterMedal(ch.from, last);
+    med.className = 'on';
+    med.innerHTML = `<span class="medal ${ch.medal.cls} earned${m === 2 ? ' perfect' : ''}"></span>`
+      + `<span class="txt">${ch.medal.name} badge${m === 2 ? ' · perfect' : ''}</span>`;
+  } else if (med) med.className = '';
   ui.finaleNote.textContent = e.note(`${total} of ${max} stars`);
   const parts = document.getElementById('finaleParticles');
   uiParticles(parts, 'gold', 34);
@@ -140,7 +148,19 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
     pl.onclick = () => { selectEl.classList.remove('show'); onCustom && onCustom(); };
     mine.appendChild(pl);
   }
+  // Evren başlıkları + gök cismi rozeti (Ay · Dünya · Mars ...)
+  const heads = new Map();
+  CHAPTERS.forEach(c => { if (c.from <= LEVELS.length - 1) heads.set(c.from, c); });
   LEVELS.forEach((lv, i) => {
+    const c = heads.get(i);
+    if (c) {
+      const last = Math.min(c.to, LEVELS.length - 1), m = chapterMedal(c.from, last);
+      const h = document.createElement('div'); h.className = 'chapHead';
+      h.innerHTML = `<span class="medal ${c.medal.cls}${m ? ' earned' : ''}${m === 2 ? ' perfect' : ''}"></span>`
+        + `<b>${c.name}</b><small>Levels ${c.from + 1}–${last + 1} · ${c.medal.name} badge`
+        + `${m === 2 ? ' · perfect' : m ? ' · earned' : ''}</small>`;
+      grid.appendChild(h);
+    }
     const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked');
     const st = bestStars(i);
     b.innerHTML = `<b>${i + 1}</b><small>${lv.name}</small><em>${'★'.repeat(st)}${'<i>★</i>'.repeat(3 - st)}</em>`
@@ -148,6 +168,10 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
     if (isUnlocked(i)) b.addEventListener('click', () => { selectEl.classList.remove('show'); onPick(i); });
     grid.appendChild(b);
   });
+  // "Devamı gelecek" kartı: oyuncu listenin sonunda "bitti" değil "sırada var" görsün
+  const soon = document.createElement('div'); soon.className = 'chapHead soon';
+  soon.innerHTML = '<span class="medal jupiter"></span><b>Chapter four</b><small>Coming soon · Jupiter badge</small>';
+  grid.appendChild(soon);
   ui.panel.classList.remove('show');
   selectEl.classList.add('show');
 }

@@ -29,9 +29,10 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 
 ## Sırada ne var
 
-0. **Evren 3 · Dalga 1** — **bölümlerin hepsi bitti (51-55)**, evren kapanışı dahil.
-   Kalan: **gök cismi rozetleri** (Ay/Dünya/Mars) + **"Chapter 4 - coming soon" kartı**.
-   Sonra sıra Dalga 2'de (bkz. `docs/evren-3-plani.md`).
+0. **Evren 3 · Dalga 1 TAMAM** — 51-55, kaotik ortam, uyarı sahnesi, balon fitili,
+   sürüklenen diken, gök cismi rozetleri ve "Chapter 4 - coming soon" kartı bitti.
+   **Sırada:** telefona 1.9 paketi (evren 3'ü gerçek cihazda denemek) ve günlük seri sayacı;
+   sonra Dalga 2 (bkz. `docs/evren-3-plani.md`).
    Tam plan: **`docs/evren-3-plani.md`**. Özet: kaotik yeni evren, 50'den sonra
    tam ekran uyarı sahnesi + kaotik müzik, gök cismi rozetleri (Ay/Dünya/Mars),
    Bex'in yeri değişiyor, balon fitili (6 sn), sürüklenen diken,

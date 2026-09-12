@@ -281,6 +281,31 @@
   #finale.done #finaleBtn { animation:subIn .5s .2s forwards; pointer-events:auto; }
   #finaleBtn:active { transform:scale(.96); }
 
+  /* Kapanış sahnesinde takılan rozet */
+  #finaleMedal { display:none; align-items:center; justify-content:center; gap:10px; margin:14px 0 0; opacity:0; }
+  #finaleMedal.on { display:flex; }
+  #finale.done #finaleMedal.on { animation:subIn .5s .1s forwards; }
+  #finaleMedal .medal { width:44px; height:44px; }
+  #finaleMedal span.txt { font:800 12px/1.2 var(--font-ui); letter-spacing:.22em; text-transform:uppercase; color:#ffd54a;
+    text-shadow:0 0 14px rgba(255,213,74,.5); }
+
+  /* ===== Evren başlıkları ve gök cismi rozetleri (bölüm seçme ekranı) ===== */
+  .chapHead { grid-column:1 / -1; display:flex; align-items:center; gap:10px; text-align:left;
+    margin:6px 0 -2px; padding:8px 10px; border-radius:14px; background:rgba(159,216,255,.07);
+    box-shadow:inset 0 0 0 1px rgba(159,216,255,.14); }
+  .chapHead b { font:800 13px/1.1 var(--font-display); color:#eaf4ff; }
+  .chapHead small { display:block; font:600 10px/1.2 var(--font-ui); color:#9fd8ff; opacity:.8; margin-top:2px; }
+  .chapHead.soon { opacity:.5; }
+  /* Rozet: kazanılmadıysa sönük gri taslak, kazanılınca kendi rengiyle parlar */
+  .medal { flex:none; width:26px; height:26px; border-radius:50%; background:#2a3050; filter:grayscale(1) brightness(.6);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.15); }
+  .medal.earned { filter:none; }
+  .medal.perfect { box-shadow:inset 0 0 0 1px rgba(255,255,255,.5), 0 0 14px 2px rgba(255,213,74,.65); }
+  .medal.moon    { background:radial-gradient(circle at 34% 30%, #f4f6ff, #b9c2da 55%, #767e9c); }
+  .medal.earth   { background:radial-gradient(circle at 34% 30%, #7fd4ff, #2f7fd6 48%, #1d4f93), radial-gradient(circle at 62% 62%, #4ad991 22%, transparent 23%); }
+  .medal.mars    { background:radial-gradient(circle at 34% 30%, #ffb27a, #d9552c 52%, #8d2f18); }
+  .medal.jupiter { background:radial-gradient(circle at 34% 30%, #ffe0b0, #d9a066 50%, #9b6b3c); }
+
   /* ===== Uyarı sahnesi (Bölüm 50 -> 51): siyah ekran, sis, satır satır yazı ===== */
   #gate { position:fixed; inset:0; z-index:16; display:none; place-items:center; overflow:hidden;
     background:#05070a; padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px); }

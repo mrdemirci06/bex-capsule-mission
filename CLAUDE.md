@@ -49,7 +49,7 @@ js/items.js         balon (fitilli olabilir: `fuse`), jet nozulu, diken (sabit `
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
-js/save.js          localStorage ilerleme
+js/save.js          localStorage ilerleme + evren madalyası (chapterMedal — ilerlemeden hesaplanır)
 js/gate.js          evrenler arası uyarı sahnesi (siyah ekran + sis + satır satır yazı; video değil)
 js/stats.js         oynanış istatistikleri (yalnızca cihazda; menüde yıldız sayacına 5 dokunuş)
 js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı

@@ -346,12 +346,12 @@ export const LEVELS = [
 // görür; arkadan başka evren geliyorsa "Next chapter" ile oraya geçer.
 // Bölüm eklerken yalnızca `to` değerini büyüt — gerisi kendiliğinden uyar.
 export const CHAPTERS = [
-  { name: 'Home orbit', from: 0, to: 20,
+  { name: 'Home orbit', from: 0, to: 20, medal: { name: 'Moon', cls: 'moon' },
     sky: ['#1a0f3d', '#0d1440', '#0b1030'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xffc6f2],
     end: { kicker: 'Chapter one · final delivery', title: 'MISSION', title2: 'COMPLETE', sub: 'YOU BROUGHT BEX HOME',
       note: t => `Every capsule delivered — ${t}. Bex's core is full and he flies home at last. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
       btn: 'Next chapter' } },
-  { name: 'Ember reach', from: 21, to: 49,
+  { name: 'Ember reach', from: 21, to: 49, medal: { name: 'Earth', cls: 'earth' },
     sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
     end: { kicker: 'Chapter two · final delivery', title: 'EMBER', title2: 'CLEARED', sub: 'BEX FLIES ON',
       note: t => `${t}. The ember sky closes behind Bex — but the seam he tore open is still there, and the signal from the far side is louder now. Something is waiting in the static.`,
@@ -359,7 +359,7 @@ export const CHAPTERS = [
   // Evren 3 — kaotik. Bölüm 51'den başlar; bölüm eklendikçe burası kendiliğinden dolar
   // (motor kapanışı son VAR OLAN bölümde gösteriyor, yarım evren sorun değil).
   // Yol haritası: docs/evren-3-plani.md
-  { name: 'Storm reach', from: 50, to: 59,
+  { name: 'Storm reach', from: 50, to: 59, medal: { name: 'Mars', cls: 'mars' },
     sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
     storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm)
     // Bölüm 50'nin kapanışından sonra, 51 açılmadan önce bir kez gösterilir (js/gate.js)

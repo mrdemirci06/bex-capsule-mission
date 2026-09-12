@@ -280,6 +280,15 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 **Dalga 1'in bölümleri tamamlandı (51-55).** Kalan Dalga 1 işleri: gök cismi rozetleri (Ay/Dünya/Mars) ve "Chapter 4 - coming soon" kartı.
 
+- [x] **Gök cismi rozetleri + "Chapter 4 - coming soon" kartı** (13 Eyl 2026, Dalga 1 · adım 9 — **Dalga 1 tamam**):
+  - Rozetler: 🌙 **Ay** (1-21) · 🌍 **Dünya** (22-50) · ♂ **Mars** (51-55); sıradaki evren için **Jüpiter** kilitli duruyor.
+  - İki kademeli: sönük = daha bitmedi · kendi rengiyle = evren bitti · altın halkalı = **kusursuz** (hepsi 3 yıldız + Kusursuz rozeti).
+  - **Yeni kayıt anahtarı yok:** `chapterMedal(from, to)` mevcut ilerlemeden hesaplıyor. Yani güncellemeyi kuran eski oyuncular Ay ve Dünya rozetini açar açmaz hazır buluyor.
+  - Rozetler emoji değil, CSS ile çiziliyor (her cihazda aynı görünsün, yazı tipine bağlı kalmasın).
+  - Bölüm seçme ekranı artık evrenlere bölündü: her evrenin başlığı, aralığı ve rozeti var; en altta kilitli **"Chapter four · Coming soon · Jupiter badge"** kartı — oyuncu "bitti" yerine "devamı gelecek" görüyor.
+  - Evren kapanış kartında da rozet takılıyor (Bölüm 55'te doğrulandı: "TO BE CONTINUED / THE STORM HOLDS / MARS BADGE").
+  - `npm test` **76/76**, konsol hatası yok.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
