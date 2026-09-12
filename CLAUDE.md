@@ -5,7 +5,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 > **Kaldığımız yer ve sıradaki işler: `docs/BURADAN-DEVAM.md`** — yeni oturumda önce oraya bak.
 > **Evren 3 (Bölüm 51+) yol haritası: `docs/evren-3-plani.md`** — kaotik evren, rozetler, uyarı sahnesi, zorluk dalgaları.
 
-**Oyun şu an: 53 bölüm (üç evren) + günlük bölüm + seviye editörü. `npm test` = 74 test. Paketlenmiş sürüm: 1.8 (versionCode 9 — Evren 3 henüz paketlenmedi).**
+**Oyun şu an: 54 bölüm (üç evren) + günlük bölüm + seviye editörü. `npm test` = 75 test. Paketlenmiş sürüm: 1.8 (versionCode 9 — Evren 3 henüz paketlenmedi).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.

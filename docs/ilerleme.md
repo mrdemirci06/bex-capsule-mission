@@ -266,6 +266,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - **Arka plandaki moloz ile karıştırılmasın:** arka plan molozu sönük yeşil-gri ve fizikle teması yok; bu taşlar bildiğimiz kırmızı uçlu, haleli diken modeli.
   - `npm test` **74/74**.
 
+- [x] **Bölüm 54 "Crossfire"** (13 Eyl 2026, Dalga 1 · adım 7): Üç yeni şey bir arada — fitil + sürüklenen moloz + hırsız dron. **Bex solda, ortada** (`goal: [2.8, 7.5]`).
+  - Çözüm: taş yoldan çekilince kes → düş, balona takıl (fitil başlar) → yükselirken jeti ateşle → sola süzül → **Bex'in üstüne gelir gelmez balonu kendin patlat** → düşerek hırsızdan kaç. `par: 3`.
+  - Tasarım kararı (ölçümle bulundu): dron ilk kurguda kapsülü her seferinde kapıyordu — kaçış payı yoktu. Dronun devriyesi yukarı alındı (y=14,0); artık **oyalanan** oyuncuyu cezalandırıyor, hemen davranan kurtuluyor. Yani fitilin kendi patlamasını beklemek burada tuzak.
+  - Bu, fitilin ikinci dersi: patlatma zamanı da bir silah — hırsız gelirken kendin patlatıp düşerek kaçıyorsun.
+  - Kararlılık: dron ve taş her turda farklı fazda başladığı için test **dört tur** çalıştırıldı, dördünde de 3 yıldız. `npm test` **75/75**.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

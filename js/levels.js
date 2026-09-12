@@ -319,6 +319,15 @@ export const LEVELS = [
     stars: [[4.5, 9.8], [4.5, 7.0], [4.5, 4.2]], goal: [4.5, 2.6],
     items: [{ type: 'spike', a: [1.4, 8.6], b: [7.6, 8.6], speed: 1.0 },
       { type: 'spike', a: [7.6, 5.4], b: [1.4, 5.4], speed: 1.3 }] },
+
+  // 54: uc yeni sey bir arada - fitil + suruklenen moloz + hirsiz dron. Bex solda, ortada.
+  { name: 'Crossfire', hint: 'Rock, thief and a burning fuse — Bex waits on the left', par: 3,
+    hooks: [[6.8, 13.6]], capsule: [6.8, 11.2], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[6.8, 8.0], [5.0, 7.6], [2.82, 9.0]], goal: [2.8, 7.5],
+    items: [{ type: 'balloon', pos: [6.8, 1.6], fuse: 5 },
+      { type: 'jet', pos: [8.1, 6.0], dir: [-1, 0] },
+      { type: 'spike', a: [3.8, 8.4], b: [7.4, 8.4], speed: 1.2 },
+      { type: 'drone', a: [1.2, 14.0], b: [4.6, 14.0], speed: 2.2 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------

@@ -86,6 +86,10 @@ const PLANS = [
   [['cut', 0, 'true'], ['tap', 8.1, 6.2, 'c.y > 6.1 && c.y - c.py > 0.01']],
   // 53: iki suruklenen tas da dusus hattindan (x=4.5) uzakken kes
   [['cut', 0, 'Math.abs(items[0].x - 4.5) > 2.2 && Math.abs(items[1].x - 4.5) > 2.2']],
+  // 54: tas yoldan cekilince kes -> yukselirken jeti atesle -> sola suzul ->
+  //     Bex'in ustune gelir gelmez balonu KENDIN patlat (oyalanirsan hirsiz kapar)
+  [['cut', 0, 'items[2].x < 5.0'], ['tap', 8.1, 6.0, 'c.y > 5.9 && c.y - c.py > 0.01'],
+   ['tap', 2.8, 10.7, 'c.x < 3.1']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

@@ -1,6 +1,6 @@
 # Buradan devam
 
-**Son durum: 12 Eyl 2026 · Sürüm 1.8 paketlendi (versionCode 9) · depoda 53 bölüm · `npm test` 74/74**
+**Son durum: 12 Eyl 2026 · Sürüm 1.8 paketlendi (versionCode 9) · depoda 54 bölüm · `npm test` 75/75**
 
 Oyun bitmiş durumda ve telefonda çalışıyor. Mağazaya yükleme için acele yok —
 Emre önce oyunu geliştirmeye devam etmek istiyor.
@@ -29,8 +29,9 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 
 ## Sırada ne var
 
-0. **Evren 3 · Dalga 1 (Bölüm 51-55)** — 51, 52, 53 bitti (iskelet, kaotik ortam, uyarı sahnesi,
-   balon fitili, sürüklenen diken dahil); sırada **Bölüm 54 "Crossfire"** ve **55 "Storm's eye"**.
+0. **Evren 3 · Dalga 1 (Bölüm 51-55)** — 51-54 bitti (iskelet, kaotik ortam, uyarı sahnesi,
+   balon fitili, sürüklenen diken dahil); sırada **Bölüm 55 "Storm's eye"** (evrenin kapanışı)
+   ve ardından **gök cismi rozetleri** (Ay/Dünya/Mars) + "Chapter 4 - coming soon" kartı.
    Tam plan: **`docs/evren-3-plani.md`**. Özet: kaotik yeni evren, 50'den sonra
    tam ekran uyarı sahnesi + kaotik müzik, gök cismi rozetleri (Ay/Dünya/Mars),
    Bex'in yeri değişiyor, balon fitili (6 sn), sürüklenen diken,
