@@ -90,6 +90,10 @@ const PLANS = [
   //     Bex'in ustune gelir gelmez balonu KENDIN patlat (oyalanirsan hirsiz kapar)
   [['cut', 0, 'items[2].x < 5.0'], ['tap', 8.1, 6.0, 'c.y > 5.9 && c.y - c.py > 0.01'],
    ['tap', 2.8, 10.7, 'c.x < 3.1']],
+  // 55 (evren kapanisi): tas sagdayken kes -> balona takil -> hemen jeti atesle ->
+  //     saga suzul -> tepe noktasinda balonu patlat -> gezegen son dususu Bex'e buker
+  [['cut', 0, 'items[2].x > 4.6'], ['tap', 1.6, 3.4, 'c.y > 3.3 && c.y - c.py > 0.01'],
+   ['tap', 6.2, 7.6, 'c.x > 6.1']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

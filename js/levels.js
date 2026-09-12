@@ -328,6 +328,17 @@ export const LEVELS = [
       { type: 'jet', pos: [8.1, 6.0], dir: [-1, 0] },
       { type: 'spike', a: [3.8, 8.4], b: [7.4, 8.4], speed: 1.2 },
       { type: 'drone', a: [1.2, 14.0], b: [4.6, 14.0], speed: 2.2 }] },
+
+  // 55: EVREN 3'UN KAPANISI - dort dersin hepsi arka arkaya:
+  // tas (53) -> fitil (52) -> jet akintisi (51) -> hirsiz (54) -> gezegen cekimi son dususu buker.
+  { name: "Storm's eye", hint: 'Everything at once — thread the rocks, ride, escape, let the planet bend you home', par: 3,
+    hooks: [[3.0, 13.8]], capsule: [3.0, 11.4], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[3.0, 9.0], [5.25, 4.94], [6.5, 6.3]], goal: [6.95, 4.6],
+    items: [{ type: 'balloon', pos: [3.0, 1.8], fuse: 5 },
+      { type: 'jet', pos: [1.6, 3.4], dir: [1, 0] },
+      { type: 'spike', a: [3.0, 9.4], b: [6.6, 9.4], speed: 1.1 },
+      { type: 'drone', a: [3.6, 13.4], b: [7.4, 13.4], speed: 2.2 },
+      { type: 'planet', pos: [8.6, 4.0], pull: 11, range: 3.0 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------

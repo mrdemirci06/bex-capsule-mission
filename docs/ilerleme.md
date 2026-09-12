@@ -272,6 +272,14 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Bu, fitilin ikinci dersi: patlatma zamanı da bir silah — hırsız gelirken kendin patlatıp düşerek kaçıyorsun.
   - Kararlılık: dron ve taş her turda farklı fazda başladığı için test **dört tur** çalıştırıldı, dördünde de 3 yıldız. `npm test` **75/75**.
 
+- [x] **Bölüm 55 "Storm's eye" — Evren 3'ün kapanışı** (13 Eyl 2026, Dalga 1 · adım 8): Dört dersin hepsi arka arkaya + gezegen çekimi.
+  - Rota: taş sağdayken kes → düş, balona takıl (fitil) → hemen jeti ateşle → sağa süzül → tepe noktasında balonu patlat (hırsız yukarıda bekliyor) → **gezegen son düşüşü bükerek Bex'e taşır**. `par: 3`.
+  - Gezegen ayarı ölçümle bulundu: `pull: 22 / range: 3.6` kapsülü kendine çekip parçalıyordu; `pull: 11 / range: 3.0` düşüşü tam kıvamında büküyor.
+  - Bölüm 55 bitince **evrenin kapanış sahnesi** çıkıyor: "Chapter three · final delivery / TO BE CONTINUED / THE STORM HOLDS" (doğrulandı).
+  - Kararlılık: 51-55 arası beş bölüm de **üç ayrı turda** 3 yıldızla çözüldü. `npm test` **76/76**.
+
+**Dalga 1'in bölümleri tamamlandı (51-55).** Kalan Dalga 1 işleri: gök cismi rozetleri (Ay/Dünya/Mars) ve "Chapter 4 - coming soon" kartı.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
