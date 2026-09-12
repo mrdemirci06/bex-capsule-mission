@@ -8,7 +8,7 @@ import { progress, saveProgress, bestStars, dailyStars } from './save.js';
 import { statsSession, statsStart, statsEnd, statsReport, statsReset } from './stats.js';
 import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
-import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch } from './scene.js';
+import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
@@ -310,7 +310,7 @@ function frame(now) {
   const t = now / 1000;
   hookMeshes.forEach((h, i) => { h.userData.ring.rotation.y = t * 1.2 + i; });
   starLayers.forEach((s, i) => { s.position.x = Math.sin(t*0.05 + i) * (0.3 + i*0.2); });
-  updateBex(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor();
+  updateBex(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor(); updateStorm(t, dt);
   // Kayıpta kamera sarsıntısı
   if (S.game.shake > 0) { S.game.shake -= dt * 3; const s = S.game.shake * 0.12;
     camera.position.x = WORLD_W/2 + (Math.random()-0.5)*s; camera.position.y = WORLD_H/2 + (Math.random()-0.5)*s; }

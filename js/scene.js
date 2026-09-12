@@ -56,10 +56,55 @@ for (let layer = 0; layer < 3; layer++) {
     transparent:true, opacity:0.85-layer*0.2, sizeAttenuation:true });
   const pts = new THREE.Points(geo, mat); scene.add(pts); starLayers.push(pts);
 }
+// ---------- FIRTINA (yalnızca kaotik evren): sürüklenen moloz + uzak şimşek ----------
+// Tamamen arka plan: z < 0'da durur, oynanışa karışmaz. Tehlike sanılmasın diye
+// kırmızı ve parlama YOK — dikenler kırmızı uçlu, moloz sönük yeşil-gri taş.
+const storm = new THREE.Group(); storm.visible = false; scene.add(storm);
+const debris = [];
+{
+  const rockMat = new THREE.MeshStandardMaterial({ color:0x2f3b33, roughness:0.95, metalness:0.05,
+    emissive:0x101a14, emissiveIntensity:0.5, transparent:true, opacity:0.55 });
+  for (let i = 0; i < 11; i++) {
+    const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.22 + Math.random() * 0.42, 0), rockMat);
+    m.position.set(-4 + Math.random() * 17, -2 + Math.random() * 20, -5 - Math.random() * 5);
+    m.userData = { vx: 0.32 + Math.random() * 0.5, vy: -0.12 - Math.random() * 0.16,
+      sx: (Math.random() - 0.5) * 0.6, sy: (Math.random() - 0.5) * 0.6 };
+    storm.add(m); debris.push(m);
+  }
+  // Uzak şimşek: arkada duran geniş perde, ara sıra kısa kısa parlar
+  const flash = new THREE.Mesh(new THREE.PlaneGeometry(44, 44),
+    new THREE.MeshBasicMaterial({ color:0x9dff6a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+  flash.position.set(WORLD_W/2, WORLD_H/2, -11); storm.add(flash); storm.userData.flash = flash;
+}
+// Şimşek dizisi: [süre, en yüksek opaklık] — parla/sön, kısa boşluk, daha güçlü parla/sön
+const BOLT = [[0.06, 0.20], [0.07, 0], [0.07, 0.30], [0.20, 0]];
+let boltWait = 3 + Math.random() * 5, boltStep = -1, boltT = 0;
+export function updateStorm(t, dt) {
+  if (!storm.visible) return;
+  for (const m of debris) {   // yavaş sürüklenme + kendi ekseninde dönme, ekrandan çıkınca başa sarar
+    const u = m.userData;
+    m.position.x += u.vx * dt; m.position.y += u.vy * dt;
+    m.rotation.x += u.sx * dt; m.rotation.y += u.sy * dt;
+    if (m.position.x > 13) { m.position.x = -4; m.position.y = -2 + Math.random() * 20; }
+    if (m.position.y < -3) { m.position.y = 19; m.position.x = -4 + Math.random() * 17; }
+  }
+  const fl = storm.userData.flash;
+  if (boltStep < 0) {
+    boltWait -= dt;
+    if (boltWait <= 0) { boltWait = 5 + Math.random() * 7; boltStep = 0; boltT = BOLT[0][0]; }
+  } else {
+    boltT -= dt;
+    const [dur, op] = BOLT[boltStep];
+    fl.material.opacity = op * Math.max(0, boltT / dur);   // her adım kendi içinde söner
+    if (boltT <= 0) { boltStep++; if (boltStep >= BOLT.length) { boltStep = -1; fl.material.opacity = 0; } else boltT = BOLT[boltStep][0]; }
+  }
+}
+
 // Evren değişince gök, sis ve yıldız tozu yeniden boyanır (mesh kurulumu aynı kalır).
 export function setBackdrop(ch) {
   if (setBackdrop.last === ch) return;   // aynı evrende bölüm değiştirmek bedava
   setBackdrop.last = ch;
+  storm.visible = !!ch.storm;            // fırtına yalnızca kaotik evrende
   const g = bgCanvas.getContext('2d'), grd = g.createLinearGradient(0, 0, 0, 256);
   grd.addColorStop(0, ch.sky[0]); grd.addColorStop(0.6, ch.sky[1]); grd.addColorStop(1, ch.sky[2]);
   g.fillStyle = grd; g.fillRect(0, 0, 4, 256); bgTex.needsUpdate = true;

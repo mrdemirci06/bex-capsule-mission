@@ -324,6 +324,7 @@ export const CHAPTERS = [
   // Yol haritası: docs/evren-3-plani.md
   { name: 'Storm reach', from: 50, to: 59,
     sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
+    storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm)
     end: { kicker: 'Chapter three · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'THE STORM HOLDS',
       note: t => `${t}. Bex rides out the broken sky, but the seam is still open and the signal is still calling. Rest here, captain — the storm is not finished with you.`,
       btn: 'All levels' } },

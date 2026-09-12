@@ -239,6 +239,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Bölüm 50'nin kapanış kartı da güncellendi: "TO BE CONTINUED / All levels" → **"EMBER CLEARED / Next chapter"**; "TO BE CONTINUED" artık evren 3'ün sonunda.
   - Doğrulandı: `npm test` **72/72** (Bölüm 51 iki ayrı turda da 3 yıldız).
 
+- [x] **Kaotik ortam: sürüklenen moloz + uzak şimşek** (12 Eyl 2026, Dalga 1 · adım 3): `js/scene.js` içinde `storm` katmanı, yalnızca evren verisinde `storm: true` olan evrende görünür (şu an Evren 3).
+  - 11 taş parçası z = -5..-10 arasında yavaşça sürüklenip kendi ekseninde döner, ekrandan çıkınca başa sarar.
+  - Şimşek: arkadaki geniş perde 5-12 sn'de bir iki kez kısa kısa parlar (yeşil, düşük opaklık).
+  - **Tehlike sanılmasın diye** moloz sönük yeşil-gri, kırmızı ve parlama yok (dikenler kırmızı uçlu ve haleli); tamamen oynanış düzleminin arkasında, fizikle hiç etkileşmiyor.
+  - Doğrulandı: `npm test` 72/72, konsol hatası yok.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
