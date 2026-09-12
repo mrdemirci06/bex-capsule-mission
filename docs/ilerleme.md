@@ -128,8 +128,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Yeni tuzaklar: **portal çift yönlü** — çıkış ağzı düşüş hattının üstündeyse kapsül ters yönden girip kayboluyor. Gezegen menzili başlangıç noktasını kapsamalı (Bölüm 27'deki oran: uzaklık ~4,8 / menzil 4,6). Pedden bırakırken kapsül tam yerleşmemişse yol her seferinde biraz kayıyor — test planında tolerans dar tutulmalı (`< 0.08`).
   - Yıldız/Roko yerleştirirken önce `tools/probe.mjs` ile kapsülün gerçek yolu ölçülüp öyle konuluyor.
 
+- [x] **Adım 19c — Bölüm 36-42** (12 Eyl 2026): 36 Relay (ped+iki portal), 37 Ember run (jet+ped+dron), 38 Dark beat (üç lazer), 39 Deep well (gezegen+dron), 40 Ferry line (balon+jet+lazer), 41 Gate keeper (ped+portal+lazer), 42 Rock garden (iki katlı diken labirenti+portal). 7'nin 6'sı ilk denemede geçti.
+  - Yeni tuzak: hırsız dron **pedde bekleyen** kapsülü de fark ediyor (algılama 3,6 birim, devriye çizgisinden her yöne). Ped kullanılan bölümde devriye çizgisi pedden 3,6 birimden uzak olmalı, yoksa oyuncu bırakmayı beklerken dron gelip kapsülü kaçırıyor.
+
 ## Durum
-Adımlar 1–18 bitti; **Adım 19 (Evren 2, hedef 50 bölüm) sürüyor** — şu an 35 bölüm. Oyun: iki evren, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
+Adımlar 1–18 bitti; **Adım 19 (Evren 2, hedef 50 bölüm) sürüyor** — şu an 42 bölüm. Oyun: iki evren, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
 ## Test notu
 Chrome dikey emülasyon (390×844) ile render doğrulandı; konsol hatası yok.
