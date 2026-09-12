@@ -289,6 +289,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Evren kapanış kartında da rozet takılıyor (Bölüm 55'te doğrulandı: "TO BE CONTINUED / THE STORM HOLDS / MARS BADGE").
   - `npm test` **76/76**, konsol hatası yok.
 
+- [x] **Sürüm 1.9 paketlendi ve telefona kuruldu** (13 Eyl 2026): `BEX-1.9.apk` / `BEX-1.9.aab` (versionCode 10), depo klasörünün bir üstünde.
+  - **APK 10,74 MB → 8,59 MB.** Ara film videosu kaldırıldığı için küçüldü; Evren 3 (5 bölüm + kaotik ortam + uyarı sahnesi + rozetler) pakete neredeyse hiç yük getirmedi — hepsi kod ve veri.
+  - Galaxy M34'e kuruldu ve açıldı; cihazdan alınan ekran görüntüsünde menü: "CONTINUE · Level 51 · Wrong way up", "Levels 50 / 55 done", yıldız 144/165. Mevcut ilerleme korundu, çökme/konsol hatası yok.
+  - **Not:** telefonda Bölüm 50 zaten bitmiş olduğu için CONTINUE doğrudan 51'e gidiyor; **uyarı sahnesini görmek için Bölüm 50 yeniden oynanıp bitirilmeli** (kapanış kartındaki "Next chapter" uyarı sahnesini açar, bayrak `progress.gate2` henüz yok).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

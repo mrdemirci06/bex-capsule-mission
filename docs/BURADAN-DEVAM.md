@@ -1,6 +1,6 @@
 # Buradan devam
 
-**Son durum: 12 Eyl 2026 · Sürüm 1.8 paketlendi (versionCode 9) · depoda 55 bölüm · `npm test` 76/76**
+**Son durum: 13 Eyl 2026 · Sürüm 1.9 telefonda kurulu (versionCode 10) · 55 bölüm, üç evren · `npm test` 76/76**
 
 Oyun bitmiş durumda ve telefonda çalışıyor. Mağazaya yükleme için acele yok —
 Emre önce oyunu geliştirmeye devam etmek istiyor.
@@ -20,7 +20,7 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 
 | Ne | Nerede |
 |---|---|
-| Paketler | `BEX-1.8.apk`, `BEX-1.8.aab` (depo klasörünün bir üstünde) |
+| Paketler | `BEX-1.9.apk`, `BEX-1.9.aab` (depo klasörünün bir üstünde; 1.8 de duruyor) |
 | Mağaza kareleri | `docs/store/01..07-*.png` (1080×1920) |
 | Öne çıkan görsel | `docs/store/feature-graphic.png` (1024×500) |
 | Mağaza metinleri | `docs/store/magaza-metinleri.md` |
@@ -29,10 +29,10 @@ Emre önce oyunu geliştirmeye devam etmek istiyor.
 
 ## Sırada ne var
 
-0. **Evren 3 · Dalga 1 TAMAM** — 51-55, kaotik ortam, uyarı sahnesi, balon fitili,
-   sürüklenen diken, gök cismi rozetleri ve "Chapter 4 - coming soon" kartı bitti.
-   **Sırada:** telefona 1.9 paketi (evren 3'ü gerçek cihazda denemek) ve günlük seri sayacı;
-   sonra Dalga 2 (bkz. `docs/evren-3-plani.md`).
+0. **Evren 3 · Dalga 1 TAMAM ve telefonda** (Sürüm 1.9). Sırada **gerçek oyuncu geri bildirimi**:
+   fitil telefonda anlaşılıyor mu, moloz tehlike sanılıyor mu, 54 fazla zor mu?
+   Ona göre **günlük seri sayacı** ve **Dalga 2** (bkz. `docs/evren-3-plani.md`).
+   Uyarı sahnesini telefonda görmek için Bölüm 50 yeniden bitirilmeli.
    Tam plan: **`docs/evren-3-plani.md`**. Özet: kaotik yeni evren, 50'den sonra
    tam ekran uyarı sahnesi + kaotik müzik, gök cismi rozetleri (Ay/Dünya/Mars),
    Bex'in yeri değişiyor, balon fitili (6 sn), sürüklenen diken,
