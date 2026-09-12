@@ -31,7 +31,7 @@ Testler Playwright'ın kendi Chromium'unu ister: ilk kez `npx playwright install
 
 ## Dosya haritası
 ```
-index.html          iskelet + HUD/kart/seviye ekranı işaretlemesi
+index.html          iskelet + HUD/kart/seviye ekranı işaretlemesi + #dock (Roko'nun altındaki kumanda çubuğu)
 css/ui.css          arayüz stilleri, 3B neon yazı (.t3d), animasyonlar, seviye ekranı
 css/fonts.css       Baloo 2 / Fredoka (kendi sunumumuz, çevrimdışı çalışır)
 js/config.js        tüm sabitler (dünya boyutu, yerçekimi, ip, nesne, dokunma toleransları)
@@ -81,6 +81,10 @@ tools/probe.mjs         bölüm ayıklama: bir bölümü planla oynayıp kapsül
 - Mobil: PWA hazır (manifest + sw). Android uygulaması `android/` klasöründe; her web değişikliğinden sonra `npm run build && npx cap copy android`.
 - Android derlemesi **Temurin JDK 21** ister (Android Studio'nun JDK 25'i Gradle 8.14 ile çalışmaz); yol `android/gradle.properties`'te sabit.
 - İmzalama anahtarı ve parolası depoda **yok** (`android/capsule-release.jks`, `android/keystore.properties` — .gitignore'da). Yeni bir bilgisayarda `android/make-keystore.ps1` ile üretilir; mevcut anahtar kaybolursa mağazadaki uygulama güncellenemez.
+
+## Arayüz katmanları (z-index)
+`#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#editor` 30.
+Bitiş kartı (`#panel`) konumlandırılmış ama z-index'siz — dock'un z-index'ini düşürme, butonlar yine basılamaz olur.
 
 ## Service worker (dikkat)
 - `public/sw.js` **yalnızca web/PWA** içindir. Capacitor uygulamasında `js/main.js` onu kaydetmez, hatta eski kaydı siler — dosyalar zaten cihazda.

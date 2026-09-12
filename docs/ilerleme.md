@@ -152,6 +152,14 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Ayrıca testte arada düşen iki bölüm sağlamlaştırıldı: **37** (dron devriyesi kısaltılıp yavaşlatıldı), **48** (ışının karanlık aralığı bollaştırıldı), **35** (pedden bırakma + uzun kuyu eğrisi her turda biraz farklı yol veriyordu → Bölüm 27'nin kararlı "ipten düş + kuyu" kalıbına geçildi). 4 tur üst üste 50/50.
   - `versionCode` 3 / `versionName` 1.2. Çıktılar: **`Capsule-1.2.apk`**, **`Capsule-1.2.aab`** (1.1 dosyaları silindi — o sürümde hata vardı).
 
+- [x] **Arayüz: kumanda çubuğu + kart kapatma tuşu** (12 Eyl 2026, Emre'nin isteği: "next level penceresi açıkken sağdaki butonlara basamıyorum; ses/yenile/seviyeler Roko'nun altında güzel butonlar olsun"):
+  - **Sorun:** `#panel` (bitiş kartı) tüm ekranı kaplayıp dokunuşları yuttuğu için sağ kenardaki üç butona basılamıyordu.
+  - Üç buton (`▦ Levels`, `↻ Restart`, `🔊 Sound`) sağ kenardan alınıp **Roko'nun altında ortalanmış cam bir çubuğa** (`#dock`) taşındı; yuvarlak düğmeler, hafif bulanık zemin.
+  - Çubuk `z-index:4` ile **kartın üstünde** duruyor → kart açıkken bile basılabiliyor (testte doğrulandı). Seviye ekranı (5), menü (8), final (12) ve editör (30) çubuğun üstünde kalır; menü/final açıkken çubuk da gizlenir.
+  - Bitiş kartına **X kapatma tuşu** (`#cardClose`) eklendi — kart kapanıp sahne açıkta kalıyor.
+  - İpucu balonu çubuğun üzerinde duruyor (3,8 sn sonra kayboluyor, `pointer-events:none` olduğu için altındaki çubuk basılabilir kalıyor); ikonlar arkadan görünmesin diye zemini matlaştırıldı.
+  - Ölçüldü: telefon oranında (9:19,5) ipucu 732-790, çubuk 798-866 px; Roko'nun üstüne binmiyor.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

@@ -124,6 +124,8 @@ ui.btn.addEventListener('click', () => {
   else if (S.game.state === 'win') showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
   else resetLevel();
 });
+// Kartin X tusu: kart kapanir, alttaki kumanda cubugu serbest kalir
+document.getElementById('cardClose').addEventListener('click', () => ui.panel.classList.remove('show'));
 document.getElementById('restart').addEventListener('click', () => { const ed = S.game.state === 'edit'; resetLevel(); if (ed) S.game.state = 'edit'; });
 document.getElementById('levelsBtn').addEventListener('click', () => { fromMenu = false; openLevels(); });
 const muteBtn = document.getElementById('muteBtn');

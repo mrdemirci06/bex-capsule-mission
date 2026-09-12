@@ -68,9 +68,19 @@
     color:#e8f4ff; font-size:26px; display:grid; place-items:center; box-shadow:0 4px 18px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.12), 0 0 0 0 rgba(57,230,255,0);
     -webkit-tap-highlight-color:transparent; transition:transform .12s, box-shadow .2s; }
   .btn:active { transform:scale(.92); box-shadow:0 4px 18px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.2), 0 0 18px 2px rgba(57,230,255,.35); }
-  #restart { right:16px; top:calc(env(safe-area-inset-top) + 10px); }
-  #levelsBtn { right:16px; top:calc(env(safe-area-inset-top) + 74px); font-size:22px; }
-  #muteBtn { right:16px; top:calc(env(safe-area-inset-top) + 138px); font-size:22px; }
+  /* Kumanda cubugu: Roko'nun altinda, ekranin ortasinda. Sag kenardayken
+     bitis karti acikken basilamiyordu (kart tum ekrani kapatiyor) - cubuk
+     kartin uzerinde kaliyor (z-index), ayrica kart X ile de kapatilabiliyor. */
+  #dock { position:fixed; z-index:4; left:50%; transform:translateX(-50%);
+    bottom:calc(env(safe-area-inset-bottom) + 12px); display:flex; gap:10px; padding:8px;
+    border-radius:28px; background:linear-gradient(180deg,rgba(26,33,86,.5),rgba(11,16,48,.62));
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 28px rgba(0,0,0,.42), inset 0 0 0 1px rgba(159,216,255,.16); }
+  #dock .btn { position:static; width:52px; height:52px; border-radius:50%; font-size:22px;
+    background:radial-gradient(120% 120% at 50% 15%, rgba(255,255,255,.16), rgba(255,255,255,.05));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 3px 10px rgba(0,0,0,.3); }
+  #dock .btn:active { transform:scale(.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.24), 0 0 16px 2px rgba(57,230,255,.4); }
+  #restart { font-size:25px; }
   #muteBtn.off { opacity:.55; }
   /* Yatay uyarısı: kısa yatay ekranlarda (telefon) göster */
   #rotate { position:fixed; inset:0; z-index:9; display:none; place-items:center; text-align:center; background:rgba(6,8,30,.92); color:#cfe6ff; font:600 15px/1.4 var(--font-ui); padding:24px; }
@@ -78,8 +88,12 @@
   #rotate p { max-width:320px; margin:12px auto 0; opacity:.85; }
   @media (orientation: landscape) and (max-height: 520px) { #rotate { display:grid; } }
   /* İpucu (seviye başı) */
-  #hint { position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 22px); transform:translateX(-50%); max-width:84vw; text-align:center;
-    font:600 14px/1.35 var(--font-ui); color:#dff6ff; background:rgba(12,16,50,.6); border:1px solid rgba(57,230,255,.25); border-radius:14px; padding:9px 16px;
+  /* Ipucu 3,8 sn sonra kayboluyor ve tiklamayi geciriyor (pointer-events:none),
+     bu yuzden kumanda cubugunun UZERINDE duruyor: Roko'yu kapatmiyor, cubuk da
+     o sirada basilabilir kaliyor. */
+  #hint { position:fixed; z-index:5; left:50%; bottom:calc(env(safe-area-inset-bottom) + 22px); transform:translateX(-50%); max-width:84vw; text-align:center;
+    font:600 14px/1.35 var(--font-ui); color:#dff6ff; background:rgba(12,16,50,.93); border:1px solid rgba(57,230,255,.25); border-radius:14px; padding:9px 16px;
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);   /* cubugun ustunde durdugu icin mat */
     pointer-events:none; opacity:0; transition:opacity .4s; box-shadow:0 6px 20px rgba(0,0,0,.35); letter-spacing:.02em; }
   #hint.show { opacity:1; }
   /* Seviye seçme */
@@ -159,7 +173,7 @@
     background:radial-gradient(120% 60% at 50% 0%, rgba(138,124,255,.26), rgba(6,8,30,.46) 58%, rgba(6,8,30,.66) 100%);
     backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); }
   #menu.show { opacity:1; pointer-events:auto; }
-  body.menuOn #hud, body.menuOn #stars, body.menuOn .btn, body.menuOn #slowbar, body.menuOn #hint { opacity:0; pointer-events:none; transition:opacity .3s; }
+  body.menuOn #hud, body.menuOn #stars, body.menuOn .btn, body.menuOn #dock, body.menuOn #slowbar, body.menuOn #hint { opacity:0; pointer-events:none; transition:opacity .3s; }
   #menuInner { position:relative; width:100%; max-width:340px; text-align:center; }
   /* Dönen turkuaz halka içinde magenta çekirdek: kapsülün menü rozeti */
   #menuLogo { display:grid; place-items:center; height:76px; margin-bottom:2px; }
@@ -210,7 +224,7 @@
     padding:calc(env(safe-area-inset-top) + 7vh) 16px 0; opacity:0; pointer-events:none; transition:opacity .5s;
     background:radial-gradient(130% 55% at 50% 0%, rgba(138,124,255,.26), rgba(6,8,30,0) 72%); }
   #finale.show { opacity:1; }
-  body.finaleOn #hud, body.finaleOn #stars, body.finaleOn .btn, body.finaleOn #slowbar, body.finaleOn #hint { opacity:0; pointer-events:none; transition:opacity .5s; }
+  body.finaleOn #hud, body.finaleOn #stars, body.finaleOn .btn, body.finaleOn #dock, body.finaleOn #slowbar, body.finaleOn #hint { opacity:0; pointer-events:none; transition:opacity .5s; }
   #finaleInner { position:relative; text-align:center; width:100%; max-width:420px; }
   #finaleKicker { font:800 13px/1 var(--font-ui); letter-spacing:.3em; text-transform:uppercase; color:#9fd8ff; opacity:0; animation:kickerIn .6s .1s forwards; }
   #finaleTitle { margin:10px 0 -6px; }
@@ -253,6 +267,12 @@
   #panel.show #card { transform:scale(1); }
   #card.win { box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,213,74,.7), 0 0 50px rgba(255,213,74,.18); }
   #card.lose { box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,107,107,.55), 0 0 50px rgba(255,79,163,.15); }
+  /* Kart kapatma tusu: kart kapaninca alttaki kumanda cubugu serbest kalir */
+  #cardClose { position:absolute; top:10px; right:10px; width:34px; height:34px; border:0; cursor:pointer;
+    border-radius:50%; background:rgba(255,255,255,.09); color:#cfe6ff; font:700 20px/1 var(--font-ui);
+    display:grid; place-items:center; padding:0; -webkit-tap-highlight-color:transparent;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); transition:transform .12s, background .2s; }
+  #cardClose:active { transform:scale(.88); background:rgba(255,255,255,.18); }
   #cardBadge { display:none; margin:6px auto 2px; padding:5px 12px; border-radius:999px; width:max-content;
     font:800 11px/1 var(--font-ui); letter-spacing:.18em; color:#20143a; background:linear-gradient(180deg,#ffe9a8,#ffc23d);
     box-shadow:0 0 18px rgba(255,196,61,.6), inset 0 -2px 0 rgba(0,0,0,.15); }
