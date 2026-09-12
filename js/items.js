@@ -44,7 +44,10 @@ export function buildItems() {
       // alev/parçacık: küçük halelerden oluşan jet izi
       it.flames = []; for (let k = 0; k < 10; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color: k%2 ? 0x39e6ff : 0xffffff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false })); sp.scale.set(0.5,0.5,1); scene.add(sp); it.flames.push(sp); }
     } else if (def.type === 'spike') {
-      it.x = def.pos[0]; it.y = def.pos[1];
+      // Diken sabit durabilir (pos) ya da iki nokta arasinda suruklenebilir (a-b, evren 3)
+      it.x = def.pos ? def.pos[0] : def.a[0]; it.y = def.pos ? def.pos[1] : def.a[1];
+      if (def.a && def.b) { it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1];
+        it.speed = def.speed || 0.9; it.len = Math.hypot(it.bx - it.ax, it.by - it.ay) || 1; it.t = 0; it.dir = 1; }
       const core = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), itemMats.spike); g.add(core);
       for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, b = (k % 2) * 0.6 - 0.3;
         const sp = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.42, 8), itemMats.spikeTip);
@@ -242,6 +245,11 @@ export function stepItems(dt) {
         break;
       }
     } else if (it.type === 'spike') {
+      if (it.speed) {   // surukleniyor: a -> b -> a (dron devriyesi gibi, ama yavas ve sessiz)
+        it.t += it.dir * it.speed * dt / it.len;
+        if (it.t >= 1) { it.t = 1; it.dir = -1; } else if (it.t <= 0) { it.t = 0; it.dir = 1; }
+        it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
+      }
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
     } else if (it.type === 'laser') {
       it.timer += dt; const cyc = it.on + it.off; it.active = (it.timer % cyc) < it.on;
@@ -330,6 +338,7 @@ export function renderItems(t, dt) {
       }
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
+      if (it.speed) it.group.position.set(it.x, it.y, 0);   // surukleniyor
     } else if (it.type === 'laser') {
       const k = it.active ? 0.85 + Math.sin(t * 40) * 0.15 : 0; it.beam.material.opacity = k; it.glow.material.opacity = k * 0.3;
       const warn = !it.active && ((it.timer % (it.on + it.off)) > it.on + it.off - 0.35);   // açılmadan önce uyarı titremesi

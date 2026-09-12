@@ -260,6 +260,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Jeti hiç ateşlemeyen oyuncu sağ sütunda kalır ve Bex'i ıskalar: mekaniğin dersi temiz.
   - Doğrulandı: `npm test` **73/73** (Bölüm 52 iki ayrı turda da 3 yıldız).
 
+- [x] **Bölüm 53 "Debris drift" + sürüklenen diken** (13 Eyl 2026, Dalga 1 · adım 6): Diken artık iki nokta arasında gidip gelebiliyor — veri: `{ type: 'spike', a: [...], b: [...], speed: 1.0 }`. `pos` ile verilen dikenler eskisi gibi sabit (1-50 etkilenmedi).
+  - Bölüm: düşüş hattı dümdüz (x=4.5), iş iki taşın da yoldan çekildiği anı beklemek. Taşlar yavaş (1,0 ve 1,3 birim/sn) ve farklı hızda olduğu için açıklık kayarak geliyor; pencere cömert. `par: 1`.
+  - Doğrulandı: doğru anda kesince 3 yıldız (üç ayrı turda), taş yoldayken kesince kapsül kırılıyor — tehlike gerçek.
+  - **Arka plandaki moloz ile karıştırılmasın:** arka plan molozu sönük yeşil-gri ve fizikle teması yok; bu taşlar bildiğimiz kırmızı uçlu, haleli diken modeli.
+  - `npm test` **74/74**.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

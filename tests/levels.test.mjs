@@ -84,6 +84,8 @@ const PLANS = [
   // 52: dus -> balona takil (fitil yanmaya basladi) -> YUKSELIRKEN jeti atesle ->
   //     sola suzul -> balonu patlatma, fitil 5. sn'de kendi patlatir -> Bex'e dus
   [['cut', 0, 'true'], ['tap', 8.1, 6.2, 'c.y > 6.1 && c.y - c.py > 0.01']],
+  // 53: iki suruklenen tas da dusus hattindan (x=4.5) uzakken kes
+  [['cut', 0, 'Math.abs(items[0].x - 4.5) > 2.2 && Math.abs(items[1].x - 4.5) > 2.2']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

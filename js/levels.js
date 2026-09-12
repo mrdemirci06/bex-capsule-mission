@@ -311,6 +311,14 @@ export const LEVELS = [
     hooks: [[7.0, 13.6]], capsule: [7.0, 11.2], ropes: [{ hook: 0, len: 2.4 }],
     stars: [[7.0, 8.0], [5.2, 7.38], [2.8, 8.0]], goal: [2.8, 2.6],
     items: [{ type: 'balloon', pos: [7.0, 1.6], fuse: 5 }, { type: 'jet', pos: [8.1, 6.2], dir: [-1, 0] }] },
+
+  // 53: SURUKLENEN MOLOZ. Dusus hatti tanidik ve dumduz; is, iki tasin da yoldan
+  // cekildigi ani beklemek. Taslar yavas (0,9-1,3 birim/sn) - pencere comert.
+  { name: 'Debris drift', hint: 'The rocks drift across your line — wait for the gap', par: 1,
+    hooks: [[4.5, 13.6]], capsule: [4.5, 11.0], ropes: [{ hook: 0, len: 2.6 }],
+    stars: [[4.5, 9.8], [4.5, 7.0], [4.5, 4.2]], goal: [4.5, 2.6],
+    items: [{ type: 'spike', a: [1.4, 8.6], b: [7.6, 8.6], speed: 1.0 },
+      { type: 'spike', a: [7.6, 5.4], b: [1.4, 5.4], speed: 1.3 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------
