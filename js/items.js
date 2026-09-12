@@ -26,8 +26,11 @@ export function buildItems() {
       const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 32), itemMats.balloon); g.add(sphere);
       const rim = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.02, 8, 48), new THREE.MeshBasicMaterial({ color:0x9fe8ff, transparent:true, opacity:0.7 })); g.add(rim); it.rim = rim;
       const hi = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xffffff, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false })); hi.scale.set(0.35,0.35,1); hi.position.set(-0.2, 0.25, 0.4); g.add(hi);
-      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x39e6ff, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false })); halo.scale.set(2,2,1); g.add(halo);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x39e6ff, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false })); halo.scale.set(2,2,1); g.add(halo); it.halo = halo;
       it.x = def.pos[0]; it.y = def.pos[1]; it.attached = false; it.popped = false; it.phase = Math.random()*6;
+      // Fitil (evren 3): kapsule takilinca geri sayar, sifirda balon KENDI patlar.
+      // fuse verilmeyen balonlar eskisi gibi sonsuza kadar tasir (1-50 hic etkilenmez).
+      it.fuse = def.fuse || 0; it.fuseT = it.fuse;
       // kapsüle bağlanınca ince ip
       it.string = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color:0x9fe8ff })); it.string.visible = false; scene.add(it.string);
     } else if (def.type === 'jet') {
@@ -150,13 +153,22 @@ export function buildItems() {
   });
 }
 // Fizik tarafı (sabit adımda çağrılır). Dönüş: 'shatter' → kapsül parçalandı
+// Balonu patlat: elle dokunarak da olur, fitil bitince de
+function popBalloon(b) {
+  b.popped = true; b.group.visible = false; b.string.visible = false;
+  fx.popBurst(b.x, b.y); buzz(25); sfx.pop();
+}
+
 export function stepItems(dt) {
   let lifted = false;
   for (const it of S.items) {
     if (it.type === 'balloon') {
       if (it.popped) continue;
       if (!it.attached && Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.balloonAttachR) { it.attached = true; buzz(15); sfx.attach(); }
-      if (it.attached) { it.x = S.capsulePt.x; it.y = S.capsulePt.y + 1.0; lifted = true; }
+      if (it.attached) {
+        it.x = S.capsulePt.x; it.y = S.capsulePt.y + 1.0; lifted = true;
+        if (it.fuse) { it.fuseT -= dt; if (it.fuseT <= 0) { popBalloon(it); lifted = false; } }   // fitil bitti: balon kendi patlar
+      }
     } else if (it.type === 'jet') {
       if (it.timer > 0) { it.timer -= dt;
         const rx = S.capsulePt.x - it.x, ry = S.capsulePt.y - it.y, along = rx*it.dx + ry*it.dy, perp = Math.abs(rx*it.dy - ry*it.dx);
@@ -249,7 +261,7 @@ export function tapItem(w) {
   }
   if (!best) return false;
   S.game.acts++;   // hamle sayaci (Kusursuz rozeti)
-  if (best.type === 'balloon') { best.popped = true; best.group.visible = false; best.string.visible = false; fx.popBurst(best.x, best.y); buzz(25); sfx.pop(); }
+  if (best.type === 'balloon') popBalloon(best);
   else if (best.type === 'jet') { best.timer = ITEM.jetTime; buzz(20); sfx.jet(); }
   else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on); }   // pedi aç/kapat
   else if (best.type === 'drone') {   // hirsiza dokun: kapsulu birakir ve bir sure sersemler
@@ -270,6 +282,17 @@ export function renderItems(t, dt) {
       it.group.position.set(it.x, it.y + bob, 0); it.group.rotation.y = t * 0.4; it.rim.rotation.x = t * 0.7;
       const sc = 1 + Math.sin(t * 3 + it.phase) * 0.03; it.group.scale.set(sc, 1/sc * 1.02, sc);
       if (it.attached) { it.string.visible = true; it.string.geometry.dispose(); it.string.geometry = buildTube([{ x: it.x, y: it.y - 0.5 }, { x: capsule.position.x, y: capsule.position.y + 0.5 }], 0.02); }
+      if (it.fuse && it.attached) {   // fitil yanıyor: renk turkuazdan kırmızıya döner, sonda nabız + titreme
+        const u = Math.max(0, it.fuseT / it.fuse);
+        it.rim.material.color.setRGB(1 - u * 0.38, 0.35 + u * 0.56, u * 0.86);
+        it.halo.material.color.setRGB(1 - u * 0.78, 0.25 + u * 0.65, u * 1.0);
+        // son saniyelerde hale hızlanan bir nabızla atar (uzaktan da fark edilsin)
+        const pulse = 1 + Math.sin(t * (6 + (1 - u) * 22)) * (0.12 + (1 - u) * 0.3);
+        it.halo.scale.set(2 * pulse, 2 * pulse, 1);
+        it.halo.material.opacity = 0.25 + (1 - u) * 0.45;
+        if (it.fuseT < 1.2) { const k = 0.05 * (1.2 - it.fuseT);
+          it.group.position.x += (Math.random() - 0.5) * k; it.group.position.y += (Math.random() - 0.5) * k; }
+      }
     } else if (it.type === 'jet') {
       const on = it.timer > 0; it.ring.material = on ? itemMats.jetGlow : itemMats.jetGlow; it.ring.scale.setScalar(on ? 1.25 : 1);
       it.flames.forEach((sp, k) => { if (!on) { sp.material.opacity *= 0.85; return; }

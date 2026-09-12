@@ -302,6 +302,15 @@ export const LEVELS = [
     hooks: [[3.4, 13.4]], capsule: [3.4, 10.6], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[3.4, 8.6], [5.6, 8.1], [7.5, 8.6]], goal: [7.5, 6.8],
     items: [{ type: 'balloon', pos: [3.4, 5.6] }, { type: 'jet', pos: [2.2, 6.9], dir: [1, 0] }] },
+
+  // 52: FITIL. Balon artik sonsuza kadar tasimiyor - takildigi anda geri sayiyor.
+  // Ogretici kurgu: etrafta baska tehlike yok, tek is "balon patlamadan jeti atesle".
+  // Fitili bilerek comert (5 sn); dunya balon hiziyla ~5 sn yuksekliginde, yani
+  // daha uzun bir fitil hic ateslenmezdi (kapsul once tepeden cikardi).
+  { name: 'Short fuse', hint: 'The balloon burns out on its own — use the ride before it pops', par: 2,
+    hooks: [[7.0, 13.6]], capsule: [7.0, 11.2], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[7.0, 8.0], [5.2, 7.38], [2.8, 8.0]], goal: [2.8, 2.6],
+    items: [{ type: 'balloon', pos: [7.0, 1.6], fuse: 5 }, { type: 'jet', pos: [8.1, 6.2], dir: [-1, 0] }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------

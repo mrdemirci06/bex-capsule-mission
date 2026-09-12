@@ -5,7 +5,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 > **Kaldığımız yer ve sıradaki işler: `docs/BURADAN-DEVAM.md`** — yeni oturumda önce oraya bak.
 > **Evren 3 (Bölüm 51+) yol haritası: `docs/evren-3-plani.md`** — kaotik evren, rozetler, uyarı sahnesi, zorluk dalgaları.
 
-**Oyun şu an: 51 bölüm (üç evren) + günlük bölüm + seviye editörü. `npm test` = 72 test. Paketlenmiş sürüm: 1.8 (versionCode 9 — Evren 3 henüz paketlenmedi).**
+**Oyun şu an: 52 bölüm (üç evren) + günlük bölüm + seviye editörü. `npm test` = 73 test. Paketlenmiş sürüm: 1.8 (versionCode 9 — Evren 3 henüz paketlenmedi).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
@@ -45,7 +45,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Bex, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         balon, jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
+js/items.js         balon (fitilli olabilir: `fuse`), jet nozulu, diken, lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim

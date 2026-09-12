@@ -81,6 +81,9 @@ const PLANS = [
   //     -> saga suzul, Bex'in ustune gelince balonu patlat -> dumduz Bex'e dus
   [['cut', 0, 'true'], ['tap', 2.2, 6.9, 'c.y > 6.8 && c.y - c.py > 0.01'],
    ['tap', 7.45, 12.4, 'c.x > 7.3 && c.y > 10.6']],
+  // 52: dus -> balona takil (fitil yanmaya basladi) -> YUKSELIRKEN jeti atesle ->
+  //     sola suzul -> balonu patlatma, fitil 5. sn'de kendi patlatir -> Bex'e dus
+  [['cut', 0, 'true'], ['tap', 8.1, 6.2, 'c.y > 6.1 && c.y - c.py > 0.01']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

@@ -252,6 +252,14 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Bir kez gösterilir (`progress.gate2`); ekrana dokunmak yazıyı hemen tamamlar; ne olursa olsun 9 sn'de düğme çıkar (oyun asla takılmaz).
   - Doğrulandı (başsız tarayıcıda baştan sona): Bölüm 50 → 3 yıldız → kapanış kartı "Next chapter" → uyarı sahnesi → PROCEED → **Bölüm 51**; ikinci geçişte uyarı çıkmıyor, doğrudan 51 açılıyor. Konsol hatası yok. `npm test` 72/72.
 
+- [x] **Bölüm 52 "Short fuse" + balon fitili** (13 Eyl 2026, Dalga 1 · adım 5): Evren 3'ün ilk yeni mekaniği. Balon kapsüle takıldığı anda geri saymaya başlar, sıfırda **kendi patlar**.
+  - Veri: `{ type: 'balloon', pos: [...], fuse: 5 }`. `fuse` verilmeyen balonlar eskisi gibi çalışır → **Bölüm 1-50 hiç etkilenmedi** (73/73 test geçiyor).
+  - Görsel uyarı: halka ve hale turkuazdan kırmızıya döner, hale son saniyelerde hızlanan bir nabızla atar, son 1,2 sn'de balon titrer.
+  - **Fitil neden 6 değil 5 saniye:** balon 2,6 birim/sn çıkıyor ve dünya 16 birim — bir balon yolculuğu en fazla ~5 sn sürüyor. 6 sn'lik fitil hiç ateşlenmezdi (kapsül önce tepeden çıkardı). 5 sn, mekaniğin görüldüğü en cömert değer.
+  - Bölüm kurgusu: sağ sütunda düş → balona takıl (fitil başlar) → **yükselirken** jeti ateşle → sola süzül → balonu patlatma, fitil 5. sn'de kendi patlatır → uzun düşüşle Bex'e in. `par: 2` — yani **Kusursuz rozeti fitile güvenmeyi ödüllendiriyor** (elle patlatmak fazladan hamle sayılır).
+  - Jeti hiç ateşlemeyen oyuncu sağ sütunda kalır ve Bex'i ıskalar: mekaniğin dersi temiz.
+  - Doğrulandı: `npm test` **73/73** (Bölüm 52 iki ayrı turda da 3 yıldız).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
