@@ -46,7 +46,8 @@ const PLANS = [
   // --- Evren 2 · Bolum 22-28 ---
   [['cut', 0, 'true'], ['tap', 4.5, 10.4, 'Math.abs(c.y - 10.4) < 0.05 && Math.abs(c.y - c.py) < 0.004 && (items[1].timer % 2.8) > 0.8 && (items[1].timer % 2.8) < 1.1']],
   [['cut', 0, 'true'], ['tap', 6.8, 13.0, 'c.x > 6.4 && c.y > 12.6']],
-  [['cut', 0, 'true']],
+  // 24: pedde tam dur, isin YANARKEN birak (ucus 0,68 sn) -> iki gecit sag koridorda karanlik faza denk getirir
+  [['cut', 0, 'true'], ['tap', 2.0, 9.8, 'Math.abs(c.y - 9.8) < 0.05 && Math.abs(c.y - c.py) < 0.0008 && (items[2].timer % 2.6) > 1.25 && (items[2].timer % 2.6) < 1.4']],
   [['cut', 0, 'true'], ['tap', 6.4, 9.8, 'Math.abs(c.y - 9.8) < 0.3 && items[1].x < 2.0 && items[1].dir < 0']],
   [['cut', 0, '(items[1].timer % 4.0) > 0.95 && (items[1].timer % 4.0) < 1.15'], ['tap', 3.0, 14.0, 'c.y > 12.9']],
   [['cut', 0, 'true']],

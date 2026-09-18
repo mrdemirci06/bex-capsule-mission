@@ -294,6 +294,17 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Galaxy M34'e kuruldu ve açıldı; cihazdan alınan ekran görüntüsünde menü: "CONTINUE · Level 51 · Wrong way up", "Levels 50 / 55 done", yıldız 144/165. Mevcut ilerleme korundu, çökme/konsol hatası yok.
   - **Not:** telefonda Bölüm 50 zaten bitmiş olduğu için CONTINUE doğrudan 51'e gidiyor; **uyarı sahnesini görmek için Bölüm 50 yeniden oynanıp bitirilmeli** (kapanış kartındaki "Next chapter" uyarı sahnesini açar, bayrak `progress.gate2` henüz yok).
 
+## Yayin oncesi son duzeltmeler (18 Eyl 2026)
+
+- [x] **Bolum 24 "Twin gates" zorlastirildi** (Emre: "fazla kolay, engel koyulabilir").
+  - Eskiden tek kesim + 0,8 saniyelik serbest dusustu; hic zamanlama, hic ikinci hamle yoktu.
+  - Eklendi: **manyetik ped** (2.0, 9.8) ve **kismi genislikte isin** (x 4.6->8.6, y 8.2; 1,4 yanik / 1,2 karanlik). `par: 2`.
+  - Isin yalnizca **sag koridoru** kesiyor (portal cikisinin altinda), pedin sol seridine dokunmuyor — CLAUDE.md'deki ped/gecit cakismasi tuzagi boylece hic olusmuyor.
+  - Yer acmak icin: kanca 13.2->13.4, portal cikisi (7, 10.0)->(7, 11.4), 2. yildiz 8.6->9.8. Isinin altinda ve ustunde 1,6 birim temiz koridor kaldi.
+  - `tools/probe.mjs` ile olculdu: pedden birakis -> isin arasi **0,68 sn**. Yani oyuncu isin **hala yanarken** birakmayi ogrenmek zorunda; karanlik faz kapsul oraya varana kadar basliyor.
+  - Dogrulandi: dogru pencerede 3/3 kazaniyor (3 yildiz), yanlis anda birakinca kapsul isinda parcaliniyor (kayip, 2 yildiz) — engel gercekten is goruyor.
+  - `npm test` tamami gecti (55 bolum + 21 gunluk bolum, cikis kodu 0).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
