@@ -348,6 +348,43 @@ export const LEVELS = [
       { type: 'spike', a: [3.0, 9.4], b: [6.6, 9.4], speed: 1.1 },
       { type: 'drone', a: [3.6, 13.4], b: [7.4, 13.4], speed: 2.2 },
       { type: 'planet', pos: [8.6, 4.0], pull: 11, range: 3.0 }] },
+
+  // ---------- 56-60: JUPITER GOREVI'nin son bes bolumu ----------
+  // DERS (Bolum 44'te yasandi): ayni bolumdeki iki isina AYNI dongu ver (on+off esit olsun).
+  // Farkli dongu verirsen fazlar birbirine gore kayar ve tek bir birakis ani ikisini birden yakalayamaz.
+  { name: 'Belt runner', hint: 'Hold on the pad — one drop has to clear both belts', par: 2,
+    hooks: [[6.2, 13.6]], capsule: [6.2, 12.4], ropes: [{ hook: 0, len: 1.2 }],
+    stars: [[6.2, 12.0], [6.2, 8.4], [6.2, 3.6]], goal: [6.2, 2.6],
+    items: [{ type: 'magnet', pos: [6.2, 11.6] },
+      { type: 'laser', a: [3.0, 10.2], b: [8.6, 10.2], on: 1.0, off: 2.0 },
+      { type: 'laser', a: [0.4, 5.6], b: [8.6, 5.6], on: 1.2, off: 1.8 }] },
+  { name: 'Belt thief', hint: 'The thief owns the floor — drop when he is at the far wall', par: 2,
+    hooks: [[6.6, 13.6]], capsule: [6.6, 11.0], ropes: [{ hook: 0, len: 2.6 }],
+    stars: [[6.6, 10.4], [6.6, 7.0], [6.6, 3.6]], goal: [6.6, 2.6],
+    items: [{ type: 'magnet', pos: [6.6, 9.8] },
+      { type: 'drone', a: [0.8, 5.6], b: [6.4, 5.6], speed: 2.2 },
+      { type: 'spike', pos: [4.8, 3.4] }, { type: 'spike', pos: [8.4, 3.4] }] },
+  { name: 'Deep pull', hint: 'The giant bends your fall — the belt below blinks', 
+    hooks: [[2.2, 13.4]], capsule: [2.2, 10.6], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[2.2, 9.0], [2.6, 5.6], [3.05, 3.6]], goal: [3.3, 2.6],
+    items: [{ type: 'planet', pos: [6.0, 6.6], pull: 30, range: 4.4 },
+      { type: 'laser', a: [0.4, 4.8], b: [4.6, 4.8], on: 1.0, off: 2.0 }] },
+  { name: 'Updraft', hint: 'Fire the updraft early — the climb threads between the rocks', par: 2,
+    hooks: [[2.0, 13.6]], capsule: [2.0, 11.2], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[2.0, 8.6], [3.75, 8.0], [5.85, 6.0]], goal: [5.87, 2.6],
+    items: [{ type: 'balloon', pos: [2.0, 2.0], fuse: 4 },
+      { type: 'jet', pos: [0.6, 7.0], dir: [1, 0.2] },
+      { type: 'spike', pos: [3.2, 9.4] }, { type: 'spike', pos: [7.2, 9.4] }] },
+  // 60: JUPITER FINALI — ped (zamanlama) -> isin -> gecit -> gecidi tutan hirsiz (sersemletme)
+  { name: 'Eye of the giant', hint: 'Drop on the dark beat, ride the gate, then stun what waits below', par: 3,
+    teach: { item: 4 },
+    hooks: [[2.4, 13.8]], capsule: [2.4, 12.6], ropes: [{ hook: 0, len: 1.2 }],
+    stars: [[2.4, 12.2], [7.2, 9.0], [7.2, 3.6]], goal: [7.2, 2.6],
+    items: [{ type: 'magnet', pos: [2.4, 11.8] },
+      { type: 'laser', a: [0.4, 10.4], b: [5.0, 10.4], on: 1.2, off: 1.8 },
+      { type: 'portal', a: [2.4, 7.4], b: [7.2, 11.4] },
+      { type: 'spike', pos: [5.2, 8.2] },
+      { type: 'drone', a: [7.2, 6.0], b: [7.2, 7.0], speed: 1.0 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------
@@ -355,35 +392,43 @@ export const LEVELS = [
 // görür; arkadan başka evren geliyorsa "Next chapter" ile oraya geçer.
 // Bölüm eklerken yalnızca `to` değerini büyüt — gerisi kendiliğinden uyar.
 export const CHAPTERS = [
-  { name: 'Moon mission', sub: 'Home orbit', from: 0, to: 20, medal: { name: 'Moon', cls: 'moon' },
+  // Gezegen gorevleri: her biri TAM 15 bolum. Sinirlari degistirmek bolumleri yeniden "boyar" —
+  // gok/sis/toz/firtina bolume degil GOREVE bagli (js/main.js · setBackdrop(chapterOf(i))).
+  { name: 'Moon mission', sub: 'Home orbit', from: 0, to: 14, medal: { name: 'Moon', cls: 'moon' },
     sky: ['#1a0f3d', '#0d1440', '#0b1030'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xffc6f2],
-    end: { kicker: 'Chapter one · final delivery', title: 'MISSION', title2: 'COMPLETE', sub: 'YOU BROUGHT BEX HOME',
-      note: t => `Every capsule delivered — ${t}. Bex's core is full and he flies home at last. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
-      btn: 'Next chapter' } },
-  { name: 'Earth mission', sub: 'Ember reach', from: 21, to: 49, medal: { name: 'Earth', cls: 'earth' },
+    end: { kicker: 'Moon mission · final delivery', title: 'MOON', title2: 'CLEARED', sub: 'YOU BROUGHT BEX HOME',
+      note: t => `Every capsule delivered — ${t}. Bex's core is full and the quiet orbit is yours. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
+      btn: 'Next mission' } },
+  { name: 'Earth mission', sub: 'Ember reach', from: 15, to: 29, medal: { name: 'Earth', cls: 'earth' },
     sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
-    end: { kicker: 'Chapter two · final delivery', title: 'EMBER', title2: 'CLEARED', sub: 'BEX FLIES ON',
+    end: { kicker: 'Earth mission · final delivery', title: 'EMBER', title2: 'CLEARED', sub: 'BEX FLIES ON',
       note: t => `${t}. The ember sky closes behind Bex — but the seam he tore open is still there, and the signal from the far side is louder now. Something is waiting in the static.`,
-      btn: 'Next chapter' } },
-  // Evren 3 — kaotik. Bölüm 51'den başlar; bölüm eklendikçe burası kendiliğinden dolar
-  // (motor kapanışı son VAR OLAN bölümde gösteriyor, yarım evren sorun değil).
-  // Yol haritası: docs/evren-3-plani.md
-  { name: 'Mars mission', sub: 'Storm reach', from: 50, to: 69, medal: { name: 'Mars', cls: 'mars' },
+      btn: 'Next mission' } },
+  { name: 'Mars mission', sub: 'Storm reach', from: 30, to: 44, medal: { name: 'Mars', cls: 'mars' },
     sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
-    storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm)
-    // Bölüm 50'nin kapanışından sonra, 51 açılmadan önce bir kez gösterilir (js/gate.js)
+    storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm) — yalnızca dekor, çarpışma yok
+    // Görev açılmadan önce bir kez gösterilir (js/gate.js · progress.gate2)
     gate: { kicker: 'Signal lost', btn: 'Proceed',
       lines: ['The easy runs are over.',
         'Beyond this seam the sky is broken — the rocks drift, the light flickers.',
         'And something out there wants the capsule more than Bex does.'] },
-    end: { kicker: 'Chapter three · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'THE STORM HOLDS',
-      note: t => `${t}. Bex rides out the broken sky, but the seam is still open and the signal is still calling. Rest here, captain — the storm is not finished with you.`,
+    end: { kicker: 'Mars mission · final delivery', title: 'STORM', title2: 'CLEARED', sub: 'THE RED DUST SETTLES',
+      note: t => `${t}. Bex rides out the broken sky and the static finally falls quiet — but only because something much larger is listening now, far out where the giant turns.`,
+      btn: 'Next mission' } },
+  { name: 'Jupiter mission', sub: 'Belt of the giant', from: 45, to: 59, medal: { name: 'Jupiter', cls: 'jupiter' },
+    sky: ['#4a2a10', '#2e1a3a', '#0d0a18'], fog: 0x0d0a18, dust: [0xffffff, 0xffd9a0, 0xd8a0ff],
+    // Dev gezegenin kuşaklarına iniş: bu görev açılmadan önce bir kez (progress.gate3)
+    gate: { kicker: 'The giant turns', btn: 'Descend',
+      lines: ['The storm was only the doorstep.',
+        'Ahead the giant turns — belts of wind wide enough to swallow a moon.',
+        'Bex has never flown this deep. Neither have you.'] },
+    end: { kicker: 'Jupiter mission · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'THE BELTS HOLD',
+      note: t => `${t}. Bex climbs out of the giant's shadow with the capsule intact. Saturn's rings are already on the horizon — rest here, captain, the run is not over.`,
       btn: 'All levels' } },
 ];
 // Sonraki gezegen görevleri — henüz bölümü yok, rozet ekranında kilitli durur.
 // Bölüm eklendikçe buradan CHAPTERS'a taşınır (from/to + sky/fog/dust/end ile).
 export const FUTURE_CHAPTERS = [
-  { name: 'Jupiter mission', medal: { name: 'Jupiter', cls: 'jupiter' } },
   { name: 'Saturn mission',  medal: { name: 'Saturn',  cls: 'saturn'  } },
   { name: 'Uranus mission',  medal: { name: 'Uranus',  cls: 'uranus'  } },
   { name: 'Neptune mission', medal: { name: 'Neptune', cls: 'neptune' } },

@@ -350,6 +350,20 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Animasyon: el nesnenin uzerinde **uc kez bastirir**, her bastirista altindan halka dalgasi cikar (`kPress` + `kRipple`, 1 sn'lik dongu).
   - Dogrulandi: `done49` set haldeyken bile yuklemeden sonra ~3 sn goruluyor, sonra kayboluyor.
 
+- [x] **60 bölüm, dört eşit gezegen görevi** (18 Eyl 2026, Emre'nin istegi).
+  - **Ay 1-15 · Dünya 16-30 · Mars 31-45 · Jüpiter 46-60** — her görev tam 15 bölüm. Satürn/Uranüs/Neptün `FUTURE_CHAPTERS`'ta kilitli.
+  - Emre'nin "sınırları değiştirirsek renkler tutmaz" endişesi yersizdi: gök/sis/toz/fırtına bölüme değil GÖREVE bağlı (`setBackdrop(chapterOf(i))`), bölümler otomatik yeniden boyanıyor. Fırtına molozu da sadece dekor (çarpışma yok).
+  - **Beş yeni bölüm (56-60)**, hepsi `probe.mjs` ile ölçülüp üçer kez doğrulandı, yanlış zamanlamanın kaybettirdiği ayrıca test edildi:
+    56 Belt runner (ped + iki kuşak ışını, ikisi de döngü 3.0) · 57 Belt thief (ped + devriyesi şeride değen hırsız) ·
+    58 Deep pull (gezegen bükümü + ışın) · 59 Updraft (balon + jet, kayalar jet zamanlamasını cezalandırır) ·
+    60 Eye of the giant (ped → ışın → geçit → geçidi tutan hırsızı sersemlet, `teach` ile el çıkar).
+  - Jüpiter görevine kendi göğü (kehribar/mor), kendi geçiş sahnesi ve "TO BE CONTINUED" kapanışı verildi; Mars artık "Next mission" ile bitiyor.
+
+- [x] **Bölüm 47 "Blind spot" kararsizligi giderildi** (44 ile aynı sınıf, sebebi önceden vardı).
+  - Kesim hem dronun yerine (%6 pencere) hem ışın fazına (%10) bağlıydı; ikisi örtüşünceye kadar **ortalama 9,4 saniye** geçiyordu ve `waitCut`'ın 12 sn'lik sınırı yük altında aşılıyordu.
+  - `probe.mjs` ile güvenli ışın aralığının tamamı ölçüldü (faz 0,35-2,25) ve pencereler açıldı. Bölüm artık 2,3 saniyede çözülüyor, 6/6 geçiyor. Bölüm verisine dokunulmadı, yalnızca test planı.
+  - Aynı kirilganlik icin Bölüm 33'un penceresi de genisletildi.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

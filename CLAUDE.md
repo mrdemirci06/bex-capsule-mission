@@ -5,7 +5,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 > **Kaldığımız yer ve sıradaki işler: `docs/BURADAN-DEVAM.md`** — yeni oturumda önce oraya bak.
 > **Evren 3 (Bölüm 51+) yol haritası: `docs/evren-3-plani.md`** — kaotik evren, rozetler, uyarı sahnesi, zorluk dalgaları.
 
-**Oyun şu an: 55 bölüm (üç gezegen görevi) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 76 test. Paketlenmiş sürüm: 2.1 (versionCode 12, telefona kuruldu).**
+**Oyun şu an: 60 bölüm (dört gezegen görevi, her biri 15 bölüm) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 81 test. Paketlenmiş sürüm: 2.1 (versionCode 12, telefona kuruldu).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
@@ -78,7 +78,7 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
 2. **Adım 17 — Menü ekranı + müzik**: TAMAM — ana menü (PLAY/CONTINUE · Daily · Levels · Editor, arkada donmuş sahne) + `js/audio.js` içinde sentez döngü müziği (menü/oyun dokusu).
 3. **Adım 19 — Evren 2**: TAMAM — **50 bölüm, iki evren**. 1-21 "Home orbit" (lacivert), 22-50 "Ember reach" (kızıl). 21'in sonu bölüm sonu ("Next chapter"), 50'nin sonu "TO BE CONTINUED".
-   - **18 Eyl 2026: evrenler gezegen görevi oldu.** `CHAPTERS` adları **Moon mission (1-21) · Earth mission (22-50) · Mars mission (51-70)**; eski atmosfer adları `sub` alanında. Sonraki gezegenler `FUTURE_CHAPTERS`'ta (Jupiter, Saturn, Uranus, Neptune) — bölümü yok, rozet ekranında kilitli durur. Mars'ın `to` değeri 69, yani Bölüm 70'e kadar yer var.
+   - **18 Eyl 2026: evrenler gezegen görevi oldu.** `CHAPTERS` adları **Moon (1-15) · Earth (16-30) · Mars (31-45) · Jupiter (46-60)** — her görev TAM 15 bölüm; eski atmosfer adları `sub` alanında. Sonraki gezegenler `FUTURE_CHAPTERS`'ta (Saturn, Uranus, Neptune) — bölümü yok, rozet ekranında kilitli durur.
    - **Rozet ekranı**: menüde **Badges**. Kazanılan rozet kendi rengiyle, kazanılmayan sönük + kilitli. `chapterMedal` ile ilerlemeden hesaplanır — yeni kayıt anahtarı yok, eski oyuncular güncellemede rozetlerini hazır bulur.
    - **`#mission` ekranı**: kapanış sahnesinden sonra gelen ayrı ekran — rozet + sıradaki gezegen. Her görev sonunda çıkar (geçiş sahnesi `js/gate.js` ise `progress.gate<n>` ile **ömürde bir kez**; karıştırma).
    - **Öğretici dokunma eli**: bölüme `teach: { item: n }` ekle — o nesnenin üstünde el durur, bölüm ilk kez bitince kaybolur (Bölüm 50'de hırsız dron).
@@ -101,6 +101,8 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 - **Hırsız dron** serbest kapsülü kovalar (kovalama 3,2 birim/sn) ve balondan (2,6) hızlıdır: balonla yükselen kapsülü mutlaka yakalar. Karşı hamle **dronun üstüne dokunup sersemletmek** (1,1 sn). Pedde bekleyen kapsülü de görür — devriye pedden 3,6 birimden uzak olsun.
 - Test planında pedden bırakma **kapsül tam durduktan sonra** olmalı: `Math.abs(c.y - Y) < 0.05 && Math.abs(c.y - c.py) < 0.004`. Gevşek koşul yolu kaydırıp yıldız ıskalatıyor.
 - Yıldız ve Bex'yu **ölçülen yola** koy (probe çıktısı), göz kararıyla değil.
+- **Test planında kesim/bırakma iki ayrı koşula bağlıysa (dron yeri VE ışın fazı) pencereleri geniş tut.** `waitCut`/`waitTap` 12 sn'de vazgeçiyor; dar iki pencere örtüşmezse test yük altında düşer (Bölüm 44 ve 47'de yaşandı — 47'de kesim 9,4 sn sürüyordu). Önce `probe.mjs` ile **güvenli faz aralığının tamamını** ölç, pencereyi ona göre aç.
+- **Aynı bölümdeki iki ışına AYNI döngüyü ver** (on+off toplamı eşit). Farklı döngü verirsen fazlar kayar ve tek bir bırakış ikisini birden yakalayamaz.
 - **Dron periyodu ile ışın döngüsü birbirine göre kayarsa bölüm kumara döner** (Bölüm 44'te yaşandı): hırsız bazı turlarda hiç kovalamıyor, sersemletme adımı boşa düşüyor. İkisini aynı periyoda oturt (44'te ışık 2.0 sn = devriye 2.0 sn) ya da kesimi her ikisine birden bağla.
 
 ## Arayüz katmanları (z-index)

@@ -61,7 +61,9 @@ const PLANS = [
   [['cut', 0, '(items[0].timer % 3.0) > 1.0 && (items[0].timer % 3.0) < 1.3']],
   [['cut', 0, '(items[1].timer % 3.0) > 0.5 && (items[1].timer % 3.0) < 0.8']],
   // 33: hirsiz saga yururken VE Bex'in ustundeki isin karanlik vuracak sekilde kes (kesim -> isin 0,68 sn)
-  [['cut', 0, "items[1].x > 6.2 && items[1].dir > 0 && (items[2].timer % 2.6) > 1.1 && (items[2].timer % 2.6) < 1.35"]],
+  // 33: isin penceresi guvenli araligin tamamina genisletildi (olculen: faz 0,42-1,92; kesim -> isin 0,68 sn).
+  //     Dar pencere + dron kosulu birlesince 12 sn'lik sinir zorlaniyordu.
+  [['cut', 0, "items[1].x > 6.2 && items[1].dir > 0 && (items[2].timer % 2.6) > 0.6 && (items[2].timer % 2.6) < 1.75"]],
   [['cut', 0, 'true'], ['tap', 8.2, 11.6, 'c.y > 11.2'], ['tap', 3.5, 15.0, 'c.x < 3.7 && c.y > 13.9']],
   [['cut', 0, '(items[1].timer % 3.4) > 1.0 && (items[1].timer % 3.4) < 1.3']],
   // --- Evren 2 · Bolum 36-42 ---
@@ -86,7 +88,9 @@ const PLANS = [
    ['tap', 6.6, 13.2, 'c.y > 12.9']],
   [['cut', 0, '(items[3].timer % 3.2) > 0.6 && (items[3].timer % 3.2) < 0.9']],
   [['cut', 0, '(items[1].timer % 3.0) > 1.5 && (items[1].timer % 3.0) < 1.8'], ['tap', 6.4, 14.0, 'c.y > 12.9']],
-  [['cut', 0, 'items[1].x < 1.4 && items[1].dir < 0 && (items[4].timer % 3.0) > 0.5 && (items[4].timer % 3.0) < 0.8']],
+  // 47: pencereler GENISLETILDI. Eskiden kesim ortalama 9,4 sn suruyordu (dron penceresi %6, isin %10;
+  //     ikisi 12 sn'lik waitCut sinirinda cakisamiyordu). Guvenli isin araligi olculdu: faz 0,35-2,25.
+  [['cut', 0, 'items[1].x < 3.0 && items[1].dir < 0 && (items[4].timer % 3.0) > 0.55 && (items[4].timer % 3.0) < 2.05']],
   [['cut', 0, 'true'], ['tap', 0.6, 8.0, 'c.y < 8.6'], ['tap', 4.6, 8.2, 'Math.abs(c.y - 8.2) < 0.05 && Math.abs(c.y - c.py) < 0.004 && items[4].x < 1.2 && items[4].dir < 0']],
   [['cut', 0, 'true'], ['tap', 2.0, 9.8, 'Math.abs(c.y - 9.8) < 0.08 && (items[2].timer % 3.0) > 0.3 && (items[2].timer % 3.0) < 0.6']],
   // 50 FINAL: iki isini gececek anda kes, sonra gecidi tutan hirsiza dokunup sersemlet (kapsul sol seritte inerken)
@@ -112,6 +116,23 @@ const PLANS = [
   //     saga suzul -> tepe noktasinda balonu patlat -> gezegen son dususu Bex'e buker
   [['cut', 0, 'items[2].x > 4.6'], ['tap', 1.6, 3.4, 'c.y > 3.3 && c.y - c.py > 0.01'],
    ['tap', 6.2, 7.6, 'c.x > 6.1']],
+  // ---------- JUPITER GOREVI · 56-60 ----------
+  // 56: pedde tam dur -> iki KUSAK isini da karanlikken gecmeli. Ikisinin dongusu de 3.0 (kilitli),
+  //     bu yuzden TEK birakis penceresi ikisini birden yakaliyor (bkz. Bolum 44 dersi).
+  [['cut', 0, 'true'],
+   ['tap', 6.2, 11.6, 'Math.abs(c.y - 11.6) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[1].timer % 3.0) > 1.4 && (items[1].timer % 3.0) < 1.6']],
+  // 57: hirsiz UZAK duvarda ve sola giderken birak (devriyesinin sag ucu dusus hattina degiyor)
+  [['cut', 0, 'true'],
+   ['tap', 6.6, 9.8, 'Math.abs(c.y - 9.8) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && items[1].x < 1.6 && items[1].dir < 0']],
+  // 58: gezegen dususu saga buker; isina varis (kesimden 0,61 sn sonra) karanlik fazin ortasina denk gelmeli
+  [['cut', 0, '(items[1].timer % 3.0) > 1.3 && (items[1].timer % 3.0) < 1.5']],
+  // 59: jeti EN ERKEN atesle (gec atesleme tirmanisi sola kaydirir ve soldaki kayaya carpar)
+  [['cut', 0, 'true'], ['tap', 0.6, 7.0, 'c.y > 6.9 && c.y - c.py > 0.01']],
+  // 60 FINAL: pedden isin karanlikken birak -> gecit -> gecidi tutan hirsizi PORTALDAN SONRA sersemlet
+  //     (sol seritte sersemletirsen 1,1 sn'lik sersemleme kapsul gelmeden biter)
+  [['cut', 0, 'true'],
+   ['tap', 2.4, 11.8, 'Math.abs(c.y - 11.8) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[1].timer % 3.0) > 1.8 && (items[1].timer % 3.0) < 2.0'],
+   ['tap', 7.2, 6.5, 'c.x > 6.8 && c.y < 11.0']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});
