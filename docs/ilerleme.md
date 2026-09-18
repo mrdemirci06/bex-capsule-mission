@@ -325,6 +325,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - **Z-index tuzağı (yaşandı)**: `#badges` 6, `#menu` 8 — menü açıkken rozet ekranının düğmeleri basılamıyordu. Çözüm: `Levels` ekranıyla aynı desen — açılırken menü kapanır, kapanınca geri açılır. Z-index'lere dokunulmadı.
   - Tarayıcıda doğrulandı: rozet ekranı, Bölüm 21 kapanışı (Moon · perfect → Next mission Earth), Bölüm 50 kapanışı + geçiş sahnesi (Earth → Next mission Mars). Konsol hatası yok.
 
+- [x] **Sürüm 2.0 paketlendi ve telefona kuruldu** (18 Eyl 2026): `BEX-2.0.apk` / `BEX-2.0.aab` (versionCode 11), depo klasörünün bir üstünde.
+  - `npm test` **76/76**, çıkış kodu 0.
+  - İmza 1.9 ile **birebir aynı sertifika** (SHA-256 85f53d4d…) — telefondaki sürümün üstüne güncelleniyor, ilerleme korunuyor.
+  - APK 8,59 MB (1.9 ile aynı boyut; yedi bölüm değişikliği ve rozet ekranı pakete yük getirmedi — hepsi kod ve veri).
+  - Galaxy (R6CW901DM4V) cihazına `adb install -r` ile kuruldu, kurulu sürüm 2.0 / versionCode 11 olarak doğrulandı.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
