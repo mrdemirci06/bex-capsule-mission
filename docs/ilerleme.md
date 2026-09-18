@@ -366,6 +366,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Sürüm 2.2 paketlendi ve telefona kuruldu** (18 Eyl 2026): `BEX-2.2.apk` / `BEX-2.2.aab` (versionCode 13). 60 bölüm, `npm test` 81/81, çıkış kodu 0. İmza yine aynı sertifika — ilerleme korunuyor.
 
+## Gezegen mekanik planı (18 Eyl 2026)
+- [x] **Analiz:** 9 mekaniğin hepsi Ay'da (Bölüm 2-9) tanıtılıyor, Dünya ve Mars hiç yeni şey getirmiyor, 58/60 bölüm tek ipli, müzik bütün gezegenlerde aynı. Gezegen gezegen yol haritası: `docs/gezegen-mekanik-plani.md`.
+- [x] **Adım 1 — fitilli balonda okunur geri sayım:** balonun ortasında rakam + eriyen halka (beklerken turkuaz, binince altın, son 2 sn kırmızı). Yalnızca rakam/halka değişince yeniden çiziliyor. `npm test` 81/81.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

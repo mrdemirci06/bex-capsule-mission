@@ -31,6 +31,14 @@ export function buildItems() {
       // Fitil (evren 3): kapsule takilinca geri sayar, sifirda balon KENDI patlar.
       // fuse verilmeyen balonlar eskisi gibi sonsuza kadar tasir (1-50 hic etkilenmez).
       it.fuse = def.fuse || 0; it.fuseT = it.fuse;
+      if (it.fuse) {   // balonun içinde okunabilir sayaç: kalan saniye + eriyen halka
+        const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+        it.fuseSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent:true, depthWrite:false, depthTest:false }));
+        it.fuseSp.scale.set(0.78, 0.78, 1);   // merkezde: balon y ekseninde döndüğü için z kaydırması sayacı yörüngeye sokar
+        it.fuseSp.renderOrder = 5; g.add(it.fuseSp);
+        it.fuseCv = cv; it.fuseTex = tex; it.fuseKey = ''; drawFuse(it);
+      }
       // kapsüle bağlanınca ince ip
       it.string = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color:0x9fe8ff })); it.string.visible = false; scene.add(it.string);
     } else if (def.type === 'jet') {
@@ -154,6 +162,24 @@ export function buildItems() {
     if (def.type !== 'laser' && def.type !== 'portal') g.position.set(it.x, it.y, 0);
     scene.add(g); S.items.push(it);
   });
+}
+// Fitil sayacını çiz: koyu rozet, kalan süre kadar halka, ortada tam saniye.
+// Yalnızca görünen değer değişince yeniden çizilir (her karede değil).
+function drawFuse(it) {
+  const u = Math.max(0, it.fuseT / it.fuse), n = Math.max(0, Math.ceil(it.fuseT - 1e-6));
+  const key = n + ':' + Math.round(u * 48);
+  if (key === it.fuseKey) return; it.fuseKey = key;
+  const ctx = it.fuseCv.getContext('2d'), late = it.attached && it.fuseT < 2;
+  ctx.clearRect(0, 0, 128, 128);
+  ctx.fillStyle = 'rgba(12,8,34,0.78)'; ctx.beginPath(); ctx.arc(64, 64, 50, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = 9; ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.arc(64, 64, 52, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = late ? '#ff3b3b' : (it.attached ? '#ffc93c' : '#39e6ff');
+  ctx.beginPath(); ctx.arc(64, 64, 52, -Math.PI / 2, -Math.PI / 2 + u * Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = late ? '#ff6b6b' : '#ffffff';
+  ctx.font = '800 72px "Baloo 2", "Fredoka", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(String(n), 64, 70);
+  it.fuseTex.needsUpdate = true;
 }
 // Fizik tarafı (sabit adımda çağrılır). Dönüş: 'shatter' → kapsül parçalandı
 // Balonu patlat: elle dokunarak da olur, fitil bitince de
@@ -290,6 +316,7 @@ export function renderItems(t, dt) {
       it.group.position.set(it.x, it.y + bob, 0); it.group.rotation.y = t * 0.4; it.rim.rotation.x = t * 0.7;
       const sc = 1 + Math.sin(t * 3 + it.phase) * 0.03; it.group.scale.set(sc, 1/sc * 1.02, sc);
       if (it.attached) { it.string.visible = true; it.string.geometry.dispose(); it.string.geometry = buildTube([{ x: it.x, y: it.y - 0.5 }, { x: capsule.position.x, y: capsule.position.y + 0.5 }], 0.02); }
+      if (it.fuse) drawFuse(it);
       if (it.fuse && it.attached) {   // fitil yanıyor: renk turkuazdan kırmızıya döner, sonda nabız + titreme
         const u = Math.max(0, it.fuseT / it.fuse);
         it.rim.material.color.setRGB(1 - u * 0.38, 0.35 + u * 0.56, u * 0.86);
