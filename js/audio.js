@@ -77,6 +77,14 @@ export const music = (() => {
     { bass: f(-36), tones: [0, 3, 7, 12, 15, 19] },   // Am
     { bass: f(-40), tones: [0, 4, 7, 12, 16, 19] },   // F
   ];
+  // Gezegen parçaları: her gezegen kendi akor dizisi + temposuyla çalar (kulak da "başka yer" desin)
+  const MIN = [0, 3, 7, 12, 15, 19], MAJ = [0, 4, 7, 12, 16, 19];
+  const EARTH = [   // C – G – Am – F: sıcak, açık, majör
+    { bass: f(-33), tones: MAJ }, { bass: f(-38), tones: MAJ }, { bass: f(-36), tones: MIN }, { bass: f(-40), tones: MAJ } ];
+  const MARS = [    // Em – F – Em – D: frig renkli, tozlu ve gergin
+    { bass: f(-29), tones: MIN }, { bass: f(-28), tones: MAJ }, { bass: f(-29), tones: MIN }, { bass: f(-31), tones: MAJ } ];
+  const JUPITER = [ // Dm – B♭ – Gm – A: ağır, destansı, armonik minör
+    { bass: f(-31), tones: MIN }, { bass: f(-35), tones: MAJ }, { bass: f(-38), tones: MIN }, { bass: f(-36), tones: MAJ } ];
   const TRACKS = {
     // gain: parçanın toplam sesi · arpEvery: kaç adımda bir arpej notası · bass/kick/hat: hangi adımlarda
     // oct: arpej/ped kaç oktav aşağı · bright: süzgeç açıklığı (1 = parlak, <1 = koyu/boğuk ton)
@@ -88,8 +96,21 @@ export const music = (() => {
     // Uyarı sahnesi: ağır, koyu, seyrek — kendi akor dizisiyle (prog)
     storm: { gain: 1.0, arpEvery: 4, arpVol: 0.05, bass: [0, 6, 10], bassVol: 0.40, padVol: 0.11,
             kick: [0, 11], hat: [], blip: false, oct: -1, bright: 0.3, prog: STORM },
+    // --- gezegen görevleri (CHAPTERS[].music) · bpm: parçanın temposu (yoksa 104) ---
+    // Ay: bugünkü sakin oyun dokusu (eski oyuncular aynı müziği duyar)
+    moon: { gain: 0.62, arpEvery: 2, arpVol: 0.055, bass: [0, 6, 8, 14], bassVol: 0.22, padVol: 0.060,
+            kick: [], hat: [], blip: false, oct: -1, bright: 0.5 },
+    // Dünya: biraz daha hızlı, parlak, hafif hi-hat ile yürüyen ritim
+    earth: { gain: 0.6, arpEvery: 2, arpVol: 0.05, bass: [0, 3, 8, 11], bassVol: 0.2, padVol: 0.055,
+            kick: [], hat: [4, 12], blip: true, oct: -1, bright: 0.7, prog: EARTH, bpm: 112 },
+    // Mars: koyu süzgeç, seyrek vuruş, üçgen dalga arpej — rüzgârlı ve boğuk
+    mars: { gain: 0.66, arpEvery: 2, arpVol: 0.06, arpType: 'triangle', bass: [0, 7, 10], bassVol: 0.26, padVol: 0.07,
+            kick: [0, 10], hat: [], blip: false, oct: -1, bright: 0.34, prog: MARS, bpm: 96 },
+    // Jüpiter: yavaş, derin, uzun ped — dev gezegenin ağırlığı
+    jupiter: { gain: 0.68, arpEvery: 4, arpVol: 0.05, bass: [0, 8, 12], bassVol: 0.3, padVol: 0.09,
+            kick: [0], hat: [], blip: false, oct: -1, bright: 0.42, prog: JUPITER, bpm: 84 },
   };
-  const BPM = 104, STEP = 15 / BPM;   // 16'lık nota süresi (sn) ~ 0.144
+  const BPM = 104, STEP = 15 / BPM;   // 16'lık nota süresi (sn) ~ 0.144 (yankı buna göre; parçalar kendi temposunu verebilir)
   let ctx = null, out = null, dry = null, timer = 0, next = 0, step = 0, name = null, hidden = false, noiseBuf = null;
 
   function build() {
@@ -140,7 +161,7 @@ export const music = (() => {
   function schedule(i, t) {
     const tr = TRACKS[name]; if (!tr) return;
     const bar = (i >> 4) & 3, s = i & 15, ch = (tr.prog || PROG)[bar];   // parça kendi dizisini verebilir
-    const arpBase = ch.bass * 8 * Math.pow(2, tr.oct), br = tr.bright;   // arpej basın 3 oktav üstü (oyunda 1 oktav aşağı)
+    const arpBase = ch.bass * 8 * Math.pow(2, tr.oct), br = tr.bright, STEP = stepOf(tr);   // arpej basın 3 oktav üstü (oyunda 1 oktav aşağı)
     if (s === 0) {   // ölçü başı: geniş ped (üç detune testere, ağır süzgeç)
       [0, 1, 2].forEach(k => {
         const fq = arpBase / 2 * Math.pow(2, ch.tones[k] / 12);
@@ -150,17 +171,18 @@ export const music = (() => {
     if (tr.bass.includes(s)) note(ch.bass, t, STEP * 2.2, { type: 'sawtooth', vol: tr.bassVol, atk: 0.004, cut: 1100 * br, cutTo: 220 * br, q: 8 });
     if (s % tr.arpEvery === 0) {
       const fq = arpBase * Math.pow(2, ch.tones[ARP[s]] / 12);
-      note(fq, t, STEP * 1.8, { type: 'square', vol: tr.arpVol, atk: 0.004, cut: 4200 * br, cutTo: 1300 * br, q: 5 });
+      note(fq, t, STEP * 1.8, { type: tr.arpType || 'square', vol: tr.arpVol, atk: 0.004, cut: 4200 * br, cutTo: 1300 * br, q: 5 });
     }
     if (tr.kick.includes(s)) hit(t, 'kick');
     if (tr.hat.includes(s)) hit(t, 'hat');
     if (tr.blip && s === 12 && (bar & 1)) note(arpBase * 4, t, STEP * 3, { type: 'sine', vol: 0.05, atk: 0.01 });   // uzak sinyal
   }
+  function stepOf(tr) { return tr && tr.bpm ? 15 / tr.bpm : STEP; }
   function tick() {
     if (!out || ctx.state !== 'running') return;
     const t = ctx.currentTime;
     if (next < t) next = t + 0.06;                     // sekmeden dönüldüyse zamanı toparla
-    while (next < t + 0.25) { schedule(step, next); next += STEP; step = (step + 1) & 63; }
+    while (next < t + 0.25) { schedule(step, next); next += stepOf(TRACKS[name]); step = (step + 1) & 63; }
   }
   function run() {
     if (timer || !out) return;

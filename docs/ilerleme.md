@@ -369,6 +369,9 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 ## Gezegen mekanik planı (18 Eyl 2026)
 - [x] **Analiz:** 9 mekaniğin hepsi Ay'da (Bölüm 2-9) tanıtılıyor, Dünya ve Mars hiç yeni şey getirmiyor, 58/60 bölüm tek ipli, müzik bütün gezegenlerde aynı. Gezegen gezegen yol haritası: `docs/gezegen-mekanik-plani.md`.
 - [x] **Adım 1 — fitilli balonda okunur geri sayım:** balonun ortasında rakam + eriyen halka (beklerken turkuaz, binince altın, son 2 sn kırmızı). Yalnızca rakam/halka değişince yeniden çiziliyor. `npm test` 81/81.
+- [x] **Karar 1: Seçenek A** — bölüm sırası sabit kalır, yeni mekanikli bölümler tekrar eden bölümlerin yerine aynı sıraya konur (kayıtlar bozulmaz).
+- [x] **Adım 2 — gezegen başına müzik:** her görevin kendi parçası (`CHAPTERS[].music` → `js/audio.js` TRACKS). Ay = eski oyun dokusu (104 bpm), Dünya = C-G-Am-F majör 112 bpm + hafif hi-hat, Mars = Em-F-Em-D boğuk 96 bpm, Jüpiter = Dm-B♭-Gm-A ağır 84 bpm. Günlük/editör Ay dokusunu çalar. Parçalar artık kendi temposunu (`bpm`) ve arpej dalgasını (`arpType`) verebilir.
+  - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.

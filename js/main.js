@@ -39,7 +39,8 @@ initEditor({
 });
 function startLevel(hudText) {
   if (!S.daily && !S.custom && !menuBackdrop) statsStart(S.levelIndex);   // istatistik: deneme (menü arka planı sayılmaz)
-  hideMenu(); music.play('game');   // bolum acilinca menu kapanir, muzik oyun dokusuna gecer
+  hideMenu();   // bolum acilinca menu kapanir, muzik o gezegenin parcasina gecer (gunluk/editor: Ay dokusu)
+  music.play(S.daily || S.custom ? 'game' : (chapterOf(S.levelIndex).music || 'game'));
   S.STAR_POS = S.LEVEL.stars; buildHooks(); applyLevelGoal();
   document.getElementById('hudSub').textContent = hudText;
   resetLevel();

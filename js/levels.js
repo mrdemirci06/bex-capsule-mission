@@ -394,17 +394,17 @@ export const LEVELS = [
 export const CHAPTERS = [
   // Gezegen gorevleri: her biri TAM 15 bolum. Sinirlari degistirmek bolumleri yeniden "boyar" —
   // gok/sis/toz/firtina bolume degil GOREVE bagli (js/main.js · setBackdrop(chapterOf(i))).
-  { name: 'Moon mission', sub: 'Home orbit', from: 0, to: 14, medal: { name: 'Moon', cls: 'moon' },
+  { name: 'Moon mission', sub: 'Home orbit', from: 0, to: 14, medal: { name: 'Moon', cls: 'moon' }, music: 'moon',   // kendi parçası (js/audio.js · TRACKS)
     sky: ['#1a0f3d', '#0d1440', '#0b1030'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xffc6f2],
     end: { kicker: 'Moon mission · final delivery', title: 'MOON', title2: 'CLEARED', sub: 'YOU BROUGHT BEX HOME',
       note: t => `Every capsule delivered — ${t}. Bex's core is full and the quiet orbit is yours. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
       btn: 'Next mission' } },
-  { name: 'Earth mission', sub: 'Ember reach', from: 15, to: 29, medal: { name: 'Earth', cls: 'earth' },
+  { name: 'Earth mission', sub: 'Ember reach', from: 15, to: 29, medal: { name: 'Earth', cls: 'earth' }, music: 'earth',   // kendi parçası (js/audio.js · TRACKS)
     sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
     end: { kicker: 'Earth mission · final delivery', title: 'EMBER', title2: 'CLEARED', sub: 'BEX FLIES ON',
       note: t => `${t}. The ember sky closes behind Bex — but the seam he tore open is still there, and the signal from the far side is louder now. Something is waiting in the static.`,
       btn: 'Next mission' } },
-  { name: 'Mars mission', sub: 'Storm reach', from: 30, to: 44, medal: { name: 'Mars', cls: 'mars' },
+  { name: 'Mars mission', sub: 'Storm reach', from: 30, to: 44, medal: { name: 'Mars', cls: 'mars' }, music: 'mars',   // kendi parçası (js/audio.js · TRACKS)
     sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
     storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm) — yalnızca dekor, çarpışma yok
     // Görev açılmadan önce bir kez gösterilir (js/gate.js · progress.gate2)
@@ -415,7 +415,7 @@ export const CHAPTERS = [
     end: { kicker: 'Mars mission · final delivery', title: 'STORM', title2: 'CLEARED', sub: 'THE RED DUST SETTLES',
       note: t => `${t}. Bex rides out the broken sky and the static finally falls quiet — but only because something much larger is listening now, far out where the giant turns.`,
       btn: 'Next mission' } },
-  { name: 'Jupiter mission', sub: 'Belt of the giant', from: 45, to: 59, medal: { name: 'Jupiter', cls: 'jupiter' },
+  { name: 'Jupiter mission', sub: 'Belt of the giant', from: 45, to: 59, medal: { name: 'Jupiter', cls: 'jupiter' }, music: 'jupiter',   // kendi parçası (js/audio.js · TRACKS)
     sky: ['#4a2a10', '#2e1a3a', '#0d0a18'], fog: 0x0d0a18, dust: [0xffffff, 0xffd9a0, 0xd8a0ff],
     // Dev gezegenin kuşaklarına iniş: bu görev açılmadan önce bir kez (progress.gate3)
     gate: { kicker: 'The giant turns', btn: 'Descend',

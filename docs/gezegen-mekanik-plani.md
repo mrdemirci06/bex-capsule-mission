@@ -54,8 +54,9 @@ Kimlik = oyuncunun ekranı görür görmez "burası başka" demesi: gök + müzi
 ### Ay — "Öğrenme yörüngesi" (1–15)
 - Mekanikler: ip, **çoklu ip**, balon, jet, diken, lazer (yavaş, düzenli yanıp sönme).
 - Müzik: sakin, parlak arpej (bugünkü `menu` dokusuna yakın).
-- Değişiklik önerisi: ped / gezegen kuyusu / portal / dron Ay'dan çıkarılıp sonraki
-  gezegenlere dağıtılmalı (bkz. Karar 1).
+- Karar 1'de A seçildi: Ay olduğu gibi kalır (ped/kuyu/portal/dron yine Ay'da tanıtılır).
+  Aşağıdaki gezegenlerde "Ay'dan taşınır" yazan yerler, o engelin o gezegende **yeni
+  davranışla** öne çıkması demektir.
 
 ### Dünya — "Tutunma" (16–30) · **Emre'nin manyetik alan fikri burada**
 - **YENİ A: Tutunma alanı (grapple field).** Halka şeklinde manyetik alan. İpte salınan
@@ -136,7 +137,7 @@ Kimlik = oyuncunun ekranı görür görmez "burası başka" demesi: gök + müzi
 | # | Adım | Durum |
 |---|---|---|
 | 1 | Fitilli balonda **okunur geri sayım** (rakam + eriyen halka, son 2 sn kırmızı) | **TAMAM** (18 Eyl 2026) |
-| 2 | **Gezegen başına müzik** — `CHAPTERS`'a `music` alanı, `audio.js`'e 4 doku | sırada |
+| 2 | **Gezegen başına müzik** — `CHAPTERS`'a `music` alanı, `audio.js`'e 4 parça (Ay 104 bpm sakin · Dünya 112 bpm majör · Mars 96 bpm frig/boğuk · Jüpiter 84 bpm ağır) | **TAMAM** (18 Eyl 2026) |
 | 3 | **Tutunma alanı** (manyetik alan + otomatik ip) + Dünya'ya 3 tanışma bölümü | |
 | 4 | **Meteor** (uyarı çizgisi + dokununca parçalanma) + Mars'a 3 bölüm | |
 | 5 | **Teslim sayacı** (HUD'da geri sayım, `time` alanı) | |
@@ -150,6 +151,8 @@ Her yeni mekanik: `js/items.js` (kur/adım/dokun/çiz) + editör araç çubuğu 
 planı + `npm run build && npm test`.
 
 ## 6. Emre'nin vermesi gereken kararlar
+
+**Karar 1 — VERİLDİ (18 Eyl 2026): Seçenek A.** Bölüm sırası sabit; yeni mekanikli bölümler, tekrar eden bölümlerin **yerine aynı sıraya** konur. Aşağıdaki gerekçe kayıt için duruyor.
 
 **Karar 1 — Mevcut 60 bölüm ne olacak?** İlerleme kaydı bölüm **sırasına** bağlı
 (`progress[i]`), bu yüzden bölümlerin yerini değiştirmek oyuncuların yıldızlarını karıştırır.
