@@ -16,7 +16,8 @@ export const ITEM = { balloonRise: 2.6, balloonAttachR: 0.75, tapR: 0.85, jetSpe
   planetR: 0.9, planetPull: 26, planetRange: 4.2,   // mini gezegen: yarıçap, çekim gücü, kuyu menzili (yüzeye çarpmak = kayıp)
   portalR: 0.62, portalCool: 0.35,                 // portal: agiz yaricapi, cikistan sonraki bekleme
   droneSpeed: 2.2, droneGrabR: 0.62, droneFlee: 2.4, droneStun: 1.1,
-  droneDetect: 3.6, droneChase: 3.2 };   // hirsiz dron: devriye hizi, kapma menzili, kacis hizi, dokununca sersemleme                // portal: ağız yarıçapı, çıkıştan sonraki bekleme (hemen geri girmesin)
+  droneDetect: 3.6, droneChase: 3.2,
+  grabR: 1.6 };   // tutunma alani (Dunya): kapsul bu yaricapa girince merkezden yeni ip cikar   // hirsiz dron: devriye hizi, kapma menzili, kacis hizi, dokununca sersemleme                // portal: ağız yarıçapı, çıkıştan sonraki bekleme (hemen geri girmesin)
 export const INPUT = { minMovePx: 4, cutTolerancePx: 22, tapMaxPx: 10 };
 // Zaman yavaslatma: basili tuttugun surece dunya yavaslar; enerji biter, birakinca dolar
 export const SLOW = { factor: 0.35, drain: 1/2.6, refill: 1/5, resume: 0.18 };

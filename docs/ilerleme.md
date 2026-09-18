@@ -371,6 +371,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 - [x] **Adım 1 — fitilli balonda okunur geri sayım:** balonun ortasında rakam + eriyen halka (beklerken turkuaz, binince altın, son 2 sn kırmızı). Yalnızca rakam/halka değişince yeniden çiziliyor. `npm test` 81/81.
 - [x] **Karar 1: Seçenek A** — bölüm sırası sabit kalır, yeni mekanikli bölümler tekrar eden bölümlerin yerine aynı sıraya konur (kayıtlar bozulmaz).
 - [x] **Adım 2 — gezegen başına müzik:** her görevin kendi parçası (`CHAPTERS[].music` → `js/audio.js` TRACKS). Ay = eski oyun dokusu (104 bpm), Dünya = C-G-Am-F majör 112 bpm + hafif hi-hat, Mars = Em-F-Em-D boğuk 96 bpm, Jüpiter = Dm-B♭-Gm-A ağır 84 bpm. Günlük/editör Ay dokusunu çalar. Parçalar artık kendi temposunu (`bpm`) ve arpej dalgasını (`arpType`) verebilir.
+- [x] **Adım 3 — tutunma alanı (`grab`) + Dünya 16-18** (19 Eyl 2026): altın halka; kapsül yarıçapa girince merkezden, o anki mesafe uzunluğunda yeni ip çıkar (bir kez), hız korunur → salınım. Nesne ipi doğrudan kuramaz: `S.newRopes` kuyruğuna yazar, `main.js step()` ipe çevirir. Editöre **Grab** aracı eklendi.
+  - Yerinde değiştirildi (Karar A): 16 Orbit hop → **Grapple** (tek kesim, salınım Bex'e götürür) · 17 Guard post → **Relay swing** (A'da sağa sallanırken kes, B yakalar; 3 yıldız = yükselirken bırak) · 18 Updraft → **Ring ladder** (A→B→C zinciri + kaya).
+  - İlk taslakta "salınımdan Bex'e fırlat" denendi: bırakma anı 0,1 sn kaysa iniş 2 birim kayıyordu → tanışma için fazla hassas. Çözüm: hedef olarak **büyük halka** (affedici) ya da Bex'i **salınım yayının üstüne** koymak.
+  - Yeni araç `tools/design.mjs`: bölüm taslağını derlemeden oynar (`__capsule.custom`), yol + ip/halka olaylarını yazar. Test kancasına `cut('live')` (ilk sağlam ip) ve `dbg().items[].used` eklendi.
+  - `npm test` 81/81, seviye testi ek 2 tur.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

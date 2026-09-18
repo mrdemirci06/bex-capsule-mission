@@ -16,6 +16,7 @@ const itemMats = {
   laserNode: new THREE.MeshStandardMaterial({ color:0xff6b6b, emissive:0xff3b3b, emissiveIntensity:1.0, metalness:0.6, roughness:0.3 }),
   laserBeam: new THREE.MeshBasicMaterial({ color:0xff5a5a, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false }),
   magnet: new THREE.MeshStandardMaterial({ color:0x8a7cff, metalness:0.75, roughness:0.25, emissive:0x3a2ab0, emissiveIntensity:0.5 }),
+  grab: new THREE.MeshStandardMaterial({ color:0xffc93c, emissive:0xffb020, emissiveIntensity:0.7, metalness:0.7, roughness:0.3 }),
 };
 export function buildItems() {
   for (const it of S.items) scene.remove(it.group);
@@ -149,6 +150,19 @@ export function buildItems() {
         g.add(m); return { m, swirl };
       };
       it.A = mouth(it.ax, it.ay, 0x39e6ff); it.B = mouth(it.bx, it.by, 0xff4fa3);
+    } else if (def.type === 'grab') {
+      // Tutunma alani (Dunya): altin halka + ortada kanca. Kapsul halkaya girince merkezden
+      // kendiliginden yeni bir ip cikar (bir kez). Kesip bir sonraki alana salinarak ilerlenir.
+      it.x = def.pos[0]; it.y = def.pos[1]; it.r = def.r || ITEM.grabR; it.used = false; it.phase = Math.random() * 6;
+      it.node = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.08, 12, 32), itemMats.grab); g.add(it.node);
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), new THREE.MeshStandardMaterial({ color:0xffffff, emissive:0xffffff, emissiveIntensity:1.5 })));
+      const line = () => new THREE.MeshBasicMaterial({ color:0xffa21a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false });
+      it.edge = new THREE.Mesh(new THREE.TorusGeometry(it.r, 0.04, 8, 72), line()); g.add(it.edge);   // yakalama siniri
+      it.rings = [];   // disaridan merkeze akan halkalar: "iceri ceker" hissi
+      for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 8, 48), line()); g.add(r); it.rings.push(r); }
+      it.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xffc93c, transparent:true, opacity:0.3, blending:THREE.AdditiveBlending, depthWrite:false }));
+      it.halo.scale.set(1.6, 1.6, 1); g.add(it.halo);
+      it.fadeU = 1;   // kullanilinca alan soner, kanca kalir
     } else if (def.type === 'laser') {
       it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true;
       for (const [x, y] of [def.a, def.b]) { const node = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.36, 16), itemMats.laserNode); node.position.set(x, y, 0); g.add(node);
@@ -277,6 +291,13 @@ export function stepItems(dt) {
         it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
       }
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
+    } else if (it.type === 'grab') {
+      if (it.used) continue;
+      const d = Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y);
+      if (d < it.r) {   // alana girdi: ip su anki mesafe uzunlugunda, kapsulun hizi korunur -> salinim
+        it.used = true; S.newRopes.push({ x: it.x, y: it.y, len: Math.max(0.5, d) });
+        fx.popBurst(it.x, it.y); buzz(18); sfx.attach();
+      }
     } else if (it.type === 'laser') {
       it.timer += dt; const cyc = it.on + it.off; it.active = (it.timer % cyc) < it.on;
       if (it.active && segDist(S.capsulePt, { x: it.ax, y: it.ay }, { x: it.bx, y: it.by }) < ITEM.laserR) return 'shatter';
@@ -366,6 +387,13 @@ export function renderItems(t, dt) {
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
       if (it.speed) it.group.position.set(it.x, it.y, 0);   // surukleniyor
+    } else if (it.type === 'grab') {
+      it.node.rotation.y = t * 1.2 + it.phase;
+      if (it.used) it.fadeU = Math.max(0, it.fadeU - dt * 2.5);
+      it.edge.material.opacity = (0.8 + Math.sin(t * 3 + it.phase) * 0.15) * it.fadeU;
+      it.rings.forEach((r, k) => { const u = ((t * 0.5 + k / 3) % 1);
+        r.scale.setScalar(it.r * (1 - u * 0.8)); r.material.opacity = u * 0.55 * it.fadeU; });
+      it.halo.material.opacity = 0.3 + (1 - it.fadeU) * 0.2;
     } else if (it.type === 'laser') {
       const k = it.active ? 0.85 + Math.sin(t * 40) * 0.15 : 0; it.beam.material.opacity = k; it.glow.material.opacity = k * 0.3;
       const warn = !it.active && ((it.timer % (it.on + it.off)) > it.on + it.off - 0.35);   // açılmadan önce uyarı titremesi

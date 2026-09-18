@@ -45,7 +45,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Bex, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         balon (fitilli olabilir: `fuse`), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
+js/items.js         tutunma alanı (`grab`, yeni ipi `S.newRopes` ile ister), balon (fitilli olabilir: `fuse`, sayaçlı), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri + rozet ekranı (showBadges) + kapanışta rozet animasyonu
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
@@ -58,6 +58,7 @@ tests/levels.test.mjs   seviye çözüm planları; yeni seviye eklersen buraya p
 tests/daily.test.mjs    günlük üretecin her gün çözülebilir seviye ürettiğini doğrular (DAILY_DAYS=90 ile geniş tarama)
 tools/screenshots.mjs   Play Store kareleri (npm run shots) -> docs/store/
 tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün yolunu + dron/ışın durumunu yazar
+tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, plan } JSON'unu oynar, yol + ip/halka olaylarını yazar
 ```
 
 ## Mimari notlar
@@ -104,6 +105,14 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 - **Test planında kesim/bırakma iki ayrı koşula bağlıysa (dron yeri VE ışın fazı) pencereleri geniş tut.** `waitCut`/`waitTap` 12 sn'de vazgeçiyor; dar iki pencere örtüşmezse test yük altında düşer (Bölüm 44 ve 47'de yaşandı — 47'de kesim 9,4 sn sürüyordu). Önce `probe.mjs` ile **güvenli faz aralığının tamamını** ölç, pencereyi ona göre aç.
 - **Aynı bölümdeki iki ışına AYNI döngüyü ver** (on+off toplamı eşit). Farklı döngü verirsen fazlar kayar ve tek bir bırakış ikisini birden yakalayamaz.
 - **Dron periyodu ile ışın döngüsü birbirine göre kayarsa bölüm kumara döner** (Bölüm 44'te yaşandı): hırsız bazı turlarda hiç kovalamıyor, sersemletme adımı boşa düşüyor. İkisini aynı periyoda oturt (44'te ışık 2.0 sn = devriye 2.0 sn) ya da kesimi her ikisine birden bağla.
+
+## Tutunma alanı (`grab`) kuralları (hepsi ölçüldü, 19 Eyl 2026)
+- Mekanik yol haritası: **`docs/gezegen-mekanik-plani.md`** (her gezegene 2 yeni mekanik; Karar A: bölüm sırası sabit, yeni bölümler tekrar edenlerin YERİNE).
+- Test planında halka iplerini `'live'` ile kes (`['cut', 'live', koşul]`): halkanın ipi sonradan eklenir, sıra numarası kayar. Koşulda `items[k].used` = o halka yakaladı mı.
+- **Salınımdan Bex'e fırlatma kırılgandır**: bırakma 0,1 sn kayınca iniş 2 birim kayar. Affedici kurgu: bir sonraki hedef **büyük bir halka** olsun ya da Bex **salınım yayının üstünde** dursun.
+- Kapsül halkaya **yandan** (merkezle aynı yükseklikte) girerse ip hemen gerilir, sarsıntı olmaz. Üstten girerse önce gevşek düşer, sonra sert gerilir.
+- Kapsülün başlangıç yeri halkanın içinde olmasın (anında yakalar). Halka kenarına tam eşit uzaklık da yakalamaz (`d < r`).
+- Kaya/tehlikeyi iyi yola **en az 1,1 birim** uzak koy (çarpma sınırı 0,92). 0,93'te iyi bırakış bile ara ara kayaya değdi.
 
 ## Arayüz katmanları (z-index)
 `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#mission` 14 · `#editor` 30.

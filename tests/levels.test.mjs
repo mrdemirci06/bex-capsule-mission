@@ -31,9 +31,11 @@ const PLANS = [
   [['cut', 0, 'true']],
   [['cut', 0, '(items[1].timer % 2.6) > 1.1 && (items[1].timer % 2.6) < 1.4']],
   [['cut', 0, 'items[2].x > 6.6 && items[2].dir > 0']],
+  // 16-18 tutunma alani: 'live' = ilk saglam ip (halkanin urettigi ipler sonradan eklenir)
   [['cut', 0, 'true']],
-  [['cut', 0, 'true'], ['tap', 6.0, 8.8, 'Math.abs(c.y - 8.8) < 0.25 && items[1].x < 2.0']],
-  [['cut', 0, '(items[1].timer % 3) > 0.05 && (items[1].timer % 3) < 0.3'], ['tap', 6.6, 14.0, 'c.y > 12.9']],
+  [['cut', 0, 'true'], ['cut', 'live', 'items[0].used && c.x > 3.4 && c.x > c.px']],
+  [['cut', 0, 'true'], ['cut', 'live', 'items[0].used && !items[1].used && c.x > 2.8 && c.x > c.px'],
+   ['cut', 'live', 'items[1].used && !items[2].used && c.x < 6.3 && c.x < c.px']],
   [['cut', 0, 'true'], ['tap', 1.2, 7.6, 'c.y < 8.2']],
   [['cut', 0, 'true'], ['tap', 2.2, 8.8, 'Math.abs(c.y - 8.8) < 0.25 && items[2].x < 1.8 && (items[3].timer % 2.5) > 0.95 && (items[3].timer % 2.5) < 1.1']],
   // iki lazerin birlikte karardigi dar aralik

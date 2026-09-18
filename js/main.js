@@ -49,7 +49,7 @@ function startLevel(hudText) {
 }
 function resetLevel() {
   for (const m of S.ropeMeshes) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
-  S.ropes = []; S.ropeMeshes = [];
+  S.ropes = []; S.ropeMeshes = []; S.newRopes = [];
   for (const it of S.items) { if (it.string) scene.remove(it.string); if (it.flames) it.flames.forEach(f => scene.remove(f)); }
   buildItems();
   S.capsulePt = makePoint(S.LEVEL.capsule[0], S.LEVEL.capsule[1]);
@@ -255,6 +255,7 @@ function step(dt) {
   } else integratePoint(S.capsulePt, dt);
   const ev = stepItems(dt);
   if (ev === 'shatter') { shatterCapsule(); return; }
+  while (S.newRopes.length) { const n = S.newRopes.shift(); addRope(new Rope({ x: n.x, y: n.y }, S.capsulePt, n.len)); }   // tutunma alani ipi
   for (const r of S.ropes) r.integrate(dt);
   for (const r of S.ropes) r.slingshot(dt);
   for (let k = 0; k < ROPE.iterations; k++) for (const r of S.ropes) r.satisfy();
@@ -277,11 +278,13 @@ openMenu();   // oyun ana menuyle acilir
 // Test kancaları (tests/levels.test.mjs kullanır; oyuna etkisi yok)
 window.__capsule = {
   dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
-    items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer })) }),
+    items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer, used: it.used })) }),
   load: i => loadLevel(i),
   w2s: (x, y) => worldToScreen(x, y),   // dunya -> ekran (tanitim/ara film kesitleri icin)
   daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
-  cut: i => { const r = S.ropes[i]; if (r && r.alive) { r.cut(Math.floor(ROPE.segments / 2)); S.game.acts++; fx.cutBurst(S.capsulePt.x, S.capsulePt.y); } },
+  custom: lv => loadCustom(lv, false),   // tasarim araci: bolumu derlemeden dene (tools/design.mjs)
+  // 'live' = ilk saglam ip (tutunma alaninin sonradan olusturdugu ipler icin sira degisir)
+  cut: i => { const r = i === 'live' ? S.ropes.find(q => q.alive) : S.ropes[i]; if (r && r.alive) { r.cut(Math.floor(ROPE.segments / 2)); S.game.acts++; fx.cutBurst(S.capsulePt.x, S.capsulePt.y); } },
   waitCut: (i, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
     (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');
       if (f(S.capsulePt, S.items)) { (Array.isArray(i) ? i : [i]).forEach(j => window.__capsule.cut(j)); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
