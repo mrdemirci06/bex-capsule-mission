@@ -81,28 +81,6 @@ export function uiShowFinale(ch, total, max) {
   uiText(ui.finaleTitle2, e.title2, 'gold', 480);
   ui.finaleSub.replaceChildren();
   setTimeout(() => uiText(ui.finaleSub, e.sub, 'pinkish', 0), 950);
-  // Gök cismi rozeti: evreni bitiren oyuncu rozetini burada takar
-  const med = document.getElementById('finaleMedal');
-  if (med && ch.medal) {
-    const last = Math.min(ch.to, LEVELS.length - 1), m = chapterMedal(ch.from, last);
-    med.className = 'on';
-    // Rozet kazanildi: kure bir halkadan dogar, sonra yazi gelir (css: medalPop / medalRing)
-    med.innerHTML = `<span class="medalWrap"><i class="ring"></i>`
-      + `<span class="medal ${ch.medal.cls} earned${m === 2 ? ' perfect' : ''}"></span></span>`
-      + `<span class="txt">${m ? 'Badge earned' : 'Badge locked'}</span>`
-      + `<span class="txt planet">${ch.medal.name}${m === 2 ? ' · perfect' : ''}</span>`;
-    setTimeout(() => med.classList.add('pop'), 60);
-    if (m) setTimeout(() => uiParticles(document.getElementById('finaleParticles'), 'gold', 22), 1500);
-  } else if (med) { med.className = ''; med.replaceChildren(); }
-  // Siradaki gorev: hangi gezegene gidiyoruz (kuresiyle birlikte)
-  const nx = document.getElementById('finaleNext'), nch = CHAPTERS[CHAPTERS.indexOf(ch) + 1] || FUTURE_CHAPTERS[0];
-  if (nx && nch) {
-    nx.className = 'on';
-    nx.innerHTML = '<span class="lbl">Next mission</span>'
-      + `<span class="medal ${nch.medal.cls} earned"></span>`
-      + `<b>${nch.medal.name}</b>`;
-    setTimeout(() => nx.classList.add('in'), 2600);
-  } else if (nx) { nx.className = ''; nx.replaceChildren(); }
   ui.finaleNote.textContent = e.note(`${total} of ${max} stars`);
   const parts = document.getElementById('finaleParticles');
   uiParticles(parts, 'gold', 34);
@@ -110,6 +88,38 @@ export function uiShowFinale(ch, total, max) {
   setTimeout(() => el.classList.add('done'), 3800);          // not + buton en son gelir
 }
 export function uiHideFinale() { document.getElementById('finale').classList.remove('show', 'done'); document.body.classList.remove('finaleOn'); }
+
+// ---------- GÖREV EKRANI (rozet kazanıldı + sıradaki gezegen) ----------
+// Kapanış sahnesinin ardından gelen KENDİ ekranı: büyük gezegen küresi bir halkadan doğar,
+// altında görev özeti, en altta sıradaki gezegen. Her görev sonunda çıkar (geçiş sahnesi gibi bir kerelik değil).
+export const missionEl = document.getElementById('mission');
+export function showMission(ch, total, max, onDone) {
+  const last = Math.min(ch.to, LEVELS.length - 1), m = chapterMedal(ch.from, last);
+  const n = last - ch.from + 1;
+  missionEl.classList.remove('in', 'late');
+  document.getElementById('missionKicker').textContent = m ? 'Badge earned' : 'Mission complete';
+  const orb = document.getElementById('missionOrb');
+  orb.querySelector('.medal').className = `medal ${ch.medal.cls}${m ? ' earned' : ''}${m === 2 ? ' perfect' : ''}`;
+  document.getElementById('missionName').textContent = ch.medal.name;
+  document.getElementById('missionDetail').textContent =
+    `${ch.name} · levels ${ch.from + 1}–${last + 1} · ${total} of ${max} stars`;
+  document.getElementById('missionRule').textContent = m === 2 ? 'Perfect run — every level flawless'
+    : m ? `All ${n} levels delivered` : `Finish all ${n} levels to earn this badge`;
+  // Sıradaki görev: sonraki evren, yoksa henüz bölümü olmayan ilk gezegen
+  const nch = CHAPTERS[CHAPTERS.indexOf(ch) + 1] || FUTURE_CHAPTERS[0], nx = document.getElementById('missionNext');
+  const soon = !CHAPTERS[CHAPTERS.indexOf(ch) + 1];
+  nx.innerHTML = `<span class="lbl">Next mission</span>`
+    + `<span class="row"><span class="medal ${nch.medal.cls} earned"></span><b>${nch.medal.name}</b></span>`
+    + `<small>${soon ? 'Coming in a later update' : `Levels ${nch.from + 1}–${Math.min(nch.to, LEVELS.length - 1) + 1}`}</small>`;
+  const btn = document.getElementById('missionBtn');
+  btn.textContent = soon ? 'Back to levels' : 'Start mission';
+  btn.onclick = () => { hideMission(); onDone && onDone(); };
+  missionEl.classList.add('show');
+  setTimeout(() => missionEl.classList.add('in'), 60);          // küre + halka
+  setTimeout(() => missionEl.classList.add('late'), 1700);      // sıradaki görev + düğme
+  if (m) setTimeout(() => uiParticles(document.getElementById('missionParticles'), 'gold', 26), 700);
+}
+export function hideMission() { missionEl.classList.remove('show', 'in', 'late'); }
 
 // ---------- ANA MENÜ (açılış ekranı) ----------
 // Arkada donmuş sahne durur; menü onun üstünde açılır. Oyun mantığına dokunmaz.

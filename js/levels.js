@@ -254,7 +254,7 @@ export const LEVELS = [
     stars: [[6.6, 9.4], [6.6, 11.2], [6.6, 12.8]], goal: [6.6, 2.6],
     items: [{ type: 'balloon', pos: [6.6, 9.4] },
       { type: 'drone', a: [1.4, 12.2], b: [3.6, 12.2], speed: 2.2 },
-      { type: 'laser', a: [0.4, 5.0], b: [8.6, 5.0], on: 1.2, off: 2.0 },
+      { type: 'laser', a: [0.4, 5.0], b: [8.6, 5.0], on: 0.8, off: 1.2 },
       { type: 'spike', pos: [5.0, 3.4] }, { type: 'spike', pos: [8.2, 3.4] }] },
   { name: 'Ember chain', hint: 'Three gates, one cut',
     hooks: [[1.6, 13.4]], capsule: [1.6, 11.0], ropes: [{ hook: 0, len: 2.4 }],
@@ -292,7 +292,8 @@ export const LEVELS = [
       { type: 'laser', a: [3.0, 4.4], b: [8.6, 4.4], on: 1.1, off: 1.9 }] },
 
   // ---------- 50: EVREN 2 FINALI — ped, gecit, ped, isin ve son olarak yercekimi kuyusu ----------
-  { name: "Ember's end", hint: 'Two beams, then a thief holding the gate — stun it', par: 2,
+  { name: "Ember's end", hint: 'Two beams, then a thief holding the gate — tap it to stun it', par: 2,
+    teach: { item: 5 },   // hirsiz dron: cozum ona DOKUNMAK, ogretici el uzerinde durur (bolum ilk kez bitene dek)
     hooks: [[3.0, 14.0]], capsule: [3.0, 12.2], ropes: [{ hook: 0, len: 1.8 }],
     stars: [[3.0, 11.0], [7.4, 8.2], [7.4, 4.4]], goal: [7.4, 2.6],
     items: [{ type: 'laser', a: [0.4, 9.8], b: [6.0, 9.8], on: 1.2, off: 1.8 },

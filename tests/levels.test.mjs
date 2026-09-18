@@ -79,7 +79,11 @@ const PLANS = [
   // --- Evren 2 · Bolum 43-50 ---
   // 43: isin karanlikken VE hirsiz sol uca dogru giderken kes (dron artik Bex'in ustunden geciyor)
   [['cut', 0, '(items[0].timer % 3.0) > 0.7 && (items[0].timer % 3.0) < 2.2 && items[5].x < 3.0 && items[5].dir < 0']],
-  [['cut', 0, '(items[2].timer % 3.2) > 0.1 && (items[2].timer % 3.2) < 0.4'], ['tap', 5.2, 11.95, 'items[1].x > 4.9 && items[1].x < 5.5'], ['tap', 6.6, 13.2, 'c.y > 12.9']],
+  // 44: isin dongusu (2.0) dronun devriye periyoduna esitlendi -> ikisi sabit ritimde.
+  // Eskiden 3.2/2.0 kayiyordu: hirsiz bazen hic kovalamiyor, sersemletme adimi zaman asimina dusuyordu (test 8'de 2 geciyordu).
+  [['cut', 0, '(items[2].timer % 2.0) > 0.6 && (items[2].timer % 2.0) < 0.8'],
+   ['tap', 5.2, 11.95, 'items[1].x > 4.9 && items[1].x < 5.5'],
+   ['tap', 6.6, 13.2, 'c.y > 12.9']],
   [['cut', 0, '(items[3].timer % 3.2) > 0.6 && (items[3].timer % 3.2) < 0.9']],
   [['cut', 0, '(items[1].timer % 3.0) > 1.5 && (items[1].timer % 3.0) < 1.8'], ['tap', 6.4, 14.0, 'c.y > 12.9']],
   [['cut', 0, 'items[1].x < 1.4 && items[1].dir < 0 && (items[4].timer % 3.0) > 0.5 && (items[4].timer % 3.0) < 0.8']],

@@ -281,14 +281,6 @@
   #finale.done #finaleBtn { animation:subIn .5s .2s forwards; pointer-events:auto; }
   #finaleBtn:active { transform:scale(.96); }
 
-  /* Kapanış sahnesinde takılan rozet */
-  #finaleMedal { display:none; align-items:center; justify-content:center; gap:10px; margin:14px 0 0; opacity:0; }
-  #finaleMedal.on { display:flex; }
-  #finale.done #finaleMedal.on:not(.pop) { animation:subIn .5s .1s forwards; }
-  #finaleMedal .medal { width:44px; height:44px; }
-  #finaleMedal span.txt { font:800 12px/1.2 var(--font-ui); letter-spacing:.22em; text-transform:uppercase; color:#ffd54a;
-    text-shadow:0 0 14px rgba(255,213,74,.5); }
-
   /* ===== Evren başlıkları ve gök cismi rozetleri (bölüm seçme ekranı) ===== */
   .chapHead { grid-column:1 / -1; display:flex; align-items:center; gap:10px; text-align:left;
     margin:6px 0 -2px; padding:8px 10px; border-radius:14px; background:rgba(159,216,255,.07);
@@ -302,9 +294,13 @@
   .medal.earned { filter:none; }
   .medal.perfect { box-shadow:inset 0 0 0 1px rgba(255,255,255,.5), 0 0 14px 2px rgba(255,213,74,.65); }
   .medal.moon    { background:radial-gradient(circle at 34% 30%, #f4f6ff, #b9c2da 55%, #767e9c); }
-  .medal.earth   { background:radial-gradient(circle at 34% 30%, #7fd4ff, #2f7fd6 48%, #1d4f93), radial-gradient(circle at 62% 62%, #4ad991 22%, transparent 23%); }
+  .medal.earth   { background:radial-gradient(ellipse 26% 20% at 62% 63%, #4ad991 60%, transparent 62%),
+    radial-gradient(ellipse 20% 15% at 33% 40%, #57e0a0 60%, transparent 62%),
+    radial-gradient(circle at 34% 30%, #7fd4ff, #2f7fd6 48%, #1d4f93); }
   .medal.mars    { background:radial-gradient(circle at 34% 30%, #ffb27a, #d9552c 52%, #8d2f18); }
-  .medal.jupiter { background:radial-gradient(circle at 34% 30%, #ffe0b0, #d9a066 50%, #9b6b3c); }
+  .medal.jupiter { background:radial-gradient(ellipse 22% 11% at 63% 61%, #d4593f 60%, transparent 62%),
+    repeating-linear-gradient(180deg, rgba(120,76,40,.32) 0 8%, rgba(255,230,190,.16) 8% 17%),
+    radial-gradient(circle at 34% 30%, #ffe0b0, #d9a066 50%, #9b6b3c); }
   .medal.saturn  { background:radial-gradient(circle at 34% 30%, #ffeec2, #e3c07a 52%, #a8834a); }
   .medal.uranus  { background:radial-gradient(circle at 34% 30%, #d8fbff, #8fe3ea 50%, #4b9fb0); }
   .medal.neptune { background:radial-gradient(circle at 34% 30%, #bcd4ff, #4a7ee8 50%, #26408f); }
@@ -420,29 +416,6 @@
   @keyframes pDrift { 0%{opacity:0;transform:translate(0,0) scale(.4)} 15%{opacity:1} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1) rotate(var(--r,0deg))} }
   #flash { position:fixed; inset:0; pointer-events:none; background:#ff3b3b; opacity:0; }
 
-  /* ===== ROZET KAZANILDI (kapanış sahnesi) ===== */
-  /* Küre bir halkadan doğar, sonra "BADGE EARNED" ve gezegen adı gelir. */
-  #finaleMedal.on { flex-direction:column; gap:6px; }
-  #finaleMedal .medalWrap { position:relative; display:grid; place-items:center; width:64px; height:64px; }
-  #finaleMedal .medalWrap .ring { position:absolute; inset:0; border-radius:50%;
-    border:2px solid rgba(255,213,74,.9); opacity:0; pointer-events:none; }
-  #finaleMedal.on.pop { animation:medalIn .5s 1.15s forwards; }
-  #finaleMedal.on.pop .medal { animation:medalPop .75s 1.2s cubic-bezier(.2,1.5,.4,1) both; }
-  #finaleMedal.on.pop .medalWrap .ring { animation:medalRing 1.1s 1.2s ease-out forwards; }
-  #finaleMedal span.txt.planet { color:#eaf4ff; font-size:15px; letter-spacing:.3em; text-shadow:0 0 16px rgba(159,216,255,.45); }
-  @keyframes medalIn { to { opacity:1 } }
-  @keyframes medalPop { 0% { transform:scale(.2) rotate(-25deg); filter:brightness(2.6) }
-    60% { transform:scale(1.18) rotate(4deg) } 100% { transform:scale(1) rotate(0deg); filter:none } }
-  @keyframes medalRing { 0% { opacity:.95; transform:scale(.45) } 100% { opacity:0; transform:scale(2.2) } }
-
-  /* Kapanışta "sıradaki görev": hangi gezegene gidiyoruz */
-  #finaleNext { display:none; align-items:center; justify-content:center; gap:10px; margin:14px 0 0; opacity:0; }
-  #finaleNext.on { display:flex; }
-  #finaleNext.in { animation:subIn .6s forwards; }
-  #finaleNext .lbl { font:800 10px/1 var(--font-ui); letter-spacing:.28em; text-transform:uppercase; color:#9fd8ff; opacity:.85; }
-  #finaleNext .medal { width:28px; height:28px; }
-  #finaleNext b { font:800 16px/1 var(--font-display); letter-spacing:.16em; color:#eaf4ff; }
-
   /* Uyarı sahnesinde sıradaki gezegenin küresi */
   #gateOrb { display:none; flex-direction:column; align-items:center; gap:7px; margin:20px 0 0; opacity:0; }
   #gateOrb.on { display:flex; }
@@ -482,3 +455,66 @@
     background:rgba(255,255,255,.1); color:#e8f4ff; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);
     -webkit-tap-highlight-color:transparent; }
   #badgesClose:active { transform:scale(.96); }
+
+  /* ===== GÖREV EKRANI (rozet kazanıldı + sıradaki gezegen) ===== */
+  /* Kapanış sahnesinin ardından gelen kendi ekranı. z-index 14: #finale (12) üstünde, #editor (30) altında. */
+  #mission { position:fixed; inset:0; z-index:14; display:none; place-items:center; overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 12%, #1c1348 0%, #0a0c26 55%, #05060f 100%);
+    padding:calc(env(safe-area-inset-top) + 24px) 22px calc(env(safe-area-inset-bottom) + 24px); }
+  #mission.show { display:grid; }
+  #missionInner { position:relative; text-align:center; width:100%; max-width:360px; }
+  #missionKicker { font:800 12px/1 var(--font-ui); letter-spacing:.34em; text-transform:uppercase;
+    color:var(--gold); opacity:0; text-shadow:0 0 18px rgba(255,213,74,.55); }
+  #mission.in #missionKicker { animation:subIn .6s .1s forwards; }
+  /* Büyük gezegen küresi: bir altın halkadan doğar */
+  #missionOrb { position:relative; display:grid; place-items:center; width:132px; height:132px; margin:22px auto 0; }
+  #missionOrb .medal { width:104px; height:104px; }
+  #missionOrb .ring { position:absolute; inset:14px; border-radius:50%;
+    border:2px solid rgba(255,213,74,.9); opacity:0; pointer-events:none; }
+  #mission.in #missionOrb .medal { animation:mOrbPop .8s .35s cubic-bezier(.2,1.5,.4,1) both; }
+  #mission.in #missionOrb .ring { animation:mOrbRing 1.2s .4s ease-out forwards; }
+  @keyframes mOrbPop { 0% { transform:scale(.15) rotate(-30deg); filter:brightness(2.8) }
+    60% { transform:scale(1.16) rotate(5deg) } 100% { transform:scale(1) rotate(0deg); filter:none } }
+  @keyframes mOrbRing { 0% { opacity:.95; transform:scale(.5) } 100% { opacity:0; transform:scale(2.3) } }
+  #missionName { margin-top:16px; font:800 34px/1 var(--font-display); letter-spacing:.14em;
+    color:#eaf4ff; opacity:0; text-shadow:0 0 22px rgba(159,216,255,.5); }
+  #mission.in #missionName { animation:subIn .6s .9s forwards; }
+  #missionDetail { margin-top:9px; font:600 11px/1.5 var(--font-ui); letter-spacing:.06em;
+    text-transform:uppercase; color:#9fd8ff; opacity:0; }
+  #missionRule { margin-top:5px; font:700 12px/1.4 var(--font-ui); color:var(--gold); opacity:0; }
+  #mission.in #missionDetail { animation:subIn .6s 1.1s forwards; }
+  #mission.in #missionRule { animation:subIn .6s 1.25s forwards; }
+  /* Sıradaki görev: ince ayraçtan sonra küçük küre + ad */
+  #missionNext { margin:26px auto 0; padding:16px 14px 14px; max-width:300px; border-radius:20px;
+    background:rgba(159,216,255,.06); box-shadow:inset 0 0 0 1px rgba(159,216,255,.14); opacity:0; }
+  #mission.late #missionNext { animation:subIn .7s forwards; }
+  #missionNext .lbl { display:block; font:800 10px/1 var(--font-ui); letter-spacing:.3em;
+    text-transform:uppercase; color:#9fd8ff; opacity:.85; }
+  #missionNext .row { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:10px; }
+  #missionNext .medal { width:34px; height:34px; }
+  #missionNext b { font:800 20px/1 var(--font-display); letter-spacing:.16em; color:#eaf4ff; }
+  #missionNext small { display:block; margin-top:8px; font:600 10px/1.2 var(--font-ui);
+    letter-spacing:.1em; text-transform:uppercase; color:#9fd8ff; opacity:.7; }
+  #missionBtn { margin-top:24px; opacity:0; pointer-events:none; border:0; border-radius:18px;
+    padding:15px 32px; min-height:52px; cursor:pointer; font:800 16px var(--font-ui);
+    letter-spacing:.1em; text-transform:uppercase; color:#20143a;
+    background:linear-gradient(180deg,#ffe9a8,#ffc23d 55%,#ff9f1c);
+    box-shadow:0 10px 26px rgba(255,170,40,.32); -webkit-tap-highlight-color:transparent; }
+  #mission.late #missionBtn { animation:subIn .5s .25s forwards; pointer-events:auto; }
+  #missionBtn:active { transform:scale(.96); }
+
+  /* ===== ÖĞRETİCİ DOKUNMA ELİ (bir nesneye dokunmayı gösterir) ===== */
+  /* Bölüm 1'deki kaydırma elinin kardeşi: nesnenin üstünde durur, nabız gibi atan bir halka + el. */
+  #teach { position:fixed; left:0; top:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .45s; }
+  #teach.show { opacity:1; }
+  #teach .kRing { position:absolute; left:-27px; top:-27px; width:54px; height:54px; border-radius:50%;
+    border:2.5px solid rgba(57,230,255,.9); box-shadow:0 0 16px rgba(57,230,255,.6);
+    animation:kPulse 1.6s ease-out infinite; }
+  #teach .kHand { position:absolute; left:2px; top:6px; width:34px; height:34px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><path d='M9 2.6a1.5 1.5 0 0 1 3 0V10h.8V4.9a1.4 1.4 0 0 1 2.8 0V10h.8V6.7a1.4 1.4 0 0 1 2.8 0v7.1c0 3.9-2.6 6.8-6.3 6.8-2.2 0-3.8-.8-5-2.4L4.4 13a1.4 1.4 0 0 1 2-2l2.6 2.2V2.6Z'/></svg>") center/contain no-repeat;
+    filter:drop-shadow(0 0 7px rgba(57,230,255,.95)) drop-shadow(0 2px 6px rgba(0,0,0,.6));
+    animation:kTap 1.6s cubic-bezier(.4,0,.4,1) infinite; }
+  @keyframes kPulse { 0% { transform:scale(.55); opacity:0 } 25% { opacity:.95 }
+    100% { transform:scale(1.25); opacity:0 } }
+  @keyframes kTap { 0%,100% { transform:translate(0,0) scale(1) } 18% { transform:translate(-3px,-5px) scale(1.06) }
+    34% { transform:translate(0,2px) scale(.94) } 52% { transform:translate(0,0) scale(1) } }

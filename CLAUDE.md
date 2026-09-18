@@ -80,6 +80,8 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 3. **Adım 19 — Evren 2**: TAMAM — **50 bölüm, iki evren**. 1-21 "Home orbit" (lacivert), 22-50 "Ember reach" (kızıl). 21'in sonu bölüm sonu ("Next chapter"), 50'nin sonu "TO BE CONTINUED".
    - **18 Eyl 2026: evrenler gezegen görevi oldu.** `CHAPTERS` adları **Moon mission (1-21) · Earth mission (22-50) · Mars mission (51-70)**; eski atmosfer adları `sub` alanında. Sonraki gezegenler `FUTURE_CHAPTERS`'ta (Jupiter, Saturn, Uranus, Neptune) — bölümü yok, rozet ekranında kilitli durur. Mars'ın `to` değeri 69, yani Bölüm 70'e kadar yer var.
    - **Rozet ekranı**: menüde **Badges**. Kazanılan rozet kendi rengiyle, kazanılmayan sönük + kilitli. `chapterMedal` ile ilerlemeden hesaplanır — yeni kayıt anahtarı yok, eski oyuncular güncellemede rozetlerini hazır bulur.
+   - **`#mission` ekranı**: kapanış sahnesinden sonra gelen ayrı ekran — rozet + sıradaki gezegen. Her görev sonunda çıkar (geçiş sahnesi `js/gate.js` ise `progress.gate<n>` ile **ömürde bir kez**; karıştırma).
+   - **Öğretici dokunma eli**: bölüme `teach: { item: n }` ekle — o nesnenin üstünde el durur, bölüm ilk kez bitince kaybolur (Bölüm 50'de hırsız dron).
    - Kapanış sahnesinde **"Badge earned" animasyonu** (küre halkadan doğar) ve **"Next mission" + sıradaki gezegenin küresi**; geçiş sahnesinde (`js/gate.js`) de aynı küre çıkar.
    - Evrenler `js/levels.js` içindeki `CHAPTERS`'ta; bölüm ekleyince o evrenin `to` değerini büyüt.
    - Yeni bölüm = `js/levels.js`'e satır + `tests/levels.test.mjs`'e çözüm planı. **Plan olmadan bölüm eklenmiş sayılmaz.**
@@ -99,9 +101,10 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 - **Hırsız dron** serbest kapsülü kovalar (kovalama 3,2 birim/sn) ve balondan (2,6) hızlıdır: balonla yükselen kapsülü mutlaka yakalar. Karşı hamle **dronun üstüne dokunup sersemletmek** (1,1 sn). Pedde bekleyen kapsülü de görür — devriye pedden 3,6 birimden uzak olsun.
 - Test planında pedden bırakma **kapsül tam durduktan sonra** olmalı: `Math.abs(c.y - Y) < 0.05 && Math.abs(c.y - c.py) < 0.004`. Gevşek koşul yolu kaydırıp yıldız ıskalatıyor.
 - Yıldız ve Bex'yu **ölçülen yola** koy (probe çıktısı), göz kararıyla değil.
+- **Dron periyodu ile ışın döngüsü birbirine göre kayarsa bölüm kumara döner** (Bölüm 44'te yaşandı): hırsız bazı turlarda hiç kovalamıyor, sersemletme adımı boşa düşüyor. İkisini aynı periyoda oturt (44'te ışık 2.0 sn = devriye 2.0 sn) ya da kesimi her ikisine birden bağla.
 
 ## Arayüz katmanları (z-index)
-`#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#editor` 30.
+`#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#mission` 14 · `#editor` 30.
 **`#badges` menünün ALTINDA (6 < 8)** — bu yüzden rozet ekranı açılırken menü kapatılır, kapanınca geri açılır (`Levels` ekranıyla aynı desen). Z-index'leri büyütüp menünün üstüne çıkarma.
 Bitiş kartı (`#panel`) konumlandırılmış ama z-index'siz — dock'un z-index'ini düşürme, butonlar yine basılamaz olur.
 

@@ -11,7 +11,7 @@ import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
-import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl } from './ui.js';
+import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
 import { isPointerActive, worldToScreen } from './input.js';
 import { showGate } from './gate.js';
 
@@ -109,17 +109,23 @@ function openMenu() {
   });
 }
 document.getElementById('finaleBtn').addEventListener('click', () => {
-  const next = S.game.finaleCh ? nextChapterStart(S.game.finaleCh) : null;
+  const ch = S.game.finaleCh, next = ch ? nextChapterStart(ch) : null;
   uiHideFinale(); S.game.finale = -1;
-  if (next === null) { openMenu(); return; }
-  // Kaotik evrene geçişte uyarı sahnesi: bir kez, sonra doğrudan geçilir
-  const nch = CHAPTERS[CHAPTERS.indexOf(S.game.finaleCh) + 1], key = 'gate' + CHAPTERS.indexOf(nch);
-  if (nch && nch.gate && !progress[key]) {
-    progress[key] = true; saveProgress();
-    showGate(nch.gate, () => loadLevel(next), nch.medal);
-    return;
-  }
-  loadLevel(next);
+  if (!ch) { openMenu(); return; }
+  // Kapanıştan sonra KENDİ ekranı: rozet kazanıldı + sıradaki gezegen (her görev sonunda)
+  const last = Math.min(ch.to, LEVELS.length - 1);
+  let total = 0; for (let i = ch.from; i <= last; i++) total += bestStars(i);
+  showMission(ch, total, (last - ch.from + 1) * 3, () => {
+    if (next === null) { openMenu(); return; }
+    // Kaotik evrene geçişte uyarı sahnesi: bir kez, sonra doğrudan geçilir
+    const nch = CHAPTERS[CHAPTERS.indexOf(ch) + 1], key = 'gate' + CHAPTERS.indexOf(nch);
+    if (nch && nch.gate && !progress[key]) {
+      progress[key] = true; saveProgress();
+      showGate(nch.gate, () => loadLevel(next), nch.medal);
+      return;
+    }
+    loadLevel(next);
+  });
 });
 function shatterCapsule() {
   capsule.visible = false; fx.shatter(S.capsulePt.x, S.capsulePt.y); sfx.shatter();
@@ -218,6 +224,21 @@ function updateTutor() {
   tutorEl.style.transform = `translate(${a.x}px, ${a.y}px) rotate(${Math.atan2(dy, dx)}rad)`;
   tutorEl.style.setProperty('--len', len + 'px');
   tutorEl.firstElementChild.style.width = len + 'px';
+}
+
+// ---------- ÖĞRETİCİ DOKUNMA ELİ ----------
+// Bazı bölümlerde çözüm bir nesneye DOKUNMAK (ör. hırsız dronu sersemletmek). Yeni oyuncu bunu bulamayabilir:
+// bölümün `teach` alanı varsa o nesnenin üstünde nabız gibi atan bir el durur. Bölüm ilk kez bitince bir daha çıkmaz.
+const teachEl = document.getElementById('teach');
+function updateTeach() {
+  const t = !S.daily && !S.custom && S.LEVEL && S.LEVEL.teach;
+  const it = t ? S.items[S.LEVEL.teach.item] : null;
+  const on = !!it && S.game.state === 'play' && !progress['done' + S.levelIndex]
+    && !isPointerActive() && !(it.stun > 0) && !it.popped;
+  teachEl.classList.toggle('show', on);
+  if (!on) return;
+  const p = worldToScreen(it.x, it.y);
+  teachEl.style.transform = `translate(${p.x}px, ${p.y}px)`;
 }
 
 function step(dt) {
@@ -322,7 +343,7 @@ function frame(now) {
   const t = now / 1000;
   hookMeshes.forEach((h, i) => { h.userData.ring.rotation.y = t * 1.2 + i; });
   starLayers.forEach((s, i) => { s.position.x = Math.sin(t*0.05 + i) * (0.3 + i*0.2); });
-  updateBex(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor(); updateStorm(t, dt);
+  updateBex(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor(); updateTeach(); updateStorm(t, dt);
   // Kayıpta kamera sarsıntısı
   if (S.game.shake > 0) { S.game.shake -= dt * 3; const s = S.game.shake * 0.12;
     camera.position.x = WORLD_W/2 + (Math.random()-0.5)*s; camera.position.y = WORLD_H/2 + (Math.random()-0.5)*s; }

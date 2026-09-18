@@ -331,6 +331,17 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - APK 8,59 MB (1.9 ile aynı boyut; yedi bölüm değişikliği ve rozet ekranı pakete yük getirmedi — hepsi kod ve veri).
   - Galaxy (R6CW901DM4V) cihazına `adb install -r` ile kuruldu, kurulu sürüm 2.0 / versionCode 11 olarak doğrulandı.
 
+- [x] **Rozet ekrani ayri bir ekrana tasindi + Bolum 50'ye ogretici el** (18 Eyl 2026, Emre'nin geri bildirimi).
+  - **Yeni `#mission` ekrani**: kapanis sahnesinin ardindan gelen KENDİ ekrani — buyuk gezegen kuresi bir altin halkadan dogar, altinda gorev ozeti, en altta "Next mission" + siradaki gezegenin kuresi. Rozet ve siradaki gorev kapanis kartindan cikarildi.
+  - **Emre "Mars kuresini goremedim" dedi**: sebebi gecis sahnesinin (`js/gate.js`) `progress.gate2` bayragiyla **omurde bir kez** oynamasi; bayrak zaten set oldugu icin atlanmisti. Yeni ekran her gorev sonunda ciktigi icin siradaki gezegen artik her zaman goruluyor (gate2 set iken de dogrulandi).
+  - **Ogretici dokunma eli (`#teach`)**: bolumun `teach: { item: n }` alani varsa o nesnenin ustunde nabiz gibi atan halka + el durur. Bolum 50'de hirsiz dronun uzerinde; bolum ilk kez bitince (`progress.done<i>`) bir daha cikmaz. Bolum 1'deki kaydirma elinin kardesi.
+  - Gezegen kureleri duzeltildi: **Dunya'nin kitalari** okyanusun altinda kaliyordu (CSS'te ilk katman ustte cizilir) — duz mavi top gorunuyordu. Jupiter'e kusaklar + kirmizi leke eklendi.
+
+- [x] **Bolum 44 "Split second" kararsizligi giderildi** (bu oturumda ortaya cikti, SEBEBI ONCEDEN VARDI).
+  - Belirti: test 8 kosudan yalnizca 2'sini geciyordu. Onceki commit'te de ayni — yani daha once raporlanan "76/76" bu bolumde sansa gecmis.
+  - Sebep: isin dongusu 3.2 sn, dronun devriye periyodu 2.0 sn. Ikisi birbirine gore kaydigi icin hirsiz **bazen hic kovalamiyordu**; kovalamayinca plandaki sersemletme adimi 12 sn zaman asimina dusuyor, balon patlatilmiyor ve kapsul tavandan cikip kayboluyordu. Oyuncu icin de ayni kumar vardi.
+  - Cozum: isin dongusu dronun periyoduna esitlendi (on 0.8 / off 1.2 = 2.0 sn). Iki tehlike artik sabit ritimde. Dogrulama: 8/8 kazaniyor.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
