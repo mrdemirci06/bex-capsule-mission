@@ -504,17 +504,25 @@
   #missionBtn:active { transform:scale(.96); }
 
   /* ===== ÖĞRETİCİ DOKUNMA ELİ (bir nesneye dokunmayı gösterir) ===== */
-  /* Bölüm 1'deki kaydırma elinin kardeşi: nesnenin üstünde durur, nabız gibi atan bir halka + el. */
-  #teach { position:fixed; left:0; top:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .45s; }
+  /* El üç kez bastırır; her bastırışta altından bir halka dalgası çıkar. Bölüm başında ~3 sn görünür. */
+  #teach { position:fixed; left:0; top:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .3s; }
   #teach.show { opacity:1; }
-  #teach .kRing { position:absolute; left:-27px; top:-27px; width:54px; height:54px; border-radius:50%;
-    border:2.5px solid rgba(57,230,255,.9); box-shadow:0 0 16px rgba(57,230,255,.6);
-    animation:kPulse 1.6s ease-out infinite; }
-  #teach .kHand { position:absolute; left:2px; top:6px; width:34px; height:34px;
+  /* Dalga: elin bastığı ana denk gelsin diye aynı 1 sn'lik döngüde, gecikmeli */
+  #teach .kRing { position:absolute; left:-30px; top:-30px; width:60px; height:60px; border-radius:50%;
+    border:3px solid rgba(57,230,255,.95); box-shadow:0 0 18px rgba(57,230,255,.7);
+    animation:kRipple 1s ease-out infinite; }
+  #teach .kHand { position:absolute; left:4px; top:4px; width:38px; height:38px;
     background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffffff'><path d='M9 2.6a1.5 1.5 0 0 1 3 0V10h.8V4.9a1.4 1.4 0 0 1 2.8 0V10h.8V6.7a1.4 1.4 0 0 1 2.8 0v7.1c0 3.9-2.6 6.8-6.3 6.8-2.2 0-3.8-.8-5-2.4L4.4 13a1.4 1.4 0 0 1 2-2l2.6 2.2V2.6Z'/></svg>") center/contain no-repeat;
-    filter:drop-shadow(0 0 7px rgba(57,230,255,.95)) drop-shadow(0 2px 6px rgba(0,0,0,.6));
-    animation:kTap 1.6s cubic-bezier(.4,0,.4,1) infinite; }
-  @keyframes kPulse { 0% { transform:scale(.55); opacity:0 } 25% { opacity:.95 }
-    100% { transform:scale(1.25); opacity:0 } }
-  @keyframes kTap { 0%,100% { transform:translate(0,0) scale(1) } 18% { transform:translate(-3px,-5px) scale(1.06) }
-    34% { transform:translate(0,2px) scale(.94) } 52% { transform:translate(0,0) scale(1) } }
+    filter:drop-shadow(0 0 8px rgba(57,230,255,.95)) drop-shadow(0 2px 6px rgba(0,0,0,.6));
+    animation:kPress 1s cubic-bezier(.35,0,.3,1) infinite; }
+  /* Bastırma: el yukarıdan iner, dibe vurur, geri çekilir */
+  @keyframes kPress { 0% { transform:translate(7px,-9px) scale(1.1) }
+    22% { transform:translate(0,0) scale(.88) }
+    34% { transform:translate(0,0) scale(.88) }
+    58% { transform:translate(7px,-9px) scale(1.1) }
+    100% { transform:translate(7px,-9px) scale(1.1) } }
+  /* Dalga: elin dibe vurduğu anda (%22) doğar, dışa açılıp söner */
+  @keyframes kRipple { 0%,20% { transform:scale(.35); opacity:0 }
+    26% { transform:scale(.5); opacity:.95 }
+    70% { transform:scale(1.35); opacity:0 }
+    100% { transform:scale(1.35); opacity:0 } }

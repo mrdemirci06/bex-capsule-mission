@@ -344,6 +344,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Sürüm 2.1 paketlendi ve telefona kuruldu** (18 Eyl 2026): `BEX-2.1.apk` / `BEX-2.1.aab` (versionCode 12). `npm test` 76/76, çıkış kodu 0. İmza yine aynı sertifika.
 
+- [x] **Ogretici el yeniden yazildi** (18 Eyl 2026, Emre "Bolum 50'de el gormedim" dedi).
+  - Sebep: el yalnizca bolum HIC bitirilmemisse cikiyordu (`progress.done<i>`); Emre 50'yi coktan bitirmisti.
+  - Yeni davranis: bolumun **basinda 3 saniye** cikar (`teach.time`, varsayilan 3) ve bolum daha once bitirilmis olsa da gosterilir — kisa oldugu icin yoldan cekiliyor. Nesneye dokunulunca (sersemleyince) hemen kaybolur.
+  - Animasyon: el nesnenin uzerinde **uc kez bastirir**, her bastirista altindan halka dalgasi cikar (`kPress` + `kRipple`, 1 sn'lik dongu).
+  - Dogrulandi: `done49` set haldeyken bile yuklemeden sonra ~3 sn goruluyor, sonra kayboluyor.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

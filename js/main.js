@@ -228,12 +228,14 @@ function updateTutor() {
 
 // ---------- ÖĞRETİCİ DOKUNMA ELİ ----------
 // Bazı bölümlerde çözüm bir nesneye DOKUNMAK (ör. hırsız dronu sersemletmek). Yeni oyuncu bunu bulamayabilir:
-// bölümün `teach` alanı varsa o nesnenin üstünde nabız gibi atan bir el durur. Bölüm ilk kez bitince bir daha çıkmaz.
+// bölümün `teach` alanı varsa o nesne üzerinde bir el, üç kez dokunma hareketi yapar.
+// Bölümün BAŞINDA `teach.time` saniye boyunca çıkar (varsayılan 3) — bölümü daha önce bitirmiş olsan da
+// çıkar, çünkü kısa ve yoldan çekiliyor. Nesneye dokunulunca (sersemleyince) hemen kaybolur.
 const teachEl = document.getElementById('teach');
 function updateTeach() {
   const t = !S.daily && !S.custom && S.LEVEL && S.LEVEL.teach;
   const it = t ? S.items[S.LEVEL.teach.item] : null;
-  const on = !!it && S.game.state === 'play' && !progress['done' + S.levelIndex]
+  const on = !!it && S.game.state === 'play' && S.game.timer < (S.LEVEL.teach.time || 3)
     && !isPointerActive() && !(it.stun > 0) && !it.popped;
   teachEl.classList.toggle('show', on);
   if (!on) return;
