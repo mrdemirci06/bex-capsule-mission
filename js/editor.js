@@ -31,6 +31,7 @@ const TOOLS = [
   { id: 'portal',  icon: '⊚',  label: 'Portal' },
   { id: 'spike',   icon: '✸',  label: 'Spike' },
   { id: 'laser',   icon: '▤',  label: 'Laser' },
+  { id: 'sweep',   icon: '⟳',  label: 'Sweep' },
   { id: 'drone',   icon: '⏣',  label: 'Thief' },
   { id: 'meteor',  icon: '☄',  label: 'Meteor' },
   { id: 'erase',   icon: '⌫',  label: 'Erase' },
@@ -116,6 +117,7 @@ function pick(w) {
   lv.stars.forEach((s, i) => test(s[0], s[1], { kind: 'star', i }));
   lv.items.forEach((it, i) => {
     if (it.pos) test(it.pos[0], it.pos[1], { kind: 'item', i });
+    else if (it.pivot) test(it.pivot[0], it.pivot[1], { kind: 'item', i, end: 'pivot' });
     else if (it.type === 'portal') { test(it.a[0], it.a[1], { kind: 'item', i, end: 'a' }); test(it.b[0], it.b[1], { kind: 'item', i, end: 'b' }); }
     else if (it.type === 'laser') test((it.a[0] + it.b[0]) / 2, it.a[1], { kind: 'item', i, end: 'laser' });
     else if (it.type === 'drone') test((it.a[0] + it.b[0]) / 2, it.a[1], { kind: 'item', i, end: 'drone' });
@@ -132,6 +134,7 @@ function moveTo(ref, w) {
   else {
     const it = lv.items[ref.i];
     if (it.pos) it.pos = [+x.toFixed(2), +y.toFixed(2)];
+    else if (ref.end === 'pivot') it.pivot = [+x.toFixed(2), +y.toFixed(2)];
     else if (ref.end === 'a' || ref.end === 'b') it[ref.end] = [+x.toFixed(2), +y.toFixed(2)];
     else if (ref.end === 'laser') { it.a = [0.9, +y.toFixed(2)]; it.b = [WORLD_W - 0.9, +y.toFixed(2)]; }
     else if (ref.end === 'meteor') { const dy = y - (it.a[1] + it.b[1]) / 2; it.a = [it.a[0], +(it.a[1] + dy).toFixed(2)]; it.b = [it.b[0], +(it.b[1] + dy).toFixed(2)]; }
@@ -159,6 +162,7 @@ function place(w) {
     case 'grab': lv.items.push({ type: 'grab', pos: [x, y] }); break;
     case 'planet': lv.items.push({ type: 'planet', pos: [x, y] }); break;
     case 'spike': lv.items.push({ type: 'spike', pos: [x, y] }); break;
+    case 'sweep': lv.items.push({ type: 'laser', pivot: [x, y], len: 3.5, spin: 60 }); break;
     case 'laser': lv.items.push({ type: 'laser', a: [0.9, y], b: [WORLD_W - 0.9, y], on: 1.2, off: 1.4 }); break;
     case 'meteor': lv.items.push({ type: 'meteor', a: [-1, y], b: [WORLD_W + 1, y], every: 3 }); break;
     case 'drone': lv.items.push({ type: 'drone', a: [+Math.max(0.7, x - 2).toFixed(2), y], b: [+Math.min(WORLD_W - 0.7, x + 2).toFixed(2), y] }); break;

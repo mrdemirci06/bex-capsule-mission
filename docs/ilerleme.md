@@ -384,6 +384,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 49 Last gate → **Countdown** (tanışma: tehlikesiz iki ped, kusursuz çözüm ~3,2 sn, süre 12). 50 Ember's end'e `time: 14` (kusursuz 1,9 sn), 51 Wrong way up'a `time: 12` (kusursuz 3,5 sn).
   - Süre kuralı: kusursuz çözümün ~3-4 katı (okuma + düşünme + bekleme payı). Tanışmada daha bol.
   - `npm test` 81/81 (bir turda dokunulmamış Bölüm 19 bir kez 1 yıldız aldı — bilinen zamanlama kararsızlığı; sonraki 2 tur temiz, günlük 21/21).
+- [x] **Adım 6 — lazerin iki yeni davranışı** (19 Eyl 2026):
+  - **Gizli lazer** `stealth: true`: yayıcılar da görünmez; ışın yalnız uyarıda (0,6 sn, normalde 0,35) ve açıkken belirir. Yalnız görünüm değişir → Mars'ın mevcut 35 Ember lock ve 38 Dark beat bölümlerine uygulandı, test planları aynen geçerli; ipuçları "gizli ışın" diye güncellendi.
+  - **Süpüren lazer** `{ type: 'laser', pivot, len, spin }` (sürekli tur, derece/sn) ya da `swing: [a1, a2], period` (salınım). Çarpışma aynı `segDist`, uç her adımda hesaplanır. Editöre **Sweep** aracı.
+  - 56 Belt runner → **Lighthouse** (tam tur atan ışın; güvenli kesim açısı 90°-240°; döner ilk taslakta x=1,0'daydı, ışın turun yarısında ekran dışındaydı → 2,1'e alındı) · 57 Belt thief → **Clockwork** (silecek ışın + ped + sayaç 14 sn; güvenli bırakma salınımın %40-80'i).
+  - **Test kararsızlığı kanıtlandı:** aynı anda ekran görüntüsü/ölçüm/ikinci test turu çalışırken dokunulmamış bölümler (4, 20, 21, 28) düştü; yük yokken art arda iki tam `npm test` 81/81. Testleri **tek başına** çalıştır.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

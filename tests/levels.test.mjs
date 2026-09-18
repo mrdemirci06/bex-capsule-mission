@@ -118,13 +118,11 @@ const PLANS = [
   [['cut', 0, 'items[2].x > 4.6'], ['tap', 1.6, 3.4, 'c.y > 3.3 && c.y - c.py > 0.01'],
    ['tap', 6.2, 7.6, 'c.x > 6.1']],
   // ---------- JUPITER GOREVI · 56-60 ----------
-  // 56: pedde tam dur -> iki KUSAK isini da karanlikken gecmeli. Ikisinin dongusu de 3.0 (kilitli),
-  //     bu yuzden TEK birakis penceresi ikisini birden yakaliyor (bkz. Bolum 44 dersi).
+  // 56 Lighthouse: isin acisi 100-140 derece (yolu gecmis) iken kes. Olculen guvenli aralik 90-240.
+  [['cut', 0, '(((items[0].ang * 180 / Math.PI) % 360) + 360) % 360 > 100 && (((items[0].ang * 180 / Math.PI) % 360) + 360) % 360 < 140']],
+  // 57 Clockwork: pedde tam dur, silecek sagdayken birak (olculen guvenli faz 0,4-0,8; burada 0,5-0,7)
   [['cut', 0, 'true'],
-   ['tap', 6.2, 11.6, 'Math.abs(c.y - 11.6) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[1].timer % 3.0) > 1.4 && (items[1].timer % 3.0) < 1.6']],
-  // 57: hirsiz UZAK duvarda ve sola giderken birak (devriyesinin sag ucu dusus hattina degiyor)
-  [['cut', 0, 'true'],
-   ['tap', 6.6, 9.8, 'Math.abs(c.y - 9.8) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && items[1].x < 1.6 && items[1].dir < 0']],
+   ['tap', 2.6, 10.6, 'Math.abs(c.y - 10.6) < 0.05 && Math.abs(c.y - c.py) < 0.004 && (items[1].timer % 3.2) / 3.2 > 0.5 && (items[1].timer % 3.2) / 3.2 < 0.7']],
   // 58: gezegen dususu saga buker; isina varis (kesimden 0,61 sn sonra) karanlik fazin ortasina denk gelmeli
   [['cut', 0, '(items[1].timer % 3.0) > 1.3 && (items[1].timer % 3.0) < 1.5']],
   // 59: jeti EN ERKEN atesle (gec atesleme tirmanisi sola kaydirir ve soldaki kayaya carpar)

@@ -141,7 +141,7 @@ Kimlik = oyuncunun ekranı görür görmez "burası başka" demesi: gök + müzi
 | 3 | **Tutunma alanı** (`grab`: altın halka, kapsül girince merkezden ip çıkar) + Dünya 16-18 (Grapple · Relay swing · Ring ladder; eski Orbit hop · Guard post · Updraft'ın yerine) | **TAMAM** (19 Eyl 2026) |
 | 4 | **Meteor** (`meteor`: uyarı çizgisi + kenar işareti + alarm sesi, dokununca parçalanır) + Mars 31-33 (Meteor lane · Incoming · Ring of fire; eski Crossfire · Gravity lane · Night shift'in yerine) | **TAMAM** (19 Eyl 2026) |
 | 5 | **Teslim sayacı** (`time`: üst ortada halkalı rozet, son 5 sn kırmızı + tık) + Jüpiter 49 **Countdown** (eski Last gate'in yerine) · 50'ye 14 sn · 51'e 12 sn | **TAMAM** (19 Eyl 2026) |
-| 6 | Lazer davranışları: **görünmez**, **süpüren** | |
+| 6 | Lazer davranışları: **gizli** (`stealth`, Mars 35 Ember lock + 38 Dark beat'e uygulandı) · **süpüren** (`pivot` + `spin` ya da `swing`/`period`; Jüpiter 56 **Lighthouse** + 57 **Clockwork**, eski Belt runner / Belt thief'in yerine) | **TAMAM** (19 Eyl 2026) |
 | 7 | **Rüzgâr kuşağı** (Jüpiter) | |
 | 8 | Sabırsız ped (sayaçlı) | |
 | 9 | Satürn: raylı kanca + ip kemirgeni + 15 bölüm | |

@@ -188,10 +188,29 @@ export function buildItems() {
         if (x > 0.35 && x < 8.65 && y > 0.35 && y < 15.65) { ex = x; ey = y; break; } }
       it.mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff5a1a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
       it.mark.position.set(ex, ey, 0.1); g.add(it.mark);
+    } else if (def.type === 'laser' && def.pivot) {
+      // Süpüren lazer (Jüpiter): bir ucu `pivot`ta sabit, `len` boyunda ışın. `spin` (derece/sn) ile sürekli döner
+      // ya da `swing: [a1, a2]` + `period` ile iki açı arasında salınır. Varsayılan hep açık (on/off verilebilir).
+      it.sweep = true; it.ax = def.pivot[0]; it.ay = def.pivot[1]; it.L = def.len || 4; it.timer = 0; it.active = true;
+      it.on = def.on ?? 1; it.off = def.off ?? 0; it.stealth = !!def.stealth; it.nodes = [];
+      const R = Math.PI / 180; it.ang0 = (def.angle || 0) * R; it.spinR = (def.spin || 0) * R;
+      it.swingR = def.swing ? def.swing.map(d => d * R) : null; it.period = def.period || 3;
+      sweepAngle(it);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.3, 20), itemMats.laserNode); base.rotation.x = Math.PI / 2;
+      base.position.set(it.ax, it.ay, -0.05); g.add(base); it.nodes.push(base);
+      it.arm = new THREE.Group(); it.arm.position.set(it.ax, it.ay, 0); g.add(it.arm);   // döner kol: ışın + uçtaki kıvılcım
+      const lens = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.2, 0.2), itemMats.laserNode); lens.position.x = 0.2; it.arm.add(lens); it.nodes.push(lens);
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, it.L, 8), itemMats.laserBeam.clone());
+      beam.rotation.z = -Math.PI / 2; beam.position.x = it.L / 2; it.arm.add(beam); it.beam = beam;
+      const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, it.L, 8), new THREE.MeshBasicMaterial({ color:0xff3b3b, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
+      glow.rotation.z = -Math.PI / 2; glow.position.x = it.L / 2; it.arm.add(glow); it.glow = glow;
+      const tip = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff5a5a, transparent:true, opacity:0.7, blending:THREE.AdditiveBlending, depthWrite:false }));
+      tip.scale.set(0.8, 0.8, 1); tip.position.x = it.L; it.arm.add(tip); it.tip = tip;
     } else if (def.type === 'laser') {
-      it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true;
+      // stealth (Mars): yayıcılar da görünmez; ışın yalnızca uyarı titremesinde ve açıkken belirir (yerini aklında tut)
+      it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true; it.stealth = !!def.stealth; it.nodes = [];
       for (const [x, y] of [def.a, def.b]) { const node = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.36, 16), itemMats.laserNode); node.position.set(x, y, 0); g.add(node);
-        const lens = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), itemMats.laserNode); lens.position.set(x, y, 0.18); g.add(lens); }
+        const lens = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), itemMats.laserNode); lens.position.set(x, y, 0.18); g.add(lens); it.nodes.push(node, lens); }
       const len = Math.hypot(it.bx - it.ax, it.by - it.ay);
       const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, len, 8), itemMats.laserBeam.clone());
       beam.position.set((it.ax + it.bx)/2, (it.ay + it.by)/2, 0); beam.rotation.z = Math.atan2(it.by - it.ay, it.bx - it.ax) + Math.PI/2; g.add(beam); it.beam = beam;
@@ -201,6 +220,12 @@ export function buildItems() {
     if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor') g.position.set(it.x, it.y, 0);
     scene.add(g); S.items.push(it);
   });
+}
+// Süpüren lazerin açısı (zamana göre) ve ucunun konumu
+function sweepAngle(it) {
+  if (it.swingR) { const [a1, a2] = it.swingR; it.ang = (a1 + a2) / 2 + (a2 - a1) / 2 * Math.sin(it.timer / it.period * Math.PI * 2); }
+  else it.ang = it.ang0 + it.spinR * it.timer;
+  it.bx = it.ax + Math.cos(it.ang) * it.L; it.by = it.ay + Math.sin(it.ang) * it.L;
 }
 // Fitil sayacını çiz: koyu rozet, kalan süre kadar halka, ortada tam saniye.
 // Yalnızca görünen değer değişince yeniden çizilir (her karede değil).
@@ -337,6 +362,7 @@ export function stepItems(dt) {
       }
     } else if (it.type === 'laser') {
       it.timer += dt; const cyc = it.on + it.off; it.active = (it.timer % cyc) < it.on;
+      if (it.sweep) sweepAngle(it);
       if (it.active && segDist(S.capsulePt, { x: it.ax, y: it.ay }, { x: it.bx, y: it.by }) < ITEM.laserR) return 'shatter';
     }
   }
@@ -448,8 +474,11 @@ export function renderItems(t, dt) {
       it.halo.material.opacity = 0.3 + (1 - it.fadeU) * 0.2;
     } else if (it.type === 'laser') {
       const k = it.active ? 0.85 + Math.sin(t * 40) * 0.15 : 0; it.beam.material.opacity = k; it.glow.material.opacity = k * 0.3;
-      const warn = !it.active && ((it.timer % (it.on + it.off)) > it.on + it.off - 0.35);   // açılmadan önce uyarı titremesi
+      const wT = it.stealth ? 0.6 : 0.35;   // gizli lazerin uyarısı daha uzun: oyuncu hattı görsün
+      const warn = !it.active && ((it.timer % (it.on + it.off)) > it.on + it.off - wT);   // açılmadan önce uyarı titremesi
       it.beam.material.opacity = warn ? 0.25 + Math.sin(t * 50) * 0.2 : it.beam.material.opacity;
+      if (it.stealth) it.nodes.forEach(n => { n.visible = it.active || warn; });
+      if (it.sweep) { it.arm.rotation.z = it.ang; it.tip.material.opacity = it.active ? 0.6 + Math.sin(t * 30) * 0.2 : 0; }
       if (warn && !it.warned) { it.warned = true; sfx.laserWarn(); } if (!warn) it.warned = false;
     }
   }

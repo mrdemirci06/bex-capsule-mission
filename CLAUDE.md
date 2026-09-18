@@ -45,7 +45,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Bex, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         meteor (`meteor`, uyarı + dokununca parçalanır), tutunma alanı (`grab`, yeni ipi `S.newRopes` ile ister), balon (fitilli olabilir: `fuse`, sayaçlı), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
+js/items.js         lazer (düz / gizli `stealth` / süpüren `pivot`), meteor (`meteor`, uyarı + dokununca parçalanır), tutunma alanı (`grab`, yeni ipi `S.newRopes` ile ister), balon (fitilli olabilir: `fuse`, sayaçlı), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri + rozet ekranı (showBadges) + kapanışta rozet animasyonu
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
@@ -119,6 +119,11 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Test planında kesimi meteorun konumuna bağla: `items[k].phase === 'fly' && items[k].x > X` (phase: idle | warn | fly). Önce `tools/design.mjs` ile kesim anını tarayıp güvenli aralığı ölç.
 - Aynı hatta iki meteor güvenli aralığı çok daraltır (1,5 sn'de ~0,3 sn). Tanışma üçlüsünde tek meteor kullan.
 - `every`, `fly + warn + 0,2`'den kısa olamaz (kod zorlar). İlk geçiş zamanı `delay + warn`.
+
+## Lazer davranışları (19 Eyl 2026)
+- `stealth: true` = gizli lazer (yalnız görünüm; fizik aynı). Mevcut bölüme eklemek test planını bozmaz.
+- Süpüren lazer: `{ type: 'laser', pivot: [x,y], len, spin }` ya da `swing: [a1,a2], period`. Test koşulunu açıya bağla: `items[k].ang` (radyan). Döneri ekran kenarına koyma, ışın turun yarısını ekran dışında geçirir.
+- **Testleri tek başına çalıştır.** Aynı anda ekran görüntüsü, ölçüm ya da ikinci test turu koşarken dokunulmamış bölümler rastgele düşüyor (yük kararsızlığı; yük yokken 81/81).
 
 ## Teslim sayacı (`time`) kuralları (19 Eyl 2026)
 - Süreyi göz kararıyla verme: `tools/probe.mjs` / `tools/design.mjs` ile kusursuz çözüm süresini ölç, **3-4 katını** ver (tanışmada daha bol). Test planı süre içinde bitmeli.
