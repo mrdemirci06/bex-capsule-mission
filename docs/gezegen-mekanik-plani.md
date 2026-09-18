@@ -139,7 +139,7 @@ Kimlik = oyuncunun ekranı görür görmez "burası başka" demesi: gök + müzi
 | 1 | Fitilli balonda **okunur geri sayım** (rakam + eriyen halka, son 2 sn kırmızı) | **TAMAM** (18 Eyl 2026) |
 | 2 | **Gezegen başına müzik** — `CHAPTERS`'a `music` alanı, `audio.js`'e 4 parça (Ay 104 bpm sakin · Dünya 112 bpm majör · Mars 96 bpm frig/boğuk · Jüpiter 84 bpm ağır) | **TAMAM** (18 Eyl 2026) |
 | 3 | **Tutunma alanı** (`grab`: altın halka, kapsül girince merkezden ip çıkar) + Dünya 16-18 (Grapple · Relay swing · Ring ladder; eski Orbit hop · Guard post · Updraft'ın yerine) | **TAMAM** (19 Eyl 2026) |
-| 4 | **Meteor** (uyarı çizgisi + dokununca parçalanma) + Mars'a 3 bölüm | |
+| 4 | **Meteor** (`meteor`: uyarı çizgisi + kenar işareti + alarm sesi, dokununca parçalanır) + Mars 31-33 (Meteor lane · Incoming · Ring of fire; eski Crossfire · Gravity lane · Night shift'in yerine) | **TAMAM** (19 Eyl 2026) |
 | 5 | **Teslim sayacı** (HUD'da geri sayım, `time` alanı) | |
 | 6 | Lazer davranışları: **görünmez**, **süpüren** | |
 | 7 | **Rüzgâr kuşağı** (Jüpiter) | |

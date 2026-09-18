@@ -376,6 +376,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - İlk taslakta "salınımdan Bex'e fırlat" denendi: bırakma anı 0,1 sn kaysa iniş 2 birim kayıyordu → tanışma için fazla hassas. Çözüm: hedef olarak **büyük halka** (affedici) ya da Bex'i **salınım yayının üstüne** koymak.
   - Yeni araç `tools/design.mjs`: bölüm taslağını derlemeden oynar (`__capsule.custom`), yol + ip/halka olaylarını yazar. Test kancasına `cut('live')` (ilk sağlam ip) ve `dbg().items[].used` eklendi.
   - `npm test` 81/81, seviye testi ek 2 tur.
+- [x] **Adım 4 — meteor + Mars 31-33** (19 Eyl 2026): `{ type: 'meteor', a, b, speed, every, delay, warn }`. Her `every` sn'de a→b geçer; önce `warn` sn hat boyunca yanıp sönen turuncu uyarı çizgisi + ekrana girdiği kenarda işaret + iki notalı alarm. Kapsüle çarparsa kayıp; UÇARKEN dokunulursa parçalanır (o tur gelmez, `sfx.smash`). Editöre **Meteor** aracı (yatay hat, yukarı-aşağı sürüklenir).
+  - 31 Crossfire → **Meteor lane** (tanışma: düşüş yolunu kesen hat) · 32 Gravity lane → **Incoming** (Bölüm 2'nin aynası, iki ip; meteor salınım yayını çapraz keser, ilki hemen gelir — aceleci vurulur) · 33 Night shift → **Ring of fire** (Dünya'nın halkası + meteor; "meteor halkanın ortasını geçince kes").
+  - Ölçülen ders: düşen kapsül meteor hattını ~0,2 sn'de geçer, meteor ona nadiren değer. Meteor ancak kapsül **oyalanırken** (asılı / sallanan / halkada) tehdittir — bölümler buna göre kuruldu. İki meteorlu taslak 1,5 sn'nin yalnız ~0,3 sn'sini güvenli bırakıyordu → teke indirildi (2,6 sn'nin ~1,6'sı güvenli).
+  - `npm test` 81/81 + ek 3 tur (bir turda dokunulmamış Bölüm 10 bir kez düştü — bilinen zamanlama kararsızlığı; sonraki tur temiz).
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

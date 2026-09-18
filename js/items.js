@@ -16,6 +16,7 @@ const itemMats = {
   laserNode: new THREE.MeshStandardMaterial({ color:0xff6b6b, emissive:0xff3b3b, emissiveIntensity:1.0, metalness:0.6, roughness:0.3 }),
   laserBeam: new THREE.MeshBasicMaterial({ color:0xff5a5a, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false }),
   magnet: new THREE.MeshStandardMaterial({ color:0x8a7cff, metalness:0.75, roughness:0.25, emissive:0x3a2ab0, emissiveIntensity:0.5 }),
+  meteor: new THREE.MeshStandardMaterial({ color:0x6a3a24, metalness:0.2, roughness:0.85, emissive:0xff4a10, emissiveIntensity:0.55, flatShading:true }),
   grab: new THREE.MeshStandardMaterial({ color:0xffc93c, emissive:0xffb020, emissiveIntensity:0.7, metalness:0.7, roughness:0.3 }),
 };
 export function buildItems() {
@@ -163,6 +164,30 @@ export function buildItems() {
       it.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xffc93c, transparent:true, opacity:0.3, blending:THREE.AdditiveBlending, depthWrite:false }));
       it.halo.scale.set(1.6, 1.6, 1); g.add(it.halo);
       it.fadeU = 1;   // kullanilinca alan soner, kanca kalir
+    } else if (def.type === 'meteor') {
+      // Meteor (Mars): a'dan b'ye düz hatta, her `every` saniyede bir geçer. Geçişten önce hat boyunca
+      // `warn` saniye uyarı çizgisi yanıp söner. Kapsüle çarparsa kayıp; UÇARKEN dokunursan parçalanır (o tur gelmez).
+      it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1];
+      it.len = Math.hypot(it.bx - it.ax, it.by - it.ay) || 1; it.dx = (it.bx - it.ax) / it.len; it.dy = (it.by - it.ay) / it.len;
+      it.speed = def.speed || ITEM.meteorSpeed; it.fly = it.len / it.speed; it.warn = def.warn ?? ITEM.meteorWarn;
+      it.every = Math.max(def.every || 3, it.fly + it.warn + 0.2); it.delay = def.delay ?? 1;
+      it.timer = 0; it.phase = 'idle'; it.cyc = -1; it.broken = -1; it.x = it.ax; it.y = it.ay;
+      it.rock = new THREE.Group(); g.add(it.rock);   // grup sahnenin kökünde durur; taş kendi içinde hareket eder
+      it.rock.add(new THREE.Mesh(new THREE.DodecahedronGeometry(0.44, 0), itemMats.meteor));
+      it.rock.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.3, 0), new THREE.MeshBasicMaterial({ color:0xffb040 })));   // kızgın çekirdek (çatlaklardan görünür)
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff6a1a, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false }));
+      glow.scale.set(1.8, 1.8, 1); it.rock.add(glow);
+      it.tail = [];   // alev kuyruğu
+      for (let k = 0; k < 9; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color: k % 2 ? 0xff5a1a : 0xffc060, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+        g.add(sp); it.tail.push(sp); }
+      const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, it.len, 6),   // uyarı hattı
+        new THREE.MeshBasicMaterial({ color:0xff7a2a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+      beam.position.set((it.ax + it.bx) / 2, (it.ay + it.by) / 2, -0.1); beam.rotation.z = Math.atan2(it.dy, it.dx) + Math.PI / 2; g.add(beam); it.beam = beam;
+      let ex = it.ax, ey = it.ay;   // meteorun ekrana girdiği yer: orada uyarı işareti yanar
+      for (let k = 0; k <= 60; k++) { const u = k / 60, x = it.ax + (it.bx - it.ax) * u, y = it.ay + (it.by - it.ay) * u;
+        if (x > 0.35 && x < 8.65 && y > 0.35 && y < 15.65) { ex = x; ey = y; break; } }
+      it.mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff5a1a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+      it.mark.position.set(ex, ey, 0.1); g.add(it.mark);
     } else if (def.type === 'laser') {
       it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1]; it.timer = 0; it.active = true;
       for (const [x, y] of [def.a, def.b]) { const node = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.36, 16), itemMats.laserNode); node.position.set(x, y, 0); g.add(node);
@@ -173,7 +198,7 @@ export function buildItems() {
       const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, len, 8), new THREE.MeshBasicMaterial({ color:0xff3b3b, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
       glow.position.copy(beam.position); glow.rotation.copy(beam.rotation); g.add(glow); it.glow = glow;
     }
-    if (def.type !== 'laser' && def.type !== 'portal') g.position.set(it.x, it.y, 0);
+    if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor') g.position.set(it.x, it.y, 0);
     scene.add(g); S.items.push(it);
   });
 }
@@ -291,6 +316,18 @@ export function stepItems(dt) {
         it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
       }
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
+    } else if (it.type === 'meteor') {
+      it.timer += dt; it.phase = 'idle';
+      const tt = it.timer - it.delay;
+      if (tt >= 0) {
+        const n = Math.floor(tt / it.every), c = tt - n * it.every;
+        if (c < it.warn) it.phase = 'warn';
+        else if (c < it.warn + it.fly && it.broken !== n) {
+          const u = (c - it.warn) / it.fly; it.phase = 'fly'; it.cyc = n;
+          it.x = it.ax + (it.bx - it.ax) * u; it.y = it.ay + (it.by - it.ay) * u;
+          if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.meteorR + 0.3) return 'shatter';
+        }
+      }
     } else if (it.type === 'grab') {
       if (it.used) continue;
       const d = Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y);
@@ -309,14 +346,18 @@ export function stepItems(dt) {
 export function tapItem(w) {
   let best = null, bd = Infinity;
   for (const it of S.items) {
-    if (it.type !== 'balloon' && it.type !== 'jet' && it.type !== 'magnet' && it.type !== 'drone') continue;
+    if (it.type !== 'balloon' && it.type !== 'jet' && it.type !== 'magnet' && it.type !== 'drone' && it.type !== 'meteor') continue;
     if (it.type === 'balloon' && it.popped) continue;
-    const tapR = Math.max(ITEM.tapR, 30 * worldUnitsPerPixel() + 0.5);   // 48 px'lik parmak alanı + nesne yarıçapı
+    if (it.type === 'meteor' && it.phase !== 'fly') continue;
+    const tapR = Math.max(ITEM.tapR, 30 * worldUnitsPerPixel() + 0.5) + (it.type === 'meteor' ? 0.35 : 0);   // hareketli hedef: biraz daha cömert   // 48 px'lik parmak alanı + nesne yarıçapı
     const d = Math.hypot(w.x - it.x, w.y - it.y); if (d < tapR && d < bd) { bd = d; best = it; }
   }
   if (!best) return false;
   S.game.acts++;   // hamle sayaci (Kusursuz rozeti)
-  if (best.type === 'balloon') popBalloon(best);
+  if (best.type === 'meteor') {   // parçala: bu tur bir daha gelmez
+    best.broken = best.cyc; best.phase = 'idle';
+    fx.popBurst(best.x, best.y); fx.popBurst(best.x + best.dx * 0.4, best.y + best.dy * 0.4); buzz([20, 30, 40]); sfx.smash();
+  } else if (best.type === 'balloon') popBalloon(best);
   else if (best.type === 'jet') { best.timer = ITEM.jetTime; buzz(20); sfx.jet(); }
   else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on); }   // pedi aç/kapat
   else if (best.type === 'drone') {   // hirsiza dokun: kapsulu birakir ve bir sure sersemler
@@ -387,6 +428,17 @@ export function renderItems(t, dt) {
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
       if (it.speed) it.group.position.set(it.x, it.y, 0);   // surukleniyor
+    } else if (it.type === 'meteor') {
+      const fly = it.phase === 'fly', warn = it.phase === 'warn';
+      it.rock.visible = fly;
+      if (fly) { it.rock.position.set(it.x, it.y, 0); it.rock.rotation.z += dt * 5; it.rock.rotation.x += dt * 3; }
+      it.tail.forEach((sp, k) => { if (!fly) { sp.material.opacity = 0; return; }
+        const d = 0.3 + k * 0.3; sp.position.set(it.x - it.dx * d + (Math.random() - 0.5) * 0.08, it.y - it.dy * d + (Math.random() - 0.5) * 0.08, 0.05);
+        sp.scale.setScalar(1.0 - k * 0.08); sp.material.opacity = 0.8 * (1 - k / it.tail.length); });
+      const blink = 0.5 + 0.5 * Math.sin(t * 22);
+      it.beam.material.opacity = warn ? 0.2 + 0.45 * blink : (fly ? 0.1 : 0.04);   // boşta çok silik: hat nerede, hep belli
+      it.mark.material.opacity = warn ? 0.4 + 0.5 * blink : 0; it.mark.scale.setScalar(warn ? 1.2 + blink * 0.6 : 1);
+      if (warn && !it.warned) { it.warned = true; sfx.meteorWarn(); } if (!warn) it.warned = false;
     } else if (it.type === 'grab') {
       it.node.rotation.y = t * 1.2 + it.phase;
       if (it.used) it.fadeU = Math.max(0, it.fadeU - dt * 2.5);

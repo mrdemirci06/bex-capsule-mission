@@ -60,12 +60,10 @@ const PLANS = [
   [['cut', 0, 'true'],
    ['tap', 2.4, 11.8, 'Math.abs(c.y - 11.8) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[1].timer % 2.6) > 1.45 && (items[1].timer % 2.6) < 1.6'],
    ['tap', 2.4, 7.2, 'Math.abs(c.y - 7.2) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[3].timer % 2.8) > 1.35 && (items[3].timer % 2.8) < 1.5']],
-  [['cut', 0, '(items[0].timer % 3.0) > 1.0 && (items[0].timer % 3.0) < 1.3']],
-  [['cut', 0, '(items[1].timer % 3.0) > 0.5 && (items[1].timer % 3.0) < 0.8']],
-  // 33: hirsiz saga yururken VE Bex'in ustundeki isin karanlik vuracak sekilde kes (kesim -> isin 0,68 sn)
-  // 33: isin penceresi guvenli araligin tamamina genisletildi (olculen: faz 0,42-1,92; kesim -> isin 0,68 sn).
-  //     Dar pencere + dron kosulu birlesince 12 sn'lik sinir zorlaniyordu.
-  [['cut', 0, "items[1].x > 6.2 && items[1].dir > 0 && (items[2].timer % 2.6) > 0.6 && (items[2].timer % 2.6) < 1.75"]],
+  // 31-33 meteor: kesimi meteorun yerine bagla (phase 'fly' + x). Parcalama yolu tools/design.mjs ile ayrica olculdu.
+  [['cut', 0, "items[0].phase === 'fly' && items[0].x > 5.8"]],
+  [['cut', 1, "items[0].phase === 'fly' && items[0].x < 3.5"], ['cut', 0, 'c.x > 7.0 && c.x < c.px']],
+  [['cut', 0, "items[1].phase === 'fly' && items[1].x > 5.5"]],
   [['cut', 0, 'true'], ['tap', 8.2, 11.6, 'c.y > 11.2'], ['tap', 3.5, 15.0, 'c.x < 3.7 && c.y > 13.9']],
   [['cut', 0, '(items[1].timer % 3.4) > 1.0 && (items[1].timer % 3.4) < 1.3']],
   // --- Evren 2 · Bolum 36-42 ---

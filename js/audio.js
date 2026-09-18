@@ -46,6 +46,8 @@ export const sfx = (() => {
     lose()    { tone(330, 0.34, { type: 'triangle', vol: 0.52, slide: 160 }); tone(220, 0.55, { type: 'sine', vol: 0.4, slide: 90, delay: 0.15 }); tone(165, 0.6, { type: 'sawtooth', vol: 0.2, slide: 70, delay: 0.15 }); },
     tap()     { tone(1200, 0.05, { type: 'sine', vol: 0.1, slide: 900 }); },
     laserWarn(){ tone(1400, 0.05, { type: 'square', vol: 0.03 }); },
+    meteorWarn(){ tone(880, 0.09, { type: 'square', vol: 0.05 }); tone(660, 0.09, { type: 'square', vol: 0.05, delay: 0.12 }); },   // iki notalı alarm
+    smash()   { noise(0.3, { vol: 0.6, hp: 200, lp: 3500, slideLp: 500 }); tone(140, 0.28, { type: 'square', vol: 0.18, slide: 45 }); },   // meteor parçalandı
     steal()   { tone(300, 0.18, { type: 'square', vol: 0.10, slide: 900 }); tone(600, 0.22, { type: 'sawtooth', vol: 0.07, slide: 1500, delay: 0.06 }); },
     drop()    { tone(900, 0.16, { type: 'square', vol: 0.10, slide: 200 }); noise(0.12, { vol: 0.2, hp: 300, lp: 2500 }); },
     portal()  { tone(220, 0.22, { type: 'sine', vol: 0.16, slide: 1400 }); noise(0.22, { vol: 0.18, hp: 600, lp: 4000, slideLp: 9000 }); },

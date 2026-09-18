@@ -278,7 +278,7 @@ openMenu();   // oyun ana menuyle acilir
 // Test kancaları (tests/levels.test.mjs kullanır; oyuna etkisi yok)
 window.__capsule = {
   dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
-    items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer, used: it.used })) }),
+    items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer, used: it.used, phase: it.phase })) }),
   load: i => loadLevel(i),
   w2s: (x, y) => worldToScreen(x, y),   // dunya -> ekran (tanitim/ara film kesitleri icin)
   daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
