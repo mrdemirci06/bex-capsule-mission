@@ -389,6 +389,12 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - **Süpüren lazer** `{ type: 'laser', pivot, len, spin }` (sürekli tur, derece/sn) ya da `swing: [a1, a2], period` (salınım). Çarpışma aynı `segDist`, uç her adımda hesaplanır. Editöre **Sweep** aracı.
   - 56 Belt runner → **Lighthouse** (tam tur atan ışın; güvenli kesim açısı 90°-240°; döner ilk taslakta x=1,0'daydı, ışın turun yarısında ekran dışındaydı → 2,1'e alındı) · 57 Belt thief → **Clockwork** (silecek ışın + ped + sayaç 14 sn; güvenli bırakma salınımın %40-80'i).
   - **Test kararsızlığı kanıtlandı:** aynı anda ekran görüntüsü/ölçüm/ikinci test turu çalışırken dokunulmamış bölümler (4, 20, 21, 28) düştü; yük yokken art arda iki tam `npm test` 81/81. Testleri **tek başına** çalıştır.
+- [x] **Adım 7 — rüzgâr kuşağı + Jüpiter 46-48** (19 Eyl 2026): `{ type: 'wind', y, h, speed, x1?, x2? }`. Şeritteki kapsülün yatay hızını `speed`e çeker (`ITEM.windBlend` 6/sn); yalnız yatay hız değişir. Görünüm: yarı saydam kehribar bant + rüzgâr yönünde akan ok dokusu (sola esende doku döndürülür). Editöre **Wind** aracı.
+  - Ölçülen ders: düşen kapsül kuşağı çabuk geçer (ilk taslak yalnız 0,9 birim kaydırdı). Rüzgâr kapsül **oyalanırken** etkili: ipte asılıyken ipi yatırır, balon yavaş yükseldiği için çok sürüklenir.
+  - 46 High wire → **Trade winds** (asılı kapsül rüzgârda; her kesim zamanı 3 yıldız — rüzgâr inişi düzeltir) · 47 Blind spot → **Sky current** (balon iki zıt rüzgârdan yükselir; aradaki sakin boşlukta patlat, y 9,2-10,7 hepsi 3 yıldız) · 48 Crosswind → **Gale** (rüzgâr + halka + ters rüzgâr; halkadan sola giderken bırak, x 7,0-5,5).
+  - Test kancası `waitTap` artık `'items[0].x'` gibi ifade koordinatı alır (hareketli balona dokunmak için).
+  - İlk sürümde sağa esen kuşağın okları sola akıyordu — iki kare karşılaştırılarak yakalandı, düzeltildi.
+  - Tek başına iki tam `npm test`: 81/81, 81/81.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

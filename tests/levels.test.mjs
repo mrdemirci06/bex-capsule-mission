@@ -87,11 +87,10 @@ const PLANS = [
    ['tap', 5.2, 11.95, 'items[1].x > 4.9 && items[1].x < 5.5'],
    ['tap', 6.6, 13.2, 'c.y > 12.9']],
   [['cut', 0, '(items[3].timer % 3.2) > 0.6 && (items[3].timer % 3.2) < 0.9']],
-  [['cut', 0, '(items[1].timer % 3.0) > 1.5 && (items[1].timer % 3.0) < 1.8'], ['tap', 6.4, 14.0, 'c.y > 12.9']],
-  // 47: pencereler GENISLETILDI. Eskiden kesim ortalama 9,4 sn suruyordu (dron penceresi %6, isin %10;
-  //     ikisi 12 sn'lik waitCut sinirinda cakisamiyordu). Guvenli isin araligi olculdu: faz 0,35-2,25.
-  [['cut', 0, 'items[1].x < 3.0 && items[1].dir < 0 && (items[4].timer % 3.0) > 0.55 && (items[4].timer % 3.0) < 2.05']],
-  [['cut', 0, 'true'], ['tap', 0.6, 8.0, 'c.y < 8.6'], ['tap', 4.6, 8.2, 'Math.abs(c.y - 8.2) < 0.05 && Math.abs(c.y - c.py) < 0.004 && items[4].x < 1.2 && items[4].dir < 0']],
+  // 46-48 ruzgar kusagi (olculdu: 46 her kesim, 47 patlatma y 9,2-10,7, 48 halkadan birakis x 7,0-5,5)
+  [['cut', 0, 'c.x > 3.1 && Math.abs(c.x - c.px) < 0.0008 && Math.abs(c.y - c.py) < 0.0008']],
+  [['cut', 0, 'true'], ['tap', 'items[0].x', 'items[0].y', 'c.y > 9.8 && items[0].attached']],
+  [['cut', 0, 'c.x > 3.1 && Math.abs(c.x - c.px) < 0.0008 && Math.abs(c.y - c.py) < 0.0008'], ['cut', 'live', 'items[1].used && c.x < 6.4 && c.x < c.px']],
   // 49 Countdown (sayac 12 sn): pedde tam durunca hemen birak
   [['cut', 0, 'true'], ['tap', 5.6, 10.6, 'Math.abs(c.y - 10.6) < 0.05 && Math.abs(c.y - c.py) < 0.004'], ['tap', 5.6, 7.0, 'Math.abs(c.y - 7.0) < 0.05 && Math.abs(c.y - c.py) < 0.004']],
   // 50 FINAL: iki isini gececek anda kes, sonra gecidi tutan hirsiza dokunup sersemlet (kapsul sol seritte inerken)

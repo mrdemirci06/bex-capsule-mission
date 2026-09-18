@@ -188,6 +188,23 @@ export function buildItems() {
         if (x > 0.35 && x < 8.65 && y > 0.35 && y < 15.65) { ex = x; ey = y; break; } }
       it.mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff5a1a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
       it.mark.position.set(ex, ey, 0.1); g.add(it.mark);
+    } else if (def.type === 'wind') {
+      // Rüzgâr kuşağı (Jüpiter): yatay şerit; içindeki kapsülün yatay hızını `speed`e doğru çeker
+      // (+ sağa, - sola). İpte asılıyken ipi saptırır, balonu sürükler, düşüşü eğer.
+      it.x1 = def.x1 ?? -1; it.x2 = def.x2 ?? 10; it.yc = def.y; it.h = def.h || ITEM.windH; it.speed = def.speed || 2;
+      it.x = (it.x1 + it.x2) / 2; it.y = it.yc;
+      const w = it.x2 - it.x1;
+      const band = new THREE.Mesh(new THREE.PlaneGeometry(w, it.h), new THREE.MeshBasicMaterial({ color:0xffb46a, transparent:true, opacity:0.13, depthWrite:false }));
+      band.position.set(it.x, it.yc, -0.3); g.add(band);
+      for (const s of [-1, 1]) {   // şeridin ince kenar çizgileri
+        const edge = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.04), new THREE.MeshBasicMaterial({ color:0xffc98a, transparent:true, opacity:0.35, depthWrite:false }));
+        edge.position.set(it.x, it.yc + s * it.h / 2, -0.28); g.add(edge);
+      }
+      const tex = windTexture().clone(); tex.needsUpdate = true; tex.repeat.set(w / 1.6, 1);
+      if (it.speed < 0) { tex.center.set(0.5, 0.5); tex.rotation = Math.PI; }   // sola esen kuşakta oklar ters
+      const arrows = new THREE.Mesh(new THREE.PlaneGeometry(w, Math.min(0.8, it.h * 0.5)),
+        new THREE.MeshBasicMaterial({ map: tex, transparent:true, opacity:0.4, depthWrite:false, blending:THREE.AdditiveBlending }));
+      arrows.position.set(it.x, it.yc, -0.25); g.add(arrows); it.tex = tex; it.arrows = arrows;
     } else if (def.type === 'laser' && def.pivot) {
       // Süpüren lazer (Jüpiter): bir ucu `pivot`ta sabit, `len` boyunda ışın. `spin` (derece/sn) ile sürekli döner
       // ya da `swing: [a1, a2]` + `period` ile iki açı arasında salınır. Varsayılan hep açık (on/off verilebilir).
@@ -217,9 +234,19 @@ export function buildItems() {
       const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, len, 8), new THREE.MeshBasicMaterial({ color:0xff3b3b, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
       glow.position.copy(beam.position); glow.rotation.copy(beam.rotation); g.add(glow); it.glow = glow;
     }
-    if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor') g.position.set(it.x, it.y, 0);
+    if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor' && def.type !== 'wind') g.position.set(it.x, it.y, 0);
     scene.add(g); S.items.push(it);
   });
+}
+// Rüzgâr kuşağı dokusu: yan yana ok işaretleri (">"), yatayda tekrar eder, kaydırılarak akar
+let windTex = null;
+function windTexture() {
+  if (windTex) return windTex;
+  const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x = c.getContext('2d');
+  x.strokeStyle = 'rgba(255,236,200,0.95)'; x.lineWidth = 7; x.lineCap = 'round'; x.lineJoin = 'round';
+  for (const ox of [18, 82]) { x.beginPath(); x.moveTo(ox, 16); x.lineTo(ox + 22, 32); x.lineTo(ox, 48); x.stroke(); }
+  windTex = new THREE.CanvasTexture(c); windTex.wrapS = THREE.RepeatWrapping; windTex.colorSpace = THREE.SRGBColorSpace;
+  return windTex;
 }
 // Süpüren lazerin açısı (zamana göre) ve ucunun konumu
 function sweepAngle(it) {
@@ -341,6 +368,12 @@ export function stepItems(dt) {
         it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
       }
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
+    } else if (it.type === 'wind') {
+      const c = S.capsulePt;
+      if (c.x > it.x1 && c.x < it.x2 && Math.abs(c.y - it.yc) < it.h / 2) {
+        const vx = (c.x - c.px) / dt, k = Math.min(1, ITEM.windBlend * dt);
+        c.px = c.x - (vx + (it.speed - vx) * k) * dt;   // yalnız yatay hız değişir (Verlet: hız = x - px)
+      }
     } else if (it.type === 'meteor') {
       it.timer += dt; it.phase = 'idle';
       const tt = it.timer - it.delay;
@@ -454,6 +487,9 @@ export function renderItems(t, dt) {
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
       if (it.speed) it.group.position.set(it.x, it.y, 0);   // surukleniyor
+    } else if (it.type === 'wind') {
+      it.tex.offset.x = t * Math.abs(it.speed) / 1.6 % 1;   // oklar rüzgâr yönünde akar (ters kuşakta doku döndürülmüş, yön kendiliğinden çevrilir)
+      it.arrows.material.opacity = 0.32 + Math.sin(t * 2 + it.yc) * 0.08;
     } else if (it.type === 'meteor') {
       const fly = it.phase === 'fly', warn = it.phase === 'warn';
       it.rock.visible = fly;

@@ -34,6 +34,7 @@ const TOOLS = [
   { id: 'sweep',   icon: '⟳',  label: 'Sweep' },
   { id: 'drone',   icon: '⏣',  label: 'Thief' },
   { id: 'meteor',  icon: '☄',  label: 'Meteor' },
+  { id: 'wind',    icon: '≋',  label: 'Wind' },
   { id: 'erase',   icon: '⌫',  label: 'Erase' },
 ];
 const clampX = x => Math.max(0.5, Math.min(WORLD_W - 0.5, x));
@@ -121,6 +122,7 @@ function pick(w) {
     else if (it.type === 'portal') { test(it.a[0], it.a[1], { kind: 'item', i, end: 'a' }); test(it.b[0], it.b[1], { kind: 'item', i, end: 'b' }); }
     else if (it.type === 'laser') test((it.a[0] + it.b[0]) / 2, it.a[1], { kind: 'item', i, end: 'laser' });
     else if (it.type === 'drone') test((it.a[0] + it.b[0]) / 2, it.a[1], { kind: 'item', i, end: 'drone' });
+    else if (it.type === 'wind') test(WORLD_W / 2, it.y, { kind: 'item', i, end: 'wind' });
     else if (it.type === 'meteor') test(WORLD_W / 2, (it.a[1] + it.b[1]) / 2, { kind: 'item', i, end: 'meteor' });
   });
   return best;
@@ -137,6 +139,7 @@ function moveTo(ref, w) {
     else if (ref.end === 'pivot') it.pivot = [+x.toFixed(2), +y.toFixed(2)];
     else if (ref.end === 'a' || ref.end === 'b') it[ref.end] = [+x.toFixed(2), +y.toFixed(2)];
     else if (ref.end === 'laser') { it.a = [0.9, +y.toFixed(2)]; it.b = [WORLD_W - 0.9, +y.toFixed(2)]; }
+    else if (ref.end === 'wind') it.y = +y.toFixed(2);
     else if (ref.end === 'meteor') { const dy = y - (it.a[1] + it.b[1]) / 2; it.a = [it.a[0], +(it.a[1] + dy).toFixed(2)]; it.b = [it.b[0], +(it.b[1] + dy).toFixed(2)]; }
     else if (ref.end === 'drone') { const half = (it.b[0] - it.a[0]) / 2; it.a = [+(x - half).toFixed(2), +y.toFixed(2)]; it.b = [+(x + half).toFixed(2), +y.toFixed(2)]; }
   }
@@ -164,6 +167,7 @@ function place(w) {
     case 'spike': lv.items.push({ type: 'spike', pos: [x, y] }); break;
     case 'sweep': lv.items.push({ type: 'laser', pivot: [x, y], len: 3.5, spin: 60 }); break;
     case 'laser': lv.items.push({ type: 'laser', a: [0.9, y], b: [WORLD_W - 0.9, y], on: 1.2, off: 1.4 }); break;
+    case 'wind': lv.items.push({ type: 'wind', y, speed: x < WORLD_W / 2 ? 2 : -2 }); break;
     case 'meteor': lv.items.push({ type: 'meteor', a: [-1, y], b: [WORLD_W + 1, y], every: 3 }); break;
     case 'drone': lv.items.push({ type: 'drone', a: [+Math.max(0.7, x - 2).toFixed(2), y], b: [+Math.min(WORLD_W - 0.7, x + 2).toFixed(2), y] }); break;
     case 'portal':

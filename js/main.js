@@ -294,7 +294,8 @@ window.__capsule = {
       if (f(S.capsulePt, S.items)) { (Array.isArray(i) ? i : [i]).forEach(j => window.__capsule.cut(j)); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
   waitTap: (x, y, cond) => new Promise(res => { const f = new Function('c', 'items', 'return ' + cond); const t0 = performance.now();
     (function chk() { if (performance.now() - t0 > 12000) return res('timeout'); if (S.game.state !== 'play') return res('ended');
-      if (f(S.capsulePt, S.items)) { tapItem({ x, y }); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
+      if (f(S.capsulePt, S.items)) { const v = q => typeof q === 'string' ? new Function('c', 'items', 'return ' + q)(S.capsulePt, S.items) : q;   // x/y 'items[0].x' gibi ifade olabilir (hareketli hedef)
+        tapItem({ x: v(x), y: v(y) }); res({ ...S.capsulePt }); } else requestAnimationFrame(chk); })(); }),
 };
 
 let acc = 0, last = performance.now();

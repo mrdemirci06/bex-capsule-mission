@@ -18,7 +18,8 @@ export const ITEM = { balloonRise: 2.6, balloonAttachR: 0.75, tapR: 0.85, jetSpe
   droneSpeed: 2.2, droneGrabR: 0.62, droneFlee: 2.4, droneStun: 1.1,
   droneDetect: 3.6, droneChase: 3.2,
   grabR: 1.6,
-  meteorR: 0.5, meteorSpeed: 6, meteorWarn: 0.9 };   // meteor (Mars): carpma yaricapi, hiz, gecisten once uyari suresi   // tutunma alani (Dunya): kapsul bu yaricapa girince merkezden yeni ip cikar   // hirsiz dron: devriye hizi, kapma menzili, kacis hizi, dokununca sersemleme                // portal: ağız yarıçapı, çıkıştan sonraki bekleme (hemen geri girmesin)
+  meteorR: 0.5, meteorSpeed: 6, meteorWarn: 0.9,
+  windH: 1.6, windBlend: 6 };   // ruzgar kusagi (Jupiter): varsayilan kalinlik, hiza yaklasma hizi (1/sn)   // meteor (Mars): carpma yaricapi, hiz, gecisten once uyari suresi   // tutunma alani (Dunya): kapsul bu yaricapa girince merkezden yeni ip cikar   // hirsiz dron: devriye hizi, kapma menzili, kacis hizi, dokununca sersemleme                // portal: ağız yarıçapı, çıkıştan sonraki bekleme (hemen geri girmesin)
 export const INPUT = { minMovePx: 4, cutTolerancePx: 22, tapMaxPx: 10 };
 // Zaman yavaslatma: basili tuttugun surece dunya yavaslar; enerji biter, birakinca dolar
 export const SLOW = { factor: 0.35, drain: 1/2.6, refill: 1/5, resume: 0.18 };
