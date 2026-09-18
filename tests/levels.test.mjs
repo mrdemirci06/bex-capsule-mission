@@ -54,29 +54,40 @@ const PLANS = [
   [['cut', 0, 'true'], ['tap', 2.2, 8.8, 'Math.abs(c.y - 8.8) < 0.3 && (items[2].timer % 2.6) > 0.3 && (items[2].timer % 2.6) < 0.6']],
   // --- Evren 2 · Bolum 29-35 ---
   [['cut', 0, 'items[3].x > 6.2 && items[3].dir > 0']],
-  [['cut', 0, 'true'], ['tap', 2.4, 10.7, 'Math.abs(c.y - 10.7) < 0.3'], ['tap', 2.4, 7.3, 'Math.abs(c.y - 7.3) < 0.3 && (items[2].timer % 2.8) > 1.2 && (items[2].timer % 2.8) < 1.5']],
+  // 30: pedde tam dur (oturunca |y-py| sabit 0,0017) -> ustteki pedden birak, ARADAKI isin karanlikken gec; sonra alt pedden son isina
+  [['cut', 0, 'true'],
+   ['tap', 2.4, 11.8, 'Math.abs(c.y - 11.8) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[1].timer % 2.6) > 1.45 && (items[1].timer % 2.6) < 1.6'],
+   ['tap', 2.4, 7.2, 'Math.abs(c.y - 7.2) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[3].timer % 2.8) > 1.35 && (items[3].timer % 2.8) < 1.5']],
   [['cut', 0, '(items[0].timer % 3.0) > 1.0 && (items[0].timer % 3.0) < 1.3']],
   [['cut', 0, '(items[1].timer % 3.0) > 0.5 && (items[1].timer % 3.0) < 0.8']],
-  [['cut', 0, 'items[1].x > 7.4 && items[1].dir > 0']],
+  // 33: hirsiz saga yururken VE Bex'in ustundeki isin karanlik vuracak sekilde kes (kesim -> isin 0,68 sn)
+  [['cut', 0, "items[1].x > 6.2 && items[1].dir > 0 && (items[2].timer % 2.6) > 1.1 && (items[2].timer % 2.6) < 1.35"]],
   [['cut', 0, 'true'], ['tap', 8.2, 11.6, 'c.y > 11.2'], ['tap', 3.5, 15.0, 'c.x < 3.7 && c.y > 13.9']],
   [['cut', 0, '(items[1].timer % 3.4) > 1.0 && (items[1].timer % 3.4) < 1.3']],
   // --- Evren 2 · Bolum 36-42 ---
-  [['cut', 0, 'true'], ['tap', 2.0, 10.0, 'Math.abs(c.y - 10.0) < 0.08']],
-  [['cut', 0, 'true'], ['tap', 0.7, 7.8, 'c.y < 8.4'], ['tap', 5.4, 6.8, 'Math.abs(c.y - 6.8) < 0.05 && Math.abs(c.y - c.py) < 0.004 && items[2].x < 1.1 && items[2].dir < 0']],
+  // 36: tek birakis iki kismi isini de gecmeli (orta koridor #2 cycle 3.0, Bex seridi #4 cycle 2.6)
+  [['cut', 0, 'true'],
+   ['tap', 2.0, 10.0, 'Math.abs(c.y - 10.0) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[2].timer % 3.0) > 0.8 && (items[2].timer % 3.0) < 2.2 && (items[4].timer % 2.6) > 0.45 && (items[4].timer % 2.6) < 1.5']],
+  // 37: dron devriyesi artik Bex'in tam ustune kadar geliyor -> pedden ancak dron sol uctayken birakilabilir
+  [['cut', 0, 'true'], ['tap', 0.7, 7.8, 'c.y < 8.4'],
+   ['tap', 5.4, 7.4, 'Math.abs(c.y - 7.4) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && items[2].x < 2.8 && items[2].dir < 0']],
   [['cut', 0, '(items[0].timer % 3.0) > 0.5 && (items[0].timer % 3.0) < 0.8']],
   [['cut', 0, 'items[1].x < 1.0 && items[1].dir < 0']],
   [['cut', 0, '(items[2].timer % 4.0) > 0.95 && (items[2].timer % 4.0) < 1.15'], ['tap', 0.8, 11.6, 'c.y > 11.2'], ['tap', 5.5, 15.0, 'c.x > 5.3 && c.y > 13.9']],
   [['cut', 0, 'true'], ['tap', 7.2, 10.0, 'Math.abs(c.y - 10.0) < 0.08 && (items[2].timer % 3.0) > 0.3 && (items[2].timer % 3.0) < 0.6']],
   [['cut', 0, 'items[5].x > 6.4 && items[5].dir > 0']],
   // --- Evren 2 · Bolum 43-50 ---
-  [['cut', 0, '(items[0].timer % 3.0) > 0.6 && (items[0].timer % 3.0) < 0.9']],
+  // 43: isin karanlikken VE hirsiz sol uca dogru giderken kes (dron artik Bex'in ustunden geciyor)
+  [['cut', 0, '(items[0].timer % 3.0) > 0.7 && (items[0].timer % 3.0) < 2.2 && items[5].x < 3.0 && items[5].dir < 0']],
   [['cut', 0, '(items[2].timer % 3.2) > 0.1 && (items[2].timer % 3.2) < 0.4'], ['tap', 5.2, 11.95, 'items[1].x > 4.9 && items[1].x < 5.5'], ['tap', 6.6, 13.2, 'c.y > 12.9']],
   [['cut', 0, '(items[3].timer % 3.2) > 0.6 && (items[3].timer % 3.2) < 0.9']],
   [['cut', 0, '(items[1].timer % 3.0) > 1.5 && (items[1].timer % 3.0) < 1.8'], ['tap', 6.4, 14.0, 'c.y > 12.9']],
   [['cut', 0, 'items[1].x < 1.4 && items[1].dir < 0 && (items[4].timer % 3.0) > 0.5 && (items[4].timer % 3.0) < 0.8']],
   [['cut', 0, 'true'], ['tap', 0.6, 8.0, 'c.y < 8.6'], ['tap', 4.6, 8.2, 'Math.abs(c.y - 8.2) < 0.05 && Math.abs(c.y - c.py) < 0.004 && items[4].x < 1.2 && items[4].dir < 0']],
   [['cut', 0, 'true'], ['tap', 2.0, 9.8, 'Math.abs(c.y - 9.8) < 0.08 && (items[2].timer % 3.0) > 0.3 && (items[2].timer % 3.0) < 0.6']],
-  [['cut', 0, '(items[0].timer % 3.0) > 1.0 && (items[0].timer % 3.0) < 1.3']],
+  // 50 FINAL: iki isini gececek anda kes, sonra gecidi tutan hirsiza dokunup sersemlet (kapsul sol seritte inerken)
+  [['cut', 0, '(items[0].timer % 3.0) > 0.85 && (items[0].timer % 3.0) < 2.0'],
+   ['tap', 7.4, 6.7, 'c.x < 4 && c.y < 7.5']],
   // --- Evren 3 · Bolum 51+ ---
   // 51: dus -> balona takil -> YUKSELIRKEN jeti atesle (dusarken atesleme: balonu isakalar)
   //     -> saga suzul, Bex'in ustune gelince balonu patlat -> dumduz Bex'e dus
@@ -84,7 +95,9 @@ const PLANS = [
    ['tap', 7.45, 12.4, 'c.x > 7.3 && c.y > 10.6']],
   // 52: dus -> balona takil (fitil yanmaya basladi) -> YUKSELIRKEN jeti atesle ->
   //     sola suzul -> balonu patlatma, fitil 5. sn'de kendi patlatir -> Bex'e dus
-  [['cut', 0, 'true'], ['tap', 8.1, 6.2, 'c.y > 6.1 && c.y - c.py > 0.01']],
+  // 52: fitil 3,6 sn -> jet EN ERKEN ateslenmeli (gec atesleme yildizi da kacirir); kesim zemindeki isina gore
+  [['cut', 0, '(items[2].timer % 2.4) > 0.5 && (items[2].timer % 2.4) < 0.7'],
+   ['tap', 8.1, 6.2, 'c.y > 6.1 && c.y - c.py > 0.01']],
   // 53: iki suruklenen tas da dusus hattindan (x=4.5) uzakken kes
   [['cut', 0, 'Math.abs(items[0].x - 4.5) > 2.2 && Math.abs(items[1].x - 4.5) > 2.2']],
   // 54: tas yoldan cekilince kes -> yukselirken jeti atesle -> sola suzul ->

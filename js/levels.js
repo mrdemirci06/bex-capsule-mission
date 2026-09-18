@@ -160,11 +160,12 @@ export const LEVELS = [
     items: [{ type: 'portal', a: [4.5, 8.0], b: [1.8, 10.4] },
       { type: 'spike', pos: [0.6, 5.6] }, { type: 'spike', pos: [3.0, 5.6] },
       { type: 'drone', a: [3.2, 3.6], b: [6.6, 3.6], speed: 2.6 }] },
-  { name: 'Pad ladder', hint: 'Pad to pad — the last drop has to beat the beam', par: 3,
-    hooks: [[2.4, 13.0]], capsule: [2.4, 12.0], ropes: [{ hook: 0, len: 1.0 }],
-    stars: [[2.4, 11.4], [2.4, 9.0], [2.4, 3.4]], goal: [2.4, 2.6],
-    items: [{ type: 'magnet', pos: [2.4, 10.7] },
-      { type: 'magnet', pos: [2.4, 7.3] },
+  { name: 'Pad ladder', hint: 'Pad to pad — a beam waits between them', par: 3,
+    hooks: [[2.4, 13.6]], capsule: [2.4, 12.4], ropes: [{ hook: 0, len: 1.2 }],
+    stars: [[2.4, 12.0], [2.4, 9.0], [2.4, 3.4]], goal: [2.4, 2.6],
+    items: [{ type: 'magnet', pos: [2.4, 11.8] },
+      { type: 'laser', a: [0.4, 10.4], b: [8.6, 10.4], on: 1.0, off: 1.6 },
+      { type: 'magnet', pos: [2.4, 7.2] },
       { type: 'laser', a: [0.4, 4.0], b: [8.6, 4.0], on: 1.0, off: 1.8 }] },
   { name: 'Crossfire', hint: 'Two beams, one gap — cut when both sleep',
     hooks: [[4.5, 13.6]], capsule: [4.5, 11.0], ropes: [{ hook: 0, len: 2.6 }],
@@ -178,11 +179,12 @@ export const LEVELS = [
       { type: 'laser', a: [0.4, 6.6], b: [8.6, 6.6], on: 0.9, off: 2.1 },
       { type: 'spike', pos: [1.0, 5.0] }, { type: 'spike', pos: [4.8, 5.0] },
       { type: 'laser', a: [0.4, 3.4], b: [8.6, 3.4], on: 1.2, off: 1.8 }] },
-  { name: 'Night shift', hint: 'Through the gate while the thief patrols the far wall',
+  { name: 'Night shift', hint: 'Past the thief, then through the gate — a beam guards Bex',
     hooks: [[6.6, 13.4]], capsule: [6.6, 10.8], ropes: [{ hook: 0, len: 2.6 }],
     stars: [[6.6, 9.4], [2.4, 8.0], [2.4, 4.2]], goal: [2.4, 2.6],
     items: [{ type: 'portal', a: [6.6, 7.0], b: [2.4, 9.4] },
-      { type: 'drone', a: [4.2, 6.0], b: [7.8, 6.0], speed: 2.4 }] },
+      { type: 'drone', a: [4.2, 6.0], b: [7.8, 6.0], speed: 2.4 },
+      { type: 'laser', a: [0.4, 6.2], b: [3.8, 6.2], on: 1.1, off: 1.5 }] },
   { name: 'Ember climb', hint: 'Up on the balloon, steer left, pop it over Bex', par: 3,
     hooks: [[6.8, 13.6]], capsule: [6.8, 10.6], ropes: [{ hook: 0, len: 3.0 }],
     stars: [[6.8, 9.4], [5.4, 12.0], [2.6, 10.0]], goal: [2.4, 2.6],
@@ -195,18 +197,20 @@ export const LEVELS = [
     items: [{ type: 'planet', pos: [3.4, 7.4], pull: 34, range: 4.6 },
       { type: 'laser', a: [0.4, 4.6], b: [8.6, 4.6], on: 0.9, off: 2.5 }] },
 
-  { name: 'Relay', hint: 'Two gates in a row — just let go',
+  { name: 'Relay', hint: 'Two gates, two beams — one drop has to clear both',
     hooks: [[2.0, 13.4]], capsule: [2.0, 11.2], ropes: [{ hook: 0, len: 2.2 }], par: 2,
     stars: [[2.0, 10.6], [7.2, 8.2], [4.5, 5.0]], goal: [4.5, 2.6],
     items: [{ type: 'magnet', pos: [2.0, 10.0] },
       { type: 'portal', a: [2.0, 6.8], b: [7.2, 10.4] },
-      { type: 'portal', a: [7.2, 6.2], b: [4.5, 8.6] }] },
-  { name: 'Ember run', hint: 'Jet to the pad, then drop while the thief walks away', par: 3,
+      { type: 'laser', a: [5.8, 9.3], b: [8.6, 9.3], on: 1.0, off: 2.0 },
+      { type: 'portal', a: [7.2, 6.2], b: [4.5, 8.6] },
+      { type: 'laser', a: [2.8, 6.6], b: [6.4, 6.6], on: 1.0, off: 1.6 }] },
+  { name: 'Ember run', hint: 'Jet to the pad — the thief patrols right under Bex', par: 3,
     hooks: [[1.8, 13.6]], capsule: [1.8, 10.6], ropes: [{ hook: 0, len: 3.0 }],
-    stars: [[1.8, 9.0], [3.6, 7.95], [5.4, 5.0]], goal: [5.4, 2.6],
-    items: [{ type: 'jet', pos: [0.7, 7.8], dir: [1, 0.15] },
-      { type: 'magnet', pos: [5.4, 6.8] },
-      { type: 'drone', a: [0.8, 3.0], b: [3.2, 3.0], speed: 2.0 }] },
+    stars: [[1.8, 9.0], [3.6, 7.95], [5.4, 5.6]], goal: [5.4, 2.6],
+    items: [{ type: 'jet', pos: [0.7, 7.8], dir: [1, 0.3] },
+      { type: 'magnet', pos: [5.4, 7.4] },
+      { type: 'drone', a: [2.2, 3.7], b: [5.4, 3.7], speed: 2.0 }] },
   { name: 'Dark beat', hint: 'Three beams, one rhythm — find the gap',
     hooks: [[4.5, 13.8]], capsule: [4.5, 11.4], ropes: [{ hook: 0, len: 2.4 }],
     stars: [[4.5, 10.4], [4.5, 7.6], [4.5, 5.0]], goal: [4.5, 2.6],
@@ -238,13 +242,13 @@ export const LEVELS = [
       { type: 'spike', pos: [0.6, 6.4] }, { type: 'spike', pos: [3.4, 6.4] },
       { type: 'drone', a: [3.2, 4.2], b: [6.8, 4.2], speed: 2.6 }] },
 
-  { name: 'Gauntlet', hint: 'One beam, two rows of rock — commit',
+  { name: 'Gauntlet', hint: 'One beam, two rows of rock — and a thief in the middle',
     hooks: [[4.5, 13.6]], capsule: [4.5, 11.2], ropes: [{ hook: 0, len: 2.4 }],
-    stars: [[4.5, 10.2], [4.5, 7.2], [4.5, 5.0]], goal: [4.5, 2.6],
+    stars: [[4.5, 10.2], [4.5, 7.2], [4.5, 5.9]], goal: [4.5, 2.6],
     items: [{ type: 'laser', a: [0.4, 8.8], b: [8.6, 8.8], on: 1.0, off: 2.0 },
       { type: 'spike', pos: [3.0, 6.0] }, { type: 'spike', pos: [6.0, 6.0] },
       { type: 'spike', pos: [2.2, 4.0] }, { type: 'spike', pos: [6.8, 4.0] },
-      { type: 'drone', a: [0.6, 3.2], b: [3.4, 3.2], speed: 2.2 }] },
+      { type: 'drone', a: [1.6, 4.9], b: [4.5, 4.9], speed: 2.2 }] },
   { name: 'Split second', hint: 'The first star hands you a balloon — ride it past the thief', par: 2,
     hooks: [[6.6, 13.2]], capsule: [6.6, 10.8], ropes: [{ hook: 0, len: 2.4 }],
     stars: [[6.6, 9.4], [6.6, 11.2], [6.6, 12.8]], goal: [6.6, 2.6],
@@ -288,14 +292,14 @@ export const LEVELS = [
       { type: 'laser', a: [3.0, 4.4], b: [8.6, 4.4], on: 1.1, off: 1.9 }] },
 
   // ---------- 50: EVREN 2 FINALI — ped, gecit, ped, isin ve son olarak yercekimi kuyusu ----------
-  { name: "Ember's end", hint: 'Three beams, one cut — time it',
+  { name: "Ember's end", hint: 'Two beams, then a thief holding the gate — stun it', par: 2,
     hooks: [[3.0, 14.0]], capsule: [3.0, 12.2], ropes: [{ hook: 0, len: 1.8 }],
     stars: [[3.0, 11.0], [7.4, 8.2], [7.4, 4.4]], goal: [7.4, 2.6],
     items: [{ type: 'laser', a: [0.4, 9.8], b: [6.0, 9.8], on: 1.2, off: 1.8 },
       { type: 'laser', a: [0.4, 6.6], b: [6.0, 6.6], on: 1.4, off: 1.6 },
       { type: 'portal', a: [3.0, 4.4], b: [7.4, 11.6] },
       { type: 'spike', pos: [6.0, 9.2] }, { type: 'spike', pos: [8.8, 9.2] },
-      { type: 'laser', a: [5.6, 6.4], b: [8.8, 6.4], on: 1.0, off: 2.0 }] },
+      { type: 'drone', a: [7.4, 6.2], b: [7.4, 7.2], speed: 1.0 }] },
 
   // ---------- Evren 3 · Bölüm 51+ (kaotik) ----------
   // 51: Bex artık aşağıda değil — yanda. Balon yukarı taşır, jet akıntısı yana savurur,
@@ -309,10 +313,12 @@ export const LEVELS = [
   // Ogretici kurgu: etrafta baska tehlike yok, tek is "balon patlamadan jeti atesle".
   // Fitili bilerek comert (5 sn); dunya balon hiziyla ~5 sn yuksekliginde, yani
   // daha uzun bir fitil hic ateslenmezdi (kapsul once tepeden cikardi).
-  { name: 'Short fuse', hint: 'The balloon burns out on its own — use the ride before it pops', par: 2,
+  { name: 'Short fuse', hint: 'The fuse decides when you fall — and a beam guards the floor', par: 2,
     hooks: [[7.0, 13.6]], capsule: [7.0, 11.2], ropes: [{ hook: 0, len: 2.4 }],
     stars: [[7.0, 8.0], [5.2, 7.38], [2.8, 8.0]], goal: [2.8, 2.6],
-    items: [{ type: 'balloon', pos: [7.0, 1.6], fuse: 5 }, { type: 'jet', pos: [8.1, 6.2], dir: [-1, 0] }] },
+    items: [{ type: 'balloon', pos: [7.0, 1.6], fuse: 3.6 },
+      { type: 'jet', pos: [8.1, 6.2], dir: [-1, 0] },
+      { type: 'laser', a: [0.4, 5.0], b: [5.2, 5.0], on: 0.9, off: 1.5 }] },
 
   // 53: SURUKLENEN MOLOZ. Dusus hatti tanidik ve dumduz; is, iki tasin da yoldan
   // cekildigi ani beklemek. Taslar yavas (0,9-1,3 birim/sn) - pencere comert.
@@ -348,12 +354,12 @@ export const LEVELS = [
 // görür; arkadan başka evren geliyorsa "Next chapter" ile oraya geçer.
 // Bölüm eklerken yalnızca `to` değerini büyüt — gerisi kendiliğinden uyar.
 export const CHAPTERS = [
-  { name: 'Home orbit', from: 0, to: 20, medal: { name: 'Moon', cls: 'moon' },
+  { name: 'Moon mission', sub: 'Home orbit', from: 0, to: 20, medal: { name: 'Moon', cls: 'moon' },
     sky: ['#1a0f3d', '#0d1440', '#0b1030'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xffc6f2],
     end: { kicker: 'Chapter one · final delivery', title: 'MISSION', title2: 'COMPLETE', sub: 'YOU BROUGHT BEX HOME',
       note: t => `Every capsule delivered — ${t}. Bex's core is full and he flies home at last. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
       btn: 'Next chapter' } },
-  { name: 'Ember reach', from: 21, to: 49, medal: { name: 'Earth', cls: 'earth' },
+  { name: 'Earth mission', sub: 'Ember reach', from: 21, to: 49, medal: { name: 'Earth', cls: 'earth' },
     sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
     end: { kicker: 'Chapter two · final delivery', title: 'EMBER', title2: 'CLEARED', sub: 'BEX FLIES ON',
       note: t => `${t}. The ember sky closes behind Bex — but the seam he tore open is still there, and the signal from the far side is louder now. Something is waiting in the static.`,
@@ -361,7 +367,7 @@ export const CHAPTERS = [
   // Evren 3 — kaotik. Bölüm 51'den başlar; bölüm eklendikçe burası kendiliğinden dolar
   // (motor kapanışı son VAR OLAN bölümde gösteriyor, yarım evren sorun değil).
   // Yol haritası: docs/evren-3-plani.md
-  { name: 'Storm reach', from: 50, to: 59, medal: { name: 'Mars', cls: 'mars' },
+  { name: 'Mars mission', sub: 'Storm reach', from: 50, to: 69, medal: { name: 'Mars', cls: 'mars' },
     sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
     storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm)
     // Bölüm 50'nin kapanışından sonra, 51 açılmadan önce bir kez gösterilir (js/gate.js)
@@ -372,6 +378,14 @@ export const CHAPTERS = [
     end: { kicker: 'Chapter three · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'THE STORM HOLDS',
       note: t => `${t}. Bex rides out the broken sky, but the seam is still open and the signal is still calling. Rest here, captain — the storm is not finished with you.`,
       btn: 'All levels' } },
+];
+// Sonraki gezegen görevleri — henüz bölümü yok, rozet ekranında kilitli durur.
+// Bölüm eklendikçe buradan CHAPTERS'a taşınır (from/to + sky/fog/dust/end ile).
+export const FUTURE_CHAPTERS = [
+  { name: 'Jupiter mission', medal: { name: 'Jupiter', cls: 'jupiter' } },
+  { name: 'Saturn mission',  medal: { name: 'Saturn',  cls: 'saturn'  } },
+  { name: 'Uranus mission',  medal: { name: 'Uranus',  cls: 'uranus'  } },
+  { name: 'Neptune mission', medal: { name: 'Neptune', cls: 'neptune' } },
 ];
 // Bir bölüm hangi evrene ait? (liste kısayken sonraki evren boş olabilir — o zaman ilkine düşer)
 export function chapterOf(i) {

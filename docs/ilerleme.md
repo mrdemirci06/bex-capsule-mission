@@ -305,6 +305,18 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Dogrulandi: dogru pencerede 3/3 kazaniyor (3 yildiz), yanlis anda birakinca kapsul isinda parcaliniyor (kayip, 2 yildiz) — engel gercekten is goruyor.
   - `npm test` tamami gecti (55 bolum + 21 gunluk bolum, cikis kodu 0).
 
+- [x] **Yedi bölüm zorlaştırıldı** (18 Eyl 2026, Emre'nin listesi). Hepsi `tools/probe.mjs` ile ölçülüp üçer kez doğrulandı; ayrıca her biri için **yanlış zamanlamanın kaybettirdiği** de test edildi.
+  - **30 Pad ladder**: iki pedin ARASINA ışın (y 10.4). Kural: ışın alt pedin 2,8 birimlik alanının dışında kalmalı — ped 7.2 → alan tavanı 10.0, ışın 10.4. Üst ped 11.8'e çıkarıldı (1,8 birimlik düşüşü hâlâ yakalıyor).
+  - **33 Night shift**: Bex ile üstündeki portal ağzı arasına kısmi ışın (x 0.4–3.8, y 6.2). Kesim artık hem hırsızın yerini hem karanlık vuruşu tutmalı (kesim → ışın 0,68 sn).
+  - **36 Relay**: hiç engeli yoktu. İki kısmi ışın — orta koridor (y 9.3, döngü 3.0) ve Bex şeridi (y 6.6, döngü 2.6). Tek bırakış ikisini birden geçmeli.
+  - **37 Ember run**: dron devriyesi Bex'in tam üstüne kadar uzatıldı (x 2.2→5.4). Dron y=3.7'ye kaldırıldı, yoksa kapsülü kazanma yarıçapının içinde kapıyor ve ölüm sayılmıyordu. Ped 7.4'e, jet açısı 0.3'e çıkarıldı — yoksa yaklaşma yayı 6.9'a sarkıp dronun 3,6 birimlik fark etme menziline giriyor ve pedde bekleyen kapsül çalınıyordu.
+  - **43 Gauntlet**: dron 3,2 → 4,9 yüksekliğine ve x 1.6→4.5 devriyesine alındı (artık düşüş hattını kesiyor). 3. yıldız 5.0 → 5.9'a taşındı, dronun sağ ucuyla üst üste biniyordu.
+  - **50 Ember's end**: sağdaki kısa ışın kaldırıldı, yerine geçidi tutan **asılı hırsız dron** (x 7.4, y 6.2–7.2). Karşı hamle onu sersemletmek; `par` 2 oldu. Üç ayrı koşulu tek kesime bindirmemek için bilerek böyle kuruldu.
+  - **52 Short fuse**: fitil 5 → **3,6 sn** (sürüklenme artık doymuyor, jet zamanlaması gerçekten önemli: geç jet = 1 yıldız) + zemini koruyan kısmi ışın (y 5.0, x 0.4–5.2).
+  - `npm test` tamamı geçti (55 bölüm + 21 günlük bölüm, çıkış kodu 0).
+
+- [x] **Evrenler gezegen görevi oldu**: `CHAPTERS` adları **Moon mission / Earth mission / Mars mission** (eski adlar `sub` alanında duruyor). Mars görevi **Bölüm 51–70**'e uzatıldı (`to: 69`). Sonraki gezegenler `FUTURE_CHAPTERS`'ta (Jupiter, Saturn, Uranus, Neptune) — bölümü olmadığı için rozet ekranında kilitli görünürler.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
