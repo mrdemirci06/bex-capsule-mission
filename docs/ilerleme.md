@@ -364,6 +364,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - `probe.mjs` ile güvenli ışın aralığının tamamı ölçüldü (faz 0,35-2,25) ve pencereler açıldı. Bölüm artık 2,3 saniyede çözülüyor, 6/6 geçiyor. Bölüm verisine dokunulmadı, yalnızca test planı.
   - Aynı kirilganlik icin Bölüm 33'un penceresi de genisletildi.
 
+- [x] **Sürüm 2.2 paketlendi ve telefona kuruldu** (18 Eyl 2026): `BEX-2.2.apk` / `BEX-2.2.aab` (versionCode 13). 60 bölüm, `npm test` 81/81, çıkış kodu 0. İmza yine aynı sertifika — ilerleme korunuyor.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
