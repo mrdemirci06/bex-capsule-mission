@@ -380,6 +380,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 31 Crossfire → **Meteor lane** (tanışma: düşüş yolunu kesen hat) · 32 Gravity lane → **Incoming** (Bölüm 2'nin aynası, iki ip; meteor salınım yayını çapraz keser, ilki hemen gelir — aceleci vurulur) · 33 Night shift → **Ring of fire** (Dünya'nın halkası + meteor; "meteor halkanın ortasını geçince kes").
   - Ölçülen ders: düşen kapsül meteor hattını ~0,2 sn'de geçer, meteor ona nadiren değer. Meteor ancak kapsül **oyalanırken** (asılı / sallanan / halkada) tehdittir — bölümler buna göre kuruldu. İki meteorlu taslak 1,5 sn'nin yalnız ~0,3 sn'sini güvenli bırakıyordu → teke indirildi (2,6 sn'nin ~1,6'sı güvenli).
   - `npm test` 81/81 + ek 3 tur (bir turda dokunulmamış Bölüm 10 bir kez düştü — bilinen zamanlama kararsızlığı; sonraki tur temiz).
+- [x] **Adım 5 — teslim sayacı** (19 Eyl 2026): bölüm verisine `time: sn`. Üst ortada yuvarlak rozet (büyük rakam + eriyen altın halka), son 5 sn kırmızı + nabız + tık sesi/titreşim; sıfırda kayıp, kartta "Time ran out — Bex needs it faster". Sayaç **fizik zamanıyla** işler (zaman yavaşlatma sayacı da yavaşlatır; testte kararlı).
+  - 49 Last gate → **Countdown** (tanışma: tehlikesiz iki ped, kusursuz çözüm ~3,2 sn, süre 12). 50 Ember's end'e `time: 14` (kusursuz 1,9 sn), 51 Wrong way up'a `time: 12` (kusursuz 3,5 sn).
+  - Süre kuralı: kusursuz çözümün ~3-4 katı (okuma + düşünme + bekleme payı). Tanışmada daha bol.
+  - `npm test` 81/81 (bir turda dokunulmamış Bölüm 19 bir kez 1 yıldız aldı — bilinen zamanlama kararsızlığı; sonraki 2 tur temiz, günlük 21/21).
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

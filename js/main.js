@@ -59,6 +59,7 @@ function resetLevel() {
   S.game.finale = -1; uiHideFinale(); resetBexLaunch();   // final sahnesi kapali baslar
   buildStars();
   S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0; S.game.slow = false; S.game.slowE = 1;
+  S.game.clock = S.LEVEL.time || 0; S.game.clockShown = -1;   // teslim sayacı (Jüpiter): bölümde `time` varsa geri sayar
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
 }
 function winLevel() {
@@ -255,6 +256,9 @@ function step(dt) {
   } else integratePoint(S.capsulePt, dt);
   const ev = stepItems(dt);
   if (ev === 'shatter') { shatterCapsule(); return; }
+  if (S.LEVEL.time) {   // teslim sayacı FİZİK zamanıyla işler: zaman yavaşlatma sayacı da yavaşlatır (testte kararlı)
+    S.game.clock -= dt; if (S.game.clock <= 0) { S.game.clock = 0; loseLevel('time'); return; }
+  }
   while (S.newRopes.length) { const n = S.newRopes.shift(); addRope(new Rope({ x: n.x, y: n.y }, S.capsulePt, n.len)); }   // tutunma alani ipi
   for (const r of S.ropes) r.integrate(dt);
   for (const r of S.ropes) r.slingshot(dt);
@@ -318,12 +322,25 @@ function updateSlowmo(dt) {
   slowWrap.classList.toggle('on', S.game.slow);
   document.body.classList.toggle('slowmo', S.game.slow);
 }
+// Teslim sayacı rozeti: yalnızca `time` olan bölümde, oynarken görünür. Son 5 saniye kırmızı + tık sesi.
+const clockEl = document.getElementById('clock'), clockNum = document.getElementById('clockNum');
+function updateClock() {
+  const on = !!S.LEVEL.time && (S.game.state === 'play' || S.game.state === 'lose');
+  clockEl.classList.toggle('on', on); if (!on) return;
+  const n = Math.ceil(S.game.clock - 1e-6);
+  clockEl.style.setProperty('--u', (S.game.clock / S.LEVEL.time).toFixed(3));
+  clockEl.classList.toggle('late', S.game.clock <= 5);
+  if (n !== S.game.clockShown) { clockNum.textContent = n;
+    if (S.game.clockShown !== -1 && n <= 5 && S.game.state === 'play') { sfx.tick(); buzz(8); }
+    S.game.clockShown = n; }
+}
 function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) { last = now; return; }        // arka planda: çizme, pil harca
   let dt = Math.min((now - last) / 1000, 0.1); last = now;
   decideQuality(dt);
   updateSlowmo(dt);
+  updateClock();
   acc += dt * (S.game.slow ? SLOW.factor : 1);   // basili tutarken dunya yavaslar (arayuz/efektler normal hizda)
   while (acc >= FIXED_DT) { S.prev = { x: S.capsulePt.x, y: S.capsulePt.y }; step(FIXED_DT); acc -= FIXED_DT; }
   const a = acc / FIXED_DT;

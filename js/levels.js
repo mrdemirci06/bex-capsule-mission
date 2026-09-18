@@ -286,16 +286,14 @@ export const LEVELS = [
       { type: 'magnet', pos: [4.6, 8.2] },
       { type: 'spike', pos: [2.6, 6.0] }, { type: 'spike', pos: [6.6, 6.0] },
       { type: 'drone', a: [0.6, 4.0], b: [3.8, 4.0], speed: 2.6 }] },
-  { name: 'Last gate', hint: 'One drop, two beams, no second chance', par: 2,
-    hooks: [[2.0, 13.6]], capsule: [2.0, 11.0], ropes: [{ hook: 0, len: 2.6 }],
-    stars: [[2.0, 10.4], [7.0, 8.8], [7.0, 3.4]], goal: [7.0, 2.6],
-    items: [{ type: 'magnet', pos: [2.0, 9.8] },
-      { type: 'portal', a: [2.0, 6.2], b: [7.0, 10.4] },
-      { type: 'laser', a: [3.0, 7.4], b: [8.6, 7.4], on: 0.9, off: 2.1 },
-      { type: 'laser', a: [3.0, 4.4], b: [8.6, 4.4], on: 1.1, off: 1.9 }] },
-
-  // ---------- 50: EVREN 2 FINALI — ped, gecit, ped, isin ve son olarak yercekimi kuyusu ----------
-  { name: "Ember's end", hint: 'Two beams, then a thief holding the gate — tap it to stun it', par: 2,
+  // ---------- Jüpiter: TESLİM SAYACI (`time`) — tanışma (19 Eyl 2026, eski 49 Last gate'in yerine) ----------
+  // 49 tanışma: tehlikesiz iki ped; kusursuz çözüm ~3,2 sn, süre 12 sn. Pedden bırakınca sürünme süreyi yer.
+  { name: 'Countdown', hint: 'The clock is running — tap each pad the moment the capsule settles', par: 3, time: 12,
+    hooks: [[5.6, 14.2]], capsule: [5.6, 12.4], ropes: [{ hook: 0, len: 1.8 }],
+    stars: [[5.6, 9.2], [5.6, 5.6], [5.6, 4.2]], goal: [5.6, 2.6],
+    items: [{ type: 'magnet', pos: [5.6, 10.6] }, { type: 'magnet', pos: [5.6, 7.0] }] },
+  // 50 ve 51'e sayac eklendi (19 Eyl 2026): kusursuz cozum 1,9 / 3,5 sn -> sure 14 / 12 sn
+  { name: "Ember's end", hint: 'Two beams, then a thief holding the gate — tap it to stun it', par: 2, time: 14,
     teach: { item: 5 },   // hirsiz dron: cozum ona DOKUNMAK, ogretici el uzerinde durur (bolum ilk kez bitene dek)
     hooks: [[3.0, 14.0]], capsule: [3.0, 12.2], ropes: [{ hook: 0, len: 1.8 }],
     stars: [[3.0, 11.0], [7.4, 8.2], [7.4, 4.4]], goal: [7.4, 2.6],
@@ -308,7 +306,7 @@ export const LEVELS = [
   // ---------- Evren 3 · Bölüm 51+ (kaotik) ----------
   // 51: Bex artık aşağıda değil — yanda. Balon yukarı taşır, jet akıntısı yana savurur,
   // balonu Bex'in üstünde patlatırsın. Yeni mekanik yok, alışkanlık kırılıyor.
-  { name: 'Wrong way up', hint: 'Bex waits to the side — ride the jet stream, pop the balloon over him', par: 3,
+  { name: 'Wrong way up', hint: 'Bex waits to the side — ride the jet stream, pop the balloon over him', par: 3, time: 12,
     hooks: [[3.4, 13.4]], capsule: [3.4, 10.6], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[3.4, 8.6], [5.6, 8.1], [7.5, 8.6]], goal: [7.5, 6.8],
     items: [{ type: 'balloon', pos: [3.4, 5.6] }, { type: 'jet', pos: [2.2, 6.9], dir: [1, 0] }] },

@@ -92,7 +92,8 @@ const PLANS = [
   //     ikisi 12 sn'lik waitCut sinirinda cakisamiyordu). Guvenli isin araligi olculdu: faz 0,35-2,25.
   [['cut', 0, 'items[1].x < 3.0 && items[1].dir < 0 && (items[4].timer % 3.0) > 0.55 && (items[4].timer % 3.0) < 2.05']],
   [['cut', 0, 'true'], ['tap', 0.6, 8.0, 'c.y < 8.6'], ['tap', 4.6, 8.2, 'Math.abs(c.y - 8.2) < 0.05 && Math.abs(c.y - c.py) < 0.004 && items[4].x < 1.2 && items[4].dir < 0']],
-  [['cut', 0, 'true'], ['tap', 2.0, 9.8, 'Math.abs(c.y - 9.8) < 0.08 && (items[2].timer % 3.0) > 0.3 && (items[2].timer % 3.0) < 0.6']],
+  // 49 Countdown (sayac 12 sn): pedde tam durunca hemen birak
+  [['cut', 0, 'true'], ['tap', 5.6, 10.6, 'Math.abs(c.y - 10.6) < 0.05 && Math.abs(c.y - c.py) < 0.004'], ['tap', 5.6, 7.0, 'Math.abs(c.y - 7.0) < 0.05 && Math.abs(c.y - c.py) < 0.004']],
   // 50 FINAL: iki isini gececek anda kes, sonra gecidi tutan hirsiza dokunup sersemlet (kapsul sol seritte inerken)
   [['cut', 0, '(items[0].timer % 3.0) > 0.85 && (items[0].timer % 3.0) < 2.0'],
    ['tap', 7.4, 6.7, 'c.x < 4 && c.y < 7.5']],

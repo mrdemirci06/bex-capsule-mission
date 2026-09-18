@@ -343,6 +343,21 @@
     color:rgba(255,255,255,.16); filter:drop-shadow(0 2px 6px rgba(0,0,0,.5)); transition:transform .3s cubic-bezier(.2,1.8,.4,1), color .2s; }
   #stars span.on { color:var(--gold); text-shadow:0 0 14px rgba(255,213,74,.95), 0 0 28px rgba(255,159,28,.6); transform:scale(1.25) rotate(8deg); }
 
+  /* ===== Teslim sayacı (Jüpiter): üst orta, yuvarlak rozet + eriyen halka ===== */
+  #clock { position:fixed; left:50%; top:calc(env(safe-area-inset-top) + 58px); transform:translateX(-50%); width:62px; height:62px;
+    display:none; place-items:center; pointer-events:none; z-index:3; }
+  #clock.on { display:grid; }
+  #clock i { position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(var(--c, var(--gold)) calc(var(--u, 1) * 360deg), rgba(255,255,255,.12) 0);
+    -webkit-mask:radial-gradient(circle, transparent 24px, #000 25px); mask:radial-gradient(circle, transparent 24px, #000 25px);
+    filter:drop-shadow(0 0 8px rgba(255,213,74,.55)); }
+  #clock::before { content:''; position:absolute; inset:6px; border-radius:50%; background:rgba(12,8,34,.78); }
+  #clock b { position:relative; font:800 30px/1 var(--font-ui); color:#fff; text-shadow:0 0 10px rgba(255,213,74,.7); }
+  #clock.late { --c: var(--coral); animation:clockPulse .5s ease-in-out infinite alternate; }
+  #clock.late b { color:var(--coral); text-shadow:0 0 12px rgba(255,107,107,.9); }
+  @keyframes clockPulse { from { transform:translateX(-50%) scale(1); } to { transform:translateX(-50%) scale(1.12); } }
+  body.finaleOn #clock { opacity:0; }
+
   /* ===== "STAR COLLECTED!" toast ===== */
   #toast { position:fixed; left:50%; top:26%; transform:translateX(-50%); width:max-content; white-space:nowrap; pointer-events:none; text-align:center; opacity:0; }
   #toast.show { animation:toastIn 1.9s cubic-bezier(.2,1,.3,1) forwards; }

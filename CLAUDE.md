@@ -120,8 +120,13 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Aynı hatta iki meteor güvenli aralığı çok daraltır (1,5 sn'de ~0,3 sn). Tanışma üçlüsünde tek meteor kullan.
 - `every`, `fly + warn + 0,2`'den kısa olamaz (kod zorlar). İlk geçiş zamanı `delay + warn`.
 
+## Teslim sayacı (`time`) kuralları (19 Eyl 2026)
+- Süreyi göz kararıyla verme: `tools/probe.mjs` / `tools/design.mjs` ile kusursuz çözüm süresini ölç, **3-4 katını** ver (tanışmada daha bol). Test planı süre içinde bitmeli.
+- Sayaç fizik zamanıyla işler, yani zaman yavaşlatma onu da yavaşlatır. Gerçek zamana çevirme: testler yük altında gerçek zamanın gerisinde kalır ve kırılır.
+- Pedden bırakılan kapsül alanın kenarına kadar yavaş sürünür (`magnetDrag`) — bu süre sayaçtan yer, pedli sayaçlı bölümlerde hesaba kat.
+
 ## Arayüz katmanları (z-index)
-`#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#mission` 14 · `#editor` 30.
+`#clock` 3 (teslim sayacı, üst orta) · `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#mission` 14 · `#editor` 30.
 **`#badges` menünün ALTINDA (6 < 8)** — bu yüzden rozet ekranı açılırken menü kapatılır, kapanınca geri açılır (`Levels` ekranıyla aynı desen). Z-index'leri büyütüp menünün üstüne çıkarma.
 Bitiş kartı (`#panel`) konumlandırılmış ama z-index'siz — dock'un z-index'ini düşürme, butonlar yine basılamaz olur.
 
