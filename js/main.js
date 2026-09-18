@@ -11,7 +11,7 @@ import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
-import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu } from './ui.js';
+import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl } from './ui.js';
 import { isPointerActive, worldToScreen } from './input.js';
 import { showGate } from './gate.js';
 
@@ -105,6 +105,7 @@ function openMenu() {
     onDaily: () => loadDaily(),
     onLevels: () => { fromMenu = true; hideMenu(); openLevels(); },
     onEditor: () => { hideMenu(); openEditor(); },
+    onBadges: () => { hideMenu(); showBadges(); },   // menu kapanir: #menu z-index 8, rozet ekraninin ustunde kalirdi
   });
 }
 document.getElementById('finaleBtn').addEventListener('click', () => {
@@ -115,7 +116,7 @@ document.getElementById('finaleBtn').addEventListener('click', () => {
   const nch = CHAPTERS[CHAPTERS.indexOf(S.game.finaleCh) + 1], key = 'gate' + CHAPTERS.indexOf(nch);
   if (nch && nch.gate && !progress[key]) {
     progress[key] = true; saveProgress();
-    showGate(nch.gate, () => loadLevel(next));
+    showGate(nch.gate, () => loadLevel(next), nch.medal);
     return;
   }
   loadLevel(next);
@@ -160,6 +161,8 @@ document.getElementById('selectClose').addEventListener('click', () => {
   if (fromMenu) openMenu(); else if (S.game.state !== 'play') resetLevel();
 });
 document.getElementById('selectMenu').addEventListener('click', () => { selectEl.classList.remove('show'); openMenu(); });
+// Rozet ekrani: kapaninca menuye doner (menuden acildi)
+document.getElementById('badgesClose').addEventListener('click', () => { hideBadges(); openMenu(); });
 function addRope(r) {
   S.ropes.push(r);
   const m = new THREE.Mesh(new THREE.BufferGeometry(), ropeMat.clone()); m.material.transparent = true; scene.add(m); S.ropeMeshes.push(m);

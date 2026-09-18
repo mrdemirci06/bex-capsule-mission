@@ -10,13 +10,20 @@ const kicker = document.getElementById('gateKicker');
 const linesEl = document.getElementById('gateLines');
 const btn = document.getElementById('gateBtn');
 
-export function showGate(text, onDone) {
+export function showGate(text, onDone, medal) {
   if (!el || !btn) { onDone(); return; }   // işaretleme yoksa oyun yine de devam etsin
   const timers = [];
   let done = false;
 
   kicker.textContent = text.kicker;
   kicker.classList.remove('in');
+  // Siradaki gezegenin kuresi: "sirada Mars var" gorsel olarak da soylensin
+  const orb = document.getElementById('gateOrb');
+  if (orb) {
+    orb.className = medal ? 'on' : '';
+    orb.innerHTML = medal ? `<span class="medal ${medal.cls} earned"></span>`
+      + `<span class="lbl">Next mission</span><b>${medal.name}</b>` : '';
+  }
   linesEl.replaceChildren();
   btn.classList.remove('in');
   btn.textContent = text.btn;
@@ -33,6 +40,7 @@ export function showGate(text, onDone) {
   const revealAll = () => {
     timers.forEach(clearTimeout); timers.length = 0;
     kicker.classList.add('in');
+    if (orb && medal) orb.classList.add('in');
     ps.forEach(p => p.classList.add('in'));
     btn.classList.add('in');
   };
@@ -55,6 +63,8 @@ export function showGate(text, onDone) {
 
   // Cömert tempo: satırlar rahat rahat gelir, düğme en sonda
   timers.push(setTimeout(() => kicker.classList.add('in'), 500));
+  const orbEl = document.getElementById('gateOrb');
+  if (orbEl && medal) timers.push(setTimeout(() => orbEl.classList.add('in'), 900));
   ps.forEach((p, i) => timers.push(setTimeout(() => p.classList.add('in'), 1600 + i * 1700)));
   timers.push(setTimeout(() => btn.classList.add('in'), 1600 + ps.length * 1700 + 400));
   // Güvenlik ağı: ne olursa olsun düğme en geç 9 sn'de görünür

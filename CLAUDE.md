@@ -5,7 +5,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 > **Kaldığımız yer ve sıradaki işler: `docs/BURADAN-DEVAM.md`** — yeni oturumda önce oraya bak.
 > **Evren 3 (Bölüm 51+) yol haritası: `docs/evren-3-plani.md`** — kaotik evren, rozetler, uyarı sahnesi, zorluk dalgaları.
 
-**Oyun şu an: 55 bölüm (üç evren) + günlük bölüm + seviye editörü. `npm test` = 76 test. Paketlenmiş sürüm: 1.9 (versionCode 10, telefonda doğrulandı).**
+**Oyun şu an: 55 bölüm (üç gezegen görevi) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 76 test. Paketlenmiş sürüm: 1.9 (versionCode 10, telefonda doğrulandı).**
 
 ## Proje nedir
 Cut the Rope mantığında, Three.js ile yazılmış, mobil öncelikli (dikey 9:16) bir fizik-bulmaca oyunu.
@@ -47,10 +47,10 @@ js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kap
 js/stars.js         yıldızlar (kur/topla/animasyon)
 js/items.js         balon (fitilli olabilir: `fuse`), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
-js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri
+js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri + rozet ekranı (showBadges) + kapanışta rozet animasyonu
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
-js/save.js          localStorage ilerleme + evren madalyası (chapterMedal — ilerlemeden hesaplanır)
-js/gate.js          evrenler arası uyarı sahnesi (siyah ekran + sis + satır satır yazı; video değil)
+js/save.js          localStorage ilerleme + gezegen rozeti (chapterMedal — ilerlemeden hesaplanır, ayrı kayıt anahtarı yok)
+js/gate.js          görevler arası uyarı sahnesi (siyah ekran + sis + satır satır yazı + sıradaki gezegenin küresi; video değil)
 js/stats.js         oynanış istatistikleri (yalnızca cihazda; menüde yıldız sayacına 5 dokunuş)
 js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı
 public/             manifest.webmanifest, sw.js, ikonlar
@@ -78,6 +78,9 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 1. **Adım 16 — Bölüm 11–20**: mevcut mekanikleri harmanlayan 10 yeni seviye (`js/levels.js` + `tests/levels.test.mjs`'e plan).
 2. **Adım 17 — Menü ekranı + müzik**: TAMAM — ana menü (PLAY/CONTINUE · Daily · Levels · Editor, arkada donmuş sahne) + `js/audio.js` içinde sentez döngü müziği (menü/oyun dokusu).
 3. **Adım 19 — Evren 2**: TAMAM — **50 bölüm, iki evren**. 1-21 "Home orbit" (lacivert), 22-50 "Ember reach" (kızıl). 21'in sonu bölüm sonu ("Next chapter"), 50'nin sonu "TO BE CONTINUED".
+   - **18 Eyl 2026: evrenler gezegen görevi oldu.** `CHAPTERS` adları **Moon mission (1-21) · Earth mission (22-50) · Mars mission (51-70)**; eski atmosfer adları `sub` alanında. Sonraki gezegenler `FUTURE_CHAPTERS`'ta (Jupiter, Saturn, Uranus, Neptune) — bölümü yok, rozet ekranında kilitli durur. Mars'ın `to` değeri 69, yani Bölüm 70'e kadar yer var.
+   - **Rozet ekranı**: menüde **Badges**. Kazanılan rozet kendi rengiyle, kazanılmayan sönük + kilitli. `chapterMedal` ile ilerlemeden hesaplanır — yeni kayıt anahtarı yok, eski oyuncular güncellemede rozetlerini hazır bulur.
+   - Kapanış sahnesinde **"Badge earned" animasyonu** (küre halkadan doğar) ve **"Next mission" + sıradaki gezegenin küresi**; geçiş sahnesinde (`js/gate.js`) de aynı küre çıkar.
    - Evrenler `js/levels.js` içindeki `CHAPTERS`'ta; bölüm ekleyince o evrenin `to` değerini büyüt.
    - Yeni bölüm = `js/levels.js`'e satır + `tests/levels.test.mjs`'e çözüm planı. **Plan olmadan bölüm eklenmiş sayılmaz.**
    - Bölüm neden kaybediliyor görmek için: `node tools/probe.mjs <bolumNo> '<plan>'`
@@ -98,7 +101,8 @@ tools/probe.mjs         bölüm ayıklama: bölümü planla oynayıp kapsülün 
 - Yıldız ve Bex'yu **ölçülen yola** koy (probe çıktısı), göz kararıyla değil.
 
 ## Arayüz katmanları (z-index)
-`#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#editor` 30.
+`#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#editor` 30.
+**`#badges` menünün ALTINDA (6 < 8)** — bu yüzden rozet ekranı açılırken menü kapatılır, kapanınca geri açılır (`Levels` ekranıyla aynı desen). Z-index'leri büyütüp menünün üstüne çıkarma.
 Bitiş kartı (`#panel`) konumlandırılmış ama z-index'siz — dock'un z-index'ini düşürme, butonlar yine basılamaz olur.
 
 ## Service worker (dikkat)

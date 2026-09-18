@@ -1,4 +1,4 @@
-import { LEVELS, CHAPTERS } from './levels.js';
+import { LEVELS, CHAPTERS, FUTURE_CHAPTERS } from './levels.js';
 import { S } from './state.js';
 import { bestStars, isUnlocked, isFlawless, dailyStars, chapterMedal } from './save.js';
 import { dailyKey, dailyLabel } from './daily.js';
@@ -86,9 +86,23 @@ export function uiShowFinale(ch, total, max) {
   if (med && ch.medal) {
     const last = Math.min(ch.to, LEVELS.length - 1), m = chapterMedal(ch.from, last);
     med.className = 'on';
-    med.innerHTML = `<span class="medal ${ch.medal.cls} earned${m === 2 ? ' perfect' : ''}"></span>`
-      + `<span class="txt">${ch.medal.name} badge${m === 2 ? ' · perfect' : ''}</span>`;
-  } else if (med) med.className = '';
+    // Rozet kazanildi: kure bir halkadan dogar, sonra yazi gelir (css: medalPop / medalRing)
+    med.innerHTML = `<span class="medalWrap"><i class="ring"></i>`
+      + `<span class="medal ${ch.medal.cls} earned${m === 2 ? ' perfect' : ''}"></span></span>`
+      + `<span class="txt">${m ? 'Badge earned' : 'Badge locked'}</span>`
+      + `<span class="txt planet">${ch.medal.name}${m === 2 ? ' · perfect' : ''}</span>`;
+    setTimeout(() => med.classList.add('pop'), 60);
+    if (m) setTimeout(() => uiParticles(document.getElementById('finaleParticles'), 'gold', 22), 1500);
+  } else if (med) { med.className = ''; med.replaceChildren(); }
+  // Siradaki gorev: hangi gezegene gidiyoruz (kuresiyle birlikte)
+  const nx = document.getElementById('finaleNext'), nch = CHAPTERS[CHAPTERS.indexOf(ch) + 1] || FUTURE_CHAPTERS[0];
+  if (nx && nch) {
+    nx.className = 'on';
+    nx.innerHTML = '<span class="lbl">Next mission</span>'
+      + `<span class="medal ${nch.medal.cls} earned"></span>`
+      + `<b>${nch.medal.name}</b>`;
+    setTimeout(() => nx.classList.add('in'), 2600);
+  } else if (nx) { nx.className = ''; nx.replaceChildren(); }
   ui.finaleNote.textContent = e.note(`${total} of ${max} stars`);
   const parts = document.getElementById('finaleParticles');
   uiParticles(parts, 'gold', 34);
@@ -102,7 +116,7 @@ export function uiHideFinale() { document.getElementById('finale').classList.rem
 export const menuEl = document.getElementById('menu');
 // Kaldığın yer: sırayla açılan bölümlerin en sonuncusu
 export function continueIndex() { let i = 0; while (i + 1 < LEVELS.length && isUnlocked(i + 1)) i++; return i; }
-export function showMenu({ onPlay, onDaily, onLevels, onEditor }) {
+export function showMenu({ onPlay, onDaily, onLevels, onEditor, onBadges }) {
   const i = continueIndex(), fresh = i === 0 && bestStars(0) === 0;
   uiText(document.getElementById('menuTitle'), 'BEX', '', 250);
   uiText(document.getElementById('menuTitle2'), 'CAPSULE MISSION', '', 560);
@@ -119,12 +133,55 @@ export function showMenu({ onPlay, onDaily, onLevels, onEditor }) {
   document.getElementById('menuLevels').querySelector('small').textContent = `${done} / ${LEVELS.length} done`;
   document.getElementById('menuLevels').onclick = () => onLevels();
   document.getElementById('menuEditor').onclick = () => onEditor();
+  // Rozet dügmesi: kaç gezegen rozeti kazanıldı
+  const bb = document.getElementById('menuBadges');
+  if (bb) {
+    let got = 0;
+    CHAPTERS.forEach(c => { const last = Math.min(c.to, LEVELS.length - 1);
+      if (c.from <= LEVELS.length - 1 && chapterMedal(c.from, last)) got++; });
+    bb.querySelector('small').textContent = `${got} / ${CHAPTERS.length + FUTURE_CHAPTERS.length} planets`;
+    bb.onclick = () => onBadges && onBadges();
+  }
   document.getElementById('menuScore').textContent = `★ ${total} / ${LEVELS.length * 3}`;
   uiParticles(document.getElementById('menuParticles'), 'burst', 16);
   document.body.classList.add('menuOn');
   menuEl.classList.add('show');
 }
 export function hideMenu() { menuEl.classList.remove('show'); document.body.classList.remove('menuOn'); }
+
+// ---------- ROZET EKRANI (gök cismi görevleri) ----------
+// Her gezegen görevi bir rozet: kazanılan rozet kendi rengiyle parlar,
+// kazanılmayan sönük gri durur ve kilit taşır. Bölümü olmayan gezegenler "coming soon".
+export const badgesEl = document.getElementById('badges');
+function badgeCard(grid, ch, state, line) {
+  const on = state === 'earned' || state === 'perfect';
+  const d = document.createElement('div');
+  d.className = 'badgeCard ' + state;
+  d.innerHTML = `<span class="medal ${ch.medal.cls}${on ? ' earned' : ''}${state === 'perfect' ? ' perfect' : ''}"></span>`
+    + `<b>${ch.medal.name}</b><small>${ch.name}</small><em>${line}</em>`
+    + (on ? '' : `<u class="lock">🔒</u>`);
+  grid.appendChild(d);
+}
+export function showBadges() {
+  const grid = document.getElementById('badgeGrid'); grid.replaceChildren();
+  let earned = 0;
+  CHAPTERS.forEach(ch => {
+    const last = Math.min(ch.to, LEVELS.length - 1);
+    if (ch.from > LEVELS.length - 1) return badgeCard(grid, ch, 'soon', 'Coming soon');
+    const m = chapterMedal(ch.from, last), n = last - ch.from + 1;
+    let done = 0; for (let i = ch.from; i <= last; i++) if (bestStars(i) > 0) done++;
+    if (m) earned++;
+    badgeCard(grid, ch, m === 2 ? 'perfect' : m ? 'earned' : 'locked',
+      m === 2 ? `Perfect · ${n}/${n} levels` : m ? `Earned · ${n}/${n} levels` : `${done}/${n} levels`);
+  });
+  FUTURE_CHAPTERS.forEach(ch => badgeCard(grid, ch, 'soon', 'Coming soon'));
+  const total = CHAPTERS.length + FUTURE_CHAPTERS.length;
+  document.getElementById('badgesLead').textContent =
+    `${earned} of ${total} badges earned · finish every level of a mission to earn its planet`;
+  ui.panel.classList.remove('show');
+  badgesEl.classList.add('show');
+}
+export function hideBadges() { badgesEl.classList.remove('show'); }
 
 // ---------- SEVİYE SEÇME EKRANI ----------
 export const selectEl = document.getElementById('select');
@@ -170,7 +227,9 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
   });
   // "Devamı gelecek" kartı: oyuncu listenin sonunda "bitti" değil "sırada var" görsün
   const soon = document.createElement('div'); soon.className = 'chapHead soon';
-  soon.innerHTML = '<span class="medal jupiter"></span><b>Chapter four</b><small>Coming soon · Jupiter badge</small>';
+  const nxt = FUTURE_CHAPTERS[0];
+  soon.innerHTML = `<span class="medal ${nxt.medal.cls}"></span><b>${nxt.name}</b>`
+    + `<small>Coming soon · ${nxt.medal.name} badge</small>`;
   grid.appendChild(soon);
   ui.panel.classList.remove('show');
   selectEl.classList.add('show');

@@ -317,6 +317,14 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Evrenler gezegen görevi oldu**: `CHAPTERS` adları **Moon mission / Earth mission / Mars mission** (eski adlar `sub` alanında duruyor). Mars görevi **Bölüm 51–70**'e uzatıldı (`to: 69`). Sonraki gezegenler `FUTURE_CHAPTERS`'ta (Jupiter, Saturn, Uranus, Neptune) — bölümü olmadığı için rozet ekranında kilitli görünürler.
 
+- [x] **Rozet sistemi gezegen görevine çevrildi** (18 Eyl 2026, Emre'nin isteği).
+  - **Menüde "Badges" ekranı**: yedi gezegen kartı (Moon · Earth · Mars · Jupiter · Saturn · Uranus · Neptune). Kazanılan rozet kendi rengiyle parlar, kazanılmayan sönük gri + kilit simgesi; bölümü olmayan gezegenler "Coming soon". Üstte "1 of 7 badges earned" özeti.
+  - Rozet görselleri CSS küreleri (`.medal.moon/.earth/.mars/...`). Yeni eklenenler: **Saturn (halkalı), Uranus, Neptune**. Satürn'ün halkası `::after` ile çizilen ince elips.
+  - **Kapanış sahnesinde "Badge earned" animasyonu**: küre bir altın halkadan doğar (`medalPop` + `medalRing`), altında gezegen adı. Kazanılmamışsa "Badge locked" yazar.
+  - **"Next mission" satırı**: kapanışta sıradaki gezegenin küresi + adı ("Ay bitti → sırada Dünya"). Geçiş sahnesinde (`js/gate.js`) de aynı küre çıkıyor (50 → 51'de Mars).
+  - **Z-index tuzağı (yaşandı)**: `#badges` 6, `#menu` 8 — menü açıkken rozet ekranının düğmeleri basılamıyordu. Çözüm: `Levels` ekranıyla aynı desen — açılırken menü kapanır, kapanınca geri açılır. Z-index'lere dokunulmadı.
+  - Tarayıcıda doğrulandı: rozet ekranı, Bölüm 21 kapanışı (Moon · perfect → Next mission Earth), Bölüm 50 kapanışı + geçiş sahnesi (Earth → Next mission Mars). Konsol hatası yok.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
