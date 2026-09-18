@@ -342,6 +342,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Sebep: isin dongusu 3.2 sn, dronun devriye periyodu 2.0 sn. Ikisi birbirine gore kaydigi icin hirsiz **bazen hic kovalamiyordu**; kovalamayinca plandaki sersemletme adimi 12 sn zaman asimina dusuyor, balon patlatilmiyor ve kapsul tavandan cikip kayboluyordu. Oyuncu icin de ayni kumar vardi.
   - Cozum: isin dongusu dronun periyoduna esitlendi (on 0.8 / off 1.2 = 2.0 sn). Iki tehlike artik sabit ritimde. Dogrulama: 8/8 kazaniyor.
 
+- [x] **Sürüm 2.1 paketlendi ve telefona kuruldu** (18 Eyl 2026): `BEX-2.1.apk` / `BEX-2.1.aab` (versionCode 12). `npm test` 76/76, çıkış kodu 0. İmza yine aynı sertifika.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
