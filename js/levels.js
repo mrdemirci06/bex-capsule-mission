@@ -387,6 +387,26 @@ export const LEVELS = [
       { type: 'portal', a: [2.4, 7.4], b: [7.2, 11.4] },
       { type: 'spike', pos: [5.2, 8.2] },
       { type: 'drone', a: [7.2, 6.0], b: [7.2, 7.0], speed: 1.0 }] },
+
+  // ---------- SATÜRN · RAYLI KANCA (`rail`) — tanışma üçlüsü (19 Eyl 2026) ----------
+  // 61 tanışma: kanca halka üstünde döner (45°/sn), kapsül ona asılı çember çizer. Kanca 105°-210°'deyken
+  //    (Bex'in üstü) kesilirse hepsi 3 yıldız (ölçüldü; turun ~üçte biri).
+  { name: 'Ring rider', hint: 'The hook rides the ring — cut when it carries you over Bex', par: 1,
+    hooks: [[6.3, 11.0]], capsule: [6.3, 8.8], ropes: [{ hook: 0, len: 2.2 }],
+    stars: [[5.7, 10.27], [4.4, 10.58], [2.7, 6.0]], goal: [2.6, 2.6],
+    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 }] },
+  // 62: düz ray (teleferik), yavaş (0,9 birim/sn) ki kapsül sallanmadan taşınsın. Sağa giderken kanca x 4,4-5,6'dayken
+  //    kes -> iki kayanın arasından Bex'e. Dönüş yolunda kesen kayaya çarpar.
+  { name: 'Cable car', hint: 'Ride the cable — cut as the car reaches the gap above Bex', par: 1,
+    hooks: [[1.4, 13.6]], capsule: [1.4, 10.8], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[3.5, 10.75], [5.55, 7.4], [5.75, 4.2]], goal: [5.9, 2.6],
+    items: [{ type: 'rail', hook: 0, to: [7.6, 13.6], speed: 0.9 }, { type: 'spike', pos: [3.9, 5.4] }, { type: 'spike', pos: [7.9, 5.4] }] },
+  // 63 sapan: hızlı dönen kanca (95°/sn) kapsülü fırlatır; 315°-15° arasında bırakan altın halkaya uçar,
+  //    halka onu Bex'e sallar (Dünya'nın halkası + Satürn'ün rayı).
+  { name: 'Slingshot ring', hint: 'The ring hook whips you around — let go as it swings toward the gold ring', par: 2,
+    hooks: [[4.2, 11.4]], capsule: [4.2, 9.6], ropes: [{ hook: 0, len: 1.8 }],
+    stars: [[2.6, 11.15], [4.75, 8.55], [5.9, 5.55]], goal: [7.2, 6.3],
+    items: [{ type: 'rail', hook: 0, center: [2.6, 11.4], spin: 95 }, { type: 'grab', pos: [5.9, 7.3], r: 1.8 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------
@@ -424,14 +444,24 @@ export const CHAPTERS = [
       lines: ['The storm was only the doorstep.',
         'Ahead the giant turns — belts of wind wide enough to swallow a moon.',
         'Bex has never flown this deep. Neither have you.'] },
-    end: { kicker: 'Jupiter mission · final delivery', title: 'TO BE', title2: 'CONTINUED', sub: 'THE BELTS HOLD',
-      note: t => `${t}. Bex climbs out of the giant's shadow with the capsule intact. Saturn's rings are already on the horizon — rest here, captain, the run is not over.`,
+    end: { kicker: 'Jupiter mission · final delivery', title: 'GIANT', title2: 'CLEARED', sub: 'THE BELTS HOLD',
+      note: t => `${t}. Bex climbs out of the giant's shadow with the capsule intact. Saturn's rings are already on the horizon — and they are moving.`,
+      btn: 'Next mission' } },
+  // Satürn (19 Eyl 2026): yeni mekanikler raylı kanca (`rail`) ve ip kemirgeni. YAPIM AŞAMASINDA — bölümleri `to`ya
+  // ulaşana dek rozet verilmez (bkz. js/ui.js · medalOf), son var olan bölümde "TO BE CONTINUED" kapanışı çıkar.
+  { name: 'Saturn mission', sub: 'The ring road', from: 60, to: 74, medal: { name: 'Saturn', cls: 'saturn' }, music: 'saturn',
+    sky: ['#5a4a2c', '#2c2848', '#0c0a18'], fog: 0x0c0a18, dust: [0xffffff, 0xffe6b0, 0xc8dcff],
+    gate: { kicker: 'Rings ahead', btn: 'Fly in',
+      lines: ['Nothing here stays where you left it.',
+        'The hooks ride the rings, round and round — the rope goes wherever they go.',
+        'Let go at the right moment and the ring throws you home.'] },
+    end: { kicker: 'Saturn mission · so far', title: 'TO BE', title2: 'CONTINUED', sub: 'THE RINGS KEEP TURNING',
+      note: t => `${t}. Bex has learned to ride the rings — but the ring road runs much further than this. More of Saturn is on its way.`,
       btn: 'All levels' } },
 ];
 // Sonraki gezegen görevleri — henüz bölümü yok, rozet ekranında kilitli durur.
 // Bölüm eklendikçe buradan CHAPTERS'a taşınır (from/to + sky/fog/dust/end ile).
 export const FUTURE_CHAPTERS = [
-  { name: 'Saturn mission',  medal: { name: 'Saturn',  cls: 'saturn'  } },
   { name: 'Uranus mission',  medal: { name: 'Uranus',  cls: 'uranus'  } },
   { name: 'Neptune mission', medal: { name: 'Neptune', cls: 'neptune' } },
 ];

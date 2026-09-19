@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { ITEM, GRAVITY } from './config.js';
 import { S } from './state.js';
-import { scene, capsule, fx, makeHaloTexture, buildTube } from './scene.js';
+import { scene, capsule, fx, makeHaloTexture, buildTube, hookMeshes } from './scene.js';
 import { segDist } from './physics.js';
 import { sfx, buzz } from './audio.js';
 import { worldUnitsPerPixel } from './input.js';
@@ -188,6 +188,23 @@ export function buildItems() {
         if (x > 0.35 && x < 8.65 && y > 0.35 && y < 15.65) { ex = x; ey = y; break; } }
       it.mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff5a1a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
       it.mark.position.set(ex, ey, 0.1); g.add(it.mark);
+    } else if (def.type === 'rail') {
+      // Raylı kanca (Satürn): `hook` numaralı kanca ya `center` etrafında `spin` derece/sn döner (yörünge),
+      // ya da kendi yeri ile `to` arasında `speed` birim/sn gidip gelir (ray). Bağlı ip(ler) kancayla sürüklenir.
+      const [hx, hy] = S.LEVEL.hooks[def.hook]; it.hx0 = hx; it.hy0 = hy; it.timer = 0; it.x = hx; it.y = hy;
+      const line = (w) => new THREE.MeshBasicMaterial({ color:0xffe2a0, transparent:true, opacity:w, blending:THREE.AdditiveBlending, depthWrite:false });
+      if (def.center) {
+        it.cx = def.center[0]; it.cy = def.center[1]; it.r = Math.hypot(hx - it.cx, hy - it.cy);
+        it.ang0 = Math.atan2(hy - it.cy, hx - it.cx); it.spinR = (def.spin || 40) * Math.PI / 180;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(it.r, 0.035, 8, 96), line(0.45)); ring.position.set(it.cx, it.cy, -0.2); g.add(ring);
+        const ring2 = new THREE.Mesh(new THREE.TorusGeometry(it.r, 0.12, 8, 96), line(0.08)); ring2.position.copy(ring.position); g.add(ring2);   // halkanın puslu parıltısı
+        const hub = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), line(0.5)); hub.position.set(it.cx, it.cy, -0.2); g.add(hub);
+      } else {
+        it.tx = def.to[0]; it.ty = def.to[1]; it.len = Math.hypot(it.tx - hx, it.ty - hy) || 1; it.speed = def.speed || 1.5;
+        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, it.len, 8), line(0.5));
+        bar.position.set((hx + it.tx) / 2, (hy + it.ty) / 2, -0.2); bar.rotation.z = Math.atan2(it.ty - hy, it.tx - hx) + Math.PI / 2; g.add(bar);
+        for (const [x, y] of [[hx, hy], [it.tx, it.ty]]) { const k = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 12), line(0.6)); k.position.set(x, y, -0.2); g.add(k); }
+      }
     } else if (def.type === 'wind') {
       // Rüzgâr kuşağı (Jüpiter): yatay şerit; içindeki kapsülün yatay hızını `speed`e doğru çeker
       // (+ sağa, - sola). İpte asılıyken ipi saptırır, balonu sürükler, düşüşü eğer.
@@ -234,7 +251,7 @@ export function buildItems() {
       const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, len, 8), new THREE.MeshBasicMaterial({ color:0xff3b3b, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
       glow.position.copy(beam.position); glow.rotation.copy(beam.rotation); g.add(glow); it.glow = glow;
     }
-    if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor' && def.type !== 'wind') g.position.set(it.x, it.y, 0);
+    if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor' && def.type !== 'wind' && def.type !== 'rail') g.position.set(it.x, it.y, 0);
     scene.add(g); S.items.push(it);
   });
 }
@@ -382,6 +399,13 @@ export function stepItems(dt) {
         it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
       }
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
+    } else if (it.type === 'rail') {
+      it.timer += dt;
+      if (it.cx !== undefined) { const a = it.ang0 + it.spinR * it.timer; it.x = it.cx + Math.cos(a) * it.r; it.y = it.cy + Math.sin(a) * it.r; }
+      else { const ph = (it.timer * it.speed / it.len) % 2, u = ph < 1 ? ph : 2 - ph;   // gidip gelir
+        it.x = it.hx0 + (it.tx - it.hx0) * u; it.y = it.hy0 + (it.ty - it.hy0) * u; }
+      for (const r of S.ropes) if (r.hook === it.hook) {   // kancaya bağlı ipin sabit ucu kancayla gider (kesik parçası da)
+        r.anchor.x = it.x; r.anchor.y = it.y; const p = r.points[0]; p.x = p.px = it.x; p.y = p.py = it.y; }
     } else if (it.type === 'wind') {
       const c = S.capsulePt;
       if (c.x > it.x1 && c.x < it.x2 && Math.abs(c.y - it.yc) < it.h / 2) {
@@ -502,6 +526,8 @@ export function renderItems(t, dt) {
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
       if (it.speed) it.group.position.set(it.x, it.y, 0);   // surukleniyor
+    } else if (it.type === 'rail') {
+      const h = hookMeshes[it.hook]; if (h) h.position.set(it.x, it.y, 0);
     } else if (it.type === 'wind') {
       it.tex.offset.x = t * Math.abs(it.speed) / 1.6 % 1;   // oklar rüzgâr yönünde akar (ters kuşakta doku döndürülmüş, yön kendiliğinden çevrilir)
       it.arrows.material.opacity = 0.32 + Math.sin(t * 2 + it.yc) * 0.08;

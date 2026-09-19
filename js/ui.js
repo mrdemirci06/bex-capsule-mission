@@ -94,8 +94,12 @@ export function uiHideFinale() { document.getElementById('finale').classList.rem
 // Kapanış sahnesinin ardından gelen KENDİ ekranı: büyük gezegen küresi bir halkadan doğar,
 // altında görev özeti, en altta sıradaki gezegen. Her görev sonunda çıkar (geçiş sahnesi gibi bir kerelik değil).
 export const missionEl = document.getElementById('mission');
+// Görev rozeti: bölümleri henüz tamamlanmamış (yapım aşamasındaki) görev rozet VERMEZ — yoksa ilk bölümleri
+// bitiren oyuncu rozeti alır, bölüm eklenince kaybederdi.
+export const chapterWip = c => c.to > LEVELS.length - 1;
+export function medalOf(c) { return chapterWip(c) ? 0 : chapterMedal(c.from, Math.min(c.to, LEVELS.length - 1)); }
 export function showMission(ch, total, max, onDone) {
-  const last = Math.min(ch.to, LEVELS.length - 1), m = chapterMedal(ch.from, last);
+  const last = Math.min(ch.to, LEVELS.length - 1), m = medalOf(ch);
   const n = last - ch.from + 1;
   missionEl.classList.remove('in', 'late');
   document.getElementById('missionKicker').textContent = m ? 'Badge earned' : 'Mission complete';
@@ -105,7 +109,8 @@ export function showMission(ch, total, max, onDone) {
   document.getElementById('missionDetail').textContent =
     `${ch.name} · levels ${ch.from + 1}–${last + 1} · ${total} of ${max} stars`;
   document.getElementById('missionRule').textContent = m === 2 ? 'Perfect run — every level flawless'
-    : m ? `All ${n} levels delivered` : `Finish all ${n} levels to earn this badge`;
+    : m ? `All ${n} levels delivered` : chapterWip(ch) ? `More ${ch.medal.name} levels are coming — finish them all to earn this badge`
+    : `Finish all ${n} levels to earn this badge`;
   // Sıradaki görev: sonraki evren, yoksa henüz bölümü olmayan ilk gezegen
   const nch = CHAPTERS[CHAPTERS.indexOf(ch) + 1] || FUTURE_CHAPTERS[0], nx = document.getElementById('missionNext');
   const soon = !CHAPTERS[CHAPTERS.indexOf(ch) + 1];
@@ -149,7 +154,7 @@ export function showMenu({ onPlay, onDaily, onLevels, onEditor, onBadges }) {
   if (bb) {
     let got = 0;
     CHAPTERS.forEach(c => { const last = Math.min(c.to, LEVELS.length - 1);
-      if (c.from <= LEVELS.length - 1 && chapterMedal(c.from, last)) got++; });
+      if (c.from <= LEVELS.length - 1 && medalOf(c)) got++; });
     bb.querySelector('small').textContent = `${got} / ${CHAPTERS.length + FUTURE_CHAPTERS.length} planets`;
     bb.onclick = () => onBadges && onBadges();
   }
@@ -179,11 +184,11 @@ export function showBadges() {
   CHAPTERS.forEach(ch => {
     const last = Math.min(ch.to, LEVELS.length - 1);
     if (ch.from > LEVELS.length - 1) return badgeCard(grid, ch, 'soon', 'Coming soon');
-    const m = chapterMedal(ch.from, last), n = last - ch.from + 1;
+    const m = medalOf(ch), n = last - ch.from + 1;
     let done = 0; for (let i = ch.from; i <= last; i++) if (bestStars(i) > 0) done++;
     if (m) earned++;
     badgeCard(grid, ch, m === 2 ? 'perfect' : m ? 'earned' : 'locked',
-      m === 2 ? `Perfect · ${n}/${n} levels` : m ? `Earned · ${n}/${n} levels` : `${done}/${n} levels`);
+      m === 2 ? `Perfect · ${n}/${n} levels` : m ? `Earned · ${n}/${n} levels` : chapterWip(ch) ? `${done}/${n} levels · more coming` : `${done}/${n} levels`);
   });
   FUTURE_CHAPTERS.forEach(ch => badgeCard(grid, ch, 'soon', 'Coming soon'));
   const total = CHAPTERS.length + FUTURE_CHAPTERS.length;
@@ -222,7 +227,7 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
   LEVELS.forEach((lv, i) => {
     const c = heads.get(i);
     if (c) {
-      const last = Math.min(c.to, LEVELS.length - 1), m = chapterMedal(c.from, last);
+      const last = Math.min(c.to, LEVELS.length - 1), m = medalOf(c);
       const h = document.createElement('div'); h.className = 'chapHead';
       h.innerHTML = `<span class="medal ${c.medal.cls}${m ? ' earned' : ''}${m === 2 ? ' perfect' : ''}"></span>`
         + `<b>${c.name}</b><small>Levels ${c.from + 1}–${last + 1} · ${c.medal.name} badge`

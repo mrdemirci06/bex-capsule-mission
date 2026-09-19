@@ -144,7 +144,9 @@ Kimlik = oyuncunun ekranı görür görmez "burası başka" demesi: gök + müzi
 | 6 | Lazer davranışları: **gizli** (`stealth`, Mars 35 Ember lock + 38 Dark beat'e uygulandı) · **süpüren** (`pivot` + `spin` ya da `swing`/`period`; Jüpiter 56 **Lighthouse** + 57 **Clockwork**, eski Belt runner / Belt thief'in yerine) | **TAMAM** (19 Eyl 2026) |
 | 7 | **Rüzgâr kuşağı** (`wind`: yatay şerit, akan oklar) + Jüpiter 46 **Trade winds** · 47 **Sky current** · 48 **Gale** (eski High wire / Blind spot / Crosswind'in yerine) | **TAMAM** (19 Eyl 2026) |
 | 8 | **Sabırsız ped** (`hold`: pedin köşesinde sayaç, süre dolunca kendisi bırakır) + Dünya 19 **Impatient pad** (eski Escape route'un yerine) · 22 First light, 28 Ember gate, 30 Pad ladder'ın pedleri sabırsız oldu | **TAMAM** (19 Eyl 2026) |
-| 9 | Satürn: raylı kanca + ip kemirgeni + 15 bölüm | |
+| 9a | **Satürn iskeleti** (gök, `saturn` müziği, geçiş sahnesi, kapanış; yapım aşamasındaki görev rozet vermez) + **raylı kanca** (`rail`: `center`+`spin` yörünge ya da `to`+`speed` ray) + 61 Ring rider · 62 Cable car · 63 Slingshot ring | **TAMAM** (19 Eyl 2026) |
+| 9b | Satürn: ip kemirgeni + 3 bölüm | sırada |
+| 9c | Satürn: yörüngede dönen diken/dron + kalan bölümler (75'e kadar) | |
 | 10 | Uranüs, Neptün | |
 
 Her yeni mekanik: `js/items.js` (kur/adım/dokun/çiz) + editör araç çubuğu + `tests/levels.test.mjs`

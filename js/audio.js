@@ -88,6 +88,8 @@ export const music = (() => {
     { bass: f(-29), tones: MIN }, { bass: f(-28), tones: MAJ }, { bass: f(-29), tones: MIN }, { bass: f(-31), tones: MAJ } ];
   const JUPITER = [ // Dm – B♭ – Gm – A: ağır, destansı, armonik minör
     { bass: f(-31), tones: MIN }, { bass: f(-35), tones: MAJ }, { bass: f(-38), tones: MIN }, { bass: f(-36), tones: MAJ } ];
+  const SATURN = [  // F – Am – Dm – C: rüya gibi, geniş, halkalar arasında süzülme
+    { bass: f(-40), tones: MAJ }, { bass: f(-36), tones: MIN }, { bass: f(-31), tones: MIN }, { bass: f(-33), tones: MAJ } ];
   const TRACKS = {
     // gain: parçanın toplam sesi · arpEvery: kaç adımda bir arpej notası · bass/kick/hat: hangi adımlarda
     // oct: arpej/ped kaç oktav aşağı · bright: süzgeç açıklığı (1 = parlak, <1 = koyu/boğuk ton)
@@ -112,6 +114,9 @@ export const music = (() => {
     // Jüpiter: yavaş, derin, uzun ped — dev gezegenin ağırlığı
     jupiter: { gain: 0.68, arpEvery: 4, arpVol: 0.05, bass: [0, 8, 12], bassVol: 0.3, padVol: 0.09,
             kick: [0], hat: [], blip: false, oct: -1, bright: 0.42, prog: JUPITER, bpm: 84 },
+    // Satürn: sinüs arpej, uzun ped, seyrek vuruş, parlak "uzak sinyal" — buzlu ve süzülen
+    saturn: { gain: 0.66, arpEvery: 2, arpVol: 0.07, arpType: 'sine', bass: [0, 10], bassVol: 0.2, padVol: 0.085,
+            kick: [], hat: [6, 14], blip: true, oct: -1, bright: 0.62, prog: SATURN, bpm: 92 },
   };
   const BPM = 104, STEP = 15 / BPM;   // 16'lık nota süresi (sn) ~ 0.144 (yankı buna göre; parçalar kendi temposunu verebilir)
   let ctx = null, out = null, dry = null, timer = 0, next = 0, step = 0, name = null, hidden = false, noiseBuf = null;

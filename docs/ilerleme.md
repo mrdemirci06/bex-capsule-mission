@@ -400,6 +400,13 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 22 First light, 30 Pad ladder'a `hold: 5`; 28 Ember gate'e `hold: 4.6`. Ölçüldü: hemen kesip hiç dokunmayan 22 ve 30'da kaybediyor. 28'de 5 sn'de ped tesadüfen karanlık fazda bırakıyordu (tembel oyuncu kazanıyordu) → 4,6'ya indirildi.
   - Tek başına tam `npm test`: 81/81 (üç tur).
 - [x] **Sürüm 2.3 paketlendi ve telefona kuruldu** (19 Eyl 2026): `BEX-2.3.apk` / `BEX-2.3.aab` (versionCode 14), telefonun İndirilenler klasörüne de kopyalandı. İçinde gezegen mekanik planının 1-8. adımları. Aynı imza — ilerleme korunuyor.
+- [x] **Adım 9a — Satürn açıldı + raylı kanca** (19 Eyl 2026):
+  - `CHAPTERS`'a **Saturn mission** (61-75, "The ring road"): altın-mor gök, `saturn` müziği (F-Am-Dm-C, 92 bpm, sinüs arpej), "Rings ahead" geçiş sahnesi (`progress.gate4`), kapanış "TO BE CONTINUED". Satürn `FUTURE_CHAPTERS`'tan çıktı. Jüpiter kapanışı "GIANT CLEARED / Next mission" oldu.
+  - **Yapım aşamasındaki görev rozet vermez:** rozet eskiden var olan son bölüme göre hesaplanıyordu → 3 bölümlük Satürn'ü bitiren rozet alır, bölüm eklenince kaybederdi. `js/ui.js · medalOf/chapterWip` (görev ekranı, menü sayacı, rozet ekranı, bölüm listesi hepsi bundan). Görev ekranında "More Saturn levels are coming".
+  - **Raylı kanca** `{ type: 'rail', hook, center, spin }` (yörünge; yarıçap ve başlangıç açısı kancanın bölümdeki yerinden) ya da `{ type: 'rail', hook, to, speed }` (gidip gelen ray). Kancaya bağlı ipin sabit ucu (kesik parçası da) kancayla gider; ipler artık hangi kancaya bağlı olduklarını biliyor (`rope.hook`).
+  - 61 **Ring rider** (yörünge 45°/sn; kanca 105°-210°'de kesilirse hepsi 3 yıldız) · 62 **Cable car** (ray 0,9 birim/sn — 1,8'de kapsül sallanıyor, iniş öğrenilemez çıktı; sağa giderken x 4,4-5,6) · 63 **Slingshot ring** (yörünge 95°/sn fırlatır, altın halka yakalar; 315°-15°).
+  - Akış oynatılarak doğrulandı: Bölüm 60 → GIANT CLEARED → görev ekranı (Next: Saturn 61-63) → geçiş sahnesi → 61; 63 → TO BE CONTINUED → görev ekranı (rozet yok, sıradaki Uranüs).
+  - `npm test` artık **84** (63 bölüm + 21 günlük): 84/84; bir turda dokunulmamış 24 bir kez düştü (tek başınayken de nadiren oluyor), sonraki iki tur temiz.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

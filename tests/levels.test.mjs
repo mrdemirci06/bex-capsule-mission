@@ -132,6 +132,10 @@ const PLANS = [
   [['cut', 0, 'true'],
    ['tap', 2.4, 11.8, 'Math.abs(c.y - 11.8) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[1].timer % 3.0) > 1.8 && (items[1].timer % 3.0) < 2.0'],
    ['tap', 7.2, 6.5, 'c.x > 6.8 && c.y < 11.0']],
+  // ---------- SATURN · 61-63 rayli kanca (kesimi kancanin acisina / yerine bagla) ----------
+  [['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 140 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 170']],
+  [['cut', 0, 'items[0].x > 4.8 && items[0].timer * 0.9 / 6.2 % 2 < 1']],
+  [['cut', 0, 'items[0].timer > 0.9 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 > 330 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 < 355']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});
