@@ -52,6 +52,7 @@ js/items.js         ip kemirgeni (`crawler`), raylı kanca (`rail`), rüzgâr ku
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri + rozet ekranı (showBadges) + kapanışta rozet animasyonu
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
+js/store.js         tam sürüm hakkı (satın alma): isFull/setFull, FREE_LEVELS=15 (Ay bedava). Kilit yalnızca menü/bölüm ekranı yolunda; test kancası `load()` dinlemez
 js/save.js          localStorage ilerleme + gezegen rozeti (chapterMedal — ilerlemeden hesaplanır, ayrı kayıt anahtarı yok)
 js/gate.js          görevler arası uyarı sahnesi (siyah ekran + sis + satır satır yazı + sıradaki gezegenin küresi; video değil)
 js/stats.js         oynanış istatistikleri (yalnızca cihazda; menüde yıldız sayacına 5 dokunuş)
