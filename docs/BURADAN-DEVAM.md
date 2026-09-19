@@ -1,6 +1,6 @@
 # Buradan devam
 
-> **19 Eyl 2026 (akşam) — MOLA. Satürn bitti: 75 bölüm, `npm test` 96/96. Telefonda 2.3 (60 bölüm) var.**
+> **19 Eyl 2026 (akşam) — MOLA. Satürn bitti: 75 bölüm, `npm test` 96/96. Telefonda 2.4 (75 bölüm, versionCode 15) kurulu.**
 >
 > Bu oturumda yapılanlar (ayrıntı `docs/gezegen-mekanik-plani.md` + `docs/ilerleme.md`):
 > gezegen başına müzik · fitil sayacı · Dünya: tutunma halkası + sabırsız ped · Mars: meteor + gizli lazer ·
@@ -8,7 +8,7 @@
 > yörüngede dönen diken/dron, final "Ring road", Satürn rozeti.
 >
 > **Moladan dönünce sıradaki seçenekler:**
-> 1. Sürüm 2.4 paketle, telefona kur (61-75 henüz telefonda değil) — `android/app/build.gradle` versionCode 15.
+> 1. ~~Sürüm 2.4~~ YAPILDI: `BEX-2.4.apk/.aab`, telefonda + İndirilenler'de. Sonraki paket versionCode 16.
 > 2. 2.3/2.4 test geri bildirimine göre ince ayar (bkz. aşağıdaki "Denerken bak" listesi).
 > 3. Test kararsızlığı: dokunulmamış eski bölümler ara sıra düşüyor (yük altında sık, tek başına nadir).
 > 4. Uranüs (76-90): yerçekimi düğmesi + itici kuyu (plan: `docs/gezegen-mekanik-plani.md` §3).

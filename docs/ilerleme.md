@@ -421,6 +421,7 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Taramada yakalanan ölçüm hatası: koşul dikenlerde olmayan `timer` alanına bakıyordu, kesim hiç yapılmadı ve her şey "kaybetti" göründü. Sonuç şüpheli derecede tekdüzeyse önce tek bir denemeyi ayrıntılı aç.
   - Satürn kapanışı "RINGS CLEARED" oldu; 61-75 bitince görev ekranı "Badge earned · All 15 levels delivered" (oynatılarak doğrulandı), sıradaki Uranüs "coming in a later update".
   - `npm test` artık **96** (75 + 21): tek başına iki tur 96/96.
+- [x] **Sürüm 2.4 paketlendi ve telefona kuruldu** (19 Eyl 2026): `BEX-2.4.apk` / `BEX-2.4.aab` (versionCode 15), İndirilenler'e de kopyalandı. 75 bölüm (Satürn dahil). Aynı imza — ilerleme korunuyor.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum
