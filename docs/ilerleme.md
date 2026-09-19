@@ -412,6 +412,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 64 **Crawler** (tanışma; lazer 2,4/1,6 bekletir, `teach` eli kemirgende; ilk karanlıkta kes ya da at + ikinci karanlık) · 65 **Night ferry** (62'nin aynası; kemirgen teleferikten hızlı → atmak şart) · 66 **Crawler ring** (61'in aynası, ters ve yavaş yörünge, aynı ipte iki kemirgen; ikisini at, 340°-60°'de kes).
   - Ölçüldü: hiçbir şey yapmayan / atmadan bekleyen kaybediyor; atan her kesim anında 3 yıldız.
   - `npm test` artık **87** (66 + 21): tek başına iki tur 87/87.
+- [x] **Adım 9c — yörüngede dönen engeller + Satürn 67-69** (19 Eyl 2026): diken ve hırsız drona `center`, `r`, `orbit` (derece/sn), `angle`. Diken çember üstünde döner; dron hat yerine çemberde devriye gezer (kovalama/sersemletme aynı). Yolu soluk bir iz halkasıyla önceden görünür (diken kırmızı, dron mor; iz sahnede durur, `resetLevel` temizler). Alan adı `orbit` (dikenin kendi `spin`i kendi ekseninde dönüş, çakışmasın).
+  - 67 **Rock wheel** (tanışma: çarkın ortasından düş; kayalar 105°-15°'de iken kes, yarı tur güvenli) · 68 **Moon thief** (dron çemberin uzak yarısındayken, 240°-90°, kes; yanlış anda kestiysen sersemlet) · 69 **Gears** (61'in kancası + kaya çarkı, ikisi de 45°/sn KİLİTLİ; kanca 135°-180°).
+  - 69'da ölçülen tuzak: çarkın başlangıç açısı 90° olsa pencere HİÇ açılmıyor (bölüm çözülemez), 45°'de tur başına 0,7 sn; 0° seçildi (~1,2 sn).
+  - `npm test` artık **90** (69 + 21): tek başına iki tur 90/90.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

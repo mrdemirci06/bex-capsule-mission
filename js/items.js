@@ -51,7 +51,8 @@ export function buildItems() {
       it.flames = []; for (let k = 0; k < 10; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color: k%2 ? 0x39e6ff : 0xffffff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false })); sp.scale.set(0.5,0.5,1); scene.add(sp); it.flames.push(sp); }
     } else if (def.type === 'spike') {
       // Diken sabit durabilir (pos) ya da iki nokta arasinda suruklenebilir (a-b, evren 3)
-      it.x = def.pos ? def.pos[0] : def.a[0]; it.y = def.pos ? def.pos[1] : def.a[1];
+      if (def.center) orbitSetup(it, def, g, 0xff6a5a);   // yörüngede dönen diken (Satürn)
+      else { it.x = def.pos ? def.pos[0] : def.a[0]; it.y = def.pos ? def.pos[1] : def.a[1]; }
       if (def.a && def.b) { it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1];
         it.speed = def.speed || 0.9; it.len = Math.hypot(it.bx - it.ax, it.by - it.ay) || 1; it.t = 0; it.dir = 1; }
       const core = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 0), itemMats.spike); g.add(core);
@@ -104,10 +105,10 @@ export function buildItems() {
         new THREE.MeshBasicMaterial({ color:0x39e6ff, transparent:true, opacity:0.18, blending:THREE.AdditiveBlending, depthWrite:false }));
       g.add(it.well);
     } else if (def.type === 'drone') {
-      it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1];
-      it.speed = def.speed || ITEM.droneSpeed; it.len = Math.hypot(it.bx - it.ax, it.by - it.ay) || 1;
-      it.t = 0; it.dir = 1; it.mode = 'patrol'; it.stun = 0; it.holding = false;
-      it.x = it.ax; it.y = it.ay;
+      it.t = 0; it.dir = 1; it.mode = 'patrol'; it.stun = 0; it.holding = false; it.speed = def.speed || ITEM.droneSpeed;
+      if (def.center) orbitSetup(it, def, g, 0xc9b6ff);   // yörüngede devriye (Satürn): hat yerine çember
+      else { it.ax = def.a[0]; it.ay = def.a[1]; it.bx = def.b[0]; it.by = def.b[1];
+        it.len = Math.hypot(it.bx - it.ax, it.by - it.ay) || 1; it.x = it.ax; it.y = it.ay; }
       const shell = new THREE.MeshStandardMaterial({ color:0x4a3a8a, metalness:0.6, roughness:0.35, emissive:0x2a1a60, emissiveIntensity:0.4 });
       const trim = new THREE.MeshStandardMaterial({ color:0xc9b6ff, metalness:0.4, roughness:0.4 });
       const hull = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 20), shell); hull.scale.set(1.15, 0.8, 1); g.add(hull);
@@ -292,6 +293,17 @@ function knockCrawler(it) {
   it.gone = true; it.group.visible = false;
   fx.popBurst(it.x, it.y); buzz(20); sfx.drop();
 }
+// Yörünge (Satürn): diken ve dron `center` etrafında `r` yarıçapında `orbit` derece/sn döner.
+// Görsel iz: soluk halka (dönen engelin yolu önceden görünsün). Grup sahnenin kökünde durur.
+function orbitSetup(it, def, g, color) {
+  it.cx = def.center[0]; it.cy = def.center[1]; it.r = def.r || 1.8;
+  it.oang = (def.angle || 0) * Math.PI / 180; it.ospin = (def.orbit || 40) * Math.PI / 180;
+  it.x = it.cx + Math.cos(it.oang) * it.r; it.y = it.cy + Math.sin(it.oang) * it.r;
+  const track = new THREE.Mesh(new THREE.TorusGeometry(it.r, 0.03, 6, 96),
+    new THREE.MeshBasicMaterial({ color, transparent:true, opacity:0.28, blending:THREE.AdditiveBlending, depthWrite:false }));
+  track.position.set(it.cx, it.cy, -0.25); scene.add(track); it.track = track;
+}
+function orbitStep(it, dt) { it.oang += it.ospin * dt; it.x = it.cx + Math.cos(it.oang) * it.r; it.y = it.cy + Math.sin(it.oang) * it.r; }
 // Süpüren lazerin açısı (zamana göre) ve ucunun konumu
 function sweepAngle(it) {
   if (it.swingR) { const [a1, a2] = it.swingR; it.ang = (a1 + a2) / 2 + (a2 - a1) / 2 * Math.sin(it.timer / it.period * Math.PI * 2); }
@@ -377,7 +389,9 @@ export function stepItems(dt) {
       const c = S.capsulePt, ox = it.x, oy = it.y;
       if (it.stun > 0) it.stun -= dt;
       const free = !S.ropes.some(r => r.alive);          // ipe asili kapsulu calamaz
-      const tx = it.ax + (it.bx - it.ax) * it.t, ty = it.ay + (it.by - it.ay) * it.t;
+      const orb = it.cx !== undefined;
+      const tx = orb ? it.cx + Math.cos(it.oang) * it.r : it.ax + (it.bx - it.ax) * it.t;
+      const ty = orb ? it.cy + Math.sin(it.oang) * it.r : it.ay + (it.by - it.ay) * it.t;
       const gx = c.x, gy = c.y + 0.55, gd = Math.hypot(gx - it.x, gy - it.y) || 1e-6;
       if (it.mode === 'hold') {                          // calip YANA kaciyor (Bex'dan uzaga), ekrandan cikarsa kayip
         it.x += it.fleeDir * ITEM.droneFlee * dt;
@@ -396,9 +410,12 @@ export function stepItems(dt) {
           it.x += (tx - it.x) / bd * st; it.y += (ty - it.y) / bd * st;
         } else {
           it.mode = 'patrol';
-          it.t += it.dir * it.speed * dt / it.len;       // a -> b -> a gidip gelir
-          if (it.t >= 1) { it.t = 1; it.dir = -1; } else if (it.t <= 0) { it.t = 0; it.dir = 1; }
-          it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
+          if (orb) orbitStep(it, dt);                    // çember üstünde döner
+          else {
+            it.t += it.dir * it.speed * dt / it.len;     // a -> b -> a gidip gelir
+            if (it.t >= 1) { it.t = 1; it.dir = -1; } else if (it.t <= 0) { it.t = 0; it.dir = 1; }
+            it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
+          }
         }
       }
       const dvx = it.x - ox, dvy = it.y - oy;
@@ -420,7 +437,8 @@ export function stepItems(dt) {
         break;
       }
     } else if (it.type === 'spike') {
-      if (it.speed) {   // surukleniyor: a -> b -> a (dron devriyesi gibi, ama yavas ve sessiz)
+      if (it.cx !== undefined) orbitStep(it, dt);
+      else if (it.speed) {   // surukleniyor: a -> b -> a (dron devriyesi gibi, ama yavas ve sessiz)
         it.t += it.dir * it.speed * dt / it.len;
         if (it.t >= 1) { it.t = 1; it.dir = -1; } else if (it.t <= 0) { it.t = 0; it.dir = 1; }
         it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
@@ -547,7 +565,7 @@ export function renderItems(t, dt) {
       it.well.material.opacity = inside ? 0.3 + Math.sin(t * 3) * 0.1 : 0.16;   // kapsül kuyudayken sınır parlar
       it.well.rotation.z = t * 0.15;
     } else if (it.type === 'drone') {
-      it.group.position.set(it.x, it.y + Math.sin(t * 5 + it.ax) * 0.04, 0);
+      it.group.position.set(it.x, it.y + Math.sin(t * 5 + (it.ax ?? it.cx)) * 0.04, 0);
       const spin = it.stun > 0 ? 4 : 26;
       it.rotors.forEach((r, k) => { r.rotation.z = t * spin * (k ? -1 : 1); r.material.opacity = it.stun > 0 ? 0.25 : 0.75; });
       it.group.rotation.z = -(it.x - (it.px0 ?? it.x)) * 2.2;   // gittigi yone dogru hafif yatar
@@ -562,7 +580,7 @@ export function renderItems(t, dt) {
       }
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
-      if (it.speed) it.group.position.set(it.x, it.y, 0);   // surukleniyor
+      if (it.speed || it.cx !== undefined) it.group.position.set(it.x, it.y, 0);   // surukleniyor / yörüngede
     } else if (it.type === 'crawler') {
       if (it.gone) continue;
       it.placed = true;

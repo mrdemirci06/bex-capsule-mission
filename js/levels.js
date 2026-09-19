@@ -429,6 +429,26 @@ export const LEVELS = [
     stars: [[3.3, 10.27], [4.6, 10.58], [6.3, 6.0]], goal: [6.4, 2.6],
     items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: -35 },
       { type: 'crawler', rope: 0, delay: 0.3, speed: 1.0 }, { type: 'crawler', rope: 0, delay: 1.3, speed: 1.0 }] },
+
+  // ---------- SATÜRN · YÖRÜNGEDE DÖNEN ENGELLER (diken/dron `center`+`r`+`orbit`) — 19 Eyl 2026 ----------
+  // 67 tanışma: düşüş hattı, üstünde iki kayanın döndüğü çarkın ortasından geçer. Kayalar 105°-15° iken kes (yarı tur).
+  { name: 'Rock wheel', hint: 'The rocks turn like a wheel — cut once they swing clear of your line', par: 1,
+    hooks: [[4.5, 13.8]], capsule: [4.5, 11.2], ropes: [{ hook: 0, len: 2.6 }],
+    stars: [[4.5, 9.8], [4.5, 7.0], [4.5, 4.0]], goal: [4.5, 2.6],
+    items: [{ type: 'spike', center: [4.5, 7.0], r: 1.7, orbit: 50, angle: 90 }, { type: 'spike', center: [4.5, 7.0], r: 1.7, orbit: 50, angle: 270 }] },
+  // 68: hırsız dron çemberde devriye gezer; sol ucu düşüş hattına değer, sağ ucu görüş dışında.
+  //     Dron 240°-90° (uzak yarı) iken kes; yanlış anda kestiysen drona dokunup sersemlet.
+  { name: 'Moon thief', hint: 'The thief circles the ring — drop while it is on the far side, or tap it to stun it', par: 1,
+    hooks: [[3.0, 13.8]], capsule: [3.0, 11.2], ropes: [{ hook: 0, len: 2.6 }],
+    stars: [[3.0, 9.6], [3.0, 7.0], [3.0, 4.2]], goal: [3.0, 2.6],
+    items: [{ type: 'drone', center: [5.6, 7.0], r: 2.2, orbit: 45, angle: 180 }] },
+  // 69 usta (dişliler): 61'in dönen kancası + kaya çarkı, İKİSİ AYNI HIZDA (45°/sn) kilitli — çark her kanca turunda
+  //     iki kez hizalanır, faz kaymaz. Çark 0°'dan başlar (90°'de pencere HİÇ açılmıyordu). Kanca 135°-180° iken kes.
+  { name: 'Gears', hint: 'Two wheels turn together — wait until the hook and the rocks line up over Bex', par: 1,
+    hooks: [[6.3, 11.0]], capsule: [6.3, 8.8], ropes: [{ hook: 0, len: 2.2 }],
+    stars: [[5.7, 10.27], [4.4, 10.58], [2.7, 3.9]], goal: [2.6, 2.6],
+    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 },
+      { type: 'spike', center: [2.6, 6.0], r: 1.3, orbit: 45, angle: 0 }, { type: 'spike', center: [2.6, 6.0], r: 1.3, orbit: 45, angle: 180 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------

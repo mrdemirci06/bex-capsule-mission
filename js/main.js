@@ -50,7 +50,7 @@ function startLevel(hudText) {
 function resetLevel() {
   for (const m of S.ropeMeshes) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
   S.ropes = []; S.ropeMeshes = []; S.newRopes = [];
-  for (const it of S.items) { if (it.string) scene.remove(it.string); if (it.flames) it.flames.forEach(f => scene.remove(f)); }
+  for (const it of S.items) { if (it.string) scene.remove(it.string); if (it.flames) it.flames.forEach(f => scene.remove(f)); if (it.track) scene.remove(it.track); }
   buildItems();
   S.capsulePt = makePoint(S.LEVEL.capsule[0], S.LEVEL.capsule[1]);
   for (const r of S.LEVEL.ropes) { const [hx, hy] = S.LEVEL.hooks[r.hook]; const rp = new Rope({ x: hx, y: hy }, S.capsulePt, r.len); rp.hook = r.hook; rp.idx = S.LEVEL.ropes.indexOf(r); addRope(rp); }   // rp.idx: kemirgen ipini bulsun   // rp.hook: raylı kanca ipini bulsun
