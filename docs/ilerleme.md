@@ -445,6 +445,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Bölüm adları görevlere uyduruldu** (20 Eyl 2026, geri bildirim: "20'de Final yazıyor"). Adlar 15'erlik gezegen görevlerinden önce konmuştu. 15 Night watch → **Homecoming** (Ay finali, kapanış "YOU BROUGHT BEX HOME") · 20 Final run → **Double beat** · 21 Homecoming → **Step down** (ipucu: "every drop on the dark beat") · Mars'taki "Ember"ler (Ember = Dünya): 34 → **Storm climb**, 35 → **Dust lock**, 37 → **Red run**, 45 → **Storm chain** · 50 Ember's end (Jüpiter'in ortası) → **Gate thief** · 61 ipucu çoğul ("meteors"). Kayıtlar sıra numarasıyla tutulduğu için ilerleme etkilenmez. `npm test` 96/96.
 
+- [x] **Sürüm 2.8 (versionCode 19)** (20 Eyl 2026): yeni bölüm adları; imzalı APK/AAB (`BEX-2.8.apk/.aab`), telefona `adb install -r` ile kuruldu.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
