@@ -451,6 +451,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Gelir modeli kararı + gizlilik politikası sayfası** (20 Eyl 2026): Emre reklam sordu, **reklamsız + tek seferlik açma** seçildi (Ay görevi bedava, kalan 60 bölüm tek ödemeyle açılır; ödüllü reklam ileride isteğe bağlı olarak düşünülebilir). Gerekçe: reklam SDK'sı Avrupa onay penceresi + reklam kimliği izni + yeni veri beyanı getiriyor, oyunun izinsiz/çevrimdışı sadeliğini bozuyor ve bu ölçekte tek satın almadan az kazandırıyor. Politika sayfası `docs/privacy/index.html` (İngilizce + Türkçe, oyunun renkleri, açık/koyu tema). İletişim adresi ve yayın yeri bekliyor: Emre oyuna özel yeni bir e-posta açacak, sayfa ayrı bir HERKESE AÇIK GitHub deposunda Pages ile yayınlanacak (oyun deposu özel kalır). **Satın alma kilidi ilk yayından ÖNCE eklenmeli** — önce bedava yayınlayıp sonra bölüm kilitlemek ilk oyuncuları kızdırır.
 
+- [x] **Gizlilik politikası yayında + satın alma planı** (20 Eyl 2026): sayfa `https://github.com/mrdemirci06/bex-privacy` deposunda (herkese açık, yalnızca `index.html`), iletişim adresi `bexgamecapsule@gmail.com`. Pages ayarı Emre'de. Satın alma kilidinin beş adımlık planı: `docs/satin-alma-plani.md` (hak katmanı → kilit arayüzü → Play Billing eklentisi → Console ürünü + gerçek cihaz testi → metinler).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
