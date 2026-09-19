@@ -478,12 +478,14 @@ export const LEVELS = [
   //     kanca 270°-330° (Bex'e varmadan) iken bırak, rüzgâr taşır.
   //     Zorlaştırıldı (19 Eyl 2026, "fazla kolay"): yörünge 45 -> 60°/sn (6 sn'lik bekleme 4,4'e iner), ~3,2 sn'de
   //     kapsüle varan kemirgen (atmak şart), geç bırakılanın rüzgârla kaydığı yere kaya (7,95; 4,0).
-  //     Ölçüldü: 3 yıldız 260°-290°, kazanç 255°-305°. (Hemen kesen yıldızsız kazanır — rüzgâr taşır, eskisi gibi.)
+  //     Ölçüldü: 3 yıldız 260°-290°, kazanç 255°-305°. Hemen kesen rüzgârla Bex'e taşınıyordu -> ikinci kaya (6,9; 7,3)
+  //     o yolu keser (ilk 0,65 sn kayıp). Daha sola/alta koyma: geç ama iyi bırakışla yolu y<6'da birleşiyor, ikinci turu da keser.
+  //     Kalan açık: ~0,66-0,72 sn'de kesen 2 yıldızla geçer (0,05 sn, elle yakalanmaz).
   { name: 'Ring gale', hint: 'Knock off the crawler — the wind below pushes right, so let go before the hook reaches Bex', par: 2,
     hooks: [[6.3, 11.0]], capsule: [6.3, 8.8], ropes: [{ hook: 0, len: 2.2 }],
     stars: [[5.7, 10.27], [4.4, 10.58], [6.0, 4.4]], goal: [6.8, 2.6],
     items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 60 }, { type: 'wind', y: 5.6, h: 2.4, speed: 4 },
-      { type: 'spike', pos: [7.95, 4.0] }, { type: 'crawler', rope: 0, delay: 0.5, speed: 0.8 }] },
+      { type: 'spike', pos: [7.95, 4.0] }, { type: 'crawler', rope: 0, delay: 0.5, speed: 0.8 }, { type: 'spike', pos: [6.9, 7.3] }] },
   // 72: deniz feneri lazeri (56) ~4 sn bekletir, kemirgen ~2,5 sn'de gelir -> at, ışın geçince kes. (Jüpiter + Satürn)
   //     Üç kemirgen (19 Eyl 2026, geri bildirim): 0,6 sn arayla yola çıkar, ~2,9 / 3,5 / 4,1 sn'de varır — hepsi
   //     pencere (~4,1 sn) açılmadan -> üçünü de atmak şart (biri atlanınca kayıp, ölçüldü). Kesim 90°-140°.

@@ -439,6 +439,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Sürüm 2.6 (versionCode 17)** (19 Eyl 2026): Satürn canlandırma (61/67/68/70/71/72/73); imzalı APK/AAB (`BEX-2.6.apk/.aab`), telefona `adb install -r` ile kuruldu.
 
+- [x] **71 hemen kesme açığı kapandı** (19 Eyl 2026): ikinci kaya (6,9; 7,3). Ölçüldü: ilk 0,65 sn'de kesen kaybeder, iyi pencere (258°-290°) ve pencereyi kaçırıp ikinci turda kesme bozulmadı. (6,85; 7,4) açığı tamamen kapatıyordu ama dönen kapsülü ikinci turda vuruyordu. Kalan: ~0,05 sn'lik 2 yıldızlı an. `npm test` 96/96.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
