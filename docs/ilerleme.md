@@ -455,6 +455,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Satın alma Adım 1 — hak katmanı** (20 Eyl 2026): `js/store.js` (`isFull` / `setFull` / `isPaidLevel` / `isLockedByStore`, `FREE_LEVELS = 15`). Kayıt anahtarı `capsule.full.v1`, ilerlemeden ayrı; geliştirici anahtarı `capsule.dev.full`. `save.js · isUnlocked` kilidi dinliyor, `main.js` kilitli bölüme geçişte bölüm ekranına düşüyor (`goLevel`; Adım 2'de satın alma kartı olacak). Ölçüldü: 75 bölümü bitmiş ama satın almamış oyuncuda ilk kilitli 16, 60 bölüm kilitli, CONTINUE 15'te duruyor; dev/satın alma anahtarıyla hepsi açık. Günlük bölüm ve editör serbest. `npm test` 96/96 (test kancası `load()` kilidi dinlemiyor).
 
+- [x] **Eski oyunculara hediye** (20 Eyl 2026, Emre'nin kararı): kilit gelmeden önce 15'ten ileride bölüm bitirmiş kayıtlara tam sürüm açık sayılır (`capsule.gift.v1`; `js/store.js` içinde açılışta bir kez çalışır, ilerlemeyi doğrudan localStorage'dan okur — `save.js` store'u içe aktardığı için ters yön döngü olurdu). Ölçüldü: yalnızca Ay'ı bitirene ve yalnızca günlük oynayana hediye YOK (günlük anahtarları `dly...` sayıya çevrilmediği için elenmiş), 16'yı bitirene ve 75'i bitirene hediye VAR. `npm test` 96/96.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

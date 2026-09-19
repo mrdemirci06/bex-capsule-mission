@@ -19,6 +19,25 @@ export function setFull(v) {
   try { if (full) localStorage.setItem(KEY, '1'); else localStorage.removeItem(KEY); } catch (e) {}
 }
 
+// Eski oyunculara hediye: kilit gelmeden ÖNCE ücretli bölgede bölüm bitirmiş olan kayıtlara
+// tam sürüm açık sayılır (20 Eyl 2026 kararı). Oyun o tarihte mağazada değildi; yalnızca
+// deneme paketini kuranlar etkileniyor ve oynadıkları bölümleri kaybetmesinler diye.
+// İlerleme doğrudan localStorage'dan okunur: save.js bu dosyayı içe aktarıyor, ters yönde
+// içe aktarım döngü yaratırdı.
+const GIFT = 'capsule.gift.v1';   // hediye verildi (Adım 2'de kart bunu görüp teşekkür edecek)
+export function isGift() { try { return localStorage.getItem(GIFT) === '1'; } catch (e) { return false; } }
+(function grandfather() {
+  if (full) return;
+  try {
+    const p = JSON.parse(localStorage.getItem('capsule.progress.v1') || '{}') || {};
+    for (const k of Object.keys(p)) {
+      const i = k.startsWith('done') ? Number(k.slice(4)) : Number(k);
+      if (!Number.isInteger(i) || i < FREE_LEVELS) continue;         // yıldız/rozet anahtarları elenir
+      if (p[k] === true || p[k] > 0) { setFull(true); localStorage.setItem(GIFT, '1'); return; }
+    }
+  } catch (e) {}
+})();
+
 // Bu bölüm ücretli kısımda mı (satın alınmamışsa kilitli)
 export function isPaidLevel(i) { return i >= FREE_LEVELS; }
 
