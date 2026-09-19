@@ -479,11 +479,15 @@ export const LEVELS = [
     items: [{ type: 'laser', pivot: [2.1, 7.0], len: 4.2, spin: 50, angle: 250 }, { type: 'crawler', rope: 0, delay: 0.5, speed: 1.1 }] },
   // 73 usta: üst üste iki kaya çarkı, ters yönde AYNI hızda (kilitli). Alt çark 0°'dan (tarandı: 90° ve 135°'te
   //     pencere yok denecek kadar dar). Üst çark 120°-160° iken kes (3 sn'nin ~1 sn'si).
-  { name: 'Twin wheels', hint: 'Two wheels, one gap — cut when both swing clear of your line', par: 1,
+  //    + meteor (19 Eyl 2026): güvenli kesim 1,8-2,9 sn (+3 sn'de bir). Soldaki meteor (dönem 3 sn, uyarı 0,8) pencere
+  //    açılmadan çarpar -> patlatmak şart (patlatmadan kesen her anda kaybeder, ölçüldü). Sağdaki kapalı fazda gelir.
+  { name: 'Twin wheels', hint: 'Smash the meteors — then cut when both wheels swing clear of your line', par: 2,
     hooks: [[4.5, 14.2]], capsule: [4.5, 11.8], ropes: [{ hook: 0, len: 2.4 }],
     stars: [[4.5, 10.4], [4.5, 7.2], [4.5, 3.8]], goal: [4.5, 2.6],
     items: [{ type: 'spike', center: [4.5, 9.0], r: 1.4, orbit: 60, angle: 0 }, { type: 'spike', center: [4.5, 9.0], r: 1.4, orbit: 60, angle: 180 },
-      { type: 'spike', center: [4.5, 5.4], r: 1.4, orbit: -60, angle: 0 }, { type: 'spike', center: [4.5, 5.4], r: 1.4, orbit: -60, angle: 180 }] },
+      { type: 'spike', center: [4.5, 5.4], r: 1.4, orbit: -60, angle: 0 }, { type: 'spike', center: [4.5, 5.4], r: 1.4, orbit: -60, angle: 180 },
+      { type: 'meteor', a: [-0.4, 11.8], b: [10, 11.8], speed: 4.2, warn: 0.8, every: 3, delay: 0 },
+      { type: 'meteor', a: [10, 11.6], b: [-1, 12.0], speed: 4, every: 3, delay: 1.5 }] },
   // 74 usta: 16'nın altın halkası kendiliğinden Bex'e sallar, yayın dibinde kaya çarkı döner. Çark 120°-165° iken kes.
   { name: 'Ring and wheel', hint: 'The ring swings you through the wheel — cut when the rocks turn away', par: 1,
     hooks: [[1.85, 13.2]], capsule: [1.85, 10.6], ropes: [{ hook: 0, len: 2.6 }],
