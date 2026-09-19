@@ -395,6 +395,10 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - Test kancası `waitTap` artık `'items[0].x'` gibi ifade koordinatı alır (hareketli balona dokunmak için).
   - İlk sürümde sağa esen kuşağın okları sola akıyordu — iki kare karşılaştırılarak yakalandı, düzeltildi.
   - Tek başına iki tam `npm test`: 81/81, 81/81.
+- [x] **Adım 8 — sabırsız ped** (19 Eyl 2026): pede `hold: sn`. Kapsül pedin 1 birim içindeyken sayar, bitince ped kendisi kapanır (oyuncu yine önce dokunabilir). Pedin sağ üst köşesinde sayaç rozeti (bekleme turkuaz, sayarken altın, son 2 sn kırmızı; bırakınca kaybolur). Sayaç rozeti fitilli balonla ORTAK parça oldu (`makeCountBadge` / `drawCount`). Pedin dönen parçaları alt gruba (`padRot`) alındı ki sayaç dönmesin. Editöre **Timed pad** aracı.
+  - 19 Escape route → **Impatient pad** (tanışma: ped 4 sn tutar, bırakınca jeti ateşle; jet y 9,4-6,6 hepsi 3 yıldız).
+  - 22 First light, 30 Pad ladder'a `hold: 5`; 28 Ember gate'e `hold: 4.6`. Ölçüldü: hemen kesip hiç dokunmayan 22 ve 30'da kaybediyor. 28'de 5 sn'de ped tesadüfen karanlık fazda bırakıyordu (tembel oyuncu kazanıyordu) → 4,6'ya indirildi.
+  - Tek başına tam `npm test`: 81/81 (üç tur).
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

@@ -82,11 +82,12 @@ export const LEVELS = [
     stars: [[2.2, 10.1], [4.4, 10.45], [4.8, 7.35]], goal: [1.75, 5.25],
     items: [{ type: 'grab', pos: [2.2, 11.7], r: 1.7 }, { type: 'grab', pos: [6.7, 10.1], r: 1.8 },
       { type: 'grab', pos: [3.5, 6.4], r: 2.2 }, { type: 'spike', pos: [4.2, 9.0] }] },
-  { name: 'Escape route', hint: 'Jet into the wormhole, then fall clear of the asteroids', par: 2,
-    hooks: [[2.4, 13.4]], capsule: [2.4, 10.6], ropes: [{ hook: 0, len: 2.8 }],
-    stars: [[2.4, 9.0], [3.3, 7.6], [5.6, 3.9]], goal: [6.7, 2.6],
-    items: [{ type: 'jet', pos: [1.2, 7.6], dir: [1, 0.1] }, { type: 'portal', a: [4.2, 7.55], b: [4.6, 4.6] },
-      { type: 'spike', pos: [2.4, 5.6] }] },
+  // ---------- Dünya: SABIRSIZ PED (`hold`) — tanışma (19 Eyl 2026, eski 19 Escape route'un yerine) ----------
+  // 19: ped 4 sn tutup kendisi bırakır; oyuncu jeti ateşleyip kapsülü Bex'e iter. Jet y 9,4-6,6 arası hepsi 3 yıldız.
+  { name: 'Impatient pad', hint: 'This pad lets go by itself — watch its clock and have the jet ready', par: 2,
+    hooks: [[2.2, 14.2]], capsule: [2.2, 12.4], ropes: [{ hook: 0, len: 1.8 }],
+    stars: [[2.2, 11.4], [2.2, 8.9], [6.6, 3.5]], goal: [6.7, 2.6],
+    items: [{ type: 'magnet', pos: [2.2, 10.4], hold: 4 }, { type: 'jet', pos: [0.9, 6.6], dir: [1, 0.25] }] },
   { name: 'Final run', hint: 'Hold, dodge the thief, thread the wormhole, beat both beams', par: 2,
     hooks: [[2.2, 13.6]], capsule: [2.2, 11.0], ropes: [{ hook: 0, len: 2.6 }],
     stars: [[2.2, 9.8], [6.8, 8.4], [6.8, 4.3]], goal: [6.8, 2.6],
@@ -113,10 +114,11 @@ export const LEVELS = [
       { type: 'magnet', pos: [3.0, 8.8] }] },
 
   // ---------- EVREN 2 "Ember reach" · Bölüm 22-: kizil gokte harmanlanmis mekanikler ----------
-  { name: 'First light', hint: 'A new sky — two beams, and rocks in between', par: 2,
+  // 22, 28, 30: pedler SABIRSIZ (hold 5, 19 Eyl 2026) — isin dongusu 2,6-2,8 sn + oturma ~1 sn; oyuncuya 1-2 firsat
+  { name: 'First light', hint: 'Two beams, rocks between — the pad will not wait forever', par: 2,
     hooks: [[4.5, 13.4]], capsule: [4.5, 11.0], ropes: [{ hook: 0, len: 2.4 }],
     stars: [[4.5, 10.8], [4.5, 7.4], [4.5, 5.2]], goal: [4.5, 2.6],
-    items: [{ type: 'magnet', pos: [4.5, 10.4] },
+    items: [{ type: 'magnet', pos: [4.5, 10.4], hold: 5 },
       { type: 'laser', a: [0.4, 6.4], b: [8.6, 6.4], on: 1.0, off: 1.8 },
       { type: 'spike', pos: [3.0, 4.8] }, { type: 'spike', pos: [6.0, 4.8] },
       { type: 'laser', a: [0.4, 3.6], b: [8.6, 3.6], on: 1.2, off: 1.6 }] },
@@ -149,10 +151,10 @@ export const LEVELS = [
     stars: [[6.5, 8.8], [5.4, 6.2], [3.9, 3.6]], goal: [2.8, 2.6],
     items: [{ type: 'planet', pos: [3.0, 7.4], pull: 34, range: 4.6 },
       { type: 'spike', pos: [6.1, 4.6] }] },
-  { name: 'Ember gate', hint: 'Drop on the dark beat — the gate does the rest', par: 2,
+  { name: 'Ember gate', hint: 'Drop on the dark beat before the pad lets go — the gate does the rest', par: 2,
     hooks: [[2.2, 13.6]], capsule: [2.2, 11.0], ropes: [{ hook: 0, len: 2.6 }],
     stars: [[2.2, 9.8], [7.0, 8.0], [7.0, 4.2]], goal: [7.0, 2.6],
-    items: [{ type: 'magnet', pos: [2.2, 8.8] },
+    items: [{ type: 'magnet', pos: [2.2, 8.8], hold: 4.6 },   // 4,6: hemen kesip bekleyen isina duser (5'te tesadufen karanlik fazda birakiyordu)
       { type: 'portal', a: [2.2, 5.8], b: [7.0, 9.4] },
       { type: 'laser', a: [4.4, 5.6], b: [8.8, 5.6], on: 1.0, off: 1.6 }] },
 
@@ -162,12 +164,12 @@ export const LEVELS = [
     items: [{ type: 'portal', a: [4.5, 8.0], b: [1.8, 10.4] },
       { type: 'spike', pos: [0.6, 5.6] }, { type: 'spike', pos: [3.0, 5.6] },
       { type: 'drone', a: [3.2, 3.6], b: [6.6, 3.6], speed: 2.6 }] },
-  { name: 'Pad ladder', hint: 'Pad to pad — a beam waits between them', par: 3,
+  { name: 'Pad ladder', hint: 'Pad to pad — both clocks are ticking, and a beam waits between them', par: 3,
     hooks: [[2.4, 13.6]], capsule: [2.4, 12.4], ropes: [{ hook: 0, len: 1.2 }],
     stars: [[2.4, 12.0], [2.4, 9.0], [2.4, 3.4]], goal: [2.4, 2.6],
-    items: [{ type: 'magnet', pos: [2.4, 11.8] },
+    items: [{ type: 'magnet', pos: [2.4, 11.8], hold: 5 },
       { type: 'laser', a: [0.4, 10.4], b: [8.6, 10.4], on: 1.0, off: 1.6 },
-      { type: 'magnet', pos: [2.4, 7.2] },
+      { type: 'magnet', pos: [2.4, 7.2], hold: 5 },
       { type: 'laser', a: [0.4, 4.0], b: [8.6, 4.0], on: 1.0, off: 1.8 }] },
   // ---------- Mars: METEOR — tanışma üçlüsü (19 Eyl 2026, eski 31-33'ün yerine) ----------
   // 31 tanışma: meteor hattı düşüş yolunu keser. Geçtikten sonra kes ya da uçarken dokunup parçala.

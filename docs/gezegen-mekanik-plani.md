@@ -143,7 +143,7 @@ Kimlik = oyuncunun ekranı görür görmez "burası başka" demesi: gök + müzi
 | 5 | **Teslim sayacı** (`time`: üst ortada halkalı rozet, son 5 sn kırmızı + tık) + Jüpiter 49 **Countdown** (eski Last gate'in yerine) · 50'ye 14 sn · 51'e 12 sn | **TAMAM** (19 Eyl 2026) |
 | 6 | Lazer davranışları: **gizli** (`stealth`, Mars 35 Ember lock + 38 Dark beat'e uygulandı) · **süpüren** (`pivot` + `spin` ya da `swing`/`period`; Jüpiter 56 **Lighthouse** + 57 **Clockwork**, eski Belt runner / Belt thief'in yerine) | **TAMAM** (19 Eyl 2026) |
 | 7 | **Rüzgâr kuşağı** (`wind`: yatay şerit, akan oklar) + Jüpiter 46 **Trade winds** · 47 **Sky current** · 48 **Gale** (eski High wire / Blind spot / Crosswind'in yerine) | **TAMAM** (19 Eyl 2026) |
-| 8 | Sabırsız ped (sayaçlı) | |
+| 8 | **Sabırsız ped** (`hold`: pedin köşesinde sayaç, süre dolunca kendisi bırakır) + Dünya 19 **Impatient pad** (eski Escape route'un yerine) · 22 First light, 28 Ember gate, 30 Pad ladder'ın pedleri sabırsız oldu | **TAMAM** (19 Eyl 2026) |
 | 9 | Satürn: raylı kanca + ip kemirgeni + 15 bölüm | |
 | 10 | Uranüs, Neptün | |
 

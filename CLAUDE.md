@@ -45,7 +45,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Bex, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         rüzgâr kuşağı (`wind`), lazer (düz / gizli `stealth` / süpüren `pivot`), meteor (`meteor`, uyarı + dokununca parçalanır), tutunma alanı (`grab`, yeni ipi `S.newRopes` ile ister), balon (fitilli olabilir: `fuse`, sayaçlı), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped, mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
+js/items.js         rüzgâr kuşağı (`wind`), lazer (düz / gizli `stealth` / süpüren `pivot`), meteor (`meteor`, uyarı + dokununca parçalanır), tutunma alanı (`grab`, yeni ipi `S.newRopes` ile ister), balon (fitilli olabilir: `fuse`, sayaçlı), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped (sabırsız olabilir: `hold`), mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri + rozet ekranı (showBadges) + kapanışta rozet animasyonu
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
@@ -119,6 +119,10 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Test planında kesimi meteorun konumuna bağla: `items[k].phase === 'fly' && items[k].x > X` (phase: idle | warn | fly). Önce `tools/design.mjs` ile kesim anını tarayıp güvenli aralığı ölç.
 - Aynı hatta iki meteor güvenli aralığı çok daraltır (1,5 sn'de ~0,3 sn). Tanışma üçlüsünde tek meteor kullan.
 - `every`, `fly + warn + 0,2`'den kısa olamaz (kod zorlar). İlk geçiş zamanı `delay + warn`.
+
+## Sabırsız ped (`hold`) kuralları (19 Eyl 2026)
+- `hold`, test planının en uzun bekleyişinden uzun olmalı (oturma ~1 sn + bir ışın döngüsü). Kısa kalırsa ped testten önce bırakır.
+- **Hiç dokunmadan bekleyen oyuncunun kaybettiğini ölç** (`probe.mjs <n> '[["cut",0,"true"]]'`). Kendiliğinden bırakış tesadüfen güvenli ana denk gelirse sabırsızlık süs olur (28'de yaşandı, 5 → 4,6).
 
 ## Rüzgâr kuşağı (`wind`) kuralları (19 Eyl 2026)
 - Düşen kapsül kuşağı ~0,2 sn'de geçer, az sapar. Rüzgârı kapsülün oyalandığı yere koy: asılı kapsül (ip yatar), balon yolculuğu.

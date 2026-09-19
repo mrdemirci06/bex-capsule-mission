@@ -36,7 +36,8 @@ const PLANS = [
   [['cut', 0, 'true'], ['cut', 'live', 'items[0].used && c.x > 3.4 && c.x > c.px']],
   [['cut', 0, 'true'], ['cut', 'live', 'items[0].used && !items[1].used && c.x > 2.8 && c.x > c.px'],
    ['cut', 'live', 'items[1].used && !items[2].used && c.x < 6.3 && c.x < c.px']],
-  [['cut', 0, 'true'], ['tap', 1.2, 7.6, 'c.y < 8.2']],
+  // 19 Impatient pad: ped kendisi birakir (hold 4), dusen kapsule jeti ates et
+  [['cut', 0, 'true'], ['tap', 0.9, 6.6, 'c.y < 7.8 && c.y < c.py && items[0].on === false']],
   [['cut', 0, 'true'], ['tap', 2.2, 8.8, 'Math.abs(c.y - 8.8) < 0.25 && items[2].x < 1.8 && (items[3].timer % 2.5) > 0.95 && (items[3].timer % 2.5) < 1.1']],
   // iki lazerin birlikte karardigi dar aralik
   // 21 FINAL: ped -> lazer -> ped -> balon (yukari, lazeri ikinci kez gec) -> portal -> yandaki ped -> son dusus

@@ -27,6 +27,7 @@ const TOOLS = [
   { id: 'jet',     icon: '➤',  label: 'Jet' },
   { id: 'magnet',  icon: '◎',  label: 'Magnet' },
   { id: 'grab',    icon: '◌',  label: 'Grab' },
+  { id: 'hold',    icon: '⏲',  label: 'Timed pad' },
   { id: 'planet',  icon: '🪐', label: 'Planet' },
   { id: 'portal',  icon: '⊚',  label: 'Portal' },
   { id: 'spike',   icon: '✸',  label: 'Spike' },
@@ -163,6 +164,7 @@ function place(w) {
     case 'jet': lv.items.push({ type: 'jet', pos: [x, y], dir: [x < WORLD_W / 2 ? 1 : -1, 0.3] }); break;
     case 'magnet': lv.items.push({ type: 'magnet', pos: [x, y] }); break;
     case 'grab': lv.items.push({ type: 'grab', pos: [x, y] }); break;
+    case 'hold': lv.items.push({ type: 'magnet', pos: [x, y], hold: 4 }); break;
     case 'planet': lv.items.push({ type: 'planet', pos: [x, y] }); break;
     case 'spike': lv.items.push({ type: 'spike', pos: [x, y] }); break;
     case 'sweep': lv.items.push({ type: 'laser', pivot: [x, y], len: 3.5, spin: 60 }); break;

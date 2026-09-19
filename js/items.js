@@ -34,12 +34,8 @@ export function buildItems() {
       // fuse verilmeyen balonlar eskisi gibi sonsuza kadar tasir (1-50 hic etkilenmez).
       it.fuse = def.fuse || 0; it.fuseT = it.fuse;
       if (it.fuse) {   // balonun içinde okunabilir sayaç: kalan saniye + eriyen halka
-        const cv = document.createElement('canvas'); cv.width = cv.height = 128;
-        const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
-        it.fuseSp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent:true, depthWrite:false, depthTest:false }));
-        it.fuseSp.scale.set(0.78, 0.78, 1);   // merkezde: balon y ekseninde döndüğü için z kaydırması sayacı yörüngeye sokar
-        it.fuseSp.renderOrder = 5; g.add(it.fuseSp);
-        it.fuseCv = cv; it.fuseTex = tex; it.fuseKey = ''; drawFuse(it);
+        it.fb = makeCountBadge(0.78); g.add(it.fb.sp);   // merkezde: balon y ekseninde döndüğü için z kaydırması sayacı yörüngeye sokar
+        drawFuse(it);
       }
       // kapsüle bağlanınca ince ip
       it.string = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color:0x9fe8ff })); it.string.visible = false; scene.add(it.string);
@@ -66,22 +62,26 @@ export function buildItems() {
       it.spin = (Math.random() - 0.5) * 1.2;
     } else if (def.type === 'magnet') {
       it.x = def.pos[0]; it.y = def.pos[1]; it.on = def.on !== false; it.phase = Math.random() * 6;
-      const pad = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.11, 12, 40), itemMats.magnet); g.add(pad);   // kapsülü çevreleyen halka
+      // Sabırsız ped (Dünya): `hold` sn tuttuktan sonra kendisi bırakır. Dönen parçalar it.padRot'de, sayaç sabit durur.
+      it.hold = def.hold || 0; it.holdT = it.hold; it.padRot = new THREE.Group(); g.add(it.padRot);
+      const pad = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.11, 12, 40), itemMats.magnet); it.padRot.add(pad);   // kapsülü çevreleyen halka
       for (let k = 0; k < 4; k++) {   // dört kutup çubuğu
         const a = k / 4 * Math.PI * 2 + Math.PI / 4;
         const bar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.14, 0.14), itemMats.magnet);
-        bar.position.set(Math.cos(a) * 0.92, Math.sin(a) * 0.92, 0); bar.rotation.z = a; g.add(bar);
+        bar.position.set(Math.cos(a) * 0.92, Math.sin(a) * 0.92, 0); bar.rotation.z = a; it.padRot.add(bar);
       }
       it.core = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.035, 8, 48),   // halka üzerindeki parlak akım
-        new THREE.MeshStandardMaterial({ color:0x39e6ff, emissive:0x39e6ff, emissiveIntensity:1.3 })); g.add(it.core);
+        new THREE.MeshStandardMaterial({ color:0x39e6ff, emissive:0x39e6ff, emissiveIntensity:1.3 })); it.padRot.add(it.core);
       it.rings = [];   // dışa doğru genişleyen alan halkaları (açıkken görünür)
       for (let k = 0; k < 3; k++) {
         const r = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 48),
           new THREE.MeshBasicMaterial({ color:0x39e6ff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
-        g.add(r); it.rings.push(r);
+        it.padRot.add(r); it.rings.push(r);
       }
       it.halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x39e6ff, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
-      it.halo.scale.set(3.2, 3.2, 1); g.add(it.halo);
+      it.halo.scale.set(3.2, 3.2, 1); it.padRot.add(it.halo);
+      if (it.hold) { it.hb = makeCountBadge(0.72); it.hb.sp.position.set(1.2, 0.85, 0.3);   // sağ üst köşe: kapsülün ve düşüş hattının dışında
+        g.add(it.hb.sp); drawCount(it.hb, it.holdT, it.hold, false); }
     } else if (def.type === 'planet') {
       it.x = def.pos[0]; it.y = def.pos[1];
       it.r = def.r || ITEM.planetR; it.pull = def.pull || ITEM.planetPull; it.range = def.range || ITEM.planetRange;
@@ -256,21 +256,31 @@ function sweepAngle(it) {
 }
 // Fitil sayacını çiz: koyu rozet, kalan süre kadar halka, ortada tam saniye.
 // Yalnızca görünen değer değişince yeniden çizilir (her karede değil).
-function drawFuse(it) {
-  const u = Math.max(0, it.fuseT / it.fuse), n = Math.max(0, Math.ceil(it.fuseT - 1e-6));
-  const key = n + ':' + Math.round(u * 48);
-  if (key === it.fuseKey) return; it.fuseKey = key;
-  const ctx = it.fuseCv.getContext('2d'), late = it.attached && it.fuseT < 2;
+function drawFuse(it) { drawCount(it.fb, it.fuseT, it.fuse, it.attached); }
+// Sayaç rozeti (fitilli balon, sabırsız ped): koyu daire + kalan süre kadar halka + ortada tam saniye.
+// Bekleme turkuaz, sayarken altın, son 2 sn kırmızı. Yalnız görünen değer değişince yeniden çizilir.
+function makeCountBadge(size) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent:true, depthWrite:false, depthTest:false }));
+  sp.scale.set(size, size, 1); sp.renderOrder = 5;
+  return { sp, cv, tex, key: '' };
+}
+function drawCount(b, remain, total, running) {
+  const u = Math.max(0, remain / total), n = Math.max(0, Math.ceil(remain - 1e-6));
+  const key = n + ':' + Math.round(u * 48) + ':' + running;
+  if (key === b.key) return; b.key = key;
+  const ctx = b.cv.getContext('2d'), late = running && remain < 2;
   ctx.clearRect(0, 0, 128, 128);
   ctx.fillStyle = 'rgba(12,8,34,0.78)'; ctx.beginPath(); ctx.arc(64, 64, 50, 0, Math.PI * 2); ctx.fill();
   ctx.lineWidth = 9; ctx.lineCap = 'round';
   ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.arc(64, 64, 52, 0, Math.PI * 2); ctx.stroke();
-  ctx.strokeStyle = late ? '#ff3b3b' : (it.attached ? '#ffc93c' : '#39e6ff');
+  ctx.strokeStyle = late ? '#ff3b3b' : (running ? '#ffc93c' : '#39e6ff');
   ctx.beginPath(); ctx.arc(64, 64, 52, -Math.PI / 2, -Math.PI / 2 + u * Math.PI * 2); ctx.stroke();
   ctx.fillStyle = late ? '#ff6b6b' : '#ffffff';
   ctx.font = '800 72px "Baloo 2", "Fredoka", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(String(n), 64, 70);
-  it.fuseTex.needsUpdate = true;
+  b.tex.needsUpdate = true;
 }
 // Fizik tarafı (sabit adımda çağrılır). Dönüş: 'shatter' → kapsül parçalandı
 // Balonu patlat: elle dokunarak da olur, fitil bitince de
@@ -299,6 +309,10 @@ export function stepItems(dt) {
     } else if (it.type === 'magnet') {
       if (!it.on) continue;
       const dx = it.x - S.capsulePt.x, dy = it.y - S.capsulePt.y, d = Math.hypot(dx, dy) || 1e-6;
+      if (it.hold && d < 1.0) {   // sabırsız ped: kapsül üstündeyken sayar, bitince kendisi bırakır
+        it.holding = true; it.holdT -= dt;
+        if (it.holdT <= 0) { it.holdT = 0; it.on = false; it.holding = false; buzz(15); sfx.magnet(false); continue; }
+      }
       if (d > ITEM.magnetRange) continue;
       const k = 1 - d / ITEM.magnetRange;                        // merkeze yaklaştıkça güçlenir
       const damp = Math.max(0, 1 - ITEM.magnetDrag * k * dt);    // alan kapsülü yavaşlatır (yakalama)
@@ -455,7 +469,8 @@ export function renderItems(t, dt) {
         const d = 0.9 + ((t * 6 + k * 0.4) % 3.2); sp.position.set(it.x + it.dx * d + (Math.random()-0.5)*0.2, it.y + it.dy * d + (Math.random()-0.5)*0.2, 0.1);
         sp.scale.setScalar(0.35 + d * 0.18); sp.material.opacity = Math.max(0, 0.9 - d * 0.25); });
     } else if (it.type === 'magnet') {
-      it.group.rotation.z = it.on ? t * 0.9 : it.group.rotation.z * 0.98;
+      it.padRot.rotation.z = it.on ? t * 0.9 : it.padRot.rotation.z * 0.98;
+      if (it.hb) { drawCount(it.hb, it.holdT, it.hold, it.on && !!it.holding); it.hb.sp.visible = it.holdT > 0; }   // bıraktıktan sonra rozet kaybolur
       const near = Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.magnetRange;
       it.core.material.emissiveIntensity = it.on ? (near ? 2.2 : 1.3) : 0.15;
       it.core.scale.setScalar(it.on ? 1 + Math.sin(t * 5 + it.phase) * 0.06 : 0.94);
