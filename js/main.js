@@ -4,7 +4,7 @@ import { LEVELS, CHAPTERS, chapterOf, chapterEndAt, nextChapterStart } from './l
 import { makeDaily, dailyKey, dailyLabel } from './daily.js';
 import { initEditor, openEditor, savedLevel } from './editor.js';
 import { S } from './state.js';
-import { progress, saveProgress, bestStars, dailyStars } from './save.js';
+import { progress, saveProgress, bestStars, dailyStars, isUnlocked } from './save.js';
 import { statsSession, statsStart, statsEnd, statsReport, statsReset } from './stats.js';
 import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
@@ -97,6 +97,9 @@ function startFinale(ch) {
 // Menude fizik durur (S.game.state = 'menu'); arkada bolum 1 donmus halde durur.
 let fromMenu = false;   // seviye ekrani menuden mi acildi (Close nereye donecek)
 function openLevels() { showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false)); }
+// Bolume gec, ama satin alma kilidine takiliyorsa bolum ekranina dus.
+// (Adim 2'de burasi "tam surumu ac" kartini acacak - docs/satin-alma-plani.md)
+function goLevel(i) { if (!isUnlocked(i)) { openLevels(); return; } loadLevel(i); }
 let menuBackdrop = false;   // menu arka planinda Bolum 1 yukleniyor; bu bir "deneme" degil
 function openMenu() {
   menuBackdrop = true; loadLevel(0); menuBackdrop = false;   // arka plan sahnesi (donuk)
@@ -126,7 +129,7 @@ document.getElementById('finaleBtn').addEventListener('click', () => {
       showGate(nch.gate, () => loadLevel(next), nch.medal);
       return;
     }
-    loadLevel(next);
+    goLevel(next);
   });
 });
 function shatterCapsule() {
@@ -144,7 +147,7 @@ function loseLevel(reason) {
 }
 ui.btn.addEventListener('click', () => {
   if (S.game.state === 'win' && S.daily) showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
-  else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) loadLevel(S.levelIndex + 1);
+  else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) goLevel(S.levelIndex + 1);
   else if (S.game.state === 'win') showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
   else resetLevel();
 });

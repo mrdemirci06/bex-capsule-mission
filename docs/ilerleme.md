@@ -453,6 +453,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Gizlilik politikası yayında + satın alma planı** (20 Eyl 2026): sayfa `https://github.com/mrdemirci06/bex-privacy` deposunda (herkese açık, yalnızca `index.html`), iletişim adresi `bexgamecapsule@gmail.com`. Pages ayarı Emre'de. Satın alma kilidinin beş adımlık planı: `docs/satin-alma-plani.md` (hak katmanı → kilit arayüzü → Play Billing eklentisi → Console ürünü + gerçek cihaz testi → metinler).
 
+- [x] **Satın alma Adım 1 — hak katmanı** (20 Eyl 2026): `js/store.js` (`isFull` / `setFull` / `isPaidLevel` / `isLockedByStore`, `FREE_LEVELS = 15`). Kayıt anahtarı `capsule.full.v1`, ilerlemeden ayrı; geliştirici anahtarı `capsule.dev.full`. `save.js · isUnlocked` kilidi dinliyor, `main.js` kilitli bölüme geçişte bölüm ekranına düşüyor (`goLevel`; Adım 2'de satın alma kartı olacak). Ölçüldü: 75 bölümü bitmiş ama satın almamış oyuncuda ilk kilitli 16, 60 bölüm kilitli, CONTINUE 15'te duruyor; dev/satın alma anahtarıyla hepsi açık. Günlük bölüm ve editör serbest. `npm test` 96/96 (test kancası `load()` kilidi dinlemiyor).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
