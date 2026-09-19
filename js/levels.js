@@ -447,10 +447,15 @@ export const LEVELS = [
       { type: 'meteor', a: [10, 11.0], b: [-1, 11.4], speed: 4, every: 3.6, delay: 1.8 }] },
   // 68: hırsız dron çemberde devriye gezer; sol ucu düşüş hattına değer, sağ ucu görüş dışında.
   //     Dron 240°-90° (uzak yarı) iken kes; yanlış anda kestiysen drona dokunup sersemlet.
-  { name: 'Moon thief', hint: 'The thief circles the ring — drop while it is on the far side, or tap it to stun it', par: 1,
+  //     + meteor (19 Eyl 2026, "fazla kolay"): dron 105°'den başlar -> hemen kesen kaybeder, pencere ~2,4 sn'de açılır.
+  //     Sağdaki alçak meteor ondan önce çarpar (patlatmak şart); patlatan 2,4-4,1 sn'de keser, geç kalanı çapraz
+  //     meteor bulur, onu da patlatan 6 sn'ye kadar keser (dönem 4 sn = dronun yarım turu, ölçüldü).
+  { name: 'Moon thief', hint: 'Smash the meteors — drop while the thief is on the far side, or tap it to stun it', par: 2,
     hooks: [[3.0, 13.8]], capsule: [3.0, 11.2], ropes: [{ hook: 0, len: 2.6 }],
     stars: [[3.0, 9.6], [3.0, 7.0], [3.0, 4.2]], goal: [3.0, 2.6],
-    items: [{ type: 'drone', center: [5.6, 7.0], r: 2.2, orbit: 45, angle: 180 }] },
+    items: [{ type: 'drone', center: [5.6, 7.0], r: 2.2, orbit: 45, angle: 105 },
+      { type: 'meteor', a: [10, 11.2], b: [-1, 11.2], speed: 4.5, every: 4, delay: 0 },
+      { type: 'meteor', a: [10, 13.6], b: [-1, 9.7], speed: 4.5, every: 4, delay: 2 }] },
   // 69 usta (dişliler): 61'in dönen kancası + kaya çarkı, İKİSİ AYNI HIZDA (45°/sn) kilitli — çark her kanca turunda
   //     iki kez hizalanır, faz kaymaz. Çark 0°'dan başlar (90°'de pencere HİÇ açılmıyordu). Kanca 135°-180° iken kes.
   { name: 'Gears', hint: 'Two wheels turn together — wait until the hook and the rocks line up over Bex', par: 1,

@@ -143,7 +143,7 @@ const PLANS = [
    ['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 25 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 45 && items[0].timer > 1']],
   // 67-69 yorunge: kesimi donen engelin / kancanin acisina bagla (olculen guvenli araliklarin ortasi)
   [['tap', 'items[2].x', 'items[2].y', "items[2].phase === 'fly' && items[2].x > 1.5"], ['cut', 0, 'items[2].timer > 2.7 && items[2].timer < 3.1']],   // 67: soldaki meteoru patlat, pencerenin ortasında kes
-  [['cut', 0, "items[0].mode === 'patrol' && ((Math.atan2(items[0].y - 7.0, items[0].x - 5.6) * 180 / Math.PI) + 360) % 360 > 280 && ((Math.atan2(items[0].y - 7.0, items[0].x - 5.6) * 180 / Math.PI) + 360) % 360 < 340"]],
+  [['tap', 'items[1].x', 'items[1].y', "items[1].phase === 'fly' && items[1].x < 7.5"], ['cut', 0, 'items[1].timer > 2.9 && items[1].timer < 3.5']],   // 68: meteoru patlat, dron uzakken kes
   [['cut', 0, 'items[0].timer < 7 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 145 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 170']],
   // 70-75 Saturn karisimlari + final (olculen guvenli araliklarin ortasi)
   [['tap', 'items[3].x', 'items[3].y', "items[3].phase === 'fly' && items[3].x < 7.5"], ['cut', 0, 'items[0].x > 4.8 && items[0].timer * 0.9 / 6.2 % 2 < 1']],
