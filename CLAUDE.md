@@ -19,6 +19,7 @@ Oyunun tanıtımı, teknik künye ve Play Store yayın rehberi: `docs/proje-ve-y
 - Oyun içi metinler **İngilizce** (UI, kart, ipucu). Kod yorumları Türkçe.
 - Her değişiklikte **tek bir şeyi** değiştir, çalışan halini göster, onay almadan sonraki adıma geçme.
 - "**Yapıldı ≠ kaydedildi**": her çalışan adımdan sonra `git commit` at ve `docs/ilerleme.md`'ye bir satır ekle.
+- Depo GitHub'da **özel** olarak duruyor: `https://github.com/mrdemirci06/bex-capsule-mission` (uzak ad `origin`, dal `master`). Emre 20 Eyl 2026'da "sormadan yükleyebilirsin" dedi — **her commit'ten sonra `git push` yap**, ayrıca izin isteme. İmza anahtarı (`android/capsule-release.jks`, `android/keystore.properties`) .gitignore'da; özel depoya bile koyma.
 - Fiziğe (`js/physics.js`), kesme/dokunma girdisine (`js/input.js`) veya nesne davranışına (`js/items.js`) dokunduysan **mutlaka** `npm run build && npm test` çalıştır; tüm seviyelerin hâlâ 3 yıldızla çözüldüğünü doğrula.
 - Görsel dil: koyu lacivert uzay + turkuaz / mor / pembe / altın. Soluk ve sıkıcı olmasın. Kapsül magenta çekirdekli cam kapsül; yıldızlar altın; ip turkuaz, gerilince turuncu.
 
