@@ -432,10 +432,15 @@ export const LEVELS = [
 
   // ---------- SATÜRN · YÖRÜNGEDE DÖNEN ENGELLER (diken/dron `center`+`r`+`orbit`) — 19 Eyl 2026 ----------
   // 67 tanışma: düşüş hattı, üstünde iki kayanın döndüğü çarkın ortasından geçer. Kayalar 105°-15° iken kes (yarı tur).
-  { name: 'Rock wheel', hint: 'The rocks turn like a wheel — cut once they swing clear of your line', par: 1,
+  //    Bekleme boş geçmesin (20 Eyl 2026, "Satürn sıkıcı" geri bildirimi): asılı kapsüle iki yandan sırayla meteor gelir,
+  //    meteor dönemi = çarkın yarım turu (3,6 sn, kilitli). Çark 170°'den: ilk pencere (2,3-3,5 sn) soldaki meteor
+  //    çarpmadan AÇILMAZ -> onu patlatmak şart. Geç kalanı sağdaki meteor bulur (ölçüldü).
+  { name: 'Rock wheel', hint: 'Smash the meteors while you wait — cut once the rocks swing clear of your line', par: 2,
     hooks: [[4.5, 13.8]], capsule: [4.5, 11.2], ropes: [{ hook: 0, len: 2.6 }],
     stars: [[4.5, 9.8], [4.5, 7.0], [4.5, 4.0]], goal: [4.5, 2.6],
-    items: [{ type: 'spike', center: [4.5, 7.0], r: 1.7, orbit: 50, angle: 90 }, { type: 'spike', center: [4.5, 7.0], r: 1.7, orbit: 50, angle: 270 }] },
+    items: [{ type: 'spike', center: [4.5, 7.0], r: 1.7, orbit: 50, angle: 170 }, { type: 'spike', center: [4.5, 7.0], r: 1.7, orbit: 50, angle: 350 },
+      { type: 'meteor', a: [-1, 11.2], b: [10, 11.2], speed: 4, every: 3.6, delay: 0 },
+      { type: 'meteor', a: [10, 11.0], b: [-1, 11.4], speed: 4, every: 3.6, delay: 1.8 }] },
   // 68: hırsız dron çemberde devriye gezer; sol ucu düşüş hattına değer, sağ ucu görüş dışında.
   //     Dron 240°-90° (uzak yarı) iken kes; yanlış anda kestiysen drona dokunup sersemlet.
   { name: 'Moon thief', hint: 'The thief circles the ring — drop while it is on the far side, or tap it to stun it', par: 1,
