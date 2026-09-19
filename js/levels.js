@@ -449,6 +449,46 @@ export const LEVELS = [
     stars: [[5.7, 10.27], [4.4, 10.58], [2.7, 3.9]], goal: [2.6, 2.6],
     items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 },
       { type: 'spike', center: [2.6, 6.0], r: 1.3, orbit: 45, angle: 0 }, { type: 'spike', center: [2.6, 6.0], r: 1.3, orbit: 45, angle: 180 }] },
+
+  // ---------- SATÜRN · 70-75: karışımlar + final (19 Eyl 2026) ----------
+  // 70: teleferik (62) + çapraz meteor; teleferik kaçamaz -> meteoru PARÇALA, sonra geçitte kes. (Mars + Satürn)
+  { name: 'Meteor ferry', hint: 'A meteor crosses the cable — smash it, then cut at the gap', par: 2,
+    hooks: [[1.4, 13.6]], capsule: [1.4, 10.8], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[3.5, 10.75], [5.55, 7.4], [5.75, 4.2]], goal: [5.9, 2.6],
+    items: [{ type: 'rail', hook: 0, to: [7.6, 13.6], speed: 0.9 }, { type: 'spike', pos: [3.9, 5.4] }, { type: 'spike', pos: [7.9, 5.4] },
+      { type: 'meteor', a: [10, 14], b: [-1, 8.5], speed: 5, every: 4, delay: 0 }] },
+  // 71: 61'in yörüngesi + sağa esen rüzgâr (Jüpiter). "Kanca Bex'in üstündeyken" kuralı artık tutmaz:
+  //     kanca 270°-330° (Bex'e varmadan) iken bırak, rüzgâr taşır.
+  { name: 'Ring gale', hint: 'The wind below pushes right — let go before the hook reaches Bex', par: 1,
+    hooks: [[6.3, 11.0]], capsule: [6.3, 8.8], ropes: [{ hook: 0, len: 2.2 }],
+    stars: [[5.7, 10.27], [4.4, 10.58], [6.0, 4.4]], goal: [6.8, 2.6],
+    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 }, { type: 'wind', y: 5.6, h: 2.4, speed: 4 }] },
+  // 72: deniz feneri lazeri (56) ~4 sn bekletir, kemirgen ~2,5 sn'de gelir -> at, ışın geçince kes. (Jüpiter + Satürn)
+  { name: 'Beacon crawler', hint: 'Wait for the beam to pass — but something is crawling down while you wait', par: 2,
+    hooks: [[4.5, 13.8]], capsule: [4.5, 11.2], ropes: [{ hook: 0, len: 2.6 }],
+    stars: [[4.5, 9.5], [4.5, 7.0], [4.5, 4.8]], goal: [4.5, 2.6],
+    items: [{ type: 'laser', pivot: [2.1, 7.0], len: 4.2, spin: 50, angle: 250 }, { type: 'crawler', rope: 0, delay: 0.5, speed: 1.1 }] },
+  // 73 usta: üst üste iki kaya çarkı, ters yönde AYNI hızda (kilitli). Alt çark 0°'dan (tarandı: 90° ve 135°'te
+  //     pencere yok denecek kadar dar). Üst çark 120°-160° iken kes (3 sn'nin ~1 sn'si).
+  { name: 'Twin wheels', hint: 'Two wheels, one gap — cut when both swing clear of your line', par: 1,
+    hooks: [[4.5, 14.2]], capsule: [4.5, 11.8], ropes: [{ hook: 0, len: 2.4 }],
+    stars: [[4.5, 10.4], [4.5, 7.2], [4.5, 3.8]], goal: [4.5, 2.6],
+    items: [{ type: 'spike', center: [4.5, 9.0], r: 1.4, orbit: 60, angle: 0 }, { type: 'spike', center: [4.5, 9.0], r: 1.4, orbit: 60, angle: 180 },
+      { type: 'spike', center: [4.5, 5.4], r: 1.4, orbit: -60, angle: 0 }, { type: 'spike', center: [4.5, 5.4], r: 1.4, orbit: -60, angle: 180 }] },
+  // 74 usta: 16'nın altın halkası kendiliğinden Bex'e sallar, yayın dibinde kaya çarkı döner. Çark 120°-165° iken kes.
+  { name: 'Ring and wheel', hint: 'The ring swings you through the wheel — cut when the rocks turn away', par: 1,
+    hooks: [[1.85, 13.2]], capsule: [1.85, 10.6], ropes: [{ hook: 0, len: 2.6 }],
+    stars: [[1.85, 9.7], [3.7, 6.85], [4.95, 7.35]], goal: [6.25, 8.6],
+    items: [{ type: 'grab', pos: [3.7, 8.8], r: 2.0 },
+      { type: 'spike', center: [3.7, 5.3], r: 1.1, orbit: 45, angle: 0 }, { type: 'spike', center: [3.7, 5.3], r: 1.1, orbit: 45, angle: 180 }] },
+  // 75 FİNAL: 63'ün sapanı + kemirgen (önce at) + halkanın yayında kaya çarkı. Çark kancaya KİLİTLİ (95 -> 47,5°/sn,
+  //     desen her kanca turunda aynı). Çark 150°'den (tarandı: 0/45/90'da pencere yok). Kanca 320°-10° iken bırak.
+  { name: 'Ring road', hint: 'Everything Saturn taught you — knock off the crawler, sling to the ring, mind the wheel', par: 2,
+    hooks: [[4.2, 11.4]], capsule: [4.2, 9.6], ropes: [{ hook: 0, len: 1.8 }],
+    stars: [[2.6, 11.15], [4.75, 8.55], [5.9, 5.55]], goal: [7.2, 6.3],
+    items: [{ type: 'rail', hook: 0, center: [2.6, 11.4], spin: 95 }, { type: 'grab', pos: [5.9, 7.3], r: 1.8 },
+      { type: 'crawler', rope: 0, delay: 0.5, speed: 1.0 },
+      { type: 'spike', center: [5.9, 4.3], r: 1.0, orbit: 47.5, angle: 150 }, { type: 'spike', center: [5.9, 4.3], r: 1.0, orbit: 47.5, angle: 330 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------
@@ -489,17 +529,16 @@ export const CHAPTERS = [
     end: { kicker: 'Jupiter mission · final delivery', title: 'GIANT', title2: 'CLEARED', sub: 'THE BELTS HOLD',
       note: t => `${t}. Bex climbs out of the giant's shadow with the capsule intact. Saturn's rings are already on the horizon — and they are moving.`,
       btn: 'Next mission' } },
-  // Satürn (19 Eyl 2026): yeni mekanikler raylı kanca (`rail`) ve ip kemirgeni. YAPIM AŞAMASINDA — bölümleri `to`ya
-  // ulaşana dek rozet verilmez (bkz. js/ui.js · medalOf), son var olan bölümde "TO BE CONTINUED" kapanışı çıkar.
+  // Satürn (19 Eyl 2026): raylı kanca (`rail`), ip kemirgeni (`crawler`), yörüngede dönen diken/dron. 15 bölüm TAMAM.
   { name: 'Saturn mission', sub: 'The ring road', from: 60, to: 74, medal: { name: 'Saturn', cls: 'saturn' }, music: 'saturn',
     sky: ['#5a4a2c', '#2c2848', '#0c0a18'], fog: 0x0c0a18, dust: [0xffffff, 0xffe6b0, 0xc8dcff],
     gate: { kicker: 'Rings ahead', btn: 'Fly in',
       lines: ['Nothing here stays where you left it.',
         'The hooks ride the rings, round and round — the rope goes wherever they go.',
         'Let go at the right moment and the ring throws you home.'] },
-    end: { kicker: 'Saturn mission · so far', title: 'TO BE', title2: 'CONTINUED', sub: 'THE RINGS KEEP TURNING',
-      note: t => `${t}. Bex has learned to ride the rings — but the ring road runs much further than this. More of Saturn is on its way.`,
-      btn: 'All levels' } },
+    end: { kicker: 'Saturn mission · final delivery', title: 'RINGS', title2: 'CLEARED', sub: 'THE RING ROAD IS BEHIND YOU',
+      note: t => `${t}. Bex rode every ring and slipped every crawler. Out past the ice, a pale planet spins on its side — Uranus is waiting, and it plays by different rules.`,
+      btn: 'Continue' } },
 ];
 // Sonraki gezegen görevleri — henüz bölümü yok, rozet ekranında kilitli durur.
 // Bölüm eklendikçe buradan CHAPTERS'a taşınır (from/to + sky/fog/dust/end ile).

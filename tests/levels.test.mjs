@@ -145,6 +145,13 @@ const PLANS = [
   [['cut', 0, '((Math.atan2(items[0].y - 7.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 180 > 120 && ((Math.atan2(items[0].y - 7.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 180 < 150']],
   [['cut', 0, "items[0].mode === 'patrol' && ((Math.atan2(items[0].y - 7.0, items[0].x - 5.6) * 180 / Math.PI) + 360) % 360 > 280 && ((Math.atan2(items[0].y - 7.0, items[0].x - 5.6) * 180 / Math.PI) + 360) % 360 < 340"]],
   [['cut', 0, 'items[0].timer < 7 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 145 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 170']],
+  // 70-75 Saturn karisimlari + final (olculen guvenli araliklarin ortasi)
+  [['tap', 'items[3].x', 'items[3].y', "items[3].phase === 'fly' && items[3].x < 7.5"], ['cut', 0, 'items[0].x > 4.8 && items[0].timer * 0.9 / 6.2 % 2 < 1']],
+  [['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 275 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 295']],
+  [['tap', 'items[1].x', 'items[1].y', 'items[1].u > 0.4'], ['cut', 0, 'items[0].timer > 1 && (((items[0].ang * 180 / Math.PI) % 360) + 360) % 360 > 100 && (((items[0].ang * 180 / Math.PI) % 360) + 360) % 360 < 140']],
+  [['cut', 0, '((Math.atan2(items[0].y - 9.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 180 > 125 && ((Math.atan2(items[0].y - 9.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 180 < 155']],
+  [['cut', 0, '((Math.atan2(items[1].y - 5.3, items[1].x - 3.7) * 180 / Math.PI) + 360) % 180 > 130 && ((Math.atan2(items[1].y - 5.3, items[1].x - 3.7) * 180 / Math.PI) + 360) % 180 < 155']],
+  [['tap', 'items[2].x', 'items[2].y', 'items[2].u > 0.3'], ['cut', 0, 'items[0].timer > 0.9 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 > 335 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 < 355']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

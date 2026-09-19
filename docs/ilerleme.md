@@ -416,6 +416,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 67 **Rock wheel** (tanışma: çarkın ortasından düş; kayalar 105°-15°'de iken kes, yarı tur güvenli) · 68 **Moon thief** (dron çemberin uzak yarısındayken, 240°-90°, kes; yanlış anda kestiysen sersemlet) · 69 **Gears** (61'in kancası + kaya çarkı, ikisi de 45°/sn KİLİTLİ; kanca 135°-180°).
   - 69'da ölçülen tuzak: çarkın başlangıç açısı 90° olsa pencere HİÇ açılmıyor (bölüm çözülemez), 45°'de tur başına 0,7 sn; 0° seçildi (~1,2 sn).
   - `npm test` artık **90** (69 + 21): tek başına iki tur 90/90.
+- [x] **Adım 9d — Satürn tamamlandı (70-75)** (19 Eyl 2026): 70 **Meteor ferry** (teleferik + meteor, parçalamak şart) · 71 **Ring gale** (yörünge + rüzgâr; kanca Bex'e varmadan bırak, 270°-330°) · 72 **Beacon crawler** (deniz feneri bekletir, kemirgen gelir) · 73 **Twin wheels** (üst üste iki ters çark, kilitli) · 74 **Ring and wheel** (16'nın halkası + yayın dibinde çark) · 75 **Ring road** (final: 63'ün sapanı + kemirgen + kilitli çark).
+  - Vazgeçilen taslak: teleferik + çemberde dönen dron ("kes, sonra düşerken sersemlet"). Ölçüldü: kestikten sonra ~0,3 sn'de dokunmak ya da önce sersemletip 0,1 sn içinde kesmek gerekiyordu — insan parmağı için adil değil, bölüm çıkarıldı.
+  - Taramada yakalanan ölçüm hatası: koşul dikenlerde olmayan `timer` alanına bakıyordu, kesim hiç yapılmadı ve her şey "kaybetti" göründü. Sonuç şüpheli derecede tekdüzeyse önce tek bir denemeyi ayrıntılı aç.
+  - Satürn kapanışı "RINGS CLEARED" oldu; 61-75 bitince görev ekranı "Badge earned · All 15 levels delivered" (oynatılarak doğrulandı), sıradaki Uranüs "coming in a later update".
+  - `npm test` artık **96** (75 + 21): tek başına iki tur 96/96.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

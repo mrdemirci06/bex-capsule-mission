@@ -5,7 +5,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 > **Kaldığımız yer ve sıradaki işler: `docs/BURADAN-DEVAM.md`** — yeni oturumda önce oraya bak.
 > **Evren 3 (Bölüm 51+) yol haritası: `docs/evren-3-plani.md`** — kaotik evren, rozetler, uyarı sahnesi, zorluk dalgaları.
 
-**Oyun şu an: 66 bölüm (beş gezegen görevi: Ay/Dünya/Mars/Jüpiter 15'er, Satürn yapım aşamasında 9/15) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 90 test. Paketlenmiş sürüm: 2.3 (versionCode 14, telefona kuruldu 19 Eyl 2026).**
+**Oyun şu an: 75 bölüm (beş gezegen görevi, her biri 15: Ay · Dünya · Mars · Jüpiter · Satürn) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 96 test. Telefondaki sürüm hâlâ 2.3 (61-75 yok).**
 > **Gezegen mekanik yol haritası: `docs/gezegen-mekanik-plani.md`** — Dünya/Mars/Jüpiter'in yeni mekanikleri (adım 1-8 TAMAM), sırada Satürn.
 
 ## Proje nedir
@@ -126,6 +126,9 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Test koşulunu kancanın açısına/yerine bağla: `items[k].x/y` kancanın o anki yeri.
 - Ray hızlıysa kapsül sarkaç gibi sallanır, iniş hem yere hem salınım evresine bağlanır → öğrenilemez. Taşıma için yavaş ray (~0,9), fırlatma için hızlı yörünge.
 - Görev `to`'suna kadar bölümü yoksa (`chapterWip`) rozet verilmez; kapanışı "TO BE CONTINUED" yaz. Bölüm ekledikçe `to` değişmez, rozet kendiliğinden açılır.
+
+## İnsan tepki süresi (19 Eyl 2026)
+- Test planı iki hamleyi 0,1 sn arayla yapabilir, parmak yapamaz. İki hamle arasında **0,5 sn'den az** pay kalan kurgu kurma (teleferik + dron taslağı bu yüzden çıkarıldı).
 
 ## Yörüngede dönen engeller (19 Eyl 2026)
 - Diken/dron: `center`, `r`, `orbit` (derece/sn), `angle` (başlangıç). Test koşulunu engelin açısına bağla.

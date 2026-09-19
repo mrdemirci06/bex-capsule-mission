@@ -1,5 +1,21 @@
 # Buradan devam
 
+> **19 Eyl 2026 (akşam) — MOLA. Satürn bitti: 75 bölüm, `npm test` 96/96. Telefonda 2.3 (60 bölüm) var.**
+>
+> Bu oturumda yapılanlar (ayrıntı `docs/gezegen-mekanik-plani.md` + `docs/ilerleme.md`):
+> gezegen başına müzik · fitil sayacı · Dünya: tutunma halkası + sabırsız ped · Mars: meteor + gizli lazer ·
+> Jüpiter: rüzgâr kuşağı + teslim sayacı + süpüren lazer · **Satürn (61-75)**: raylı kanca, ip kemirgeni,
+> yörüngede dönen diken/dron, final "Ring road", Satürn rozeti.
+>
+> **Moladan dönünce sıradaki seçenekler:**
+> 1. Sürüm 2.4 paketle, telefona kur (61-75 henüz telefonda değil) — `android/app/build.gradle` versionCode 15.
+> 2. 2.3/2.4 test geri bildirimine göre ince ayar (bkz. aşağıdaki "Denerken bak" listesi).
+> 3. Test kararsızlığı: dokunulmamış eski bölümler ara sıra düşüyor (yük altında sık, tek başına nadir).
+> 4. Uranüs (76-90): yerçekimi düğmesi + itici kuyu (plan: `docs/gezegen-mekanik-plani.md` §3).
+>
+> **Denerken bak:** 17-18 / 48 bırakma anı · 32-33 meteor · 35, 38 gizli lazer · 49-51 sayaç süreleri ·
+> 63, 66, 69, 73, 75 (usta bölümler) pencereleri insan eline uygun mu · müzik tonları.
+
 > **19 Eyl 2026 güncellemesi — Sürüm 2.3 telefonda (versionCode 14) · 60 bölüm · `npm test` 81/81**
 >
 > Gezegen mekanik planı (`docs/gezegen-mekanik-plani.md`) adım 1-8 bitti: her gezegenin kendi müziği,
