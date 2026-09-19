@@ -120,6 +120,7 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Test planında kesimi meteorun konumuna bağla: `items[k].phase === 'fly' && items[k].x > X` (phase: idle | warn | fly). Önce `tools/design.mjs` ile kesim anını tarayıp güvenli aralığı ölç.
 - Aynı hatta iki meteor güvenli aralığı çok daraltır (1,5 sn'de ~0,3 sn). Tanışma üçlüsünde tek meteor kullan.
 - `every`, `fly + warn + 0,2`'den kısa olamaz (kod zorlar). İlk geçiş zamanı `delay + warn`.
+- **Bekleme bölümünü meteorla canlandırma** (61/67/68/70/73, 19 Eyl 2026): meteoru asılı kapsülün hattına koy, ilk meteor kesim penceresi AÇILMADAN çarpsın (yoksa patlatmadan kesen kurtulur — iki kez yaşandı, pencerenin ilk 0,1 sn'si bile yeter). `every` = engelin döngüsü (çark yarım turu, dron yarım turu). Meteorun ekranda görünüp çarpana kadar geçen süresi ~0,8 sn'den kısa olmasın (hız 4-4,5). Doğrulama üçlüsü: patlatmadan kesen kaybeder / patlatan pencerede kazanır / bekleyen patlatmaya devam edip sonraki pencerede kazanır.
 
 ## Raylı kanca (`rail`) ve yapım aşamasındaki görev (19 Eyl 2026)
 - Yörünge: `{ type: 'rail', hook, center, spin }` — yarıçap/başlangıç açısı kancanın `hooks` yerinden hesaplanır. Ray: `{ type: 'rail', hook, to, speed }` gidip gelir.

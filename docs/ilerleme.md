@@ -428,6 +428,15 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Sürüm 2.5 (versionCode 16)** (19 Eyl 2026): 67'nin meteorlu hali; imzalı APK/AAB (`BEX-2.5.apk/.aab`), telefona `adb install -r` ile kuruldu (ilerleme korunur).
 
+- [x] **Satürn canlandırma 2 — 61/68/70/71/72/73** (19 Eyl 2026, 67'yi beğenen geri bildirim üzerine). Ortak kalıp: beklemeyi meteor/kemirgenle doldur, ilk tehdit pencere AÇILMADAN gelsin (şart), ikincisi geç kalanı yakalasın; dönem engelin döngüsüne kilitli.
+  - 61 **Ring rider**: iki meteor (sağdaki şart; kes 105°-150°, geç kalan soldakini de patlatıp 215°'ye kadar). par 2.
+  - 73 **Twin wheels**: iki meteor, dönem 3 sn = çark yarım turu; soldaki (uyarı 0,8) pencereden (1,8 sn) önce çarpar — ilk denemede 1,8'de kesen patlatmadan kurtuluyordu, meteor öne alındı. par 2.
+  - 68 **Moon thief**: dron 180° -> 105° (90°'de hemen kesen kazanıyordu), iki meteor, dönem 4 sn. Patlatan 2,4-4,1 sn'de keser. par 2.
+  - 70 **Meteor ferry**: asılı hatta alçak ikinci meteor; ilk denemede (gecikme 1,4) ikinciyi atlayıp x 4,2'de kesen kurtuluyordu -> gecikme 0,9 (çarpmalar ~2,2 / ~3,0 sn). par 3.
+  - 71 **Ring gale**: yörünge 45 -> 60°/sn, kemirgen (~3,2 sn'de varır), geç bırakışın kaydığı yere kaya (7,95; 4,0). 3 yıldız 260°-290°, kazanç 255°-305°. Hemen kesen yıldızsız kazanır (rüzgâr taşır; eskiden de böyleydi). par 2.
+  - 72 **Beacon crawler**: üç kemirgen (0,6 sn arayla; ~2,9/3,5/4,1 sn'de varır, hepsi pencereden önce). par 4.
+  - `npm test` 96/96 (bir turda dokunulmamış Bölüm 4 bir kez düştü, tekrarında temiz — bilinen yük kararsızlığı).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

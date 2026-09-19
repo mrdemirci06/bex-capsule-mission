@@ -485,10 +485,13 @@ export const LEVELS = [
     items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 60 }, { type: 'wind', y: 5.6, h: 2.4, speed: 4 },
       { type: 'spike', pos: [7.95, 4.0] }, { type: 'crawler', rope: 0, delay: 0.5, speed: 0.8 }] },
   // 72: deniz feneri lazeri (56) ~4 sn bekletir, kemirgen ~2,5 sn'de gelir -> at, ışın geçince kes. (Jüpiter + Satürn)
-  { name: 'Beacon crawler', hint: 'Wait for the beam to pass — but something is crawling down while you wait', par: 2,
+  //     Üç kemirgen (19 Eyl 2026, geri bildirim): 0,6 sn arayla yola çıkar, ~2,9 / 3,5 / 4,1 sn'de varır — hepsi
+  //     pencere (~4,1 sn) açılmadan -> üçünü de atmak şart (biri atlanınca kayıp, ölçüldü). Kesim 90°-140°.
+  { name: 'Beacon crawler', hint: 'Wait for the beam to pass — but crawlers keep coming down while you wait', par: 4,
     hooks: [[4.5, 13.8]], capsule: [4.5, 11.2], ropes: [{ hook: 0, len: 2.6 }],
     stars: [[4.5, 9.5], [4.5, 7.0], [4.5, 4.8]], goal: [4.5, 2.6],
-    items: [{ type: 'laser', pivot: [2.1, 7.0], len: 4.2, spin: 50, angle: 250 }, { type: 'crawler', rope: 0, delay: 0.5, speed: 1.1 }] },
+    items: [{ type: 'laser', pivot: [2.1, 7.0], len: 4.2, spin: 50, angle: 250 }, { type: 'crawler', rope: 0, delay: 0.5, speed: 1.1 },
+      { type: 'crawler', rope: 0, delay: 1.1, speed: 1.1 }, { type: 'crawler', rope: 0, delay: 1.7, speed: 1.1 }] },
   // 73 usta: üst üste iki kaya çarkı, ters yönde AYNI hızda (kilitli). Alt çark 0°'dan (tarandı: 90° ve 135°'te
   //     pencere yok denecek kadar dar). Üst çark 120°-160° iken kes (3 sn'nin ~1 sn'si).
   //    + meteor (19 Eyl 2026): güvenli kesim 1,8-2,9 sn (+3 sn'de bir). Soldaki meteor (dönem 3 sn, uyarı 0,8) pencere
