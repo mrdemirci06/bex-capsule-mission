@@ -447,6 +447,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Sürüm 2.8 (versionCode 19)** (20 Eyl 2026): yeni bölüm adları; imzalı APK/AAB (`BEX-2.8.apk/.aab`), telefona `adb install -r` ile kuruldu.
 
+- [x] **Mağaza malzemeleri 75 bölüme göre tazelendi** (20 Eyl 2026): `docs/store/magaza-metinleri.md` yeniden yazıldı (75 bölüm/beş gezegen görevi/rozetler, 15 mekanik listesi, sürüm notu, yüklenecek paket BEX-2.8.aab). Ekran görüntüleri yenilendi: tohumlanan ilerleme 30 → 66 bölüm, `05-ember-chain` → `05-storm-chain`, yeni `06-saturn-wheel` (67: meteor uçarken) ve `08-badges`; eskiyen `07-finale` çıkarıldı (Bölüm 21 artık görev finali değil, görevler 15'er bölüm). 67 karesinde beklemek kaybettiriyordu (ilk deneme 'TRY AGAIN' kartıyla çıktı) — araç önce meteoru patlatıyor. `docs/proje-ve-yayin-rehberi.md`'deki eskimiş yerler düzeltildi (uygulama adı BEX, 21 bölüm listesi, Capsule-1.0.aab).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

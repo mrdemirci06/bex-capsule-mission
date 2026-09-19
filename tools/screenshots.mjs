@@ -27,9 +27,10 @@ const shot = async (name) => {
 const wait = (ms) => page.waitForTimeout(ms);
 let hideToast = null;   // 04 karesinde "star collected" balonunu gizleyen gecici stil
 
-// Menude ilerleme dolu gorunsun diye kayit tohumlanir (10 bolum 3 yildiz)
+// Menude ilerleme dolu gorunsun diye kayit tohumlanir: dort gorev bitmis (60 bolum),
+// Satürn devam ediyor -> rozet ekraninda dort rozet parlar, Saturn kilitli durur.
 await page.addInitScript(() => {
-  const p = {}; for (let i = 0; i < 30; i++) { p[i] = 3; p['flaw' + i] = 1; }
+  const p = {}; for (let i = 0; i < 66; i++) { p[i] = 3; p['flaw' + i] = 1; }
   localStorage.setItem('capsule.progress.v1', JSON.stringify(p));
 });   // sessize alma YOK: magaza karesinde ses dugmesi ustu cizili gorunmesin
 
@@ -89,37 +90,44 @@ await shot('04-slingshot');
 await page.evaluate(el => el.remove(), hideToast);
 
 // 5) Bolum 45 "Storm chain" — Mars gorevinin gogu + uc portal, duran kare.
-// Magazada iki evren de gorunsun diye bu kare bilerek Evren 2'den seciliyor.
+// Magazada farkli gezegenler gorunsun diye bu kare bilerek Mars'tan seciliyor.
 await page.evaluate(() => window.__capsule.load(44));
 await wait(4400);   // ipucu balonu sonsun
-await shot('05-ember-chain');
+await shot('05-storm-chain');
 
-// 6) "PERFECT! / FLAWLESS RUN" karti — Bolum 1
+// 6) Bolum 67 "Rock wheel" (Saturn) — donen kaya carki + meteor UCARKEN.
+// DIKKAT: burada beklemek kaybettirir - soldaki meteor asili kapsule ~2,3 sn'de carpiyor
+// (ilk denemede kare "TRY AGAIN" kartiyla cikti). Once onu patlatiyoruz, kareyi de
+// sagdan gelen ikinci meteor kapsule dogru ucarken aliyoruz (~3,9 sn).
+await page.evaluate(() => window.__capsule.load(66));
+await page.evaluate(() => window.__capsule.waitTap('items[2].x', 'items[2].y', "items[2].phase === 'fly' && items[2].x > 1.2"));
+for (let k = 0; k < 400; k++) {
+  const r = await page.evaluate(() => window.__capsule.dbg());
+  if (r.state !== 'play') break;
+  if (r.items.some(it => it.type === 'meteor' && it.phase === 'fly' && it.x > 5.6 && it.x < 7.2)) break;
+  await wait(20);
+}
+await shot('06-saturn-wheel');
+
+// 7) "PERFECT! / FLAWLESS RUN" karti — Bolum 1
 await page.evaluate(() => window.__capsule.load(0));
 await wait(500);
 await page.evaluate(() => window.__capsule.waitCut(0, 'c.y < 8.7'));
 for (let k = 0; k < 120; k++) { await wait(50); const r = await page.evaluate(() => window.__capsule.dbg()); if (r.state !== 'play') break; }
 await wait(2300);   // "BEX IS HAPPY!" 650ms gecikmeli basliyor + ~1.2 sn harf inisi
-await shot('06-perfect');
+await shot('07-perfect');
 
-// 7) Final sahnesi — Bolum 21 cozulur, MISSION COMPLETE
-await page.evaluate(() => window.__capsule.load(20));
-await wait(600);
-const PLAN21 = [
-  ['cut', 0, 'true'],
-  ['tap', 6.3, 10.7, 'Math.abs(c.y - 10.7) < 0.25 && (items[2].timer % 2.2) > 0.75 && (items[2].timer % 2.2) < 0.9'],
-  ['tap', 6.3, 7.3,  'Math.abs(c.y - 7.3) < 0.25 && (items[2].timer % 2.2) > 1.65 && (items[2].timer % 2.2) < 1.75'],
-  ['tap', 3.0, 9.9,  'c.x < 4 && c.y > 8.85 && c.y < 9.15'],
-  ['tap', 3.0, 8.8,  'Math.abs(c.y - 8.8) < 0.2 && c.x < 4 && (items[5].timer % 2.3) > 1.15 && (items[5].timer % 2.3) < 1.25'],
-];
-for (const st of PLAN21) {
-  if (st[0] === 'cut') await page.evaluate(([a, c]) => window.__capsule.waitCut(a, c), [st[1], st[2]]);
-  else await page.evaluate(([x, y, c]) => window.__capsule.waitTap(x, y, c), [st[1], st[2], st[3]]);
-}
-let fin; for (let k = 0; k < 160; k++) { await wait(50); fin = await page.evaluate(() => window.__capsule.dbg()); if (fin.state !== 'play') break; }
-console.log('  (bolum 21 sonucu:', fin.state, fin.stars, 'yildiz)');
-await wait(1700);   // yazi insin ama Bex daha sahnede parlarken yakala
-await shot('07-finale');
+// 8) Rozet ekrani — dort gezegen rozeti kazanilmis, Saturn kilitli.
+// Menu acilir (rozet ekrani #badges menunun ALTINDA, bu yuzden menu kapanir - ui.js ayni deseni kullanir).
+await page.evaluate(() => window.__capsule.load(66));
+await wait(400);
+await page.click('#levelsBtn');          // dock -> Levels ekrani
+await wait(900);
+await page.click('#selectMenu');         // Levels ekranindan ana menuye
+await wait(1200);
+await page.click('#menuBadges');
+await wait(1400);   // rozetlerin belirme animasyonu bitsin
+await shot('08-badges');
 
 if (errors.length) console.log('SAYFA HATALARI:', errors);
 await browser.close(); srv.close();
