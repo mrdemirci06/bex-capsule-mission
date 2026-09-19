@@ -476,10 +476,14 @@ export const LEVELS = [
       { type: 'meteor', a: [10, 10.8], b: [-1, 10.8], speed: 4.5, every: 4, delay: 0.9 }] },
   // 71: 61'in yörüngesi + sağa esen rüzgâr (Jüpiter). "Kanca Bex'in üstündeyken" kuralı artık tutmaz:
   //     kanca 270°-330° (Bex'e varmadan) iken bırak, rüzgâr taşır.
-  { name: 'Ring gale', hint: 'The wind below pushes right — let go before the hook reaches Bex', par: 1,
+  //     Zorlaştırıldı (19 Eyl 2026, "fazla kolay"): yörünge 45 -> 60°/sn (6 sn'lik bekleme 4,4'e iner), ~3,2 sn'de
+  //     kapsüle varan kemirgen (atmak şart), geç bırakılanın rüzgârla kaydığı yere kaya (7,95; 4,0).
+  //     Ölçüldü: 3 yıldız 260°-290°, kazanç 255°-305°. (Hemen kesen yıldızsız kazanır — rüzgâr taşır, eskisi gibi.)
+  { name: 'Ring gale', hint: 'Knock off the crawler — the wind below pushes right, so let go before the hook reaches Bex', par: 2,
     hooks: [[6.3, 11.0]], capsule: [6.3, 8.8], ropes: [{ hook: 0, len: 2.2 }],
     stars: [[5.7, 10.27], [4.4, 10.58], [6.0, 4.4]], goal: [6.8, 2.6],
-    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 }, { type: 'wind', y: 5.6, h: 2.4, speed: 4 }] },
+    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 60 }, { type: 'wind', y: 5.6, h: 2.4, speed: 4 },
+      { type: 'spike', pos: [7.95, 4.0] }, { type: 'crawler', rope: 0, delay: 0.5, speed: 0.8 }] },
   // 72: deniz feneri lazeri (56) ~4 sn bekletir, kemirgen ~2,5 sn'de gelir -> at, ışın geçince kes. (Jüpiter + Satürn)
   { name: 'Beacon crawler', hint: 'Wait for the beam to pass — but something is crawling down while you wait', par: 2,
     hooks: [[4.5, 13.8]], capsule: [4.5, 11.2], ropes: [{ hook: 0, len: 2.6 }],
