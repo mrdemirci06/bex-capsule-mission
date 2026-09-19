@@ -432,7 +432,7 @@ export const LEVELS = [
 
   // ---------- SATÜRN · YÖRÜNGEDE DÖNEN ENGELLER (diken/dron `center`+`r`+`orbit`) — 19 Eyl 2026 ----------
   // 67 tanışma: düşüş hattı, üstünde iki kayanın döndüğü çarkın ortasından geçer. Kayalar 105°-15° iken kes (yarı tur).
-  //    Bekleme boş geçmesin (20 Eyl 2026, "Satürn sıkıcı" geri bildirimi): asılı kapsüle iki yandan sırayla meteor gelir,
+  //    Bekleme boş geçmesin (19 Eyl 2026, "Satürn sıkıcı" geri bildirimi): asılı kapsüle iki yandan sırayla meteor gelir,
   //    meteor dönemi = çarkın yarım turu (3,6 sn, kilitli). Çark 170°'den: ilk pencere (2,3-3,5 sn) soldaki meteor
   //    çarpmadan AÇILMAZ -> onu patlatmak şart. Geç kalanı sağdaki meteor bulur (ölçüldü).
   { name: 'Rock wheel', hint: 'Smash the meteors while you wait — cut once the rocks swing clear of your line', par: 2,
