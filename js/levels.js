@@ -391,10 +391,14 @@ export const LEVELS = [
   // ---------- SATÜRN · RAYLI KANCA (`rail`) — tanışma üçlüsü (19 Eyl 2026) ----------
   // 61 tanışma: kanca halka üstünde döner (45°/sn), kapsül ona asılı çember çizer. Kanca 105°-210°'deyken
   //    (Bex'in üstü) kesilirse hepsi 3 yıldız (ölçüldü; turun ~üçte biri).
-  { name: 'Ring rider', hint: 'The hook rides the ring — cut when it carries you over Bex', par: 1,
+  //    + meteor (19 Eyl 2026, "Satürn sıkıcı"): sağdaki meteor pencere açılmadan kapsülü bulur -> patlatmak şart;
+  //    sonra 105°-150°'de kes. Geç kalanı soldaki ikinci meteor bulur; onu da patlatan 215°'ye kadar kesebilir (ölçüldü).
+  { name: 'Ring rider', hint: 'Smash the meteor, then cut when the hook carries you over Bex', par: 2,
     hooks: [[6.3, 11.0]], capsule: [6.3, 8.8], ropes: [{ hook: 0, len: 2.2 }],
     stars: [[5.7, 10.27], [4.4, 10.58], [2.7, 6.0]], goal: [2.6, 2.6],
-    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 }] },
+    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 },
+      { type: 'meteor', a: [10, 10.5], b: [-1, 10.5], speed: 4, every: 8, delay: 0 },
+      { type: 'meteor', a: [-1, 9.2], b: [10, 9.2], speed: 4, every: 8, delay: 2.1 }] },
   // 62: düz ray (teleferik), yavaş (0,9 birim/sn) ki kapsül sallanmadan taşınsın. Sağa giderken kanca x 4,4-5,6'dayken
   //    kes -> iki kayanın arasından Bex'e. Dönüş yolunda kesen kayaya çarpar.
   { name: 'Cable car', hint: 'Ride the cable — cut as the car reaches the gap above Bex', par: 1,

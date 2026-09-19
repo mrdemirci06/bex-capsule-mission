@@ -133,7 +133,7 @@ const PLANS = [
    ['tap', 2.4, 11.8, 'Math.abs(c.y - 11.8) < 0.05 && Math.abs(c.y - c.py) < 0.0025 && (items[1].timer % 3.0) > 1.8 && (items[1].timer % 3.0) < 2.0'],
    ['tap', 7.2, 6.5, 'c.x > 6.8 && c.y < 11.0']],
   // ---------- SATURN · 61-63 rayli kanca (kesimi kancanin acisina / yerine bagla) ----------
-  [['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 140 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 170']],
+  [['tap', 'items[1].x', 'items[1].y', "items[1].phase === 'fly' && items[1].x < 8"], ['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 115 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 140']],   // 61: meteoru patlat, sonra kes
   [['cut', 0, 'items[0].x > 4.8 && items[0].timer * 0.9 / 6.2 % 2 < 1']],
   [['cut', 0, 'items[0].timer > 0.9 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 > 330 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 < 355']],
   // 64-66 kemirgen: hareketli kemirgene dokunmak icin koordinat ifadesi ('items[k].x')
