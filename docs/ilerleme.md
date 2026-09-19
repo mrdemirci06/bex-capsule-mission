@@ -426,6 +426,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Satürn canlandırma 1 — 67 Rock wheel'e meteor** (19 Eyl 2026): geri bildirim "Satürn sıkıcı" (15 bölümün 8'i tek hamle, "bekle ve kes"). Asılı kapsüle iki yandan sırayla meteor gelir (hız 4, dönem 3,6 sn = çarkın yarım turu, kilitli); çark 170°'den başlar. Ölçüldü: soldakini patlatıp 2,3-3,5 sn'de kesen 3 yıldız; patlatmadan bekleyen ve erken kesen kaybeder; geç kalanı sağdaki meteor bulur, patlatmaya devam eden sonraki pencerede kazanır. par 1 → 2. `npm test` 96/96. Telefonda denenince aynı fikir 61/73'e uygulanacak.
 
+- [x] **Sürüm 2.5 (versionCode 16)** (19 Eyl 2026): 67'nin meteorlu hali; imzalı APK/AAB (`BEX-2.5.apk/.aab`), telefona `adb install -r` ile kuruldu (ilerleme korunur).
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
