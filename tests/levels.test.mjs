@@ -136,6 +136,11 @@ const PLANS = [
   [['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 140 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 170']],
   [['cut', 0, 'items[0].x > 4.8 && items[0].timer * 0.9 / 6.2 % 2 < 1']],
   [['cut', 0, 'items[0].timer > 0.9 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 > 330 && ((Math.atan2(items[0].y - 11.4, items[0].x - 2.6) * 180 / Math.PI) + 360) % 360 < 355']],
+  // 64-66 kemirgen: hareketli kemirgene dokunmak icin koordinat ifadesi ('items[k].x')
+  [['tap', 'items[1].x', 'items[1].y', 'items[1].u > 0.5'], ['cut', 0, '(items[0].timer % 4.0) > 2.1 && (items[0].timer % 4.0) < 2.6 && items[0].timer > 4']],
+  [['tap', 'items[3].x', 'items[3].y', 'items[3].u > 0.4'], ['cut', 0, 'items[0].x < 4.2 && items[0].timer * 0.9 / 6.2 % 2 < 1']],
+  [['tap', 'items[1].x', 'items[1].y', 'items[1].u > 0.4'], ['tap', 'items[2].x', 'items[2].y', 'items[2].u > 0.4'],
+   ['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 25 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 45 && items[0].timer > 1']],
 ];
 const exe = process.env.CHROMIUM_PATH;   // isteğe bağlı: sistemdeki Chromium
 const browser = await chromium.launch(exe ? { executablePath: exe, args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] } : {});

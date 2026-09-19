@@ -5,7 +5,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 > **Kaldığımız yer ve sıradaki işler: `docs/BURADAN-DEVAM.md`** — yeni oturumda önce oraya bak.
 > **Evren 3 (Bölüm 51+) yol haritası: `docs/evren-3-plani.md`** — kaotik evren, rozetler, uyarı sahnesi, zorluk dalgaları.
 
-**Oyun şu an: 63 bölüm (beş gezegen görevi: Ay/Dünya/Mars/Jüpiter 15'er, Satürn yapım aşamasında 3/15) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 84 test. Paketlenmiş sürüm: 2.3 (versionCode 14, telefona kuruldu 19 Eyl 2026).**
+**Oyun şu an: 66 bölüm (beş gezegen görevi: Ay/Dünya/Mars/Jüpiter 15'er, Satürn yapım aşamasında 6/15) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 87 test. Paketlenmiş sürüm: 2.3 (versionCode 14, telefona kuruldu 19 Eyl 2026).**
 > **Gezegen mekanik yol haritası: `docs/gezegen-mekanik-plani.md`** — Dünya/Mars/Jüpiter'in yeni mekanikleri (adım 1-8 TAMAM), sırada Satürn.
 
 ## Proje nedir
@@ -46,7 +46,7 @@ js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Bex, ip görseli, parçacıklar
 js/stars.js         yıldızlar (kur/topla/animasyon)
-js/items.js         raylı kanca (`rail`), rüzgâr kuşağı (`wind`), lazer (düz / gizli `stealth` / süpüren `pivot`), meteor (`meteor`, uyarı + dokununca parçalanır), tutunma alanı (`grab`, yeni ipi `S.newRopes` ile ister), balon (fitilli olabilir: `fuse`, sayaçlı), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped (sabırsız olabilir: `hold`), mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
+js/items.js         ip kemirgeni (`crawler`), raylı kanca (`rail`), rüzgâr kuşağı (`wind`), lazer (düz / gizli `stealth` / süpüren `pivot`), meteor (`meteor`, uyarı + dokununca parçalanır), tutunma alanı (`grab`, yeni ipi `S.newRopes` ile ister), balon (fitilli olabilir: `fuse`, sayaçlı), jet nozulu, diken (sabit `pos` ya da sürüklenen `a`-`b`), lazer kapısı, manyetik ped (sabırsız olabilir: `hold`), mini gezegen, portal, hırsız dron (buildItems / stepItems / tapItem / renderItems)
 js/input.js         Pointer Events: kaydırarak kesme, tap; ekran→dünya dönüşümü
 js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri + rozet ekranı (showBadges) + kapanışta rozet animasyonu
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
@@ -126,6 +126,12 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Test koşulunu kancanın açısına/yerine bağla: `items[k].x/y` kancanın o anki yeri.
 - Ray hızlıysa kapsül sarkaç gibi sallanır, iniş hem yere hem salınım evresine bağlanır → öğrenilemez. Taşıma için yavaş ray (~0,9), fırlatma için hızlı yörünge.
 - Görev `to`'suna kadar bölümü yoksa (`chapterWip`) rozet verilmez; kapanışı "TO BE CONTINUED" yaz. Bölüm ekledikçe `to` değişmez, rozet kendiliğinden açılır.
+
+## İp kemirgeni (`crawler`) kuralları (19 Eyl 2026)
+- `rope` bölümün `ropes` dizisindeki sıradır (halkanın sonradan açtığı iplere kemirgen konamaz).
+- Tek başına anlamsızdır (hemen kesen kurtulur): oyuncuyu bekleten bir şeyle birleştir. Varış süresi = `delay + ip boyu / speed`; bunu bekleme penceresinin açılışından KISA tut ki atmak gereksin.
+- Test adımı: `['tap', 'items[k].x', 'items[k].y', 'items[k].u > 0.4']` (u: 0 kanca, 1 kapsül).
+- Raylı kanca ve kemirgen editörde yok (ip/kanca bağı editörde seçilemiyor).
 
 ## Sabırsız ped (`hold`) kuralları (19 Eyl 2026)
 - `hold`, test planının en uzun bekleyişinden uzun olmalı (oturma ~1 sn + bir ışın döngüsü). Kısa kalırsa ped testten önce bırakır.

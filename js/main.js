@@ -53,7 +53,7 @@ function resetLevel() {
   for (const it of S.items) { if (it.string) scene.remove(it.string); if (it.flames) it.flames.forEach(f => scene.remove(f)); }
   buildItems();
   S.capsulePt = makePoint(S.LEVEL.capsule[0], S.LEVEL.capsule[1]);
-  for (const r of S.LEVEL.ropes) { const [hx, hy] = S.LEVEL.hooks[r.hook]; const rp = new Rope({ x: hx, y: hy }, S.capsulePt, r.len); rp.hook = r.hook; addRope(rp); }   // rp.hook: raylı kanca ipini bulsun
+  for (const r of S.LEVEL.ropes) { const [hx, hy] = S.LEVEL.hooks[r.hook]; const rp = new Rope({ x: hx, y: hy }, S.capsulePt, r.len); rp.hook = r.hook; rp.idx = S.LEVEL.ropes.indexOf(r); addRope(rp); }   // rp.idx: kemirgen ipini bulsun   // rp.hook: raylı kanca ipini bulsun
   S.prev = { x: S.capsulePt.x, y: S.capsulePt.y };
   capsule.visible = true; capsule.scale.setScalar(1);
   S.game.finale = -1; uiHideFinale(); resetBexLaunch();   // final sahnesi kapali baslar
@@ -256,6 +256,7 @@ function step(dt) {
   } else integratePoint(S.capsulePt, dt);
   const ev = stepItems(dt);
   if (ev === 'shatter') { shatterCapsule(); return; }
+  if (ev === 'stolen') { capsule.visible = false; fx.popBurst(S.capsulePt.x, S.capsulePt.y); sfx.steal(); loseLevel('stolen'); return; }   // kemirgen kapsüle ulaştı
   if (S.LEVEL.time) {   // teslim sayacı FİZİK zamanıyla işler: zaman yavaşlatma sayacı da yavaşlatır (testte kararlı)
     S.game.clock -= dt; if (S.game.clock <= 0) { S.game.clock = 0; loseLevel('time'); return; }
   }

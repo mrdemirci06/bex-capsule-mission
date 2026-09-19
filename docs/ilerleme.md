@@ -407,6 +407,11 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 61 **Ring rider** (yörünge 45°/sn; kanca 105°-210°'de kesilirse hepsi 3 yıldız) · 62 **Cable car** (ray 0,9 birim/sn — 1,8'de kapsül sallanıyor, iniş öğrenilemez çıktı; sağa giderken x 4,4-5,6) · 63 **Slingshot ring** (yörünge 95°/sn fırlatır, altın halka yakalar; 315°-15°).
   - Akış oynatılarak doğrulandı: Bölüm 60 → GIANT CLEARED → görev ekranı (Next: Saturn 61-63) → geçiş sahnesi → 61; 63 → TO BE CONTINUED → görev ekranı (rozet yok, sıradaki Uranüs).
   - `npm test` artık **84** (63 bölüm + 21 günlük): 84/84; bir turda dokunulmamış 24 bir kez düştü (tek başınayken de nadiren oluyor), sonraki iki tur temiz.
+- [x] **Adım 9b — ip kemirgeni + Satürn 64-66** (19 Eyl 2026): `{ type: 'crawler', rope, delay, speed }`. `rope` = bölümün `ropes` sırası (ipler artık `rope.idx` taşıyor). Kanca ucunda `delay` sn bekler, sonra ip noktaları boyunca `speed` birim/sn iner; kapsüle varırsa kaçırır (kayıp, kart: "A crawler got to the capsule first"). İp kesilince ya da dokununca düşer. Mor gövde, yeşil gözler, 6 bacak (yürürken hızlı kıpırdar), yaklaştıkça parlar; ilk sürüm koyu gökte kayboluyordu → aydınlatıldı.
+  - Tasarım ilkesi: "hemen kes" her zaman bir çözüm olduğundan kemirgen tek başına anlamsız; oyuncuyu BEKLETEN şeyle birleştirildi (uzun yanan lazer, yavaş teleferik, dönen kanca).
+  - 64 **Crawler** (tanışma; lazer 2,4/1,6 bekletir, `teach` eli kemirgende; ilk karanlıkta kes ya da at + ikinci karanlık) · 65 **Night ferry** (62'nin aynası; kemirgen teleferikten hızlı → atmak şart) · 66 **Crawler ring** (61'in aynası, ters ve yavaş yörünge, aynı ipte iki kemirgen; ikisini at, 340°-60°'de kes).
+  - Ölçüldü: hiçbir şey yapmayan / atmadan bekleyen kaybediyor; atan her kesim anında 3 yıldız.
+  - `npm test` artık **87** (66 + 21): tek başına iki tur 87/87.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum

@@ -407,6 +407,28 @@ export const LEVELS = [
     hooks: [[4.2, 11.4]], capsule: [4.2, 9.6], ropes: [{ hook: 0, len: 1.8 }],
     stars: [[2.6, 11.15], [4.75, 8.55], [5.9, 5.55]], goal: [7.2, 6.3],
     items: [{ type: 'rail', hook: 0, center: [2.6, 11.4], spin: 95 }, { type: 'grab', pos: [5.9, 7.3], r: 1.8 }] },
+
+  // ---------- SATÜRN · İP KEMİRGENİ (`crawler`) — 19 Eyl 2026 ----------
+  // 64 tanışma: uzun yanan lazer (2,4 açık / 1,6 kapalı) bekletir, kemirgen ~5. sn'de kapsüle varır.
+  //    İlk karanlıkta kes ya da kemirgene dokunup ikinci karanlığı bekle. El kemirgenin üstünde.
+  { name: 'Crawler', hint: 'Something is climbing down your rope — tap it off, and cut on the dark beat', par: 2,
+    teach: { item: 1, time: 3 },
+    hooks: [[4.5, 13.8]], capsule: [4.5, 10.8], ropes: [{ hook: 0, len: 3.0 }],
+    stars: [[4.5, 9.0], [4.5, 5.0], [4.5, 3.8]], goal: [4.5, 2.6],
+    items: [{ type: 'laser', a: [0.4, 6.4], b: [8.6, 6.4], on: 2.4, off: 1.6 }, { type: 'crawler', rope: 0, delay: 1, speed: 0.6 }] },
+  // 65: teleferik (62'nin aynası) + kemirgen. Kemirgen teleferik geçide varmadan kapsüle ulaşır -> ATMAK şart.
+  { name: 'Night ferry', hint: 'The crawler is faster than the car — tap it off, then cut at the gap', par: 2,
+    hooks: [[7.6, 13.6]], capsule: [7.6, 10.8], ropes: [{ hook: 0, len: 2.8 }],
+    stars: [[5.5, 10.75], [3.45, 7.4], [3.25, 4.2]], goal: [3.1, 2.6],
+    items: [{ type: 'rail', hook: 0, to: [1.4, 13.6], speed: 0.9 }, { type: 'spike', pos: [5.1, 5.4] }, { type: 'spike', pos: [1.1, 5.4] },
+      { type: 'crawler', rope: 0, delay: 0.4, speed: 1.3 }] },
+  // 66 usta: 61'in aynası, ters yönde ve yavaş yörünge; aynı ipte iki kemirgen (2,5 ve 3,5. sn'de varır).
+  //    İkisini de at, kanca 340°-60° (Bex'in üstü) iken kes.
+  { name: 'Crawler ring', hint: 'Two crawlers ride the ring with you — knock both off, then cut over Bex', par: 3,
+    hooks: [[2.7, 11.0]], capsule: [2.7, 8.8], ropes: [{ hook: 0, len: 2.2 }],
+    stars: [[3.3, 10.27], [4.6, 10.58], [6.3, 6.0]], goal: [6.4, 2.6],
+    items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: -35 },
+      { type: 'crawler', rope: 0, delay: 0.3, speed: 1.0 }, { type: 'crawler', rope: 0, delay: 1.3, speed: 1.0 }] },
 ];
 
 // ---------- EVRENLER (bölüm kümeleri) ----------

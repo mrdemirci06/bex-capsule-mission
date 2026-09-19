@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { ITEM, GRAVITY } from './config.js';
+import { ITEM, GRAVITY, ROPE } from './config.js';
 import { S } from './state.js';
 import { scene, capsule, fx, makeHaloTexture, buildTube, hookMeshes } from './scene.js';
 import { segDist } from './physics.js';
@@ -188,6 +188,23 @@ export function buildItems() {
         if (x > 0.35 && x < 8.65 && y > 0.35 && y < 15.65) { ex = x; ey = y; break; } }
       it.mark = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xff5a1a, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
       it.mark.position.set(ex, ey, 0.1); g.add(it.mark);
+    } else if (def.type === 'crawler') {
+      // İp kemirgeni (Satürn): `rope` numaralı ipin kanca ucunda `delay` sn bekler, sonra ip boyunca kapsüle
+      // doğru `speed` birim/sn tırmanır. Kapsüle varırsa kaçırır (kayıp). İp kesilirse ya da üstüne dokunulursa düşer.
+      it.u = 0; it.timer = 0; it.gone = false; it.speed = def.speed || 0.8; it.delay = def.delay ?? 1; it.x = 0; it.y = 0;
+      const shell = new THREE.MeshStandardMaterial({ color:0x8a4ad0, metalness:0.3, roughness:0.4, emissive:0x5a1aa8, emissiveIntensity:0.9 });
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 16), shell); body.scale.set(1, 1.35, 0.8); g.add(body);
+      const stripe = new THREE.MeshBasicMaterial({ color:0xc88aff });
+      for (const k of [-0.12, 0.08]) { const b = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.025, 6, 20), stripe); b.position.y = k; b.rotation.x = Math.PI / 2; b.scale.set(1, 0.8, 1); g.add(b); }
+      const eyeM = new THREE.MeshStandardMaterial({ color:0x9dff6a, emissive:0x9dff6a, emissiveIntensity:1.6 });
+      for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), eyeM); e.position.set(sx * 0.1, -0.28, 0.14); g.add(e); }   // gözler kapsüle bakar (ipin aşağısı)
+      it.legs = [];
+      for (let k = 0; k < 6; k++) { const sx = k < 3 ? -1 : 1, row = (k % 3) - 1;
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.26, 5), shell);
+        leg.position.set(sx * 0.27, row * 0.14, 0); leg.rotation.z = sx * 1.2; g.add(leg); it.legs.push({ leg, sx, row }); }
+      it.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0x9dff6a, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
+      it.glow.scale.set(1.6, 1.6, 1); g.add(it.glow);
+      g.scale.setScalar(1.15);
     } else if (def.type === 'rail') {
       // Raylı kanca (Satürn): `hook` numaralı kanca ya `center` etrafında `spin` derece/sn döner (yörünge),
       // ya da kendi yeri ile `to` arasında `speed` birim/sn gidip gelir (ray). Bağlı ip(ler) kancayla sürüklenir.
@@ -251,7 +268,7 @@ export function buildItems() {
       const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, len, 8), new THREE.MeshBasicMaterial({ color:0xff3b3b, transparent:true, opacity:0.25, blending:THREE.AdditiveBlending, depthWrite:false }));
       glow.position.copy(beam.position); glow.rotation.copy(beam.rotation); g.add(glow); it.glow = glow;
     }
-    if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor' && def.type !== 'wind' && def.type !== 'rail') g.position.set(it.x, it.y, 0);
+    if (def.type !== 'laser' && def.type !== 'portal' && def.type !== 'meteor' && def.type !== 'wind' && def.type !== 'rail' && def.type !== 'crawler') g.position.set(it.x, it.y, 0);
     scene.add(g); S.items.push(it);
   });
 }
@@ -264,6 +281,16 @@ function windTexture() {
   for (const ox of [18, 82]) { x.beginPath(); x.moveTo(ox, 16); x.lineTo(ox + 22, 32); x.lineTo(ox, 48); x.stroke(); }
   windTex = new THREE.CanvasTexture(c); windTex.wrapS = THREE.RepeatWrapping; windTex.colorSpace = THREE.SRGBColorSpace;
   return windTex;
+}
+// Kemirgeni ipin üstündeki yerine koy (u: 0 kanca, 1 kapsül); yönü ip boyunca
+function placeCrawler(it, r) {
+  const n = r.points.length - 1, f = it.u * n, i = Math.min(n - 1, Math.floor(f)), k = f - i;
+  const a = r.points[i], b = r.points[i + 1];
+  it.x = a.x + (b.x - a.x) * k; it.y = a.y + (b.y - a.y) * k; it.dirA = Math.atan2(b.y - a.y, b.x - a.x);
+}
+function knockCrawler(it) {
+  it.gone = true; it.group.visible = false;
+  fx.popBurst(it.x, it.y); buzz(20); sfx.drop();
 }
 // Süpüren lazerin açısı (zamana göre) ve ucunun konumu
 function sweepAngle(it) {
@@ -399,6 +426,14 @@ export function stepItems(dt) {
         it.x = it.ax + (it.bx - it.ax) * it.t; it.y = it.ay + (it.by - it.ay) * it.t;
       }
       if (Math.hypot(S.capsulePt.x - it.x, S.capsulePt.y - it.y) < ITEM.spikeR + 0.3) return 'shatter';
+    } else if (it.type === 'crawler') {
+      if (it.gone) continue;
+      const r = S.ropes.find(q => q.idx === it.rope);
+      if (!r || !r.alive) { knockCrawler(it); continue; }   // ip kesildi: tutunacak yeri kalmadı
+      it.timer += dt;
+      if (it.timer > it.delay) it.u += it.speed * dt / (r.restLen * ROPE.segments);
+      if (it.u >= 1) { it.u = 1; placeCrawler(it, r); return 'stolen'; }
+      placeCrawler(it, r);
     } else if (it.type === 'rail') {
       it.timer += dt;
       if (it.cx !== undefined) { const a = it.ang0 + it.spinR * it.timer; it.x = it.cx + Math.cos(a) * it.r; it.y = it.cy + Math.sin(a) * it.r; }
@@ -443,7 +478,8 @@ export function stepItems(dt) {
 export function tapItem(w) {
   let best = null, bd = Infinity;
   for (const it of S.items) {
-    if (it.type !== 'balloon' && it.type !== 'jet' && it.type !== 'magnet' && it.type !== 'drone' && it.type !== 'meteor') continue;
+    if (it.type !== 'balloon' && it.type !== 'jet' && it.type !== 'magnet' && it.type !== 'drone' && it.type !== 'meteor' && it.type !== 'crawler') continue;
+    if (it.type === 'crawler' && (it.gone || !it.placed)) continue;
     if (it.type === 'balloon' && it.popped) continue;
     if (it.type === 'meteor' && it.phase !== 'fly') continue;
     const tapR = Math.max(ITEM.tapR, 30 * worldUnitsPerPixel() + 0.5) + (it.type === 'meteor' ? 0.35 : 0);   // hareketli hedef: biraz daha cömert   // 48 px'lik parmak alanı + nesne yarıçapı
@@ -451,7 +487,8 @@ export function tapItem(w) {
   }
   if (!best) return false;
   S.game.acts++;   // hamle sayaci (Kusursuz rozeti)
-  if (best.type === 'meteor') {   // parçala: bu tur bir daha gelmez
+  if (best.type === 'crawler') knockCrawler(best);   // ipten at
+  else if (best.type === 'meteor') {   // parçala: bu tur bir daha gelmez
     best.broken = best.cyc; best.phase = 'idle';
     fx.popBurst(best.x, best.y); fx.popBurst(best.x + best.dx * 0.4, best.y + best.dy * 0.4); buzz([20, 30, 40]); sfx.smash();
   } else if (best.type === 'balloon') popBalloon(best);
@@ -526,6 +563,13 @@ export function renderItems(t, dt) {
     } else if (it.type === 'spike') {
       it.group.rotation.z += it.spin * dt; it.group.rotation.x = Math.sin(t * 0.8) * 0.3;
       if (it.speed) it.group.position.set(it.x, it.y, 0);   // surukleniyor
+    } else if (it.type === 'crawler') {
+      if (it.gone) continue;
+      it.placed = true;
+      it.group.position.set(it.x, it.y, 0.15); it.group.rotation.z = (it.dirA ?? -Math.PI / 2) + Math.PI / 2;   // baş ipin aşağısına
+      const moving = it.timer > it.delay;
+      it.legs.forEach(({ leg, sx, row }) => { leg.rotation.z = sx * (1.2 + Math.sin(t * (moving ? 18 : 4) + row * 2) * 0.35); });
+      it.glow.material.opacity = 0.35 + Math.sin(t * 6) * 0.1 + it.u * 0.35;   // yaklaştıkça parlar
     } else if (it.type === 'rail') {
       const h = hookMeshes[it.hook]; if (h) h.position.set(it.x, it.y, 0);
     } else if (it.type === 'wind') {

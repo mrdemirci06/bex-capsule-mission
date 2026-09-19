@@ -64,7 +64,8 @@ export function uiShowLose() {
   ui.kicker.textContent = 'Capsule lost';
   const t = uiText(ui.title, 'TRY AGAIN', 'coral', 250); t.classList.remove('glowPulse'); t.classList.add('shakeIn');
   ui.sub.replaceChildren(); ui.note.textContent = S.game.loseReason === 'shatter' ? 'The capsule shattered'
-    : S.game.loseReason === 'time' ? 'Time ran out — Bex needs it faster' : 'The capsule drifted into space';
+    : S.game.loseReason === 'time' ? 'Time ran out — Bex needs it faster'
+    : S.game.loseReason === 'stolen' ? 'A crawler got to the capsule first' : 'The capsule drifted into space';
   document.querySelectorAll('#cardStars span').forEach(el => el.classList.remove('on'));
   ui.btn.textContent = 'Retry';
   uiParticles(document.getElementById('cardParticles'), 'coral', 10);
