@@ -1,5 +1,17 @@
 # Buradan devam
 
+> **19 Eyl 2026 güncellemesi — Sürüm 2.3 telefonda (versionCode 14) · 60 bölüm · `npm test` 81/81**
+>
+> Gezegen mekanik planı (`docs/gezegen-mekanik-plani.md`) adım 1-8 bitti: her gezegenin kendi müziği,
+> Dünya'da tutunma halkası + sabırsız ped, Mars'ta meteor + gizli lazer, Jüpiter'de rüzgâr kuşağı +
+> teslim sayacı + süpüren lazer, fitilli balonda sayaç. Yeni bölümler tekrar eden eskilerin YERİNE kondu
+> (Karar A: sıra sabit, kayıt bozulmaz).
+>
+> **Sırada:** 2.3'ün test geri bildirimi (özellikle 17-18 ve 48'deki bırakma anı, 32-33 meteor zamanlaması,
+> müziklerin tonu) → sonra Satürn (61-75: raylı kanca, ip kemirgeni) ya da test kararsızlığı
+> (testler başka iş çalışırken düşüyor; tek başına 81/81).
+> Aşağıdaki eski notlar 13 Eyl'e ait, tarihçe olarak duruyor.
+
 **Son durum: 13 Eyl 2026 · Sürüm 1.9 telefonda kurulu (versionCode 10) · 55 bölüm, üç evren · `npm test` 76/76**
 
 Oyun çalışıyor ve telefonda. Mağazaya yükleme için acele yok — Emre önce oyunu

@@ -399,6 +399,7 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 19 Escape route → **Impatient pad** (tanışma: ped 4 sn tutar, bırakınca jeti ateşle; jet y 9,4-6,6 hepsi 3 yıldız).
   - 22 First light, 30 Pad ladder'a `hold: 5`; 28 Ember gate'e `hold: 4.6`. Ölçüldü: hemen kesip hiç dokunmayan 22 ve 30'da kaybediyor. 28'de 5 sn'de ped tesadüfen karanlık fazda bırakıyordu (tembel oyuncu kazanıyordu) → 4,6'ya indirildi.
   - Tek başına tam `npm test`: 81/81 (üç tur).
+- [x] **Sürüm 2.3 paketlendi ve telefona kuruldu** (19 Eyl 2026): `BEX-2.3.apk` / `BEX-2.3.aab` (versionCode 14), telefonun İndirilenler klasörüne de kopyalandı. İçinde gezegen mekanik planının 1-8. adımları. Aynı imza — ilerleme korunuyor.
   - Test notu: ilk turlarda 4 / 12 / 24 birer kez düştü (farklı bölümler, ikisi müziği hiç değişmeyen Ay'da). 7 turun 3'ü, eski sürümün 3 turu temiz; sonraki 3 tur + tam `npm test` 81/81 temiz → makine yükü kaynaklı zamanlama kararsızlığı, müzik değil. Test tarayıcısında ses gerçekten çalışıyor; kararsızlık tekrarlarsa testte müziği kapatmak ilk bakılacak yer.
 
 ## Durum
