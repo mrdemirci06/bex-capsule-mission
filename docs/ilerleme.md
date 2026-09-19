@@ -437,6 +437,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
   - 72 **Beacon crawler**: üç kemirgen (0,6 sn arayla; ~2,9/3,5/4,1 sn'de varır, hepsi pencereden önce). par 4.
   - `npm test` 96/96 (bir turda dokunulmamış Bölüm 4 bir kez düştü, tekrarında temiz — bilinen yük kararsızlığı).
 
+- [x] **Sürüm 2.6 (versionCode 17)** (19 Eyl 2026): Satürn canlandırma (61/67/68/70/71/72/73); imzalı APK/AAB (`BEX-2.6.apk/.aab`), telefona `adb install -r` ile kuruldu.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

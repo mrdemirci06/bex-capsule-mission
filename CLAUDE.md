@@ -5,7 +5,7 @@ Bu dosya Claude Code'un projeye girerken okuyacağı kurallar ve bağlamdır.
 > **Kaldığımız yer ve sıradaki işler: `docs/BURADAN-DEVAM.md`** — yeni oturumda önce oraya bak.
 > **Evren 3 (Bölüm 51+) yol haritası: `docs/evren-3-plani.md`** — kaotik evren, rozetler, uyarı sahnesi, zorluk dalgaları.
 
-**Oyun şu an: 75 bölüm (beş gezegen görevi, her biri 15: Ay · Dünya · Mars · Jüpiter · Satürn) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 96 test. Paketlenmiş sürüm: 2.5 (versionCode 16, telefona kuruldu 19 Eyl 2026).**
+**Oyun şu an: 75 bölüm (beş gezegen görevi, her biri 15: Ay · Dünya · Mars · Jüpiter · Satürn) + günlük bölüm + seviye editörü + rozet ekranı. `npm test` = 96 test. Paketlenmiş sürüm: 2.6 (versionCode 17, telefona kuruldu 19 Eyl 2026).**
 > **Gezegen mekanik yol haritası: `docs/gezegen-mekanik-plani.md`** — Dünya/Mars/Jüpiter'in yeni mekanikleri (adım 1-8 TAMAM), sırada Satürn.
 
 ## Proje nedir
