@@ -88,7 +88,7 @@ await page.waitForFunction(() => {
 await shot('04-slingshot');
 await page.evaluate(el => el.remove(), hideToast);
 
-// 5) Bolum 45 "Ember chain" — ikinci evrenin kizil gogu + uc portal, duran kare.
+// 5) Bolum 45 "Storm chain" — Mars gorevinin gogu + uc portal, duran kare.
 // Magazada iki evren de gorunsun diye bu kare bilerek Evren 2'den seciliyor.
 await page.evaluate(() => window.__capsule.load(44));
 await wait(4400);   // ipucu balonu sonsun

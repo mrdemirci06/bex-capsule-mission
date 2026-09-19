@@ -60,7 +60,7 @@ export const LEVELS = [
     stars: [[2.2, 8.6], [6.8, 8.0], [6.8, 5.2]], goal: [6.8, 2.6],
     items: [{ type: 'portal', a: [2.2, 6.6], b: [6.8, 9.4] },
       { type: 'laser', a: [4.4, 4.4], b: [8.6, 4.4], on: 1.0, off: 1.6 }] },
-  { name: 'Night watch', hint: 'Drop while the thief looks away, then thread the asteroids',
+  { name: 'Homecoming', hint: 'Drop while the thief looks away, then thread the asteroids',
     hooks: [[4.5, 13.2]], capsule: [4.5, 10.4], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[4.5, 9.0], [4.5, 6.6], [4.5, 3.8]], goal: [4.5, 2.6],
     items: [{ type: 'spike', pos: [2.9, 5.4] }, { type: 'spike', pos: [6.1, 5.4] },
@@ -88,7 +88,7 @@ export const LEVELS = [
     hooks: [[2.2, 14.2]], capsule: [2.2, 12.4], ropes: [{ hook: 0, len: 1.8 }],
     stars: [[2.2, 11.4], [2.2, 8.9], [6.6, 3.5]], goal: [6.7, 2.6],
     items: [{ type: 'magnet', pos: [2.2, 10.4], hold: 4 }, { type: 'jet', pos: [0.9, 6.6], dir: [1, 0.25] }] },
-  { name: 'Final run', hint: 'Hold, dodge the thief, thread the wormhole, beat both beams', par: 2,
+  { name: 'Double beat', hint: 'Hold, dodge the thief, thread the wormhole, beat both beams', par: 2,
     hooks: [[2.2, 13.6]], capsule: [2.2, 11.0], ropes: [{ hook: 0, len: 2.6 }],
     stars: [[2.2, 9.8], [6.8, 8.4], [6.8, 4.3]], goal: [6.8, 2.6],
     items: [{ type: 'magnet', pos: [2.2, 8.8] },
@@ -102,7 +102,7 @@ export const LEVELS = [
   // Rota: sag sutunda pedden pede in -> balon seni ayni sutundan yukari tasir (lazeri
   // iki kez gecersin) -> tepedeki portal sol sutunun dibine birakir, hala yukselirsin
   // -> yandaki pedin altinda balonu patlat, ped seni yana cekip yakalar -> son dusus.
-  { name: 'Homecoming', hint: 'Pad to pad, beam to beam — bring Bex home', par: 5,
+  { name: 'Step down', hint: 'Pad to pad, beam to beam — every drop on the dark beat', par: 5,
     hooks: [[6.3, 13.0]], capsule: [6.3, 12.0], ropes: [{ hook: 0, len: 1.0 }],
     stars: [[6.3, 8.3], [2.0, 5.2], [3.0, 4.6]], goal: [3.0, 2.6],
     items: [{ type: 'portal', a: [6.3, 14.4], b: [2.0, 3.8] },
@@ -190,14 +190,14 @@ export const LEVELS = [
     stars: [[7.15, 9.7], [5.3, 6.85], [4.05, 7.35]], goal: [2.75, 8.6],
     items: [{ type: 'grab', pos: [5.3, 8.8], r: 2.0 },
       { type: 'meteor', a: [-1, 6.6], b: [10, 7.2], speed: 5.5, every: 2.6, delay: 0.4 }] },
-  { name: 'Ember climb', hint: 'Up on the balloon, steer left, pop it over Bex', par: 3,
+  { name: 'Storm climb', hint: 'Up on the balloon, steer left, pop it over Bex', par: 3,
     hooks: [[6.8, 13.6]], capsule: [6.8, 10.6], ropes: [{ hook: 0, len: 3.0 }],
     stars: [[6.8, 9.4], [5.4, 12.0], [2.6, 10.0]], goal: [2.4, 2.6],
     items: [{ type: 'balloon', pos: [6.8, 8.4] },
       { type: 'jet', pos: [8.2, 11.6], dir: [-1, 0] },
       { type: 'spike', pos: [5.0, 5.6] }] },
   // 35 ve 38: Mars'ta lazerler GIZLI (stealth, 19 Eyl 2026) — yayicilar da gorunmez, isin yalniz uyarida/acikken
-  { name: 'Ember lock', hint: 'The dust hides the beam — watch where it flashes, then cut on the dark beat',
+  { name: 'Dust lock', hint: 'The dust hides the beam — watch where it flashes, then cut on the dark beat',
     hooks: [[7.0, 13.4]], capsule: [7.0, 10.6], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[6.9, 8.8], [5.8, 6.2], [4.3, 3.6]], goal: [3.2, 2.6],
     items: [{ type: 'planet', pos: [3.4, 7.4], pull: 34, range: 4.6 },
@@ -211,7 +211,7 @@ export const LEVELS = [
       { type: 'laser', a: [5.8, 9.3], b: [8.6, 9.3], on: 1.0, off: 2.0 },
       { type: 'portal', a: [7.2, 6.2], b: [4.5, 8.6] },
       { type: 'laser', a: [2.8, 6.6], b: [6.4, 6.6], on: 1.0, off: 1.6 }] },
-  { name: 'Ember run', hint: 'Jet to the pad — the thief patrols right under Bex', par: 3,
+  { name: 'Red run', hint: 'Jet to the pad — the thief patrols right under Bex', par: 3,
     hooks: [[1.8, 13.6]], capsule: [1.8, 10.6], ropes: [{ hook: 0, len: 3.0 }],
     stars: [[1.8, 9.0], [3.6, 7.95], [5.4, 5.6]], goal: [5.4, 2.6],
     items: [{ type: 'jet', pos: [0.7, 7.8], dir: [1, 0.3] },
@@ -262,7 +262,7 @@ export const LEVELS = [
       { type: 'drone', a: [1.4, 12.2], b: [3.6, 12.2], speed: 2.2 },
       { type: 'laser', a: [0.4, 5.0], b: [8.6, 5.0], on: 0.8, off: 1.2 },
       { type: 'spike', pos: [5.0, 3.4] }, { type: 'spike', pos: [8.2, 3.4] }] },
-  { name: 'Ember chain', hint: 'Three gates, one cut',
+  { name: 'Storm chain', hint: 'Three gates, one cut',
     hooks: [[1.6, 13.4]], capsule: [1.6, 11.0], ropes: [{ hook: 0, len: 2.4 }],
     stars: [[1.6, 9.6], [4.8, 9.6], [7.6, 9.0]], goal: [4.2, 2.6],
     items: [{ type: 'portal', a: [1.6, 8.4], b: [4.8, 11.4] },
@@ -295,7 +295,7 @@ export const LEVELS = [
     stars: [[5.6, 9.2], [5.6, 5.6], [5.6, 4.2]], goal: [5.6, 2.6],
     items: [{ type: 'magnet', pos: [5.6, 10.6] }, { type: 'magnet', pos: [5.6, 7.0] }] },
   // 50 ve 51'e sayac eklendi (19 Eyl 2026): kusursuz cozum 1,9 / 3,5 sn -> sure 14 / 12 sn
-  { name: "Ember's end", hint: 'Two beams, then a thief holding the gate — tap it to stun it', par: 2, time: 14,
+  { name: 'Gate thief', hint: 'Two beams, then a thief holding the gate — tap it to stun it', par: 2, time: 14,
     teach: { item: 5 },   // hirsiz dron: cozum ona DOKUNMAK, ogretici el uzerinde durur (bolum ilk kez bitene dek)
     hooks: [[3.0, 14.0]], capsule: [3.0, 12.2], ropes: [{ hook: 0, len: 1.8 }],
     stars: [[3.0, 11.0], [7.4, 8.2], [7.4, 4.4]], goal: [7.4, 2.6],
@@ -393,7 +393,7 @@ export const LEVELS = [
   //    (Bex'in üstü) kesilirse hepsi 3 yıldız (ölçüldü; turun ~üçte biri).
   //    + meteor (19 Eyl 2026, "Satürn sıkıcı"): sağdaki meteor pencere açılmadan kapsülü bulur -> patlatmak şart;
   //    sonra 105°-150°'de kes. Geç kalanı soldaki ikinci meteor bulur; onu da patlatan 215°'ye kadar kesebilir (ölçüldü).
-  { name: 'Ring rider', hint: 'Smash the meteor, then cut when the hook carries you over Bex', par: 2,
+  { name: 'Ring rider', hint: 'Smash the meteors, then cut when the hook carries you over Bex', par: 2,
     hooks: [[6.3, 11.0]], capsule: [6.3, 8.8], ropes: [{ hook: 0, len: 2.2 }],
     stars: [[5.7, 10.27], [4.4, 10.58], [2.7, 6.0]], goal: [2.6, 2.6],
     items: [{ type: 'rail', hook: 0, center: [4.5, 11.0], spin: 45 },
