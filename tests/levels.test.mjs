@@ -146,7 +146,8 @@ const PLANS = [
   [['tap', 'items[1].x', 'items[1].y', "items[1].phase === 'fly' && items[1].x < 7.5"], ['cut', 0, 'items[1].timer > 2.9 && items[1].timer < 3.5']],   // 68: meteoru patlat, dron uzakken kes
   [['cut', 0, 'items[0].timer < 7 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 145 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 170']],
   // 70-75 Saturn karisimlari + final (olculen guvenli araliklarin ortasi)
-  [['tap', 'items[3].x', 'items[3].y', "items[3].phase === 'fly' && items[3].x < 7.5"], ['cut', 0, 'items[0].x > 4.8 && items[0].timer * 0.9 / 6.2 % 2 < 1']],
+  [['tap', 'items[3].x', 'items[3].y', "items[3].phase === 'fly' && items[3].x < 7.5"], ['tap', 'items[4].x', 'items[4].y', "items[4].phase === 'fly' && items[4].x < 7.5"],
+   ['cut', 0, 'items[0].x > 4.8 && items[0].timer * 0.9 / 6.2 % 2 < 1']],   // 70: iki meteoru da patlat, geçitte kes
   [['cut', 0, '((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 > 275 && ((Math.atan2(items[0].y - 11.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 360 < 295']],
   [['tap', 'items[1].x', 'items[1].y', 'items[1].u > 0.4'], ['cut', 0, 'items[0].timer > 1 && (((items[0].ang * 180 / Math.PI) % 360) + 360) % 360 > 100 && (((items[0].ang * 180 / Math.PI) % 360) + 360) % 360 < 140']],
   [['tap', 'items[4].x', 'items[4].y', "items[4].phase === 'fly' && items[4].x > 1.2"], ['cut', 0, '((Math.atan2(items[0].y - 9.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 180 > 125 && ((Math.atan2(items[0].y - 9.0, items[0].x - 4.5) * 180 / Math.PI) + 360) % 180 < 155']],   // 73: meteoru patlat, sonra kes

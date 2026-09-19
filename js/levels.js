@@ -466,11 +466,14 @@ export const LEVELS = [
 
   // ---------- SATÜRN · 70-75: karışımlar + final (19 Eyl 2026) ----------
   // 70: teleferik (62) + çapraz meteor; teleferik kaçamaz -> meteoru PARÇALA, sonra geçitte kes. (Mars + Satürn)
-  { name: 'Meteor ferry', hint: 'A meteor crosses the cable — smash it, then cut at the gap', par: 2,
+  //     + alçak ikinci meteor (19 Eyl 2026): kapsülün asılı hattında sağdan gelir. Çapraz ~2,2 sn'de, alçak ~3,0 sn'de
+  //     çarpar (pencere x 4,2'de açılmadan) -> ikisi de şart; kesim x 4,2-5,6 (ölçüldü).
+  { name: 'Meteor ferry', hint: 'Two meteors cross the cable — smash both, then cut at the gap', par: 3,
     hooks: [[1.4, 13.6]], capsule: [1.4, 10.8], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[3.5, 10.75], [5.55, 7.4], [5.75, 4.2]], goal: [5.9, 2.6],
     items: [{ type: 'rail', hook: 0, to: [7.6, 13.6], speed: 0.9 }, { type: 'spike', pos: [3.9, 5.4] }, { type: 'spike', pos: [7.9, 5.4] },
-      { type: 'meteor', a: [10, 14], b: [-1, 8.5], speed: 5, every: 4, delay: 0 }] },
+      { type: 'meteor', a: [10, 14], b: [-1, 8.5], speed: 5, every: 4, delay: 0 },
+      { type: 'meteor', a: [10, 10.8], b: [-1, 10.8], speed: 4.5, every: 4, delay: 0.9 }] },
   // 71: 61'in yörüngesi + sağa esen rüzgâr (Jüpiter). "Kanca Bex'in üstündeyken" kuralı artık tutmaz:
   //     kanca 270°-330° (Bex'e varmadan) iken bırak, rüzgâr taşır.
   { name: 'Ring gale', hint: 'The wind below pushes right — let go before the hook reaches Bex', par: 1,
