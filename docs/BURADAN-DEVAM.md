@@ -1,5 +1,42 @@
 # Buradan devam
 
+> **20 Eyl 2026 (gece) — MOLA. Telefonda sürüm 2.8 (versionCode 19) kurulu · 75 bölüm · `npm test` 96/96.**
+>
+> ## Play Store durumu: HENÜZ HİÇBİR ŞEY YOK
+> Geliştirici hesabı açılmadı, 25 dolar ödenmedi, uygulama yüklenmedi, ürün tanımlanmadı, testçi yok.
+> Emre'nin mağaza hesabı için kullanacağı Google hesabı **hâlâ seçilebilir** (hesap sonradan değişmiyor,
+> paket adı `com.emre.capsule` de ilk yüklemeden sonra kalıcı). Emre "mail hesabımı değiştirebilirim" dedi —
+> değişirse: gizlilik sayfasındaki adres (`docs/privacy/index.html`, iki yerde) + `bex-privacy` deposu güncellenecek.
+>
+> ## Bu oturumda yapılanlar
+> - **Satürn canlandırma** (geri bildirim: "Satürn sıkıcı"): 61/67/68/70/73 meteorlu, 71 kemirgen+kaya+dar pencere,
+>   72 üç kemirgen. Ortak kalıp ve ölçüm yöntemi `CLAUDE.md` > Meteor kuralları'nda.
+> - **Bölüm adları** görevlere uyduruldu (15 Homecoming · 20 Double beat · 21 Step down · 34/35/37/45 · 50 Gate thief).
+> - **GitHub**: kod özel depoda `https://github.com/mrdemirci06/bex-capsule-mission` (dal `master`).
+>   **Her commit'ten sonra push yapılacak, izin sorulmayacak** (Emre'nin talimatı, `CLAUDE.md`'de yazılı).
+> - **Gelir modeli kararı**: reklam YOK. Ay görevi (1-15) bedava, kalan 60 bölüm tek seferlik satın almayla.
+>   Plan: `docs/satin-alma-plani.md` (5 adım). Fiyatı Emre seçecek (2-4 dolar bandı konuşuldu).
+> - **Gizlilik politikası**: `docs/privacy/index.html`, herkese açık `bex-privacy` deposuna yüklendi.
+>   İletişim: `bexgamecapsule@gmail.com`. **Emre'de kalan tek iş: depo → Settings → Pages → main/(root) → Save.**
+>   Yayınlanınca adres `https://mrdemirci06.github.io/bex-privacy/` olacak; açılıp açılmadığı kontrol edilecek.
+> - **Mağaza malzemeleri** 75 bölüme göre tazelendi: `docs/store/magaza-metinleri.md` + 8 ekran görüntüsü
+>   (yeni: `06-saturn-wheel`, `08-badges`).
+> - **Satın alma Adım 1 TAMAM**: `js/store.js` hak katmanı + `isUnlocked` kilidi + **eski oyunculara hediye**
+>   (kilit gelmeden 15'ten ileride bölüm bitirmiş kayıtlar tam sürüm sayılır → Emre'nin telefonundaki 66 bölüm korunur).
+>
+> ## Sırada (Emre'nin sırası)
+> 1. **Satın alma Adım 2 — kilit arayüzü**: kilitli görev kartları, Ay finalinden sonra "tam sürümü aç" kartı,
+>    "Restore purchase" düğmesi. Mağaza bağlantısı olmadan çalışır, telefonda denenebilir.
+> 2. Adım 3 (Play Billing eklentisi) ve Adım 4 (Console ürünü + lisans testçisiyle gerçek cihaz denemesi)
+>    ancak geliştirici hesabı açılıp uygulama bir test kanalına yüklendikten sonra anlamlı.
+> 3. Emre'nin soruları not: 12 testçi 14 gün **kayıtlı kalmalı** (oynama şartı değil), ama üretime başvururken
+>    Google "nasıl test ettiniz" diye soruyor — testçilerin oyunu bir kez açıp iki cümle geri bildirim vermesi önerildi.
+>    Testçiler daha önce APK aldıysa **hediye kuralı yüzünden kilidi görmezler** (silip yeniden kurmaları gerekir).
+>
+> ## Denerken bak (sürüm 2.8)
+> 61 · 67 · 68 · 70 · 73 meteorlu bölümlerde parmak yetişiyor mu · 71'in yeni dar penceresi adil mi ·
+> 72'de üç kemirgen çok mu · bölüm adları listede doğru duruyor mu.
+
 > **19 Eyl 2026 (akşam) — MOLA. Satürn bitti: 75 bölüm, `npm test` 96/96. Telefonda 2.4 (75 bölüm, versionCode 15) kurulu.**
 >
 > Bu oturumda yapılanlar (ayrıntı `docs/gezegen-mekanik-plani.md` + `docs/ilerleme.md`):
