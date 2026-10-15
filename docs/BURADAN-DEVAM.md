@@ -1,5 +1,37 @@
 # Buradan devam
 
+> **15 Eki 2026 — MAĞAZA ÖNCESİ KONTROL, sonra birkaç günlük MOLA.**
+> **Yeni oturumda Claude bu bölümü Emre'ye OKUTMALI ve "Adım 2 ile başlayalım mı?" diye sormalı.**
+>
+> ## Kontrol sonucu (15 Eki)
+> - ✅ Kod GitHub ile aynı, kaydedilmemiş değişiklik yok.
+> - ✅ `npm run build` temiz; testler 75/75 bölüm + 21/21 günlük geçiyor (ilk turda bir bölüm bir kez
+>   düştü, ikinci turda hepsi geçti — bilinen yük kararsızlığı, oyun hatası değil).
+> - ✅ Gizlilik sayfası yayında: `https://mrdemirci06.github.io/bex-privacy/` (200 döndü). Pages işi bitti.
+> - ✅ Android: targetSdk/compileSdk 36, minSdk 24, `com.emre.capsule`, versionCode 19 / 2.8. İmza anahtarı yerinde.
+>
+> ## ⛔ Mağazaya konamaz — iki engel
+> 1. **Kilit yarım: tehlikeli durum.** Kodda kilit var (Adım 1, `isUnlocked`), ama açma ekranı ve satın alma
+>    YOK. Şu anki kodla paket yapılırsa yeni oyuncu 15'ten sonrasını açamaz. (Telefondaki 2.8 kilitten ÖNCE
+>    yapıldı, onda her şey açık.) Gerekli: Adım 2 (kilit arayüzü + Unlock kartı + Restore purchase),
+>    Adım 3 (Play Billing), Adım 4 (gerçek cihazda test satın alma). Plan: `docs/satin-alma-plani.md`.
+> 2. **Play Console'da hiçbir şey yok.** Geliştirici hesabı (25 $) açılmadı. Yeni kişisel hesap üretime
+>    çıkmadan **12 testçi × 14 gün kapalı test** zorunlu. Satın alma denemesi de ancak test kanalında olur.
+>
+> ## Küçük eksikler
+> - Mağaza metni hâlâ "75 LEVELS" diyor → "15 bedava + 60 tek seferlik açma" diye dürüst yazılmalı (Adım 5).
+> - **Fiyatı Emre seçecek** (2-4 $ bandı).
+> - Console'da: veri güvenliği beyanı, yaş derecelendirme anketi, hedef yaş grubu (çocuk seçilirse ek kurallar).
+> - Eski APK'lı testçiler hediye kuralı yüzünden kilidi görmez; silip yeniden kurmaları gerekir.
+>
+> ## Önerilen sıra
+> 1. **Satın alma Adım 2 — kilit ekranı** (mağaza hesabı gerekmez, telefonda denenir). ← SIRADAKİ İŞ
+> 2. Bu arada Emre Play geliştirici hesabını açar (hangi Google hesabı — son karar anı).
+> 3. Kapalı teste yükle, 12 testçiyle 14 günü başlat; bu sürede Adım 3-4 (satın alma bağla + dene).
+> 4. Metinler + fiyat son hal → üretime başvuru.
+
+---
+
 > **20 Eyl 2026 (gece) — MOLA. Telefonda sürüm 2.8 (versionCode 19) kurulu · 75 bölüm · `npm test` 96/96.**
 >
 > ## Play Store durumu: HENÜZ HİÇBİR ŞEY YOK
