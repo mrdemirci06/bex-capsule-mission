@@ -1,5 +1,10 @@
 # Buradan devam
 
+> **13 Ara 2026 — KLASÖR DÜZENİ.** Proje taşındı: `PROJELER\AKTIF\bex-capsule-mission` (eskiden
+> `cuttherope\capsule-devir-paketi\capsule`). APK/AAB'ler: `PROJELER\PAKETLER\bex\` (2.7, 2.8 açıkta;
+> 1.0-2.6 `eski-surumler-1.0-2.6.zip` içinde). Yeni paket üretince oraya koy. Kod değişmedi.
+> VS Code: masaüstündeki `BEX.code-workspace` ile aç. Sıradaki iş aşağıda, değişmedi (Adım 2).
+
 > **15 Eki 2026 — MAĞAZA ÖNCESİ KONTROL, sonra birkaç günlük MOLA.**
 > **Yeni oturumda Claude bu bölümü Emre'ye OKUTMALI ve "Adım 2 ile başlayalım mı?" diye sormalı.**
 >

@@ -93,6 +93,7 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
    - Bölüm neden kaybediliyor görmek için: `node tools/probe.mjs <bolumNo> '<plan>'`
    - Tasarım tuzakları (yaşandı): gezegen düşüş hattına 3,5 birimden yakın olmasın; ped 1,5 birimden uzun düşüşü yakalayamaz; gezegen çekimi pedi yener; iki kez geçilen lazerin karanlık aralığı bol olsun; dron uçuş hattına yakınsa kapsülü kaçırır; portal çift yönlüdür, çıkış ağzını düşüş hattının üstüne koyma; pedden bırakma anında tolerans dar olsun (`< 0.08`), yoksa yol kayar; dron pedde **bekleyen** kapsülü de fark eder, devriye çizgisi pedden 3,6 birimden uzak olsun.
 4. **Adım 18 — Android uygulaması**: TAMAM — Capacitor ile paketlendi, gerçek telefonda doğrulandı, imzalı APK/AAB üretildi (bkz. README "Android uygulaması").
+- Paketler (APK/AAB) depo dışında: `PROJELER\PAKETLER\bex\` (eskiler zip'te). Yeni paket oraya.
 - Mobil: PWA hazır (manifest + sw). Android uygulaması `android/` klasöründe; her web değişikliğinden sonra `npm run build && npx cap copy android`.
 - Android derlemesi **Temurin JDK 21** ister (Android Studio'nun JDK 25'i Gradle 8.14 ile çalışmaz); yol `android/gradle.properties`'te sabit.
 - İmzalama anahtarı ve parolası depoda **yok** (`android/capsule-release.jks`, `android/keystore.properties` — .gitignore'da). Yeni bir bilgisayarda `android/make-keystore.ps1` ile üretilir; mevcut anahtar kaybolursa mağazadaki uygulama güncellenemez.

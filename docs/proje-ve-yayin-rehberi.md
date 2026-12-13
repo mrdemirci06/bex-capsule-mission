@@ -217,8 +217,8 @@ Bu kısım kafa karıştırır, bir kez okuyup geç:
 1. Console → **Test ve yayınla → Test → Kapalı test**.
 2. **Yeni sürüm oluştur**.
 3. `BEX-2.8.aab` dosyasını sürükleyip bırak.
-   - Dosyanın yeri: `capsule-devir-paketi\BEX-2.8.aab`
-   - Ya da doğrudan: `capsule\android\app\build\outputs\bundle\release\app-release.aab`
+   - Dosyanın yeri: `PROJELER\PAKETLER\bex\BEX-2.8.aab`
+   - Ya da doğrudan: `bex-capsule-mission\android\app\build\outputs\bundle\release\app-release.aab`
 4. **Sürüm notları** yaz (kullanıcının gördüğü "Yenilikler" metni). İlk sürüm için: `First release. 75 levels across five planet missions, a daily challenge, a level editor and seven mission badges.`
 5. **Test kullanıcıları**: e-posta listesi oluştur, 12+ Gmail adresi ekle.
 6. Kaydet → **İncele** → **Yayınla**.
