@@ -461,6 +461,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Kumanda çubuğu Bex'i kapatmıyor** (14 Ara 2026, Emre'nin geri bildirimi). Bex hep dünyanın dibinde durduğu ve bölüme göre sağa sola kaydığı için çubuğu taşımak çözmüyordu. `fitCamera` artık dünyayı `#dock`'un üstünde kalan alana sığdırıyor (çubuğun üst kenarı sayfadan ölçülüyor, ölçülemezse 92 px) ve kamerayı o kadar aşağı kaydırıyor. Tuzak: `main.js` her karede kamerayı (sarsıntı için) `WORLD_H/2`'ye geri koyuyordu — artık `camBase` (scene.js) kullanıyor. 360×640'ta sahne ~%10 küçüldü, 390×844'te fark yok. `npm test` 96/96.
 
+- [x] **İpucu ortada ve canlı** (14 Ara 2026, Emre'nin geri bildirimi). `#hint` ekranın ortasında; Baloo 19 px, turkuaz parlayan kenar, mor ışıltılı yarı saydam zemin (kapsül arkada seçilsin diye — koyu zemin 2. bölümde kapsülü saklıyordu). Zıplayarak gelir (`hintPop`), ekrandayken turkuaz-pembe nabızla parlar (`hintGlow`). 3,8 sn sonra kaybolur, dokunuşu geçirir. `uiHint` sınıfı kaldırıp yeniden ekliyor: bölüm 3,8 sn dolmadan yeniden başlarsa da zıplar. Bildirim yazısı (%26) ile çakışmıyor.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

@@ -40,7 +40,9 @@ export function uiParticles(container, kind = 'burst', n = 18) {
   }
 }
 let toastTimer = 0, hintTimer = 0;
-export function uiHint(text) { const h = document.getElementById('hint'); h.textContent = text || ''; h.classList.toggle('show', !!text); clearTimeout(hintTimer); hintTimer = setTimeout(() => h.classList.remove('show'), 3800); }
+export function uiHint(text) { const h = document.getElementById('hint'); h.textContent = text || '';
+  h.classList.remove('show'); if (text) { void h.offsetWidth; h.classList.add('show'); }   // yeniden basinca da ziplasin
+  clearTimeout(hintTimer); hintTimer = setTimeout(() => h.classList.remove('show'), 3800); }
 export function uiToast(text, cls = 'gold') {
   uiText(ui.toastText, text, cls); uiParticles(document.getElementById('toastParticles'), 'up', 12);
   ui.toast.classList.remove('show'); void ui.toast.offsetWidth; ui.toast.classList.add('show');
