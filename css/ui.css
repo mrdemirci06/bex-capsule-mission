@@ -585,3 +585,12 @@
   .lvl.current::after { content:''; position:absolute; inset:-3px; border-radius:21px; pointer-events:none;
     box-shadow:0 0 0 2px rgba(57,230,255,.7); animation:curPulse 1.6s ease-in-out infinite; }
   @keyframes curPulse { 0%,100% { opacity:.15; scale:1; } 50% { opacity:.9; scale:1.03; } }
+
+  /* ===== YILDIZ UCUSU (Asama 2): toplanan yildizdan sag ustteki yuvaya ucan isik ===== */
+  .starFly { position:fixed; left:0; top:0; z-index:4; width:20px; height:20px; margin:-10px 0 0 -10px; pointer-events:none;
+    background:radial-gradient(circle, #fff 0%, #fff1b0 30%, var(--gold) 55%, rgba(255,159,28,0) 72%);
+    clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    will-change:transform; }   /* parlama gradyanda: clip-path filtre golgesini zaten keserdi */
+  /* Yuva dolarken pop: isik varinca kisa sicrama (mevcut .on gecisinin ustune) */
+  #stars span.on { animation:slotPop var(--t-base) var(--ease-pop); }
+  @keyframes slotPop { 0% { scale:1.7; } 100% { scale:1; } }

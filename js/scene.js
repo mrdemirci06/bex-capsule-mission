@@ -458,16 +458,18 @@ export const swipe = (() => {
   const max = 16; const pts = [];
   const mat = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false });
   const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); mesh.position.z = 0.4; scene.add(mesh);
-  let life = 0;
+  let life = 0, boost = 0;
   return {
     begin(p) { pts.length = 0; pts.push({x:p.x,y:p.y}); life = 1; },
     push(p) { pts.push({x:p.x,y:p.y}); if (pts.length > max) pts.shift(); life = 1; },
     end() { life = 0.5; },
+    flash() { boost = 1; },   // kesim ani: iz bir an kalinlasip tam parlar, sonra incelir
     update(dt, pointerActive) {
       if (!pointerActive) { life -= dt * 3; if (pts.length) pts.shift(); }
+      boost = Math.max(0, boost - dt * 7);
       mesh.geometry.dispose();
-      mesh.geometry = pts.length > 1 ? buildTube(pts, 0.06) : new THREE.BufferGeometry();
-      mat.opacity = Math.max(0, Math.min(0.85, life));
+      mesh.geometry = pts.length > 1 ? buildTube(pts, 0.06 * (1 + boost * 1.3)) : new THREE.BufferGeometry();
+      mat.opacity = Math.max(0, Math.min(0.85 + boost * 0.15, life));
     }
   };
 })();

@@ -58,6 +58,8 @@ function resetLevel() {
   S.game.finale = -1; uiHideFinale(); resetBexLaunch();   // final sahnesi kapali baslar
   buildStars();
   S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0; S.game.slow = false; S.game.slowE = 1;
+  S.game.hitstop = 0; S.game.impact = 0; S.game.catchT = -1;   // vurus anlari (Asama 2)
+  S.game.runId = (S.game.runId || 0) + 1;   // her deneme yeni kimlik: gecikmeli sesler/efektler eski denemeye ait mi?
   S.game.clock = S.LEVEL.time || 0; S.game.clockShown = -1;   // teslim sayacı (Jüpiter): bölümde `time` varsa geri sayar
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
 }
@@ -67,6 +69,7 @@ function winLevel() {
   fx.confetti(S.GOAL.x, S.GOAL.y);
   const n = S.stars.filter(s => s.taken).length;
   buzz([40, 40, 80]); sfx.win(n); S.game.zoomPunch = 1;
+  S.game.hitstop = 0.05; S.game.impact = 0.3;   // "son vurus": teslim ani bir an durur, sonra kisa agir cekim
   const par = S.LEVEL.par || 1;                      // gereken en az hamle (kesim + dokunus)
   const flawless = n === 3 && S.game.acts <= par;   // 3 yildiz + fazladan hamle yok
   if (S.daily) progress['dly' + S.daily] = Math.max(dailyStars(S.daily), n);
@@ -81,7 +84,11 @@ function winLevel() {
   if (chEnd) { startFinale(chEnd); return; }   // evrenin son bolumu: kart yerine kapanis sahnesi
   uiShowWin(n, flawless);
   if (S.daily) ui.btn.textContent = 'All levels';
-  setTimeout(() => { if (S.game.state === 'win') ui.panel.classList.add('show'); }, 700);
+  setTimeout(() => { if (S.game.state !== 'win') return; ui.panel.classList.add('show');
+    // Kart yildizlari tek tek duserken sesleri: CSS'teki starPop gecikmesi (.45s + i*.16s) + tepe ani (~%60)
+    const run = S.game.runId;
+    for (let i = 0; i < 3; i++) setTimeout(() => { if (S.game.state === 'win' && S.game.runId === run) sfx.cardStar(i, i < n); }, 780 + i * 160);
+  }, 700);
 }
 // Final sahnesi: dev tebrik yazisi + Bex tam enerjiyle dolup uzaya suzuluyor
 function startFinale(ch) {
@@ -290,6 +297,7 @@ window.__capsule = {
     items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer, used: it.used, phase: it.phase, ang: it.ang })) }),
   load: i => loadLevel(i),
   mem: () => ({ ...renderer.info.memory }),   // ekran karti bellegi (sekil/doku sayisi): sizinti olcumu
+  juice: () => ({ hitstop: S.game.hitstop, impact: S.game.impact, catchT: S.game.catchT, capScale: [capsule.scale.x, capsule.scale.y] }),   // vurus anlari olcumu
   reset: () => resetLevel(),
   w2s: (x, y) => worldToScreen(x, y),   // dunya -> ekran (tanitim/ara film kesitleri icin)
   daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
@@ -349,10 +357,19 @@ function frame(now) {
   decideQuality(dt);
   updateSlowmo(dt);
   updateClock();
-  acc += dt * (S.game.slow ? SLOW.factor : 1);   // basili tutarken dunya yavaslar (arayuz/efektler normal hizda)
+  // Zaman olcegi: basili tutarken dunya yavaslar (arayuz normal hizda). Vurus anlari (Asama 2):
+  // hitstop = kesimde 35 ms tam durus · impact = teslimde ~0,3 sn agir cekim ("son vurus").
+  // Ikisi de fizigi yalnizca BEKLETIR; adimlar ayni kalir, yollar degismez.
+  let ts = S.game.slow ? SLOW.factor : 1;
+  if (S.game.hitstop > 0) { S.game.hitstop -= dt; ts = 0; }
+  else if (S.game.impact > 0) { S.game.impact -= dt; ts *= 0.3; }
+  const vdt = dt * (ts === 0 ? 0 : S.game.impact > 0 ? 0.3 : 1);   // gorsel efektlerin saati (konfeti, Bex, yakalama)
+  acc += dt * ts;
   while (acc >= FIXED_DT) { S.prev = { x: S.capsulePt.x, y: S.capsulePt.y }; step(FIXED_DT); acc -= FIXED_DT; }
   const a = acc / FIXED_DT;
-  capsule.position.set(S.prev.x + (S.capsulePt.x - S.prev.x)*a, S.prev.y + (S.capsulePt.y - S.prev.y)*a, 0);
+  // Teslimde kapsulu fizik degil suzulme yonetir (asagida). Eskiden her karede fizikteki donmus yere geri
+  // konuyordu, bu yuzden kubbeye hic varamiyor, Bex'e degdigi yerde (0,85 birime kadar uzakta) asili kaliyordu.
+  if (S.game.state !== 'win') capsule.position.set(S.prev.x + (S.capsulePt.x - S.prev.x)*a, S.prev.y + (S.capsulePt.y - S.prev.y)*a, 0);
   capsule.rotation.y += 0.02;
   const held = S.ropes.find(r => r.alive);
   if (held) { const q = held.points[held.points.length-2];
@@ -362,19 +379,25 @@ function frame(now) {
   if (S.game.finale >= 0) S.game.finale += dt;   // final sahnesinin saati (gercek zaman)
   if (S.game.state === 'win') {   // teslim: kapsul Bex'nun ellerine suzulur (finalde cekirdege emilir)
     const fin = S.game.finale >= 0, h = fin ? bexCorePoint() : bexHoldPoint();
-    const q = 1 - Math.pow(fin ? 0.0004 : 0.002, dt);
+    const q = 1 - Math.pow(fin ? 0.0004 : 0.002, vdt);
     capsule.position.x += (h.x - capsule.position.x) * q;
     capsule.position.y += (h.y - capsule.position.y) * q;
     capsule.position.z += (h.z - capsule.position.z) * q;
     capsule.rotation.z *= 0.86;
     if (fin) { const k2 = Math.max(0, 1 - S.game.finale / 1.15); capsule.scale.setScalar(k2); if (k2 <= 0.02) capsule.visible = false; }
+    else {   // Yakalama: kapsul kubbeye oturunca lastik gibi yassilip uzar, sonra durulur (squash & stretch)
+      if (S.game.catchT < 0 && Math.hypot(h.x - capsule.position.x, h.y - capsule.position.y) < 0.18) { S.game.catchT = 0; sfx.catch(); buzz(15); }
+      if (S.game.catchT >= 0) { S.game.catchT += vdt;
+        const s = 0.26 * Math.exp(-S.game.catchT * 7) * Math.cos(S.game.catchT * 26);
+        capsule.scale.set(1 + s, 1 - s, 1 + s); }
+    }
   }
   S.ropes.forEach((r, i) => updateRopeMesh(r, S.ropeMeshes[i]));
-  swipe.update(dt, isPointerActive()); fx.update(dt);
+  swipe.update(dt, isPointerActive()); fx.update(vdt);
   const t = now / 1000;
   hookMeshes.forEach((h, i) => { h.userData.ring.rotation.y = t * 1.2 + i; });
   starLayers.forEach((s, i) => { s.position.x = Math.sin(t*0.05 + i) * (0.3 + i*0.2); });
-  updateBex(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor(); updateTeach(); updateStorm(t, dt);
+  updateBex(t, vdt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor(); updateTeach(); updateStorm(t, dt);
   // Kayıpta kamera sarsıntısı
   if (S.game.shake > 0) { S.game.shake -= dt * 3; const s = S.game.shake * 0.12;
     camera.position.x = camBase.x + (Math.random()-0.5)*s; camera.position.y = camBase.y + (Math.random()-0.5)*s; }

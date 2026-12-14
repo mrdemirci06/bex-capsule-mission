@@ -3,6 +3,7 @@ import { S } from './state.js';
 import { scene, fx, makeHaloTexture } from './scene.js';
 import { sfx, buzz } from './audio.js';
 import { uiToast } from './ui.js';
+import { worldToScreen } from './input.js';
 
 // ---------- YILDIZLAR ----------
 function makeStarGeometry() {
@@ -37,6 +38,7 @@ export function buildStars() {
   for (const s of S.stars) {   // eski bolumun malzemelerini birak (her yildizin kendi malzemesi var)
     scene.remove(s.group); scene.remove(s.ring); s.mesh.material.dispose(); s.halo.material.dispose(); s.glint.material.dispose(); s.ring.material.dispose(); }
   S.stars.length = 0;
+  flyGen++; document.querySelectorAll('.starFly').forEach(el => el.remove());   // yarim kalan ucuslar iptal
   if (!haloTex) { haloTex = makeHaloTexture(); glintTex = makeGlintTexture(); }
   S.STAR_POS.forEach(([x, y], i) => {
     const group = new THREE.Group();
@@ -56,8 +58,26 @@ export function collectStar(s, idx) {
   s.taken = true; s.anim = 1; s.ring.visible = true;
   fx.starBurst(s.x, s.y);
   buzz(20); sfx.star(S.stars.filter(s => s.taken).length - 1);
-  document.querySelectorAll('#stars span')[idx].classList.add('on');
+  flyToHud(s, idx);
   uiToast('STAR COLLECTED!');
+}
+// Toplanan yildizdan sag ustteki sayactaki yuvaya ucan kucuk isik; yuva isik varinca dolar (Asama 2).
+// Dusuk kalitede (ya da ekran disinda) ucus yok, yuva hemen dolar. Bolum yeniden kurulursa ucan isik iptal.
+let flyGen = 0;
+function flyToHud(s, idx) {
+  const slot = document.querySelectorAll('#stars span')[idx], fill = () => slot.classList.add('on');
+  const p = worldToScreen(s.x, s.y), r = slot.getBoundingClientRect();
+  if (S.perf.low || !r.width || !document.body.animate) return fill();
+  const el = document.createElement('i'); el.className = 'starFly'; document.body.appendChild(el);
+  const tx = r.left + r.width / 2, ty = r.top + r.height / 2, gen = flyGen;
+  // Kavisli yol: once biraz yukari-yana savrulur, sonra yuvaya dalar
+  const mx = (p.x + tx) / 2 + (p.x < tx ? -40 : 40), my = Math.min(p.y, ty) - 60;
+  const a = el.animate([
+    { transform: `translate(${p.x}px, ${p.y}px) scale(1.4)`, opacity: 1 },
+    { transform: `translate(${mx}px, ${my}px) scale(1)`, opacity: 1, offset: 0.45 },
+    { transform: `translate(${tx}px, ${ty}px) scale(.6)`, opacity: 0.9 },
+  ], { duration: 520, easing: 'cubic-bezier(.45,0,.55,1)' });
+  a.onfinish = () => { el.remove(); if (gen === flyGen) fill(); };
 }
 export function updateStars(t, dt) {
   S.stars.forEach(s => {

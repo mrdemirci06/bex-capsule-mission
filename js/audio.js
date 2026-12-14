@@ -35,7 +35,13 @@ export const sfx = (() => {
     core()    { return ensure() ? { ctx, master, limiter } : null; },   // muzik motoru ayni ctx/master'i kullanir
     get muted() { return muted; },
     toggle() { muted = !muted; try { localStorage.setItem('capsule.muted', muted ? '1' : '0'); } catch (e) {} if (ensure()) master.gain.value = muted ? 0 : VOL; return muted; },
-    cut()     { noise(0.09, { vol: 0.5, hp: 1500, lp: 9000 }); tone(1800, 0.06, { type: 'square', vol: 0.08, slide: 600 }); },
+    // step: art arda kesimlerde perde yukselir (0, 1, 2 ...) — ritim hissi
+    cut(step = 0) { const k = 1 + Math.min(step, 4) * 0.12;
+                noise(0.09, { vol: 0.5, hp: 1500 * k, lp: 9000 }); tone(1800 * k, 0.06, { type: 'square', vol: 0.08, slide: 600 * k }); },
+    // Kazanma kartinda yildizlar tek tek duserken: dolu = parlak "ding" (artan ton), bos = yumusak tik
+    cardStar(i, on) { if (on) { const f = [1047, 1319, 1568][i % 3]; tone(f, 0.32, { type: 'triangle', vol: 0.32 }); tone(f * 2, 0.4, { type: 'sine', vol: 0.12, delay: 0.03 }); }
+                else tone(392, 0.08, { type: 'sine', vol: 0.10, slide: 300 }); },
+    catch()   { tone(150, 0.16, { type: 'sine', vol: 0.32, slide: 70 }); noise(0.07, { vol: 0.16, hp: 200, lp: 1400 }); },   // kapsul Bex'in kubbesine oturdu
     star(i)   { const base = [880, 1108, 1318][i % 3]; tone(base, 0.28, { type: 'triangle', vol: 0.48 }); tone(base * 2, 0.38, { type: 'sine', vol: 0.24, delay: 0.04 }); tone(base * 3, 0.3, { type: 'sine', vol: 0.10, delay: 0.02 }); },
     pop()     { tone(520, 0.12, { type: 'sine', vol: 0.3, slide: 180 }); noise(0.06, { vol: 0.25, hp: 400, lp: 3000 }); },
     attach()  { tone(400, 0.15, { type: 'sine', vol: 0.15, slide: 700 }); },

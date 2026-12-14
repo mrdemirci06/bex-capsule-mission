@@ -58,6 +58,17 @@ canvasEl.addEventListener('pointerup', endPointer);
 canvasEl.addEventListener('pointercancel', endPointer);
 
 export function isPointerActive() { return pointerActive; }
+let lastCutAt = 0, cutStep = 0;   // art arda kesimde ses perdesi yukselsin
+// Kesilen ipin KANCADA kalan parcasi lastik gibi kancaya dogru geri seker (yalniz gorsel:
+// bu parca artik kapsule bagli degil, kapsulun yolunu etkilemez). Kancaya yakin noktalar az, uc cok sicrar.
+function snapBack(r, i) {
+  const a = r.anchor;
+  for (let k = 1; k <= i; k++) {
+    const p = r.points[k], dx = a.x - p.x, dy = a.y - p.y, d = Math.hypot(dx, dy) || 1;
+    const s = 0.035 * (k / i);   // Verlet: hiz = x - px, px'i geri cekmek hiz eklemek demek
+    p.px -= dx / d * s; p.py -= dy / d * s;
+  }
+}
 export function tryCut(a, b) {
   const tol = INPUT.cutTolerancePx * worldUnitsPerPixel();
   for (const r of S.ropes) {
@@ -68,8 +79,11 @@ export function tryCut(a, b) {
       if (hit) {
         const cx = (p.x+q.x)/2, cy = (p.y+q.y)/2;
         r.cut(i); S.game.acts++;   // hamle sayaci (Kusursuz rozeti)
-        fx.cutBurst(cx, cy);
-        buzz(30); sfx.cut();
+        fx.cutBurst(cx, cy); swipe.flash();
+        snapBack(r, i);
+        S.game.hitstop = 0.035;   // vurus ani: dunya 35 ms durur (fizik yalnizca bekler, yol degismez)
+        const now = performance.now(); cutStep = now - lastCutAt < 700 ? cutStep + 1 : 0; lastCutAt = now;
+        buzz(30); sfx.cut(cutStep);
         return;   // bir kaydırmada kare başına tek kesim
       }
     }
