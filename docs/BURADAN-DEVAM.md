@@ -1,5 +1,45 @@
 # Buradan devam
 
+> **14 Ara 2026 (akşam) — MOLA. "Profesyonel cila" planının ortasındayız: Aşama 0-5 TAMAM, sıradaki Aşama 6.**
+> **Yeni oturumda Claude bu bölümü Emre'ye kısaca anlatmalı ve "Aşama 6 (günlük seri) ile devam edelim mi?" diye sormalı.**
+>
+> ## Plan
+> - Ana belge: **`TASARIM-PLANI.md`** (proje kökünde) — 5 zayıf nokta, stil tokenları, juice listesi, 75 bölümlük tablo,
+>   bağlayıcı sistemler, **14 aşamalık sıra** (§6). Emre onayladı. Çalışma biçimi: her aşamadan sonra
+>   `npm run build` + `npm test` (tek başına), 3-4 maddelik özet, **Emre telefonda dener ve "devam" der**, sonra sıradaki.
+> - Ayrıntılı günlük: `docs/ilerleme.md` (her aşamanın satırı "Cila Aşama N" diye başlar).
+>
+> ## Bugün yapılanlar (hepsi GitHub'da, `npm test` 96/96)
+> - Önce Emre'nin 4 düzeltmesi: Bölüm 2 kolaylaştı (3 yıldız penceresi ~0,16 → ~0,5 sn) · alttaki butonlar Bex'i
+>   kapatmıyor (`fitCamera` dünyayı #dock'un üstüne sığdırıyor) · ipucu ekranın ortasında ve canlı · yıldızlar ışıldıyor.
+> - **Aşama 0** temizlik: bellek sızıntısı kapandı (`disposeObject`/`keepShared`), ipucu kartın üstünde kalmıyor.
+> - **Aşama 1** stil: CSS tokenları; menü/kart düğmeleri basınca küçülmüyordu (giriş animasyonu `transform`'u kilitliyordu) → düzeldi;
+>   bölüm listesi kaldığın bölüme kayıyor, o kutu nabız atıyor.
+> - **Aşama 2** juice I: kesimde 35 ms hit-stop + ip geri sekmesi + yükselen ses · yıldızdan sayaca uçan ışık · kart yıldız sesleri ·
+>   teslimde squash & stretch. **Eski hata düzeldi:** kapsül teslimde Bex'in kubbesine hiç varmıyordu.
+> - **Aşama 3** Bex: kapsül yaklaşınca kollarını açar, yıldıza bakar, dokununca el sallar · kıl payında "CLOSE!" · dron sersemleme yıldızları,
+>   meteor koru, ped/balon halka dalgası.
+> - **Aşama 4** bölüm geçişi: Bex'in üstünde kapanıp açılan daire (`js/transition.js`). Yeniden başlatmada yok.
+> - **Aşama 5** HUD'da "MOVES n / par" + menüde ve bölüm listesinde Kusursuz sayacı (✦).
+>   **Hayalet ipucu Emre'nin kararıyla YAPILMAYACAK** (TASARIM-PLANI.md §5.5).
+>
+> ## Sırada (TASARIM-PLANI.md §6)
+> 6. **Günlük seri** — menüde alev sayacı (üst üste kaç gün günlük bölüm bitti), 3/7/30 günde kutlama. Yeni kayıt anahtarı kullan,
+>    eskilere dokunma (`dly`+tarih zaten var, seri ondan hesaplanabilir).
+> 7. Trambolin + 27 Bounce + 28 Bank shot · 8. İp sırası bölümleri 25 + 34 · 9. Yıldız anahtar (36) + hareketli Bex (40, 51) ·
+> 10. İpi yakan ışın (58) + sahte yıldız (59) + 41 · 11. Zorluk eğrisi geçişi · 12. Kozmik parçalar · 13. Hangar (**ayrıca onay iste**).
+> Değişecek 10 bölüm: 25·27·28·34·36·40·41·51·58·59 (Ay'a dokunulmuyor). Bu listeye Emre açıkça itiraz etmedi, planı onayladı;
+> Aşama 7'ye gelince yine de bir kez hatırlat.
+>
+> ## Bilinmesi gerekenler
+> - Telefonda deneme: `npm run dev` → `http://192.168.68.106:5174/` (5173 meşguldü). Telefona kurulu paket hâlâ **2.8**; bu cila
+>   değişiklikleri pakette yok. Yeni APK istenirse sürüm 2.9 / versionCode 20.
+> - Satın alma kilidi işi (aşağıdaki 15 Eki notu, Adım 2) hâlâ bekliyor; cila planı ondan önce yapılıyor. Kilide dokunulmadı.
+> - Ölçüm kancaları eklendi: `__capsule.mem()` (ekran kartı belleği), `__capsule.juice()` (hit-stop/impact/yakalama), `__capsule.reset()`.
+> - Testleri **tek başına** çalıştır (aynı anda ekran görüntüsü/ölçüm koşarsa bölümler rastgele düşer).
+
+---
+
 > **13 Ara 2026 — KLASÖR DÜZENİ.** Proje taşındı: `PROJELER\AKTIF\bex-capsule-mission` (eskiden
 > `cuttherope\capsule-devir-paketi\capsule`). APK/AAB'ler: `PROJELER\PAKETLER\bex\` (2.7, 2.8 açıkta;
 > 1.0-2.6 `eski-surumler-1.0-2.6.zip` içinde). Yeni paket üretince oraya koy. Kod değişmedi.
