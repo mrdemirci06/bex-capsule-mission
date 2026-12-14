@@ -463,6 +463,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **İpucu ortada ve canlı** (14 Ara 2026, Emre'nin geri bildirimi). `#hint` ekranın ortasında; Baloo 19 px, turkuaz parlayan kenar, mor ışıltılı yarı saydam zemin (kapsül arkada seçilsin diye — koyu zemin 2. bölümde kapsülü saklıyordu). Zıplayarak gelir (`hintPop`), ekrandayken turkuaz-pembe nabızla parlar (`hintGlow`). 3,8 sn sonra kaybolur, dokunuşu geçirir. `uiHint` sınıfı kaldırıp yeniden ekliyor: bölüm 3,8 sn dolmadan yeniden başlarsa da zıplar. Bildirim yazısı (%26) ile çakışmıyor.
 
+- [x] **Yıldızlar ışıldıyor** (14 Ara 2026, Emre'nin geri bildirimi). `js/stars.js`: bekleyen yıldızda 2,6 sn'de bir, her yıldız kendi anında, dört köşeli parıltı çakıp dönerek söner (0,55 sn); o anda yıldızın kendi parlaklığı ve halesi artar, hale aralarda nabız atar. Her yıldızın kendi malzemesi var (paylaşılan `starMat` klonlanıyor; bölüm değişince `dispose`). Toplayınca ~0,5 sn: yıldız şişip küçülür, hale beyazdan altına döner, parıltı dönerek büyür, dışa altın halka açılır. Yalnızca görünüm, oynanışa etkisi yok.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
