@@ -484,7 +484,24 @@ export const fx = (() => {
   const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xffffff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
   flash.position.z = 0.35; scene.add(flash); let flashLife = 0;
   let cursor = 0;
+  // Disa acilan halka dalgasi (ped birakma, balon kabugu): sabit 4'luk havuz, yeni nesne uretmez
+  const ringGeo = new THREE.RingGeometry(0.86, 1, 48), rings = [];
+  for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));
+    m.visible = false; m.position.z = 0.32; scene.add(m); rings.push({ m, life: 0, size: 1 }); }
+  let ringCur = 0;
   return {
+    ring(x, y, color = 0x39e6ff, size = 1.6) {
+      const r = rings[ringCur++ % rings.length];
+      r.m.position.x = x; r.m.position.y = y; r.m.material.color.set(color); r.m.visible = true; r.life = 1; r.size = size;
+    },
+    embers(x, y) {   // meteor parcalandi: turuncu korlar, agir duser
+      for (let k = 0; k < 16; k++) {
+        const i = cursor++ % N, a = Math.random()*Math.PI*2, s = 2 + Math.random()*5;
+        pos[i*3] = x; pos[i*3+1] = y; pos[i*3+2] = 0; col[i*3] = 1; col[i*3+1] = 0.45 + Math.random()*0.3; col[i*3+2] = 0.1;
+        vel[i] = { x: Math.cos(a)*s, y: Math.sin(a)*s + 2, l: 0.45 + Math.random()*0.35 };
+      }
+      geo.attributes.color.needsUpdate = true;
+    },
     cutBurst(x, y) {
       for (let k = 0; k < 14; k++) {
         const i = cursor++ % N, a = Math.random()*Math.PI*2, s = 3 + Math.random()*6;
@@ -540,6 +557,10 @@ export const fx = (() => {
       }
       geo.attributes.position.needsUpdate = true;
       if (flashLife > 0) { flashLife -= dt * 6; flash.material.opacity = Math.max(0, flashLife); flash.scale.multiplyScalar(1.06); }
+      for (const r of rings) { if (r.life <= 0) continue;
+        r.life -= dt * 2.6; const u = 1 - Math.max(0, r.life);
+        r.m.scale.setScalar(0.3 + u * r.size); r.m.material.opacity = Math.max(0, r.life) * 0.85;
+        if (r.life <= 0) r.m.visible = false; }
     }
   };
 })();
@@ -548,6 +569,13 @@ export const fx = (() => {
 // Uc hal (bkz. docs/bex-ref.png): BEKLIYOR (bosta) · MUTLU (win) · UZGUN (lose).
 // Gozler ekranda sekil degistirir: halka / yukari kavis / asagi kavis + kas. Gecisler yumusak.
 let moodH = 0, moodS = 0, alarm = 0, wasState = '';
+// Asama 3 tepkileri: antic = kapsul yaklasirken kollari acar · look = yildiza bakar · spark = gozler bir an parlar · wave = el sallar
+let antic = 0, look = 0, lookX = 0, lookY = 0, spark = 0, wave = 0;
+export function bexLookAt(x, y) { lookX = x; lookY = y; look = 0.9; spark = 1; }   // yildiz toplandi
+export function bexWave() { if (wave <= 0.2) wave = 1.4; }                       // Bex'e dokunuldu
+// Dokunus Bex'in uzerinde mi? (govde + kubbe)
+export function isOnBex(w) { return Math.abs(w.x - S.GOAL.x) < 0.9 && w.y > S.GOAL.y - 2 && w.y < S.GOAL.y + 0.5; }
+export function resetBexReact() { antic = 0; look = 0; spark = 0; wave = 0; }
 export function bexHoldPoint() {   // teslim edilen kapsul kafadaki cam kubbeye oturur
   return { x: bex.position.x, y: bex.position.y + 1.22, z: 0 };
 }
@@ -607,6 +635,11 @@ export function updateBex(t, dt) {
     }
   }
   alarm += (danger - alarm) * Math.min(1, dt * (danger ? 12 : 4));
+  // Beklenti: kapsul ustunde, yakininda ve dusuyorsa kollar yakalamaya acilir, gozler buyur
+  { const c = S.capsulePt, ddx = c.x - S.GOAL.x, ddy = c.y - S.GOAL.y;
+    const want = !win && !lose && S.game.state === 'play' && Math.abs(ddx) < 2.2 && ddy > 0.2 && ddy < 5 && c.y < c.py ? 1 : 0;
+    antic += (want - antic) * Math.min(1, dt * (want ? 8 : 4)); }
+  look = Math.max(0, look - dt); spark = Math.max(0, spark - dt * 3); wave = Math.max(0, wave - dt);
   // Durum degisince kisa kivilcim (teslim aninda kubbede)
   if (S.game.state !== wasState) {
     if (S.game.state === 'win' && S.game.finale < 0) fx.cutBurst(bex.position.x, bex.position.y + 1.25);
@@ -623,18 +656,21 @@ export function updateBex(t, dt) {
   // ---- KAFA: kapsulu hafif izler; uzgunce one duser ----
   const dx = S.capsulePt.x - S.GOAL.x, dy = S.capsulePt.y - S.GOAL.y;
   const clamp = (v, a2) => Math.max(-a2, Math.min(a2, v));
-  bexParts.head.rotation.y = clamp(dx / 5, 0.26) * (1 - moodS) * (1 - moodH * 0.6);
-  bexParts.head.rotation.x = moodS * 0.2 - clamp(dy / 16, 0.12) * (1 - moodS);
+  // Yildiz toplaninca bas bir an yildiza doner (look), sonra yine kapsulu izler
+  const lw = Math.min(1, look * 2.5), ldx = lookX - S.GOAL.x, ldy = lookY - S.GOAL.y;
+  bexParts.head.rotation.y = (clamp(dx / 5, 0.26) * (1 - lw) + clamp(ldx / 3, 0.4) * lw) * (1 - moodS) * (1 - moodH * 0.6);
+  bexParts.head.rotation.x = moodS * 0.2 - (clamp(dy / 16, 0.12) * (1 - lw) + clamp(ldy / 8, 0.2) * lw) * (1 - moodS);
   bexParts.head.position.y = 0.52 - moodS * 0.07;
   // ---- GOZLER: halka (bekliyor) / yukari kavis (mutlu) / asagi kavis + kas (uzgun) ----
   const idleA = Math.max(0, 1 - moodH - moodS), blink = (t % 4.2) < 0.12 ? 0.14 : 1;
-  const em = 2.6 + Math.sin(t * 3) * 0.3 + moodH * 1.8 - moodS * 1.5 + alarm * (Math.sin(t * 22) > 0 ? 2.4 : 0);
+  const em = 2.6 + Math.sin(t * 3) * 0.3 + moodH * 1.8 - moodS * 1.5 + alarm * (Math.sin(t * 22) > 0 ? 2.4 : 0) + spark * 3;
   for (const e of bexParts.eyes) {
     e.idle.visible = idleA > 0.02; e.joy.visible = moodH > 0.02; e.sadG.visible = moodS > 0.02;
     for (const m of e.idleMats) { m.opacity = idleA; m.emissiveIntensity = em; }
     e.joyMat.opacity = moodH; e.joyMat.emissiveIntensity = em;
     for (const m of e.sadMats) { m.opacity = moodS; m.emissiveIntensity = em; }
-    e.idle.scale.set(1, blink, 1); e.idle.rotation.z += dt * 1.2;          // hedef halkasi yavasca doner
+    const big = 1 + antic * 0.22 + spark * 0.15;                            // beklentide / yildizda gozler buyur
+    e.idle.scale.set(big, blink * big, 1); e.idle.rotation.z += dt * (1.2 + antic * 4);   // hedef halkasi doner (beklerken hizlanir)
     e.g.position.y = 0.02 - moodS * 0.012 + moodH * 0.01;
   }
   bexParts.eyeLight.intensity = 0.8 + moodH * 0.9 - moodS * 0.55 + alarm * 0.9;
@@ -644,8 +680,15 @@ export function updateBex(t, dt) {
   // ---- KOLLAR: bosta hafif sallanir, mutluda kancalar havaya kalkar, uzgunce sarkar ----
   for (const { arm, fore, sign } of bexParts.arms) {
     const idleZ = sign * 0.14 + Math.sin(t * 1.8 + sign) * 0.05;
-    arm.rotation.z = idleZ + (sign * 2.45 - idleZ) * moodH + (-sign * 0.03 - idleZ) * moodS;
-    fore.rotation.z = (-sign * 0.3) * Math.max(0, 1 - moodH - moodS) + (sign * 0.45) * moodH;
+    const free = Math.max(0, 1 - moodH - moodS);
+    arm.rotation.z = idleZ + (sign * 2.45 - idleZ) * moodH + (-sign * 0.03 - idleZ) * moodS
+      + (sign * 1.15 - idleZ) * antic * free;                                       // beklenti: kollar yanlara acilir
+    fore.rotation.z = (-sign * 0.3) * free * (1 - antic) + (sign * 0.45) * moodH + (sign * 0.6) * antic * free;
+    if (sign > 0 && wave > 0) {                                                   // el sallama (sag kol): kalkar ve sallanir
+      const w = Math.min(1, wave * 2.5) * free;
+      arm.rotation.z += (2.5 + Math.sin(t * 15) * 0.35 - arm.rotation.z) * w;
+      fore.rotation.z += (0.5 + Math.sin(t * 15 + 1) * 0.4 - fore.rotation.z) * w;
+    }
   }
   // ---- KUBBE FENERI: bosta sonuk nabiz, teslimde amber kapsul gibi yanar ----
   const pulse = 0.6 + Math.sin(t * 2) * 0.4;

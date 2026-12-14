@@ -7,8 +7,8 @@ import { S } from './state.js';
 import { progress, saveProgress, bestStars, dailyStars, isUnlocked } from './save.js';
 import { statsSession, statsStart, statsEnd, statsReport, statsReset } from './stats.js';
 import { sfx, buzz, music, audioState } from './audio.js';
-import { makePoint, Rope, integratePoint } from './physics.js';
-import { renderer, scene, camera, camBase, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm } from './scene.js';
+import { makePoint, Rope, integratePoint, segDist } from './physics.js';
+import { renderer, scene, camera, camBase, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm, resetBexReact } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiHideHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
@@ -59,6 +59,7 @@ function resetLevel() {
   buildStars();
   S.game.state = 'play'; S.game.timer = 0; S.game.acts = 0; S.game.slow = false; S.game.slowE = 1;
   S.game.hitstop = 0; S.game.impact = 0; S.game.catchT = -1;   // vurus anlari (Asama 2)
+  S.game.nearMiss = 0; resetBexReact(); document.querySelectorAll('.closeTxt').forEach(el => el.remove());   // Asama 3
   S.game.runId = (S.game.runId || 0) + 1;   // her deneme yeni kimlik: gecikmeli sesler/efektler eski denemeye ait mi?
   S.game.clock = S.LEVEL.time || 0; S.game.clockShown = -1;   // teslim sayacı (Jüpiter): bölümde `time` varsa geri sayar
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
@@ -256,6 +257,41 @@ function updateTeach() {
   teachEl.style.transform = `translate(${p.x}px, ${p.y}px)`;
 }
 
+// ---------- KIL PAYI ("CLOSE!", Asama 3) ----------
+// Kapsul bir tehlikenin carpma sinirina NM_BAND'dan yakin gecip uzaklasirsa: yazi + vuus + kisa agir cekim.
+// Ayni tehlikede 2,5 sn bekleme, bolum basina en fazla 2 kez (sallanan kapsul yaziyi bikkinlik yapmasin).
+// Yalnizca gorsel/ses: hicbir sey fizige yazilmaz (agir cekim fizigi yalnizca bekletir).
+const NM_BAND = 0.4;
+function checkNearMiss() {
+  if (S.game.nearMiss >= 2) return;
+  const c = S.capsulePt;
+  for (const it of S.items) {
+    let m;
+    if (it.type === 'spike') m = Math.hypot(c.x - it.x, c.y - it.y) - (ITEM.spikeR + 0.3);
+    else if (it.type === 'planet') m = Math.hypot(c.x - it.x, c.y - it.y) - (it.r + 0.3);
+    else if (it.type === 'meteor' || it.type === 'laser') {
+      const live = it.type === 'meteor' ? it.phase === 'fly' : it.active;
+      if (!live) { it.nmIn = false; continue; }   // sonuk isina / bekleyen meteora yakinlik sayilmaz
+      m = it.type === 'meteor' ? Math.hypot(c.x - it.x, c.y - it.y) - (ITEM.meteorR + 0.3)
+        : segDist(c, { x: it.ax, y: it.ay }, { x: it.bx, y: it.by }) - ITEM.laserR;
+    } else continue;
+    if (m < NM_BAND) { if (m >= 0) it.nmIn = true; }
+    else if (it.nmIn && m > NM_BAND + 0.35) {
+      it.nmIn = false;
+      if (S.game.timer - (it.nmAt ?? -9) > 2.5) { it.nmAt = S.game.timer; S.game.nearMiss++; nearMissFx(); }
+    }
+  }
+}
+function nearMissFx() {
+  const p = worldToScreen(S.capsulePt.x, S.capsulePt.y);
+  const el = document.createElement('div'); el.className = 'closeTxt';
+  el.innerHTML = '<span class="t3d" data-text="CLOSE!">CLOSE!</span>';
+  el.style.left = Math.max(70, Math.min(innerWidth - 70, p.x)) + 'px'; el.style.top = Math.max(90, p.y - 50) + 'px';
+  el.addEventListener('animationend', () => el.remove()); document.body.appendChild(el);
+  sfx.whoosh(); buzz(12);
+  if (!S.perf.low) S.game.impact = Math.max(S.game.impact, 0.15);
+}
+
 function step(dt) {
   S.game.timer += dt;
   if (S.game.state !== 'play') return;
@@ -271,6 +307,7 @@ function step(dt) {
   if (S.LEVEL.time) {   // teslim sayacı FİZİK zamanıyla işler: zaman yavaşlatma sayacı da yavaşlatır (testte kararlı)
     S.game.clock -= dt; if (S.game.clock <= 0) { S.game.clock = 0; loseLevel('time'); return; }
   }
+  checkNearMiss();
   while (S.newRopes.length) { const n = S.newRopes.shift(); addRope(new Rope({ x: n.x, y: n.y }, S.capsulePt, n.len)); }   // tutunma alani ipi
   for (const r of S.ropes) r.integrate(dt);
   for (const r of S.ropes) r.slingshot(dt);

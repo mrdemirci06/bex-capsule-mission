@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { INPUT } from './config.js';
 import { S } from './state.js';
-import { renderer, camera, swipe, fx } from './scene.js';
+import { renderer, camera, swipe, fx, isOnBex, bexWave } from './scene.js';
 import { segIntersect, segDist } from './physics.js';
 import { sfx, buzz } from './audio.js';
 import { tapItem } from './items.js';
@@ -52,7 +52,10 @@ canvasEl.addEventListener('pointermove', e => {
 const endPointer = e => { if (e.pointerId !== activePointerId) return; pointerActive = false; activePointerId = null;
   if (editMode()) { editorHook.up(lastWorld); return; }
   swipe.end();
-  if (e.type === 'pointerup' && !movedFar && S.game.state === 'play') tapItem(downWorld);   // kısa dokunuş = tap
+  if (e.type === 'pointerup' && !movedFar && S.game.state === 'play') {   // kısa dokunuş = tap
+    // Nesneye degmediyse ve Bex'in ustundeyse: Bex el sallar (hamle sayilmaz, oyuna etkisi yok)
+    if (!tapItem(downWorld) && isOnBex(downWorld)) { bexWave(); sfx.wave(); buzz(10); }
+  }
 };
 canvasEl.addEventListener('pointerup', endPointer);
 canvasEl.addEventListener('pointercancel', endPointer);

@@ -594,3 +594,14 @@
   /* Yuva dolarken pop: isik varinca kisa sicrama (mevcut .on gecisinin ustune) */
   #stars span.on { animation:slotPop var(--t-base) var(--ease-pop); }
   @keyframes slotPop { 0% { scale:1.7; } 100% { scale:1; } }
+
+  /* ===== KIL PAYI "CLOSE!" (Asama 3): kapsulun yaninda firlar, egilir, yukselerek soner ===== */
+  .closeTxt { position:fixed; z-index:4; pointer-events:none; translate:-50% -50%;
+    animation:closePop 800ms var(--ease-out) forwards; }
+  .closeTxt .t3d { font-size:28px; letter-spacing:.08em; }
+  .closeTxt .t3d::before { background:linear-gradient(180deg,#ffffff 0%,#ffd6ec 30%,var(--pink) 62%,var(--violet) 100%); -webkit-background-clip:text; background-clip:text; }
+  @keyframes closePop {
+    0%   { opacity:0; scale:.4; rotate:-14deg; }
+    22%  { opacity:1; scale:1.18; rotate:-6deg; }
+    40%  { scale:1; }
+    100% { opacity:0; scale:1; rotate:-6deg; translate:-50% -110%; } }

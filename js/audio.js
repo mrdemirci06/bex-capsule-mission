@@ -41,6 +41,9 @@ export const sfx = (() => {
     // Kazanma kartinda yildizlar tek tek duserken: dolu = parlak "ding" (artan ton), bos = yumusak tik
     cardStar(i, on) { if (on) { const f = [1047, 1319, 1568][i % 3]; tone(f, 0.32, { type: 'triangle', vol: 0.32 }); tone(f * 2, 0.4, { type: 'sine', vol: 0.12, delay: 0.03 }); }
                 else tone(392, 0.08, { type: 'sine', vol: 0.10, slide: 300 }); },
+    bip()     { tone(1568, 0.06, { type: 'square', vol: 0.05, delay: 0.12 }); },   // Bex yildizi gordu (yildiz sesinin arkasindan kisa robot bip)
+    wave()    { tone(880, 0.09, { type: 'square', vol: 0.06 }); tone(1320, 0.12, { type: 'square', vol: 0.06, delay: 0.11 }); },   // Bex el salliyor: "bi-dip"
+    whoosh()  { noise(0.28, { vol: 0.3, hp: 500, lp: 1200, slideLp: 6000 }); tone(500, 0.22, { type: 'sine', vol: 0.08, slide: 1400 }); },   // kil payi
     catch()   { tone(150, 0.16, { type: 'sine', vol: 0.32, slide: 70 }); noise(0.07, { vol: 0.16, hp: 200, lp: 1400 }); },   // kapsul Bex'in kubbesine oturdu
     star(i)   { const base = [880, 1108, 1318][i % 3]; tone(base, 0.28, { type: 'triangle', vol: 0.48 }); tone(base * 2, 0.38, { type: 'sine', vol: 0.24, delay: 0.04 }); tone(base * 3, 0.3, { type: 'sine', vol: 0.10, delay: 0.02 }); },
     pop()     { tone(520, 0.12, { type: 'sine', vol: 0.3, slide: 180 }); noise(0.06, { vol: 0.25, hp: 400, lp: 3000 }); },

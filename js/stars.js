@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { S } from './state.js';
-import { scene, fx, makeHaloTexture } from './scene.js';
+import { scene, fx, makeHaloTexture, bexLookAt } from './scene.js';
 import { sfx, buzz } from './audio.js';
 import { uiToast } from './ui.js';
 import { worldToScreen } from './input.js';
@@ -56,8 +56,8 @@ export function buildStars() {
 }
 export function collectStar(s, idx) {
   s.taken = true; s.anim = 1; s.ring.visible = true;
-  fx.starBurst(s.x, s.y);
-  buzz(20); sfx.star(S.stars.filter(s => s.taken).length - 1);
+  fx.starBurst(s.x, s.y); bexLookAt(s.x, s.y);   // Bex basini yildiza cevirir, gozleri parlar
+  buzz(20); sfx.star(S.stars.filter(s => s.taken).length - 1); sfx.bip();
   flyToHud(s, idx);
   uiToast('STAR COLLECTED!');
 }

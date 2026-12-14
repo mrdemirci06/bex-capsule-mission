@@ -120,6 +120,9 @@ export function buildItems() {
       const visor = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20),
         new THREE.MeshStandardMaterial({ color:0xff4fa3, emissive:0xff4fa3, emissiveIntensity:1.3, metalness:0.3, roughness:0.2 }));
       visor.scale.set(1, 0.7, 0.5); visor.position.set(0, 0.02, 0.26); g.add(visor); it.eye = visor;   // tek pembe goz: hirsiz
+      it.dizzy = [];   // sersemleme yildizlari (renderItems'ta doner; yalniz stun sirasinda gorunur)
+      for (let k = 0; k < 3; k++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeHaloTexture(), color:0xd8f4ff, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false }));   // altin degil: altin = odul
+        sp.scale.set(0.22, 0.22, 1); sp.visible = false; g.add(sp); it.dizzy.push(sp); }
       it.rotors = [];
       for (const sx of [-1, 1]) {
         const armM = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.34, 8), trim);
@@ -348,6 +351,7 @@ function drawCount(b, remain, total, running) {
 function popBalloon(b) {
   b.popped = true; b.group.visible = false; b.string.visible = false;
   fx.popBurst(b.x, b.y); buzz(25); sfx.pop();
+  fx.ring(b.x, b.y, 0x9fe8ff, 1.0);   // kabuk disa acilip soner
 }
 
 export function stepItems(dt) {
@@ -514,9 +518,11 @@ export function tapItem(w) {
   else if (best.type === 'meteor') {   // parçala: bu tur bir daha gelmez
     best.broken = best.cyc; best.phase = 'idle';
     fx.popBurst(best.x, best.y); fx.popBurst(best.x + best.dx * 0.4, best.y + best.dy * 0.4); buzz([20, 30, 40]); sfx.smash();
+    fx.embers(best.x, best.y); S.game.shake = Math.max(S.game.shake, 0.3);   // turuncu korlar + kisa sarsinti
   } else if (best.type === 'balloon') popBalloon(best);
   else if (best.type === 'jet') { best.timer = ITEM.jetTime; buzz(20); sfx.jet(); }
-  else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on); }   // pedi aç/kapat
+  else if (best.type === 'magnet') { best.on = !best.on; buzz(15); sfx.magnet(best.on);   // pedi aç/kapat
+    fx.ring(best.x, best.y, best.on ? 0x8a7cff : 0x39e6ff, best.on ? 1.2 : 2.2); }        // birakirken genis turkuaz dalga
   else if (best.type === 'drone') {   // hirsiza dokun: kapsulu birakir ve bir sure sersemler
     best.stun = ITEM.droneStun;
     if (best.mode === 'hold') { best.mode = 'return'; best.holding = false; fx.popBurst(best.x, best.y - 0.5);
@@ -578,6 +584,12 @@ export function renderItems(t, dt) {
       it.eye.material.emissiveIntensity = it.mode === 'hold' ? 1.6 + Math.sin(t * 20) * 0.8 : (it.stun > 0 ? 0.3 : 1.3);
       it.alarm.material.opacity = it.mode === 'hold' ? 0.35 + Math.sin(t * 18) * 0.25 : 0;
       it.claws.forEach(({ cl, sign }) => { cl.rotation.z = sign * (it.mode === 'hold' ? 0.05 : 0.35); });   // kapkacta kiskac kapanir
+      // Sersemleme: basinin ustunde donen 3 kucuk yildiz (cizgi film "sersem" isareti)
+      const dz = it.stun > 0;
+      it.dizzy.forEach((sp, k) => { sp.visible = dz; if (!dz) return;
+        const a = t * 7 + k * Math.PI * 2 / 3;
+        sp.position.set(Math.cos(a) * 0.38, 0.5 + Math.sin(a) * 0.1, Math.sin(a) * 0.3);
+        sp.material.opacity = Math.min(1, it.stun * 3); });
     } else if (it.type === 'portal') {
       for (const end of [it.A, it.B]) {
         end.swirl.forEach((r, k) => { r.rotation.z = t * (1.6 + k * 0.9) * (k % 2 ? -1 : 1); r.scale.setScalar(1 + Math.sin(t * 3 + k) * 0.12); });
