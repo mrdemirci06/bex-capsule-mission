@@ -4,6 +4,10 @@ import { CHAPTERS } from './levels.js';
 import { S } from './state.js';
 import { segDist } from './physics.js';
 
+// Bellek temizligi icin (bkz. disposeObject): dosyanin basinda, cunku makeHaloTexture yuklenirken cagriliyor
+let haloTex = null;
+const shared = new WeakSet();
+
 // ---------- RENDERER ----------
 export const renderer = new THREE.WebGLRenderer({ antialias:true, powerPreference:'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -199,12 +203,33 @@ export function updateCapsuleFx(t, dt) {
   });
 }
 scene.add(capsule);
+// Parlama dokusu TEK kopya: eskiden her cagrida yeni doku uretiliyor ve hic silinmiyordu (14 Ara 2026).
+// Paylasildigi icin disposeObject onu silmez (shared).
 export function makeHaloTexture() {
+  if (haloTex) return haloTex;
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d'), grd = g.createRadialGradient(64,64,0,64,64,64);
   grd.addColorStop(0,'rgba(255,255,255,1)'); grd.addColorStop(0.35,'rgba(255,220,120,0.5)'); grd.addColorStop(1,'rgba(255,200,80,0)');
   g.fillStyle = grd; g.fillRect(0,0,128,128);
-  return new THREE.CanvasTexture(c);
+  haloTex = keepShared(new THREE.CanvasTexture(c));
+  return haloTex;
+}
+// ---------- BELLEK TEMIZLIGI ----------
+// Bolum yeniden kurulurken eski nesnelerin sekil/malzeme/dokulari ekran kartindan silinir.
+// Bircok nesnenin ortak kullandigi seyler (paylasilan malzeme, parlama dokusu) keepShared ile isaretlenir, silinmez.
+export function keepShared(x) { shared.add(x); return x; }
+function disposeMaterial(m) {
+  if (!m || shared.has(m)) return;
+  for (const k in m) { const v = m[k]; if (v && v.isTexture && !shared.has(v)) v.dispose(); }   // map vb. (sayac rozeti gibi kendi dokulari)
+  m.dispose();
+}
+export function disposeObject(obj) {
+  if (!obj) return;
+  if (obj.parent) obj.parent.remove(obj);
+  obj.traverse(o => {
+    if (o.geometry && !shared.has(o.geometry)) o.geometry.dispose();
+    if (Array.isArray(o.material)) o.material.forEach(disposeMaterial); else disposeMaterial(o.material);
+  });
 }
 
 // Zemin referansı: alt kenarda ince neon çizgi (sahne sınırı hissi)
@@ -217,7 +242,7 @@ export function makeHaloTexture() {
 // ---------- KANCALAR ----------
 export const hookMeshes = [];
 export function buildHooks() {
-  for (const h of hookMeshes) scene.remove(h);
+  for (const h of hookMeshes) disposeObject(h);
   hookMeshes.length = 0;
   S.LEVEL.hooks.forEach(([x, y]) => {
     const hook = new THREE.Group();

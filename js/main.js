@@ -11,7 +11,7 @@ import { makePoint, Rope, integratePoint } from './physics.js';
 import { renderer, scene, camera, camBase, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
-import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
+import { ui, uiHint, uiHideHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
 import { isPointerActive, worldToScreen } from './input.js';
 import { showGate } from './gate.js';
 
@@ -50,8 +50,7 @@ function startLevel(hudText) {
 function resetLevel() {
   for (const m of S.ropeMeshes) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
   S.ropes = []; S.ropeMeshes = []; S.newRopes = [];
-  for (const it of S.items) { if (it.string) scene.remove(it.string); if (it.flames) it.flames.forEach(f => scene.remove(f)); if (it.track) scene.remove(it.track); }
-  buildItems();
+  buildItems();   // eski nesneleri (balon ipi, alevler, yorunge izi dahil) kendisi siler
   S.capsulePt = makePoint(S.LEVEL.capsule[0], S.LEVEL.capsule[1]);
   for (const r of S.LEVEL.ropes) { const [hx, hy] = S.LEVEL.hooks[r.hook]; const rp = new Rope({ x: hx, y: hy }, S.capsulePt, r.len); rp.hook = r.hook; rp.idx = S.LEVEL.ropes.indexOf(r); addRope(rp); }   // rp.idx: kemirgen ipini bulsun   // rp.hook: raylı kanca ipini bulsun
   S.prev = { x: S.capsulePt.x, y: S.capsulePt.y };
@@ -63,7 +62,7 @@ function resetLevel() {
   ui.panel.classList.remove('show'); ui.card.classList.remove('win'); ui.card.classList.remove('lose');
 }
 function winLevel() {
-  S.game.state = 'win'; S.game.timer = 0;
+  S.game.state = 'win'; S.game.timer = 0; uiHideHint();
   // kapsul kaybolmuyor: Bex onu yakaliyor ve kutlamada havaya kaldiriyor (bkz. frame)
   fx.confetti(S.GOAL.x, S.GOAL.y);
   const n = S.stars.filter(s => s.taken).length;
@@ -137,7 +136,7 @@ function shatterCapsule() {
   loseLevel('shatter');
 }
 function loseLevel(reason) {
-  S.game.state = 'lose'; S.game.timer = 0; S.game.shake = 1; S.game.loseReason = reason || 'drift';
+  S.game.state = 'lose'; S.game.timer = 0; S.game.shake = 1; S.game.loseReason = reason || 'drift'; uiHideHint();
   if (!S.daily && !S.custom) statsEnd(S.levelIndex, false, 0);   // istatistik: kayip
   ui.flash.style.transition = 'none'; ui.flash.style.opacity = 0.35;
   requestAnimationFrame(() => { ui.flash.style.transition = 'opacity .5s'; ui.flash.style.opacity = 0; });
@@ -271,7 +270,7 @@ function step(dt) {
   for (let i = S.ropes.length-1; i >= 0; i--) {
     const r = S.ropes[i]; if (r.alive) continue;
     r.fade -= dt * 0.9;
-    if (r.fade <= 0) { scene.remove(S.ropeMeshes[i]); S.ropeMeshes[i].geometry.dispose(); S.ropeMeshes.splice(i,1); S.ropes.splice(i,1); }
+    if (r.fade <= 0) { scene.remove(S.ropeMeshes[i]); S.ropeMeshes[i].geometry.dispose(); S.ropeMeshes[i].material.dispose(); S.ropeMeshes.splice(i,1); S.ropes.splice(i,1); }
   }
   // Yıldız toplama
   S.stars.forEach((s, i) => { if (!s.taken && Math.hypot(S.capsulePt.x - s.x, S.capsulePt.y - s.y) < STAR_RADIUS) collectStar(s, i); });
@@ -288,6 +287,8 @@ window.__capsule = {
   dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
     items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer, used: it.used, phase: it.phase, ang: it.ang })) }),
   load: i => loadLevel(i),
+  mem: () => ({ ...renderer.info.memory }),   // ekran karti bellegi (sekil/doku sayisi): sizinti olcumu
+  reset: () => resetLevel(),
   w2s: (x, y) => worldToScreen(x, y),   // dunya -> ekran (tanitim/ara film kesitleri icin)
   daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
   custom: lv => loadCustom(lv, false),   // tasarim araci: bolumu derlemeden dene (tools/design.mjs)

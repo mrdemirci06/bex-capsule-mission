@@ -467,6 +467,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [ ] **Profesyonel cila planı yazıldı** (14 Ara 2026): `TASARIM-PLANI.md` (proje kökünde) — 5 zayıf nokta, stil tokenları, juice listesi, 75 bölümlük tablo (10 bölüm yerinde yenilenecek: 25·27·28·34·36·40·41·51·58·59; Ay'a dokunulmuyor), bağlayıcı sistemler, 14 aşamalık sıra. Emre'nin onayı bekleniyor; koda dokunulmadı.
 
+- [x] **Cila Aşama 0 — temizlik** (14 Ara 2026, `TASARIM-PLANI.md`). Bellek sızıntısı kapandı: `makeHaloTexture` tek doku döndürüyor; `scene.js`'te `disposeObject` + `keepShared` (paylaşılan malzeme/doku silinmez); `buildItems` eski nesneleri balon ipi/alev/yörünge izi dahil siliyor (main.js'teki yarım temizlik kaldırıldı); kancalar ve solan iplerin malzemesi siliniyor. Ölçüldü (`__capsule.mem`): 21/55/75 30'ar yeniden başlatma ve 75 bölüm gezintisi sonrası şekil/doku sayısı sabit (önce her başlatmada artıyordu). İpucu kazanınca/kaybedince söner (`uiHideHint`) — kartın üstünde kalıyordu. Test kancalarına `mem`, `reset`. `npm test` 96/96.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

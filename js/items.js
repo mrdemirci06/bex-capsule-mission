@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { ITEM, GRAVITY, ROPE } from './config.js';
 import { S } from './state.js';
-import { scene, capsule, fx, makeHaloTexture, buildTube, hookMeshes } from './scene.js';
+import { scene, capsule, fx, makeHaloTexture, buildTube, hookMeshes, keepShared, disposeObject } from './scene.js';
 import { segDist } from './physics.js';
 import { sfx, buzz } from './audio.js';
 import { worldUnitsPerPixel } from './input.js';
@@ -19,8 +19,13 @@ const itemMats = {
   meteor: new THREE.MeshStandardMaterial({ color:0x6a3a24, metalness:0.2, roughness:0.85, emissive:0xff4a10, emissiveIntensity:0.55, flatShading:true }),
   grab: new THREE.MeshStandardMaterial({ color:0xffc93c, emissive:0xffb020, emissiveIntensity:0.7, metalness:0.7, roughness:0.3 }),
 };
+Object.values(itemMats).forEach(keepShared);   // butun nesneler ortak kullaniyor: bolum degisince silinmez
 export function buildItems() {
-  for (const it of S.items) scene.remove(it.group);
+  // Eski nesneleri sahneden kaldir VE bellekten sil (eskiden yalniz kaldiriliyordu: her yeniden baslatmada sizinti)
+  for (const it of S.items) {
+    disposeObject(it.group); disposeObject(it.string); disposeObject(it.track);
+    if (it.flames) it.flames.forEach(disposeObject);
+  }
   S.items.length = 0;
   (S.LEVEL.items || []).forEach(def => {
     const g = new THREE.Group(); const it = { ...def, group: g };
@@ -280,7 +285,7 @@ function windTexture() {
   const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x = c.getContext('2d');
   x.strokeStyle = 'rgba(255,236,200,0.95)'; x.lineWidth = 7; x.lineCap = 'round'; x.lineJoin = 'round';
   for (const ox of [18, 82]) { x.beginPath(); x.moveTo(ox, 16); x.lineTo(ox + 22, 32); x.lineTo(ox, 48); x.stroke(); }
-  windTex = new THREE.CanvasTexture(c); windTex.wrapS = THREE.RepeatWrapping; windTex.colorSpace = THREE.SRGBColorSpace;
+  windTex = keepShared(new THREE.CanvasTexture(c)); windTex.wrapS = THREE.RepeatWrapping; windTex.colorSpace = THREE.SRGBColorSpace;
   return windTex;
 }
 // Kemirgeni ipin üstündeki yerine koy (u: 0 kanca, 1 kapsül); yönü ip boyunca
