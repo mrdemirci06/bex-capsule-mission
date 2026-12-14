@@ -16,7 +16,7 @@ const port = srv.address().port;
 // Koşul: kapsül noktası c (x,y,px,py) ve items dizisi üzerinden JS ifadesi.
 const PLANS = [
   [['cut', 0, 'c.y < 8.7']],
-  [['cut', 1, 'true'], ['cut', 0, 'c.x < 2.0 && c.x > c.px']],
+  [['cut', 1, 'true'], ['cut', 0, 'c.x < 2.8 && c.x > c.px']],
   [['cut', 0, 'true'], ['tap', 6.6, 13.9, 'c.y > 12.8']],
   [['cut', 0, 'true'], ['tap', 1.3, 6.4, 'c.y < 7.6']],
   [['cut', [0, 1], '(items[2].timer % 2.6) > 0.6 && (items[2].timer % 2.6) < 0.9']],

@@ -4,8 +4,9 @@ export const LEVELS = [
     hooks: [[4.5, 12.4]], capsule: [4.5, 8.6], ropes: [{ hook: 0, len: 3.8 }],
     stars: [[4.5, 7.3], [4.5, 5.8], [4.5, 4.3]], goal: [4.5, 2.6], items: [] },
   { name: 'Two ropes', hint: 'Cut one rope, wait for the swing, then the other', par: 2,
-    hooks: [[3.4, 13.4], [7.3, 12.7]], capsule: [5.6, 9.6], ropes: [{ hook: 0, len: 4.3 }, { hook: 1, len: 3.4 }],
-    stars: [[1.5, 9.5], [1.9, 7.0], [2.2, 4.8]], goal: [2.3, 2.6], items: [] },
+    // 14 Ara 2026: kolaylastirildi - dar ve alcak salinim, 3 yildiz penceresi ~0,16 sn'den ~0,5 sn'ye
+    hooks: [[3.5, 12.6], [6.6, 11.4]], capsule: [5.0, 7.31], ropes: [{ hook: 0, len: 5.5 }, { hook: 1, len: 4.4 }],
+    stars: [[2.25, 7.45], [2.4, 6.0], [2.5, 4.6]], goal: [2.5, 2.6], items: [] },
   { name: 'Lift off', hint: 'Balloons lift the capsule — tap to pop', par: 2,
     hooks: [[6.6, 13.6]], capsule: [6.6, 10.4], ropes: [{ hook: 0, len: 3.2 }],
     stars: [[6.6, 5.0], [6.6, 9.2], [6.6, 12.6]], goal: [6.6, 2.6],

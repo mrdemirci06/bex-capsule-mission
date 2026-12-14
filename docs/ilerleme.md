@@ -457,6 +457,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Eski oyunculara hediye** (20 Eyl 2026, Emre'nin kararı): kilit gelmeden önce 15'ten ileride bölüm bitirmiş kayıtlara tam sürüm açık sayılır (`capsule.gift.v1`; `js/store.js` içinde açılışta bir kez çalışır, ilerlemeyi doğrudan localStorage'dan okur — `save.js` store'u içe aktardığı için ters yön döngü olurdu). Ölçüldü: yalnızca Ay'ı bitirene ve yalnızca günlük oynayana hediye YOK (günlük anahtarları `dly...` sayıya çevrilmediği için elenmiş), 16'yı bitirene ve 75'i bitirene hediye VAR. `npm test` 96/96.
 
+- [x] **Bölüm 2 kolaylaştı** (14 Ara 2026, Emre'nin geri bildirimi: "3 yıldız çok zor"). Ölçüldü: eski hâlde 3 yıldız yalnızca ikinci ip salınımın en sol noktasında kesilirse geliyordu, pencere ~0,16 sn (1,22–1,38 sn); dışarıda bölüm hiç kazanılmıyordu. Yeni yerleşim: kanca 0 (3,5; 12,6) ip 5,5 · kanca 1 (6,6; 11,4) ip 4,4 · kapsül (5,0; 7,31) — daha dar ve alçak salınım, düşüş kısa, yana kayma az. Yıldızlar (2,25; 7,45) (2,4; 6,0) (2,5; 4,6), Bex (2,5; 2,6) ölçülen düşüş yoluna kondu. 3 yıldız penceresi ~0,5 sn (1,1–1,6 sn); erken kesen 2 yıldızla geçer. Test planı: `c.x < 2.8 && c.x > c.px`. `npm test` 96/96.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
