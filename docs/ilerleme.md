@@ -465,6 +465,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Yıldızlar ışıldıyor** (14 Ara 2026, Emre'nin geri bildirimi). `js/stars.js`: bekleyen yıldızda 2,6 sn'de bir, her yıldız kendi anında, dört köşeli parıltı çakıp dönerek söner (0,55 sn); o anda yıldızın kendi parlaklığı ve halesi artar, hale aralarda nabız atar. Her yıldızın kendi malzemesi var (paylaşılan `starMat` klonlanıyor; bölüm değişince `dispose`). Toplayınca ~0,5 sn: yıldız şişip küçülür, hale beyazdan altına döner, parıltı dönerek büyür, dışa altın halka açılır. Yalnızca görünüm, oynanışa etkisi yok.
 
+- [ ] **Profesyonel cila planı yazıldı** (14 Ara 2026): `TASARIM-PLANI.md` (proje kökünde) — 5 zayıf nokta, stil tokenları, juice listesi, 75 bölümlük tablo (10 bölüm yerinde yenilenecek: 25·27·28·34·36·40·41·51·58·59; Ay'a dokunulmuyor), bağlayıcı sistemler, 14 aşamalık sıra. Emre'nin onayı bekleniyor; koda dokunulmadı.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 
