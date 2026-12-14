@@ -56,7 +56,7 @@ export function initEditor(hooks) {
     const b = document.createElement('button');
     b.className = 'edTool' + (t.id === tool ? ' on' : ''); b.dataset.id = t.id;
     b.innerHTML = `<b>${t.icon}</b><small>${t.label}</small>`;
-    b.addEventListener('click', () => { setTool(t.id); sfx.tap(); });
+    b.addEventListener('click', () => { setTool(t.id); });   // tik sesi main.js'teki ortak dugme dinleyicisinden gelir
     el.tools.appendChild(b);
   });
   el.play.addEventListener('click', () => (testing ? backToEdit() : playTest()));

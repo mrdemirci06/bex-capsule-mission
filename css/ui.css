@@ -1,8 +1,14 @@
 @import './fonts.css';
 :root {
-    --navy:#0b1030; --navy2:#141a4a; --cyan:#39e6ff; --violet:#8a7cff; --pink:#ff4fa3; --gold:#ffd54a; --coral:#ff6b6b;
+    /* Renkler (TASARIM-PLANI.md §2). Kural: altin yalnizca odul icin. */
+    --navy:#0b1030; --navy2:#141a4a; --bg-top:#1a0f3d; --cyan:#39e6ff; --violet:#8a7cff; --pink:#ff4fa3; --gold:#ffd54a; --coral:#ff6b6b;
+    --danger:#ff3b3b; --ink:#dff6ff; --ink-soft:#9fd8ff;
     --font-display:"Baloo 2","Fredoka",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --font-ui:"Fredoka",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    /* Sureler: micro = basma, fast = kucuk gecis, base = kart/ekran girisi, slow = buyuk kutlama */
+    --t-micro:120ms; --t-fast:250ms; --t-base:450ms; --t-slow:900ms;
+    /* Egriler: pop = hedefi biraz asip oturur (odul, kart) · out = ekrana giren · in = ekrandan cikan */
+    --ease-pop:cubic-bezier(.2,1.5,.4,1); --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1);
   }
   html, body { margin:0; height:100%; background:#0b1030; overflow:hidden; position:fixed; width:100%;
     touch-action:none; overscroll-behavior:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
@@ -123,7 +129,7 @@
      Veri yalnızca cihazda durur; hiçbir yere gönderilmez. */
   #stats { position:fixed; inset:0; z-index:20; display:grid; place-items:center; padding:18px;
     background:rgba(6,8,30,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-    opacity:0; pointer-events:none; transition:opacity .2s; }
+    opacity:0; pointer-events:none; transition:opacity var(--t-fast) var(--ease-out); }
   #stats.show { opacity:1; pointer-events:auto; }
   #statsCard { width:min(94vw,420px); max-height:86vh; display:flex; flex-direction:column;
     background:linear-gradient(160deg,rgba(20,26,74,.96),rgba(11,16,48,.96)); border-radius:20px; padding:16px;
@@ -142,7 +148,7 @@
     -webkit-tap-highlight-color:transparent; }
   #statsBar button:active { transform:scale(.96); }
   /* Seviye seçme */
-  #select { position:fixed; inset:0; display:grid; place-items:center; background:rgba(6,8,30,.7); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); opacity:0; pointer-events:none; transition:opacity .25s; z-index:5; }
+  #select { position:fixed; inset:0; display:grid; place-items:center; background:rgba(6,8,30,.7); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); opacity:0; pointer-events:none; transition:opacity var(--t-fast) var(--ease-out); z-index:5; }
   #select.show { opacity:1; pointer-events:auto; }
   #selectCard { width:min(88vw,380px); max-height:90vh; background:linear-gradient(160deg,rgba(20,26,74,.9),rgba(11,16,48,.92)); border-radius:28px; padding:24px 20px 20px; text-align:center;
     box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14), 0 0 40px rgba(138,124,255,.15); }
@@ -214,7 +220,7 @@
   /* Sahne arkada donmuş halde görünür; menü onun üstünde cam bir katman. */
   #menu { position:fixed; inset:0; z-index:8; display:flex; align-items:center; justify-content:center;
     padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 18px);
-    opacity:0; pointer-events:none; transition:opacity .35s;
+    opacity:0; pointer-events:none; transition:opacity var(--t-base) var(--ease-out);
     background:radial-gradient(120% 60% at 50% 0%, rgba(138,124,255,.26), rgba(6,8,30,.46) 58%, rgba(6,8,30,.66) 100%);
     backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px); }
   #menu.show { opacity:1; pointer-events:auto; }
@@ -342,7 +348,7 @@
     -webkit-tap-highlight-color:transparent; }
   #gateBtn.in { animation:gateIn .6s forwards; pointer-events:auto; }
   #gateBtn:active { transform:scale(.96); }
-  @keyframes gateIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  @keyframes gateIn { from { opacity:0; translate:0 8px; } to { opacity:1; translate:0 0; } }   /* transform degil: dugme basilinca kuculebilsin */
 
   /* ===== Yıldız yuvaları (üst orta) ===== */
   #stars { position:fixed; right:14px; top:calc(env(safe-area-inset-top) + 12px); display:flex; gap:8px; pointer-events:none; }
@@ -377,12 +383,12 @@
   @keyframes starFlash { 0%{opacity:0;transform:scale(.3) rotate(-20deg)} 25%{opacity:1;transform:scale(1.3) rotate(0deg)} 100%{opacity:0;transform:scale(2.2) rotate(25deg)} }
 
   /* ===== Sonuç paneli ===== */
-  #panel { position:fixed; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; transition:opacity .25s; }
+  #panel { position:fixed; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; transition:opacity var(--t-fast) var(--ease-out); }
   #panel.show { opacity:1; pointer-events:auto; }
   #card { position:relative; overflow:visible; background:linear-gradient(160deg,rgba(20,26,74,.86),rgba(11,16,48,.86)); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
     border-radius:30px; padding:30px 34px 28px; text-align:center; color:#fff; min-width:250px; max-width:86vw;
     box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14), 0 0 40px rgba(57,230,255,.12);
-    transform:scale(.9); transition:transform .35s cubic-bezier(.2,1.5,.4,1); }
+    transform:scale(.9); transition:transform var(--t-base) var(--ease-pop); }
   #panel.show #card { transform:scale(1); }
   #card.win { box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,213,74,.7), 0 0 50px rgba(255,213,74,.18); }
   #card.lose { box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1.5px rgba(255,107,107,.55), 0 0 50px rgba(255,79,163,.15); }
@@ -413,7 +419,9 @@
   @keyframes starRadiate { 0%,100%{text-shadow:0 0 14px rgba(255,213,74,.95),0 0 30px rgba(255,159,28,.6)} 50%{text-shadow:0 0 22px rgba(255,255,255,.95),0 0 46px rgba(255,213,74,.9)} }
   #cardSub { margin:8px 0 20px; font:600 16px/1.3 var(--font-ui); letter-spacing:.03em; opacity:0; }
   #panel.show #cardSub { animation:subIn .5s ease-out .75s forwards; }
-  @keyframes subIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+  /* Giris: transform DEGIL ayri `translate` ozelligi. transform'u kilitleyen giris animasyonu yuzunden
+     menu ve kart dugmeleri basinca kuculmuyordu (:active calismiyordu, 14 Ara 2026 olculdu). */
+  @keyframes subIn { from{opacity:0;translate:0 6px} to{opacity:1;translate:0 0} }
   #cardSub .t3d { font-size:20px; font-weight:800; }
   /* Bex ışık nabzı: alt metnin yanında iki küçük robot ışığı */
   .bexDots { display:inline-flex; gap:6px; vertical-align:middle; margin:0 8px; }
@@ -450,7 +458,7 @@
   /* ===== ROZET EKRANI (menü > Badges) ===== */
   #badges { position:fixed; inset:0; display:grid; place-items:center; background:rgba(6,8,30,.7);
     backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    opacity:0; pointer-events:none; transition:opacity .25s; z-index:6; }
+    opacity:0; pointer-events:none; transition:opacity var(--t-fast) var(--ease-out); z-index:6; }
   #badges.show { opacity:1; pointer-events:auto; }
   #badgesCard { width:min(88vw,380px); max-height:90vh; overflow:auto; text-align:center;
     background:linear-gradient(160deg,rgba(20,26,74,.9),rgba(11,16,48,.92)); border-radius:28px; padding:24px 20px 20px;
@@ -548,3 +556,32 @@
     26% { transform:scale(.5); opacity:.95 }
     70% { transform:scale(1.35); opacity:0 }
     100% { transform:scale(1.35); opacity:0 } }
+
+  /* ===== ORTAK DUGME HISSI (Asama 1, 14 Ara 2026) ===== */
+  /* Basinca hizli (micro) kuculur ve bir tik parlar; birakinca "pop" egrisiyle hafifce yaylanarak geri gelir.
+     Her dugmenin kendi :active kuculme orani (scale) yerinde duruyor; burasi yalnizca zamanlamayi esitler. */
+  .btn, .mBtn, .lvl, .mine, .daily, .mChip, .edTool, #cardBtn, #cardClose, #selectMenu, #selectClose, #badgesClose,
+  #finaleBtn, #missionBtn, #gateBtn, #statsBar button, #edBar button {
+    transition:transform 320ms var(--ease-pop), box-shadow var(--t-fast) var(--ease-out),
+      filter var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out); }
+  .btn:active, .mBtn:active, .lvl:active, .mine:active, .daily:active, .mChip:active, .edTool:active, #cardBtn:active,
+  #cardClose:active, #selectMenu:active, #selectClose:active, #badgesClose:active, #finaleBtn:active, #missionBtn:active,
+  #gateBtn:active, #statsBar button:active, #edBar button:active {
+    transition-duration:var(--t-micro); transition-timing-function:var(--ease-out); filter:brightness(1.12); }
+  .lvl.locked:active { transform:none; filter:grayscale(.6); }   /* kilitli bolum basilmis gibi davranmasin */
+
+  /* ===== ACILAN KARTLAR: hafif buyuyerek gelir (sonuc kartiyla ayni dil) ===== */
+  #selectCard, #badgesCard, #statsCard { transform:scale(.94); transition:transform var(--t-base) var(--ease-pop); }
+  #select.show #selectCard, #badges.show #badgesCard, #stats.show #statsCard { transform:none; }
+
+  /* ===== BOLUM LISTESI: kutular kaldigin bolumden disa dogru dalga gibi gelir ===== */
+  /* translate/scale ayri ozellik: transform'a dokunmaz, basinca kuculme calismaya devam eder */
+  #select.show .lvl, #select.show .chapHead { animation:tileIn var(--t-base) var(--ease-out) both;
+    animation-delay:calc(min(var(--i, 0), 14) * 28ms); }
+  /* Yalnizca baslangic: bitis her kutunun kendi degeri (kilitli .45, "yakinda" .5 sonuk kalir) */
+  @keyframes tileIn { from { opacity:0; translate:0 10px; scale:.92; } }
+  /* Kaldigin bolum: turkuaz halka nabiz atar */
+  .lvl.current { box-shadow:inset 0 0 0 1.5px rgba(57,230,255,.85), 0 6px 16px rgba(0,0,0,.3), 0 0 18px rgba(57,230,255,.35); }
+  .lvl.current::after { content:''; position:absolute; inset:-3px; border-radius:21px; pointer-events:none;
+    box-shadow:0 0 0 2px rgba(57,230,255,.7); animation:curPulse 1.6s ease-in-out infinite; }
+  @keyframes curPulse { 0%,100% { opacity:.15; scale:1; } 50% { opacity:.9; scale:1.03; } }

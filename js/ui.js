@@ -229,6 +229,7 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
   // Evren başlıkları + gök cismi rozeti (Ay · Dünya · Mars ...)
   const heads = new Map();
   CHAPTERS.forEach(c => { if (c.from <= LEVELS.length - 1) heads.set(c.from, c); });
+  const cur = continueIndex();   // kaldigin bolum: isaretlenir, liste ona kayar
   LEVELS.forEach((lv, i) => {
     const c = heads.get(i);
     if (c) {
@@ -239,7 +240,7 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
         + `${m === 2 ? ' · perfect' : m ? ' · earned' : ''}</small>`;
       grid.appendChild(h);
     }
-    const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked');
+    const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked') + (i === cur ? ' current' : '');
     const st = bestStars(i);
     b.innerHTML = `<b>${i + 1}</b><small>${lv.name}</small><em>${'★'.repeat(st)}${'<i>★</i>'.repeat(3 - st)}</em>`
       + (isFlawless(i) ? '<u class="flaw" title="Flawless">✦</u>' : '');   // kusursuz rozeti
@@ -253,5 +254,9 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
     + `<small>Coming soon · ${nxt.medal.name} badge</small>`;
   grid.appendChild(soon);
   ui.panel.classList.remove('show');
+  // Giris dalgasi: her kutunun gecikmesi kaldigin bolume uzakligi kadar (CSS --i, en fazla 14 adim)
+  const kids = [...grid.children], curEl = grid.querySelector('.lvl.current'), ck = kids.indexOf(curEl);
+  kids.forEach((el, k) => el.style.setProperty('--i', ck < 0 ? k : Math.abs(k - ck)));
   selectEl.classList.add('show');
+  if (curEl) grid.scrollTop = Math.max(0, curEl.offsetTop - grid.offsetTop - (grid.clientHeight - curEl.offsetHeight) / 2);
 }

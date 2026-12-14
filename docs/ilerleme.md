@@ -469,6 +469,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Cila Aşama 0 — temizlik** (14 Ara 2026, `TASARIM-PLANI.md`). Bellek sızıntısı kapandı: `makeHaloTexture` tek doku döndürüyor; `scene.js`'te `disposeObject` + `keepShared` (paylaşılan malzeme/doku silinmez); `buildItems` eski nesneleri balon ipi/alev/yörünge izi dahil siliyor (main.js'teki yarım temizlik kaldırıldı); kancalar ve solan iplerin malzemesi siliniyor. Ölçüldü (`__capsule.mem`): 21/55/75 30'ar yeniden başlatma ve 75 bölüm gezintisi sonrası şekil/doku sayısı sabit (önce her başlatmada artıyordu). İpucu kazanınca/kaybedince söner (`uiHideHint`) — kartın üstünde kalıyordu. Test kancalarına `mem`, `reset`. `npm test` 96/96.
 
+- [x] **Cila Aşama 1 — stil temeli** (14 Ara 2026). `:root`'a tokenlar: renk (`--danger`, `--ink`, `--bg-top` …), süre (`--t-micro/fast/base/slow`), eğri (`--ease-pop/out/in`); açılır ekranlar bunlara bağlandı. **Hata düzeldi:** menü/kart/görev düğmeleri basınca küçülmüyordu — giriş animasyonu (`subIn`, `gateIn`) `transform`'u kilitliyordu; artık ayrı `translate` özelliği kullanıyor (ölçüldü: 340→330 px). Ortak düğme hissi (hızlı basma + parlama, pop eğrisiyle geri yaylanma). Tık sesi + 8 ms titreşim tek bir belge dinleyicisinde: sonradan oluşan bölüm kutuları da ses veriyor (editör aracındaki çift ses kaldırıldı). Bölüm listesi kaldığın bölüme kayıyor, o kutu turkuaz nabızla işaretli, kutular oradan dışa dalga gibi geliyor; liste/rozet/istatistik kartları sonuç kartı gibi büyüyerek açılıyor. `npm test` 96/96.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

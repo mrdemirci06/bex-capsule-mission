@@ -165,7 +165,9 @@ muteBtn.addEventListener('click', toggleMute); menuMute.addEventListener('click'
 const soundHint = document.getElementById('menuSoundHint');
 function syncSoundHint() { soundHint.classList.toggle('show', !audioState.ok && !sfx.muted); }
 audioState.onchange = syncSoundHint; syncSoundHint();
-document.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', () => { sfx.unlock(); sfx.tap(); }));
+// Her dugme (sonradan olusanlar dahil: bolum kutulari, editor araclari) basinca tik sesi + 8 ms titresim.
+// Eskiden yalnizca acilista var olan dugmeler dinleniyordu; bolum kutulari sessizdi.
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button')) { sfx.unlock(); sfx.tap(); buzz(8); } });
 document.getElementById('selectClose').addEventListener('click', () => {
   selectEl.classList.remove('show');
   if (fromMenu) openMenu(); else if (S.game.state !== 'play') resetLevel();
