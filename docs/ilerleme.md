@@ -477,6 +477,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Cila Aşama 4 — bölüm geçişi** (14 Ara 2026). Yeni `js/transition.js` (`irisTo`): ekran eski bölümdeki Bex'in üstüne daire olarak kapanır (300 ms, yavaş başlayıp hızlanan), karanlıkta bölüm yüklenir (+90 ms), yeni Bex'in üstünden açılır (420 ms, yumuşak duran). Kenarda turkuaz parlayan halka (boyutla çizilir, ölçekle değil: kenar hep 3 px). `#iris` maske (radial-gradient), z-index 15, geçerken dokunuş yutulur, çift dokunuş yok sayılır. Bağlandığı yerler: Next level, bölüm listesinden seçim, menü Play/Continue/Daily, görev ekranı Start mission. Yeniden başlatma, Retry ve test kancası geçişsiz; telefonda "hareketi azalt" açıksa atlanır. `main.js`'teki üç tekrar `showLevelSelect(...)` çağrısı `openLevels()`'a toplandı. Ölçüldü: menü → Bölüm 21 akışı (kapanır, yüklenir, açılır, katman temizlenir). `npm test` 96/96.
 
+- [x] **Cila Aşama 5 — par ekranda + Kusursuz sayacı** (14 Ara 2026). HUD'da yıldızların altında `#moves` "MOVES 1 / 3" (hamle = kesim + nesneye dokunuş, par'ı aşınca mercan; yalnız bölümlerde, günlük/editörde yok; her hamlede küçük sıçrama; yalnız değişince yazılır). Menüde Levels altında "✦ 5", bölüm listesinde her görev başlığında "✦ 5/15" (kusursuz bölüm sayısı). Hayalet ipucu Emre'nin kararıyla yapılmadı (TASARIM-PLANI.md §5.5). `npm test` 96/96.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

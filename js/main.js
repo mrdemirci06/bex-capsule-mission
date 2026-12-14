@@ -391,13 +391,26 @@ function updateClock() {
     if (S.game.clockShown !== -1 && n <= 5 && S.game.state === 'play') { sfx.tick(); buzz(8); }
     S.game.clockShown = n; }
 }
+// Hamle sayaci (Asama 5): "Moves 1 / 2". Hamle = kesim + nesneye dokunus (Kusursuz rozetinin olcusu).
+// Yalnizca bolumlerde (gunluk/editorde Kusursuz yok). Par asilinca mercan rengine doner.
+const movesEl = document.getElementById('moves'), movesNum = document.getElementById('movesNum'), movesPar = document.getElementById('movesPar');
+let movesShown = -1, parShown = -1;
+function updateMoves() {
+  const on = !S.daily && !S.custom && ['play', 'win', 'lose'].includes(S.game.state);
+  movesEl.classList.toggle('on', on); if (!on) return;
+  const n = S.game.acts, par = S.LEVEL.par || 1;
+  if (n === movesShown && par === parShown) return;   // yalniz degisince yaz
+  movesNum.textContent = n; movesPar.textContent = par; movesEl.classList.toggle('over', n > par);
+  if (n > movesShown && movesShown >= 0) { movesEl.classList.remove('bump'); void movesEl.offsetWidth; movesEl.classList.add('bump'); }
+  movesShown = n; parShown = par;
+}
 function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) { last = now; return; }        // arka planda: çizme, pil harca
   let dt = Math.min((now - last) / 1000, 0.1); last = now;
   decideQuality(dt);
   updateSlowmo(dt);
-  updateClock();
+  updateClock(); updateMoves();
   // Zaman olcegi: basili tutarken dunya yavaslar (arayuz normal hizda). Vurus anlari (Asama 2):
   // hitstop = kesimde 35 ms tam durus · impact = teslimde ~0,3 sn agir cekim ("son vurus").
   // Ikisi de fizigi yalnizca BEKLETIR; adimlar ayni kalir, yollar degismez.

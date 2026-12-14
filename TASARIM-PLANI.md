@@ -252,7 +252,8 @@ Kayıtları bozmamak için hepsi **yeni kayıt anahtarı** kullanıyor. Eski ana
    - Ne: Yıldız eşiklerinde (30 / 75 / 120 / 180 / 225) ve parçalarla açılan, kodla çizilen süsler: anten şekli, palet rengi, kapsül izinin rengi, ekran gözü deseni.
    - Neden işe yarar: Yıldızlar bugün hiçbir şey açmıyor. Topladığın şeyin karşılığını Bex'in üstünde görmek güçlü bir sebep. Satın alma değil, yalnızca oynayarak kazanılıyor.
    - ⚠ Bu yeni bir ekran ve yeni bir kayıt alanı, yani büyük bir yapı değişikliği. O aşamaya gelince ayrıca onayını isteyeceğim.
-5. **Hayalet ipucu.**
+5. **Hayalet ipucu — YAPILMAYACAK** (14 Ara 2026, Emre'nin kararı). Gerekçe: bölümlerin çoğu tek ipli, ilk hamle zaten belli; oyuncu ne zaman keseceğini bilemiyor ve el bunu gösteremez. Alternatif (çözüm yolunu soluk çizgiyle göstermek) de istenmedi. Aşağıdaki eski metin kayıt için duruyor.
+   ~~**Hayalet ipucu.**~~
    - Ne: Aynı bölümü 3 kez kaybeden oyuncuya çözümün **ilk hamlesi** soluk bir el ile gösterilir. Öğretici el altyapısı (`teach`) hazır.
    - Neden işe yarar: Zorluk arttıkça oyunu bıraktıran şey takılmak. İpucu ilk hamleyi verir, ama yıldızların nasıl alınacağını söylemez.
 6. **Bölüm içi küçük sürprizler.**
@@ -272,7 +273,7 @@ Her aşama küçük tutuldu. Her aşamadan sonra `npm run build` + `npm test`, a
 | **2** | **Juice I — dokunuş anları:** kesimde hit-stop + uç titreşimi + perde · yıldızdan HUD'a uçan ışık · kart yıldızlarının "ding" sayımı · teslimde squash & stretch + son vuruş yavaşlaması | oyuncunun her saniye hissettiği şey |
 | **3** | **Juice II — Bex:** beklenti kolları · yıldıza bakış · "CLOSE!" kıl payı · uzaya kaçan kapsülü izleme · Bex'e dokununca el sallama · dron sersemleme yıldızları · balon şişme · meteor kıvılcımı · ped dalgası | karakter bağı |
 | **4** | **Bölüm geçişi:** daire geçişi (bölüm → bölüm, menü → oyun) | akış hissi |
-| **5** | **Par ekranda + Kusursuz sayacı + hayalet ipucu** | bağlayıcı sistemlerin en ucuzu |
+| **5** | **Par ekranda + Kusursuz sayacı** (hayalet ipucu 14 Ara'da Emre'nin kararıyla çıkarıldı — bkz. §5.5) | bağlayıcı sistemlerin en ucuzu |
 | **6** | **Günlük seri** | geri gelme sebebi |
 | **7** | **Trambolin** mekaniği + 27 Bounce + 28 Bank shot | ilk yeni mekanik, Dünya'ya |
 | **8** | **İp sırası bölümleri:** 25 Cut order + 34 Three-way | türün özü |

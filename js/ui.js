@@ -149,9 +149,10 @@ export function showMenu({ onPlay, onDaily, onLevels, onEditor, onBadges }) {
   const daily = document.getElementById('menuDaily');
   daily.querySelector('small').textContent = `${dailyLabel(key)} · ${'★'.repeat(ds)}${'☆'.repeat(3 - ds)}`;
   daily.onclick = () => onDaily();
-  let total = 0, done = 0;
-  for (let k = 0; k < LEVELS.length; k++) { total += bestStars(k); if (bestStars(k) > 0) done++; }
-  document.getElementById('menuLevels').querySelector('small').textContent = `${done} / ${LEVELS.length} done`;
+  let total = 0, done = 0, flaw = 0;
+  for (let k = 0; k < LEVELS.length; k++) { total += bestStars(k); if (bestStars(k) > 0) done++; if (isFlawless(k)) flaw++; }
+  // Kusursuz sayaci (Asama 5): bitmis bolumleri yeniden oynatan gorunur hedef
+  document.getElementById('menuLevels').querySelector('small').innerHTML = `${done} / ${LEVELS.length} done<span class="flawCount">✦ ${flaw}</span>`;
   document.getElementById('menuLevels').onclick = () => onLevels();
   document.getElementById('menuEditor').onclick = () => onEditor();
   // Rozet dügmesi: kaç gezegen rozeti kazanıldı
@@ -234,10 +235,12 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
     const c = heads.get(i);
     if (c) {
       const last = Math.min(c.to, LEVELS.length - 1), m = medalOf(c);
+      let fl = 0; for (let k = c.from; k <= last; k++) if (isFlawless(k)) fl++;
       const h = document.createElement('div'); h.className = 'chapHead';
       h.innerHTML = `<span class="medal ${c.medal.cls}${m ? ' earned' : ''}${m === 2 ? ' perfect' : ''}"></span>`
         + `<b>${c.name}</b><small>Levels ${c.from + 1}–${last + 1} · ${c.medal.name} badge`
-        + `${m === 2 ? ' · perfect' : m ? ' · earned' : ''}</small>`;
+        + `${m === 2 ? ' · perfect' : m ? ' · earned' : ''}</small>`
+        + `<span class="flawCount" title="Flawless levels">✦ ${fl}/${last - c.from + 1}</span>`;
       grid.appendChild(h);
     }
     const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked') + (i === cur ? ' current' : '');
