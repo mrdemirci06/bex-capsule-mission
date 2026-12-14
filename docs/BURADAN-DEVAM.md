@@ -23,6 +23,16 @@
 > - **Aşama 5** HUD'da "MOVES n / par" + menüde ve bölüm listesinde Kusursuz sayacı (✦).
 >   **Hayalet ipucu Emre'nin kararıyla YAPILMAYACAK** (TASARIM-PLANI.md §5.5).
 >
+> ## Emre'nin 14 Ara akşamı eklediği iki iş (YARIN, ayrı aşamalar — TASARIM-PLANI.md §6'da "E1", "E2")
+> "Nerede kaldık?" denince: önce **Aşama 6'yı hatırlat**, sonra bu iki ek aşamayı söyle, sırayı Emre'ye sor.
+> - **E1 — İpucu yazısı fazla bekliyor.** Bölüm başında ortada çıkan ipucu (`#hint`, `js/ui.js` `uiHint`, şu an 3,8 sn)
+>   oyuncuyu rahatsız edebilir. Öneri: süreyi kısalt (~2-2,5 sn) ve oyuncu ilk dokunuşu/kesimi yapınca hemen sönsün.
+> - **E2 — Görevlerin (Ay, Dünya, Mars …) güzel bir görünümü.** Emre "ana menüde" dedi: farklı kategoriler olduğu belli olsun,
+>   **yeni renk ve stiller**. Bugün menüde görev görünümü yok; görevler yalnızca bölüm listesinde başlık şeridi (`.chapHead`).
+>   Başlamadan Emre'ye sor: menüde ayrı bir görev seçme ekranı mı (gezegen kartları), yoksa bölüm listesindeki
+>   görev bölümlerinin her birine kendi rengi/kimliği mi? Her gezegenin rengi zaten `CHAPTERS` / `.medal.*` / gökyüzünde var
+>   (Ay gümüş, Dünya mavi-yeşil, Mars kızıl, Jüpiter kum-turuncu, Satürn altın-krem).
+>
 > ## Sırada (TASARIM-PLANI.md §6)
 > 6. **Günlük seri** — menüde alev sayacı (üst üste kaç gün günlük bölüm bitti), 3/7/30 günde kutlama. Yeni kayıt anahtarı kullan,
 >    eskilere dokunma (`dly`+tarih zaten var, seri ondan hesaplanabilir).

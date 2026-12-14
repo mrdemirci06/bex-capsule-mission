@@ -275,6 +275,8 @@ Her aşama küçük tutuldu. Her aşamadan sonra `npm run build` + `npm test`, a
 | **4** | **Bölüm geçişi:** daire geçişi (bölüm → bölüm, menü → oyun) | akış hissi |
 | **5** | **Par ekranda + Kusursuz sayacı** (hayalet ipucu 14 Ara'da Emre'nin kararıyla çıkarıldı — bkz. §5.5) | bağlayıcı sistemlerin en ucuzu |
 | **6** | **Günlük seri** | geri gelme sebebi |
+| **E1** | **İpucu daha kısa** (Emre, 14 Ara): ortadaki ipucu 3,8 sn fazla bekliyor → ~2-2,5 sn + ilk dokunuşta/kesimde hemen söner | oyuncuyu rahatsız etmesin |
+| **E2** | **Görev kategorileri görünümü** (Emre, 14 Ara): Ay/Dünya/Mars… görevleri ayrı kategoriler gibi görünsün, her birine kendi rengi/stili. Başlamadan sor: menüde gezegen kartlı görev ekranı mı, bölüm listesinde görev bölümleri mi | görevlerin kimliği belli olsun |
 | **7** | **Trambolin** mekaniği + 27 Bounce + 28 Bank shot | ilk yeni mekanik, Dünya'ya |
 | **8** | **İp sırası bölümleri:** 25 Cut order + 34 Three-way | türün özü |
 | **9** | **Yıldız anahtar** + 36 Star key · **hareketli Bex** + 40 Moving target + 51 Walking Bex | sürpriz anlar |
