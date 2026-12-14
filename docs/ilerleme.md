@@ -459,6 +459,8 @@ Tasarım dokümanı: docs/tasarim-dokumani.md · Çalışan sürüm: bu repo (`n
 
 - [x] **Bölüm 2 kolaylaştı** (14 Ara 2026, Emre'nin geri bildirimi: "3 yıldız çok zor"). Ölçüldü: eski hâlde 3 yıldız yalnızca ikinci ip salınımın en sol noktasında kesilirse geliyordu, pencere ~0,16 sn (1,22–1,38 sn); dışarıda bölüm hiç kazanılmıyordu. Yeni yerleşim: kanca 0 (3,5; 12,6) ip 5,5 · kanca 1 (6,6; 11,4) ip 4,4 · kapsül (5,0; 7,31) — daha dar ve alçak salınım, düşüş kısa, yana kayma az. Yıldızlar (2,25; 7,45) (2,4; 6,0) (2,5; 4,6), Bex (2,5; 2,6) ölçülen düşüş yoluna kondu. 3 yıldız penceresi ~0,5 sn (1,1–1,6 sn); erken kesen 2 yıldızla geçer. Test planı: `c.x < 2.8 && c.x > c.px`. `npm test` 96/96.
 
+- [x] **Kumanda çubuğu Bex'i kapatmıyor** (14 Ara 2026, Emre'nin geri bildirimi). Bex hep dünyanın dibinde durduğu ve bölüme göre sağa sola kaydığı için çubuğu taşımak çözmüyordu. `fitCamera` artık dünyayı `#dock`'un üstünde kalan alana sığdırıyor (çubuğun üst kenarı sayfadan ölçülüyor, ölçülemezse 92 px) ve kamerayı o kadar aşağı kaydırıyor. Tuzak: `main.js` her karede kamerayı (sarsıntı için) `WORLD_H/2`'ye geri koyuyordu — artık `camBase` (scene.js) kullanıyor. 360×640'ta sahne ~%10 küçüldü, 390×844'te fark yok. `npm test` 96/96.
+
 ## Durum
 Yol haritasındaki bütün adımlar (1–19) bitti. Oyun: **50 bölüm, iki evren**, bölüm sonu sahnesi, günlük bölüm, seviye editörü, ana menü, sentez müzik; web (PWA) ve Android uygulaması olarak çalışıyor.
 

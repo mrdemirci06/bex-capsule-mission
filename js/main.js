@@ -8,7 +8,7 @@ import { progress, saveProgress, bestStars, dailyStars, isUnlocked } from './sav
 import { statsSession, statsStart, statsEnd, statsReport, statsReset } from './stats.js';
 import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint } from './physics.js';
-import { renderer, scene, camera, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm } from './scene.js';
+import { renderer, scene, camera, camBase, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
@@ -374,8 +374,8 @@ function frame(now) {
   updateBex(t, dt); updateStars(t, dt); updateCapsuleFx(t, dt); renderItems(t, dt); updateTutor(); updateTeach(); updateStorm(t, dt);
   // Kayıpta kamera sarsıntısı
   if (S.game.shake > 0) { S.game.shake -= dt * 3; const s = S.game.shake * 0.12;
-    camera.position.x = WORLD_W/2 + (Math.random()-0.5)*s; camera.position.y = WORLD_H/2 + (Math.random()-0.5)*s; }
-  else { camera.position.x = WORLD_W/2; camera.position.y = WORLD_H/2; }
+    camera.position.x = camBase.x + (Math.random()-0.5)*s; camera.position.y = camBase.y + (Math.random()-0.5)*s; }
+  else { camera.position.x = camBase.x; camera.position.y = camBase.y; }
   // Kamera "juice": seviye başı yaklaşma (1.06x → 1x), teslimde kısa zoom vuruşu
   let zoom = 1;
   if (S.game.zoomIn > 0) { S.game.zoomIn = Math.max(0, S.game.zoomIn - dt * 1.8); zoom *= 1 + S.game.zoomIn * S.game.zoomIn * 0.06; }

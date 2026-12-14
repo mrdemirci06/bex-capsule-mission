@@ -17,16 +17,32 @@ export const scene = new THREE.Scene();
 scene.fog = new THREE.FogExp2(COLORS.bgBot, 0.012);
 export const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
 
+// Alttaki kumanda cubugunun (#dock) kapladigi yukseklik (px). Dunya bunun USTUNE sigdirilir:
+// Bex hep dunyanin dibinde durdugu icin cubuk onu kapatiyordu (14 Ara 2026).
+function dockReserve(h) {
+  const dock = document.getElementById('dock');
+  const top = dock ? dock.getBoundingClientRect().top : 0;
+  return top > 0 && top < h ? h - top + 4 : 92;   // olculemezse: cubuk 68 + bosluk 12 + pay
+}
+
+// Kameranin dinlenme yeri (sarsinti bunun etrafinda yapilir, main.js)
+export const camBase = { x: WORLD_W/2, y: WORLD_H/2 };
+
 // Ekran boyutuna göre dünyanın tamamı görünsün (dikey öncelik, yatayda letterbox)
 export function fitCamera() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  const vFov = THREE.MathUtils.degToRad(camera.fov);
-  const distH = (WORLD_H/2) / Math.tan(vFov/2);
-  const distW = (WORLD_W/2) / (Math.tan(vFov/2) * camera.aspect);
-  camera.position.set(WORLD_W/2, WORLD_H/2, Math.max(distH, distW) * 1.02);
-  camera.lookAt(WORLD_W/2, WORLD_H/2, 0);
+  const vFov = THREE.MathUtils.degToRad(camera.fov), tan = Math.tan(vFov/2);
+  const R = Math.min(dockReserve(h), h * 0.3), hv = h - R;   // dunyanin sigacagi yukseklik (px)
+  const distH = (WORLD_H/2) / tan * (h / hv);
+  const distW = (WORLD_W/2) / (tan * camera.aspect);
+  const dist = Math.max(distH, distW) * 1.02;
+  // Dunyanin ortasi, cubugun ustunde kalan alanin ortasina gelsin: kamerayi R/2 px kadar asagi kaydir
+  const shift = (R / 2) * (2 * dist * tan / h);
+  camBase.x = WORLD_W/2; camBase.y = WORLD_H/2 - shift;
+  camera.position.set(camBase.x, camBase.y, dist);
+  camera.lookAt(camBase.x, camBase.y, 0);
   camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', fitCamera);
