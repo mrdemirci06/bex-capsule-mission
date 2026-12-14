@@ -605,3 +605,15 @@
     22%  { opacity:1; scale:1.18; rotate:-6deg; }
     40%  { scale:1; }
     100% { opacity:0; scale:1; rotate:-6deg; translate:-50% -110%; } }
+
+  /* ===== BOLUM GECISI (Asama 4): Bex'in ustunde kapanan/acilan daire (js/transition.js) ===== */
+  /* z-index 15: menu (8), kapanis (12), gorev ekrani (14) ustunde; editor (30) altinda. Gecis surerken dokunus yutulur. */
+  #iris { position:fixed; inset:0; z-index:15; display:none; pointer-events:auto;
+    background:radial-gradient(120% 80% at 50% 30%, var(--bg-top), var(--navy) 70%);
+    -webkit-mask:radial-gradient(circle at var(--x,50%) var(--y,50%), transparent var(--r,0px), #000 calc(var(--r,0px) + 1px));
+    mask:radial-gradient(circle at var(--x,50%) var(--y,50%), transparent var(--r,0px), #000 calc(var(--r,0px) + 1px)); }
+  #iris.on { display:block; }
+  #irisRing { position:fixed; left:0; top:0; z-index:15; width:0; height:0; border-radius:50%; pointer-events:none;
+    display:none; box-sizing:border-box; border:3px solid var(--cyan); opacity:0;
+    box-shadow:0 0 16px rgba(57,230,255,.85), inset 0 0 14px rgba(57,230,255,.45); will-change:transform; }
+  #irisRing.on { display:block; }

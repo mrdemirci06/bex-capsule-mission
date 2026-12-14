@@ -14,6 +14,7 @@ import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiHideHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
 import { isPointerActive, worldToScreen } from './input.js';
 import { showGate } from './gate.js';
+import { irisTo } from './transition.js';
 
 function loadLevel(i) {
   S.daily = null; S.custom = false;
@@ -103,7 +104,10 @@ function startFinale(ch) {
 // ---------- ANA MENÜ ----------
 // Menude fizik durur (S.game.state = 'menu'); arkada bolum 1 donmus halde durur.
 let fromMenu = false;   // seviye ekrani menuden mi acildi (Close nereye donecek)
-function openLevels() { showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false)); }
+// Bolume gecislerde daire gecisi (js/transition.js). Yeniden baslatma ve test kancasi gecissiz kalir.
+const pickLevel = i => irisTo(() => loadLevel(i));
+const pickDaily = () => irisTo(() => loadDaily());
+function openLevels() { showLevelSelect(pickLevel, pickDaily, openEditor, () => loadCustom(savedLevel(), false)); }
 // Bolume gec, ama satin alma kilidine takiliyorsa bolum ekranina dus.
 // (Adim 2'de burasi "tam surumu ac" kartini acacak - docs/satin-alma-plani.md)
 function goLevel(i) { if (!isUnlocked(i)) { openLevels(); return; } loadLevel(i); }
@@ -113,8 +117,8 @@ function openMenu() {
   S.game.state = 'menu'; fromMenu = false; music.play('menu');
   ui.panel.classList.remove('show'); selectEl.classList.remove('show'); uiHideFinale(); uiHint('');
   showMenu({
-    onPlay: i => loadLevel(i),
-    onDaily: () => loadDaily(),
+    onPlay: pickLevel,
+    onDaily: pickDaily,
     onLevels: () => { fromMenu = true; hideMenu(); openLevels(); },
     onEditor: () => { hideMenu(); openEditor(); },
     onBadges: () => { hideMenu(); showBadges(); },   // menu kapanir: #menu z-index 8, rozet ekraninin ustunde kalirdi
@@ -136,7 +140,7 @@ document.getElementById('finaleBtn').addEventListener('click', () => {
       showGate(nch.gate, () => loadLevel(next), nch.medal);
       return;
     }
-    goLevel(next);
+    irisTo(() => goLevel(next));
   });
 });
 function shatterCapsule() {
@@ -153,9 +157,9 @@ function loseLevel(reason) {
   setTimeout(() => { if (S.game.state === 'lose') ui.panel.classList.add('show'); }, 400);
 }
 ui.btn.addEventListener('click', () => {
-  if (S.game.state === 'win' && S.daily) showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
-  else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) goLevel(S.levelIndex + 1);
-  else if (S.game.state === 'win') showLevelSelect(loadLevel, loadDaily, openEditor, () => loadCustom(savedLevel(), false));
+  if (S.game.state === 'win' && S.daily) openLevels();
+  else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) irisTo(() => goLevel(S.levelIndex + 1));
+  else if (S.game.state === 'win') openLevels();
   else resetLevel();
 });
 // Kartin X tusu: kart kapanir, alttaki kumanda cubugu serbest kalir

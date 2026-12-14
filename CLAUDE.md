@@ -54,6 +54,7 @@ js/ui.js            kart/toast/ipucu/seviye ekranı metin efektleri + rozet ekra
 js/audio.js         Web Audio ile sentez sesler (dosya yok) + titreşim
 js/store.js         tam sürüm hakkı (satın alma): isFull/setFull, FREE_LEVELS=15 (Ay bedava). Kilit yalnızca menü/bölüm ekranı yolunda; test kancası `load()` dinlemez
 js/save.js          localStorage ilerleme + gezegen rozeti (chapterMedal — ilerlemeden hesaplanır, ayrı kayıt anahtarı yok)
+js/transition.js    bölüm geçişi: Bex'in üstünde kapanıp açılan daire (irisTo). Yeniden başlatmada ve test kancasında YOK
 js/gate.js          görevler arası uyarı sahnesi (siyah ekran + sis + satır satır yazı + sıradaki gezegenin küresi; video değil)
 js/stats.js         oynanış istatistikleri (yalnızca cihazda; menüde yıldız sayacına 5 dokunuş)
 js/main.js          seviye yükleme, durum makinesi (play/win/lose), sabit adımlı döngü, kalite otomatiği, test kancaları, SW kaydı
@@ -165,7 +166,7 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Pedden bırakılan kapsül alanın kenarına kadar yavaş sürünür (`magnetDrag`) — bu süre sayaçtan yer, pedli sayaçlı bölümlerde hesaba kat.
 
 ## Arayüz katmanları (z-index)
-`#clock` 3 (teslim sayacı, üst orta) · `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#mission` 14 · `#editor` 30.
+`#clock` 3 (teslim sayacı, üst orta) · `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#mission` 14 · `#iris`/`#irisRing` 15 (bölüm geçişi, geçerken dokunuşu yutar) · `#editor` 30.
 **`#badges` menünün ALTINDA (6 < 8)** — bu yüzden rozet ekranı açılırken menü kapatılır, kapanınca geri açılır (`Levels` ekranıyla aynı desen). Z-index'leri büyütüp menünün üstüne çıkarma.
 Bitiş kartı (`#panel`) konumlandırılmış ama z-index'siz — dock'un z-index'ini düşürme, butonlar yine basılamaz olur.
 
