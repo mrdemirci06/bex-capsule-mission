@@ -7,6 +7,7 @@
 > - **Telefondaki paket hâlâ 2.8**, bu değişiklikler onda yok. **2.9 (versionCode 20) imzalı APK hazır:** `PROJELER\PAKETLER\bex\BEX-2.9.apk`. Mağaza için AAB üretilmedi (satın alma bağlı değil).
 > - Denenmedi: gerçek telefonda FPS, çentik/güvenli alan, donanım geri tuşu.
 > - Bekliyor: satın alma Adım 3-4 (Play geliştirici hesabı gerekir) · `npm audit` uyarıları (paket güncellemesi, önce Emre'ye sor).
+> - **Blender modelleri (Emre: "daha sonra"):** önce Emre'nin 2.9 telefon denemesi, sonra tek deneme olarak hırsız dron; eskisiyle yan yana görüntü + hız ölçümü. Beğenilirse diğer nesneler, en son Bex. İp/lazer/parçacık/gökyüzü kodda kalır.
 > - Sonra cila planı: **Aşama 6 günlük seri** → E2 (görev görünümü, başlamadan Emre'ye sor) → Aşama 7+.
 
 ---
