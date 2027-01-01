@@ -65,17 +65,40 @@ const bgCanvas = document.createElement('canvas'); bgCanvas.width = 4; bgCanvas.
 const bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace;
 scene.background = bgTex;
 export const starLayers = [];
+// Yildiz tozu (Sleek Sci-Fi, 1 Oca 2027): YUVARLAK yumusak noktalar (eskiden dokusuz = kare piksel) ve
+// her yildizin kendi parlakligi (cogu sonuk, azi parlak) — duz serpistirilmis gurultu yerine derinlik.
 for (let layer = 0; layer < 3; layer++) {
-  const n = 220, pos = new Float32Array(n*3);
+  const n = 220, pos = new Float32Array(n*3), col = new Float32Array(n*3);
   for (let i = 0; i < n; i++) {
     pos[i*3]   = (Math.random()-0.5) * WORLD_W * 4 + WORLD_W/2;
     pos[i*3+1] = (Math.random()-0.5) * WORLD_H * 3 + WORLD_H/2;
     pos[i*3+2] = -8 - layer*10 - Math.random()*4;
+    const b = 0.35 + 0.65 * Math.pow(Math.random(), 2.2);   // parlaklik: cogunluk sonuk
+    col[i*3] = col[i*3+1] = col[i*3+2] = b;
   }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos,3));
-  const mat = new THREE.PointsMaterial({ color:0xffffff, size:0.06+layer*0.05,
-    transparent:true, opacity:0.85-layer*0.2, sizeAttenuation:true });
+  geo.setAttribute('color', new THREE.BufferAttribute(col,3));
+  const mat = new THREE.PointsMaterial({ color:0xffffff, size:(0.06+layer*0.05) * 2.4, map: makeHaloTexture(), vertexColors:true,
+    transparent:true, opacity:0.95-layer*0.2, sizeAttenuation:true, depthWrite:false, blending:THREE.AdditiveBlending });
   const pts = new THREE.Points(geo, mat); scene.add(pts); starLayers.push(pts);
+}
+// Bulutsu: gorevin renginde iki yumusak isik bulutu (uzak arka plan). Doku bir kez uretilir, rengi malzemeden gelir.
+export const nebula = new THREE.Group(); scene.add(nebula);
+{
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // sabit: her acilista ayni bulut
+  for (let k = 0; k < 9; k++) {
+    const x = 60 + rnd() * 136, y = 60 + rnd() * 136, r = 40 + rnd() * 70;
+    const grd = g.createRadialGradient(x, y, 0, x, y, r);
+    grd.addColorStop(0, `rgba(255,255,255,${0.32 + rnd() * 0.22})`); grd.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
+  }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  for (const [x, y, s, rot] of [[0.5, 15.5, 24, 0.4], [9.5, 3, 20, 2.1]]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: tex, color: PAL.violet,
+      transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false, fog:false }));
+    m.position.set(x, y, -26); m.rotation.z = rot; nebula.add(m);
+  }
 }
 // ---------- FIRTINA (yalnızca kaotik evren): sürüklenen moloz + uzak şimşek ----------
 // Tamamen arka plan: z < 0'da durur, oynanışa karışmaz. Tehlike sanılmasın diye
@@ -131,6 +154,7 @@ export function setBackdrop(ch) {
   g.fillStyle = grd; g.fillRect(0, 0, 4, 256); bgTex.needsUpdate = true;
   scene.fog.color.setHex(ch.fog);
   starLayers.forEach((p, i) => p.material.color.setHex(ch.dust[i]));
+  nebula.children.forEach(m => m.material.color.setHex(ch.neb ?? PAL.violet));
 }
 setBackdrop(CHAPTERS[0]);
 
@@ -274,9 +298,10 @@ export const bexParts = {};
   const lampMat  = new THREE.MeshStandardMaterial({ color:LAMP, emissive:LAMP, emissiveIntensity:1.9, metalness:0.2, roughness:0.3 });
   const rustMat  = new THREE.MeshStandardMaterial({ color:0x7a5320, roughness:0.95, metalness:0.1, emissive:0x241705, emissiveIntensity:0.3 });
   const eyeMat = () => new THREE.MeshStandardMaterial({ color:RED, emissive:RED, emissiveIntensity:2.6, transparent:true, opacity:1, depthWrite:false });
-  // Kenar isigi: seklin biraz buyuk, icten gorunen kopyasi -> koyu lacivert fonda siluet ayrisir
+  // Kenar isigi: seklin biraz buyuk, icten gorunen kopyasi -> koyu fonda siluet ayrisir. Stil kurali: kenar isigi
+  // turkuaz (palette.js); amber kenar govdeyle karisiyor, her gokte ayni ayrismiyordu (1 Oca 2027).
   const rim = (geo, sc, parent) => {
-    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:0xffc46a, transparent:true, opacity:0.28,
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color:PAL.cyan, transparent:true, opacity:0.2,
       blending:THREE.AdditiveBlending, side:THREE.BackSide, depthWrite:false }));
     m.scale.setScalar(sc); parent.add(m); return m;
   };
@@ -406,9 +431,9 @@ export const bexParts = {};
   bexParts.domeLight.position.y = 0.7; head.add(bexParts.domeLight);
   // ---- INIS PLATFORMU (uzayda dursun diye; paletler bunun uzerinde) ----
   const pad = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.92, 0.14, 28),
-    new THREE.MeshStandardMaterial({ color:0x241a3e, metalness:0.6, roughness:0.5, emissive:0x171238, emissiveIntensity:0.5 }));
+    new THREE.MeshStandardMaterial({ color:PAL.surface, metalness:0.6, roughness:0.5, emissive:0x171238, emissiveIntensity:GLOW.dim }));
   pad.position.y = -0.86; bex.add(pad);
-  const padRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.028, 8, 48), new THREE.MeshBasicMaterial({ color:LAMP }));
+  const padRing = new THREE.Mesh(new THREE.TorusGeometry(0.84, 0.028, 8, 48), new THREE.MeshBasicMaterial({ color:PAL.cyan }));   // hedef = etkilesim rengi (altin yalniz odul)
   padRing.rotation.x = Math.PI / 2; padRing.position.y = -0.79; bex.add(padRing); bexParts.padRing = padRing;
   bex.position.set(S.GOAL.x, S.GOAL.y - 1.2, 0);
   bex.rotation.y = 0.12;
@@ -487,7 +512,7 @@ export function updateRopeMesh(rope, mesh) {
 // ---------- EFEKTLER: kaydırma izi + kesim kıvılcımı ----------
 export const swipe = (() => {
   const max = 16; const pts = [];
-  const mat = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false });
+  const mat = new THREE.MeshBasicMaterial({ color:PAL.ink, transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false });
   const mesh = new THREE.Mesh(makeTubeGeo(1, max * 3), mat); mesh.position.z = 0.4; mesh.frustumCulled = false; scene.add(mesh);   // tek geometri, yerinde guncellenir
   let life = 0, boost = 0;
   return {
@@ -536,7 +561,7 @@ export const fx = (() => {
       for (let k = 0; k < 14; k++) {
         const i = cursor++ % N, a = Math.random()*Math.PI*2, s = 3 + Math.random()*6;
         pos[i*3] = x; pos[i*3+1] = y; pos[i*3+2] = 0;
-        col[i*3] = 1; col[i*3+1] = 0.95; col[i*3+2] = 0.7;
+        col[i*3] = 0.72; col[i*3+1] = 0.97; col[i*3+2] = 1;   // ipin rengi: turkuaz-beyaz (eskiden sicak sari)
         vel[i] = { x: Math.cos(a)*s, y: Math.sin(a)*s, l: 0.35 + Math.random()*0.3 };
       }
       geo.attributes.color.needsUpdate = true;

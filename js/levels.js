@@ -526,21 +526,23 @@ export const LEVELS = [
 // Her evrenin kendi göğü ve kapanış sahnesi var. Son bölümü biten oyuncu kapanışı
 // görür; arkadan başka evren geliyorsa "Next chapter" ile oraya geçer.
 // Bölüm eklerken yalnızca `to` değerini büyüt — gerisi kendiliğinden uyar.
+// Gok (Sleek Sci-Fi, 1 Oca 2027): alt ton hep ayni derin uzay (#070a1f); gorevin rengi yalniz tepeden iner.
+// neb = bulutsu rengi (js/scene.js · nebula), toz = [beyaz, gorev tonu, mor].
 export const CHAPTERS = [
   // Gezegen gorevleri: her biri TAM 15 bolum. Sinirlari degistirmek bolumleri yeniden "boyar" —
   // gok/sis/toz/firtina bolume degil GOREVE bagli (js/main.js · setBackdrop(chapterOf(i))).
   { name: 'Moon mission', sub: 'Home orbit', from: 0, to: 14, medal: { name: 'Moon', cls: 'moon' }, music: 'moon',   // kendi parçası (js/audio.js · TRACKS)
-    sky: ['#1a0f3d', '#0d1440', '#0b1030'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xffc6f2],
+    sky: ['#1c1648', '#0d1340', '#070a1f'], fog: 0x0b1030, dust: [0xffffff, 0x9fd8ff, 0xc9b6ff], neb: 0x8a7cff,
     end: { kicker: 'Moon mission · final delivery', title: 'MOON', title2: 'CLEARED', sub: 'YOU BROUGHT BEX HOME',
       note: t => `Every capsule delivered — ${t}. Bex's core is full and the quiet orbit is yours. But the light he leaves behind tears a seam in the dark, and a faint signal answers from the far side.`,
       btn: 'Next mission' } },
   { name: 'Earth mission', sub: 'Ember reach', from: 15, to: 29, medal: { name: 'Earth', cls: 'earth' }, music: 'earth',   // kendi parçası (js/audio.js · TRACKS)
-    sky: ['#3d0f28', '#26092c', '#140720'], fog: 0x140720, dust: [0xffffff, 0xffc9a6, 0xff9fd0],
+    sky: ['#3a1238', '#1c0c34', '#070a1f'], fog: 0x120a26, dust: [0xffffff, 0xffc9a6, 0xff9ad0], neb: 0xff4fa3,
     end: { kicker: 'Earth mission · final delivery', title: 'EMBER', title2: 'CLEARED', sub: 'BEX FLIES ON',
       note: t => `${t}. The ember sky closes behind Bex — but the seam he tore open is still there, and the signal from the far side is louder now. Something is waiting in the static.`,
       btn: 'Next mission' } },
   { name: 'Mars mission', sub: 'Storm reach', from: 30, to: 44, medal: { name: 'Mars', cls: 'mars' }, music: 'mars',   // kendi parçası (js/audio.js · TRACKS)
-    sky: ['#3a7a42', '#31214d', '#0b0814'], fog: 0x0b0814, dust: [0xffffff, 0x9dff6a, 0xd08aff],
+    sky: ['#1d4a3c', '#1c1a44', '#070a1f'], fog: 0x0a0c1c, dust: [0xffffff, 0x9dffc8, 0xc9b6ff], neb: 0x39e6a0,
     storm: true,   // sürüklenen moloz + uzak şimşek (js/scene.js · updateStorm) — yalnızca dekor, çarpışma yok
     // Görev açılmadan önce bir kez gösterilir (js/gate.js · progress.gate2)
     gate: { kicker: 'Signal lost', btn: 'Proceed',
@@ -551,7 +553,7 @@ export const CHAPTERS = [
       note: t => `${t}. Bex rides out the broken sky and the static finally falls quiet — but only because something much larger is listening now, far out where the giant turns.`,
       btn: 'Next mission' } },
   { name: 'Jupiter mission', sub: 'Belt of the giant', from: 45, to: 59, medal: { name: 'Jupiter', cls: 'jupiter' }, music: 'jupiter',   // kendi parçası (js/audio.js · TRACKS)
-    sky: ['#4a2a10', '#2e1a3a', '#0d0a18'], fog: 0x0d0a18, dust: [0xffffff, 0xffd9a0, 0xd8a0ff],
+    sky: ['#4a2c18', '#241a3c', '#070a1f'], fog: 0x0c0a1c, dust: [0xffffff, 0xffd9a0, 0xc9b6ff], neb: 0xff8a4a,
     // Dev gezegenin kuşaklarına iniş: bu görev açılmadan önce bir kez (progress.gate3)
     gate: { kicker: 'The giant turns', btn: 'Descend',
       lines: ['The storm was only the doorstep.',
@@ -562,7 +564,7 @@ export const CHAPTERS = [
       btn: 'Next mission' } },
   // Satürn (19 Eyl 2026): raylı kanca (`rail`), ip kemirgeni (`crawler`), yörüngede dönen diken/dron. 15 bölüm TAMAM.
   { name: 'Saturn mission', sub: 'The ring road', from: 60, to: 74, medal: { name: 'Saturn', cls: 'saturn' }, music: 'saturn',
-    sky: ['#5a4a2c', '#2c2848', '#0c0a18'], fog: 0x0c0a18, dust: [0xffffff, 0xffe6b0, 0xc8dcff],
+    sky: ['#4a4030', '#22244a', '#070a1f'], fog: 0x0c0c1e, dust: [0xffffff, 0xffe6b0, 0xc8dcff], neb: 0xe3c07a,
     gate: { kicker: 'Rings ahead', btn: 'Fly in',
       lines: ['Nothing here stays where you left it.',
         'The hooks ride the rings, round and round — the rope goes wherever they go.',

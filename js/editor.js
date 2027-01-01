@@ -16,7 +16,7 @@ function starter() {
     hooks: [[4.5, 13.0]], capsule: [4.5, 10.2], ropes: [{ hook: 0, len: 2.8 }],
     stars: [[4.5, 8.4], [4.5, 6.4], [4.5, 4.4]], goal: [4.5, 2.6], items: [], custom: true };
 }
-// Araç listesi: etiket, ikon, tek dokunuşla ne eklenir
+// Araç listesi: etiket, tek dokunuşla ne eklenir. Ikon css/ui.css'te .ic-t-<id> (icon alani artik kullanilmiyor)
 const TOOLS = [
   { id: 'move',    icon: '✥',  label: 'Move' },
   { id: 'hook',    icon: '⊙',  label: 'Hook' },
@@ -55,7 +55,7 @@ export function initEditor(hooks) {
   TOOLS.forEach(t => {
     const b = document.createElement('button');
     b.className = 'edTool' + (t.id === tool ? ' on' : ''); b.dataset.id = t.id;
-    b.innerHTML = `<b>${t.icon}</b><small>${t.label}</small>`;
+    b.innerHTML = `<b><i class="ic ic-t-${t.id}" aria-hidden="true"></i></b><small>${t.label}</small>`;   // SVG ikon: css/ui.css · .ic-t-*
     b.addEventListener('click', () => { setTool(t.id); });   // tik sesi main.js'teki ortak dugme dinleyicisinden gelir
     el.tools.appendChild(b);
   });

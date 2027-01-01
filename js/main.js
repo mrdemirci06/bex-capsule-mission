@@ -8,7 +8,7 @@ import { progress, saveProgress, bestStars, dailyStars, isUnlocked } from './sav
 import { statsSession, statsStart, statsEnd, statsReport, statsReset } from './stats.js';
 import { sfx, buzz, music, audioState } from './audio.js';
 import { makePoint, Rope, integratePoint, segDist } from './physics.js';
-import { renderer, scene, camera, camBase, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, makeRopeGeo, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm, resetBexReact } from './scene.js';
+import { renderer, scene, camera, camBase, fitCamera, starLayers, nebula, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, makeRopeGeo, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm, resetBexReact } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiHideHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission, showUnlock, hideUnlock } from './ui.js';
@@ -437,7 +437,7 @@ function decideQuality(dt) {
   const fps = S.perf.frames / S.perf.time; S.perf.frames = 0; S.perf.time = 0; S.perf.decided = true;
   if (fps < 45) { S.perf.low = true; renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.25)); fitCamera();
     capFx.trail.forEach((sp, i) => { if (i % 2) sp.visible = false; });   // iz yarıya
-    starLayers[2].visible = false; }                                      // en uzak yıldız katmanı kapalı
+    starLayers[2].visible = false; nebula.visible = false; }             // en uzak yıldız katmanı + bulutsu kapalı
 }
 // Zaman yavaslatma: parmak ekrandayken enerji harcanir, birakinca dolar
 const slowBar = document.getElementById('slowFill'), slowWrap = document.getElementById('slowbar');
