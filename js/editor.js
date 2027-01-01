@@ -78,7 +78,7 @@ export function openEditor() {
   lv = savedLevel() || starter();
   testing = false; portalA = null; setTool('move');
   S.editing = true;
-  el.root.classList.add('show'); el.play.textContent = '▶ Test';
+  el.root.classList.add('show'); el.play.innerHTML = PLAY_LBL;
   rebuild();
 }
 function close() { S.editing = false; el.root.classList.remove('show'); api.stop(); }
@@ -89,10 +89,12 @@ function save() {
 function playTest() {
   const why = validate();
   if (why) { say(why); buzz(60); return; }
-  testing = true; el.play.textContent = '✎ Edit'; el.root.classList.add('testing');
+  testing = true; el.play.innerHTML = EDIT_LBL; el.root.classList.add('testing');
   api.test(lv);
 }
-function backToEdit() { testing = false; el.play.textContent = '▶ Test'; el.root.classList.remove('testing'); rebuild(); }
+// SVG ikonlu dugme yazilari (css/ui.css · .ic)
+const PLAY_LBL = '<i class="ic ic-play" aria-hidden="true"></i> Test', EDIT_LBL = '<i class="ic ic-pencil" aria-hidden="true"></i> Edit';
+function backToEdit() { testing = false; el.play.innerHTML = PLAY_LBL; el.root.classList.remove('testing'); rebuild(); }
 function validate() {
   if (!lv.hooks.length) return 'Add at least one hook';
   if (!lv.ropes.length) return 'The capsule needs a rope';

@@ -43,7 +43,11 @@ export function uiParticles(container, kind = 'burst', n = 18) {
 let toastTimer = 0, hintTimer = 0;
 export function uiHint(text) { const h = document.getElementById('hint'); h.textContent = text || '';
   h.classList.remove('show'); if (text) { void h.offsetWidth; h.classList.add('show'); }   // yeniden basinca da ziplasin
-  clearTimeout(hintTimer); hintTimer = setTimeout(() => h.classList.remove('show'), 3800); }
+  // E1 (1 Oca 2027): sure metnin uzunluguna gore (kisa ipucu 2,2 sn, en uzun 3,8 sn) — ortada uzun durup oyunu kapatmasin
+  const ms = Math.min(3800, Math.max(2200, 1200 + (text || '').length * 40));
+  clearTimeout(hintTimer); hintTimer = setTimeout(() => h.classList.remove('show'), ms); }
+// Ekrana ilk dokunusta ipucu kaybolur: oyuncu okudu ve oynamaya basladi
+window.addEventListener('pointerdown', () => { if (document.getElementById('hint').classList.contains('show')) uiHideHint(); }, true);
 // Bolum bitince ipucu erken soner: ortada durdugu icin kazanma/kaybetme kartinin ustunde kaliyordu
 export function uiHideHint() { clearTimeout(hintTimer); document.getElementById('hint').classList.remove('show'); }
 export function uiToast(text, cls = 'gold') {
@@ -188,7 +192,7 @@ function badgeCard(grid, ch, state, line) {
   d.className = 'badgeCard ' + state;
   d.innerHTML = `<span class="medal ${ch.medal.cls}${on ? ' earned' : ''}${state === 'perfect' ? ' perfect' : ''}"></span>`
     + `<b>${ch.medal.name}</b><small>${ch.name}</small><em>${line}</em>`
-    + (on ? '' : `<u class="lock">🔒</u>`);
+    + (on ? '' : `<i class="ic ic-lock lock" aria-hidden="true"></i>`);
   grid.appendChild(d);
 }
 export function showBadges() {
@@ -256,14 +260,14 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
   const grid = document.getElementById('levelGrid'); grid.replaceChildren();
   const key = dailyKey(), ds = dailyStars(key);   // Günlük seviye: her gün yeni, herkeste aynı
   const daily = document.getElementById('dailyBtn');
-  daily.innerHTML = `<b>✦ Daily challenge</b><small>${dailyLabel(key)}</small>`
+  daily.innerHTML = `<b><i class="ic ic-spark" aria-hidden="true"></i> Daily challenge</b><small>${dailyLabel(key)}</small>`
     + `<em>${'★'.repeat(ds)}${'<i>★</i>'.repeat(3 - ds)}</em>`;
   daily.onclick = () => { selectEl.classList.remove('show'); onDaily && onDaily(); };
   // Kendi bolumun: editor + (kaydedilmisse) oynat
   const mine = document.getElementById('mineRow'), saved = customLevel();
   mine.replaceChildren();
   const edBtn = document.createElement('button'); edBtn.className = 'mine';
-  edBtn.innerHTML = '<b>\u270e Level editor</b><small>build your own</small>';
+  edBtn.innerHTML = '<b><i class="ic ic-pencil" aria-hidden="true"></i> Level editor</b><small>build your own</small>';
   edBtn.onclick = () => { selectEl.classList.remove('show'); onEditor && onEditor(); };
   mine.appendChild(edBtn);
   if (saved) {

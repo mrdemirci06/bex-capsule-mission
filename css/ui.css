@@ -689,3 +689,94 @@
     font:800 11px/1 var(--font-ui); letter-spacing:.1em; text-transform:uppercase; color:#0b1030;
     background:linear-gradient(135deg,var(--cyan),var(--violet)); box-shadow:0 4px 12px rgba(57,230,255,.3); -webkit-tap-highlight-color:transparent; }
   .chapUnlock:active { transform:scale(.94); }
+
+  /* ============================================================================
+     TASARIM SISTEMI (Prompt 3, 1 Oca 2027) — mevcut kimlik korunur, tek dile baglanir.
+     Kurallar: yuzey = koyu lacivert cam + ince acik cizgi · birincil = turkuaz->mor · odul = altin ·
+     tehlike = mercan · dokunma hedefi en az 44 px · ikonlar tek cizgi SVG (emoji degil).
+     ============================================================================ */
+  :root {
+    --r-sm:14px; --r-md:18px; --r-lg:28px; --r-pill:999px;          /* koseler: kucuk oge · dugme · kart · hap */
+    --surface:linear-gradient(160deg,rgba(20,26,74,.93),rgba(11,16,48,.95));
+    --surface-line:inset 0 0 0 1px rgba(255,255,255,.14);
+    --shadow-card:0 24px 70px rgba(0,0,0,.55);
+    --scrim:rgba(6,8,30,.7);                                          /* kartlarin arkasindaki karartma */
+    --tap:44px;                                                       /* en kucuk dokunma hedefi */
+  }
+
+  /* --- Ikon seti: tek renk maske, yazi rengini (currentColor) alir. Dosya yok, cevrimdisi calisir. --- */
+  .ic { display:inline-block; width:1em; height:1em; vertical-align:-.14em; flex:none; background:currentColor;
+    -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
+  .ic-pause { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='6' y='4.5' width='4.2' height='15' rx='1.6'/><rect x='13.8' y='4.5' width='4.2' height='15' rx='1.6'/></svg>"); }
+  .ic-grid { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='4' y='4' width='7' height='7' rx='2'/><rect x='13' y='4' width='7' height='7' rx='2'/><rect x='4' y='13' width='7' height='7' rx='2'/><rect x='13' y='13' width='7' height='7' rx='2'/></svg>"); }
+  .ic-restart { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M19.5 12.5a7.5 7.5 0 1 1-2.2-5.8'/><path fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' d='M19.5 4v4.6h-4.6'/></svg>"); }
+  .ic-sound { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3.5 9.2h3.6L12 5v14l-4.9-4.2H3.5z'/><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.2' d='M15.4 9.3a3.8 3.8 0 0 1 0 5.4M18 6.6a7.6 7.6 0 0 1 0 10.8'/></svg>"); }
+  .ic-mute { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M3.5 9.2h3.6L12 5v14l-4.9-4.2H3.5z'/><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' d='M15.5 9.5l5 5M20.5 9.5l-5 5'/></svg>"); }
+  .ic-lock { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5' y='10.5' width='14' height='10' rx='2.6'/><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' d='M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5'/></svg>"); }
+  .ic-close { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.6' d='M6.5 6.5l11 11M17.5 6.5l-11 11'/></svg>"); }
+  .ic-play { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M7 4.8v14.4a1 1 0 0 0 1.5.9l11.2-7.2a1 1 0 0 0 0-1.8L8.5 3.9A1 1 0 0 0 7 4.8z'/></svg>"); }
+  .ic-home { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3' d='M4 11.2L12 4.5l8 6.7M6.5 9.5v9.5h4.2v-5h2.6v5h4.2V9.5'/></svg>"); }
+  .ic-spark { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.5l2.3 6.6 6.7 2.4-6.7 2.4L12 21.5l-2.3-7.6L3 11.5l6.7-2.4z'/></svg>"); }
+  .ic-medal { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='8.3' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.3'/><circle cx='12' cy='12' r='4.2'/></svg>"); }
+  .ic-pencil { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M15.6 4.2l4.2 4.2L9 19.2l-5.2 1 1-5.2z'/><path fill='white' d='M13.9 5.9l4.2 4.2-1 1-4.2-4.2z'/></svg>"); }
+  #dock .btn .ic { width:23px; height:23px; }
+  #dock #pauseBtn .ic, #dock #levelsBtn .ic { width:21px; height:21px; }
+  .mChip .ic { width:20px; height:20px; vertical-align:middle; }
+  #cardClose .ic, #unlockClose .ic { width:16px; height:16px; }
+  .mBtn b .ic, .daily b .ic, .mine b .ic { width:.92em; height:.92em; margin-right:.28em; opacity:.92; }
+  #gateBtn .ic, #edPlay .ic { width:.85em; height:.85em; margin-left:.2em; vertical-align:-.08em; }
+  #edPlay .ic { margin:0 .2em 0 0; }
+  /* Kilit: emoji yerine ikon (kilitli bolum kutusu ve rozet karti) */
+  .lvl.locked b::after { content:''; display:block; width:14px; height:14px; margin:5px auto 0; background:currentColor; opacity:.9;
+    --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='5' y='10.5' width='14' height='10' rx='2.6'/><path fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.4' d='M8.3 10.5V8a3.7 3.7 0 0 1 7.4 0v2.5'/></svg>"); -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
+  .badgeCard .lock { position:absolute; top:9px; right:10px; width:12px; height:12px; color:var(--ink-soft); opacity:.8; }
+
+  /* --- Kartlar: genislik ic bosluk DAHIL (eskiden 320 px ekranda kart ekrandan tasiyordu, olculdu) --- */
+  #selectCard, #badgesCard, #statsCard, #card, #pauseCard, #unlockCard, #menuInner, .mBtn, #missionNext { box-sizing:border-box; }
+  #selectCard, #badgesCard { width:min(92vw,380px); }
+  #statsCard { width:min(94vw,420px); }
+  /* Ortak yuzey: bolum listesi, rozetler, duraklatma, tam surum ayni cam kart */
+  #selectCard, #badgesCard, #pauseCard, #unlockCard { border-radius:var(--r-lg); background:var(--surface);
+    box-shadow:var(--shadow-card), var(--surface-line), 0 0 40px rgba(138,124,255,.15); }
+  #select, #badges, #unlock { background:var(--scrim); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  #card { max-width:min(88vw,380px); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }   /* 16 px bulanik dusuk telefonda pahali */
+
+  /* --- Ikincil dugmeler tek olcude: Menu / Close --- */
+  #selectMenu, #selectClose, #badgesClose { border-radius:var(--r-md); min-height:48px; }
+  .mBtn { min-height:48px; }
+
+  /* --- Dokunma hedefi en az 44 px. Gorunum ayni kalir, yalniz basilabilir alan buyur. --- */
+  .mChip { min-width:var(--tap); min-height:var(--tap); display:inline-grid; place-items:center; }
+  .chapUnlock { position:relative; }
+  #cardClose::before, .chapUnlock::before { content:''; position:absolute; inset:-6px; }
+  #cardClose { width:38px; height:38px; }
+
+  /* --- Klavye / uzaktan kumanda odagi: turkuaz halka (dokunmada gorunmez) --- */
+  button:focus { outline:none; }
+  button:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
+
+  /* --- Kucuk ve kisa ekranlar (320x568, 360x640): menu sikisir, logo tepeden kesilmez, gerekirse kayar --- */
+  #menu { align-items:safe center; overflow-y:auto; }
+  @media (max-height: 680px) {
+    #menuLogo { height:58px; }
+    #menuOrb { width:44px; height:44px; }
+    #menuOrb::after { inset:-10px; }
+    #menuTitle .t3d { font-size:clamp(50px,19vw,84px); }
+    #menuTag { margin:4px auto 14px; }
+    .mBtn { padding:11px 14px; margin-bottom:9px; }
+    .mBtn.primary { padding:13px 18px; }
+    .mBtn.primary b { font-size:23px; }
+    #menuRow { gap:9px; }
+    #menuFoot { margin-top:10px; }
+    #levelGrid { max-height:38vh; }
+  }
+
+  /* --- Azaltilmis hareket (Android: Ayarlar > Erisilebilirlik > Animasyonlari kaldir) --- */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:1ms !important; animation-delay:0s !important; animation-iteration-count:1 !important;
+      transition-duration:1ms !important; }
+    /* Bilgi tasiyan kisa yazilar aninda kaybolmasin: yalniz solarak gorunup gitsin */
+    #toast.show, .closeTxt { animation:rmFade 1.6s linear forwards !important; }
+    #hint.show { animation:none !important; }
+  }
+  @keyframes rmFade { 0%, 80% { opacity:1; } 100% { opacity:0; } }

@@ -20,10 +20,10 @@
 <div id="moves" aria-label="Moves"><span>Moves</span> <b id="movesNum">0</b><i>/</i><b id="movesPar">1</b></div>
 <div id="clock"><i></i><b id="clockNum">0</b></div>
 <div id="dock">
-  <button id="pauseBtn" class="btn" aria-label="Pause">❚❚</button>
-  <button id="levelsBtn" class="btn" aria-label="Levels">▦</button>
-  <button id="restart" class="btn" aria-label="Restart">↻</button>
-  <button id="muteBtn" class="btn" aria-label="Sound">🔊</button>
+  <button id="pauseBtn" class="btn" aria-label="Pause"><i class="ic ic-pause" aria-hidden="true"></i></button>
+  <button id="levelsBtn" class="btn" aria-label="Levels"><i class="ic ic-grid" aria-hidden="true"></i></button>
+  <button id="restart" class="btn" aria-label="Restart"><i class="ic ic-restart" aria-hidden="true"></i></button>
+  <button id="muteBtn" class="btn" aria-label="Sound on"><i class="ic ic-sound" aria-hidden="true"></i></button>
 </div>
 <div id="rotate"><div><span class="letters"><span class="t3d" data-text="ROTATE">ROTATE</span></span><p>BEX plays best in portrait — turn your phone upright</p></div></div>
 <div id="slowEdge"></div>
@@ -36,13 +36,13 @@
   <p id="pauseSub"></p>
   <button id="pauseResume" class="mBtn primary"><b>RESUME</b><small>pick up where you left off</small></button>
   <div id="pauseRow">
-    <button id="pauseRestart" class="mBtn"><b>&#8635; Restart</b></button>
-    <button id="pauseLevels" class="mBtn"><b>&#9638; Levels</b></button>
+    <button id="pauseRestart" class="mBtn"><b><i class="ic ic-restart" aria-hidden="true"></i> Restart</b></button>
+    <button id="pauseLevels" class="mBtn"><b><i class="ic ic-grid" aria-hidden="true"></i> Levels</b></button>
   </div>
-  <button id="pauseMenu" class="mBtn"><b>Main menu</b></button>
+  <button id="pauseMenu" class="mBtn"><b><i class="ic ic-home" aria-hidden="true"></i> Main menu</b></button>
 </div></div>
 <div id="unlock"><div id="unlockCard">
-  <button id="unlockClose" aria-label="Close">&#215;</button>
+  <button id="unlockClose" aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>
   <div id="unlockKicker">Moon mission complete</div>
   <div class="selTitle"><span class="letters"><span class="t3d" data-text="FULL GAME">FULL GAME</span></span></div>
   <p id="unlockLead"></p>
@@ -58,20 +58,20 @@
   <div id="menuTitle2"></div>
   <div id="menuTag">Cut the ropes &#183; bring the capsule to <b>BEX</b></div>
   <button id="menuPlay" class="mBtn primary"><b>PLAY</b><small></small></button>
-  <button id="menuDaily" class="mBtn gold"><b>&#10022; Daily challenge</b><small></small></button>
-  <button id="menuBadges" class="mBtn"><b>&#9673; Badges</b><small></small></button>
+  <button id="menuDaily" class="mBtn gold"><b><i class="ic ic-spark" aria-hidden="true"></i> Daily challenge</b><small></small></button>
+  <button id="menuBadges" class="mBtn"><b><i class="ic ic-medal" aria-hidden="true"></i> Badges</b><small></small></button>
   <div id="menuRow">
-    <button id="menuLevels" class="mBtn"><b>&#9638; Levels</b><small></small></button>
-    <button id="menuEditor" class="mBtn"><b>&#9998; Editor</b><small>build your own</small></button>
+    <button id="menuLevels" class="mBtn"><b><i class="ic ic-grid" aria-hidden="true"></i> Levels</b><small></small></button>
+    <button id="menuEditor" class="mBtn"><b><i class="ic ic-pencil" aria-hidden="true"></i> Editor</b><small>build your own</small></button>
   </div>
-  <div id="menuFoot"><span id="menuScore"></span><button id="menuMute" class="mChip">&#128266;</button></div>
+  <div id="menuFoot"><span id="menuScore"></span><button id="menuMute" class="mChip" aria-label="Sound on"><i class="ic ic-sound" aria-hidden="true"></i></button></div>
   <div id="menuSoundHint">&#9834; Tap anywhere to turn the sound on</div>
 </div><div class="particles" id="menuParticles"></div></div>
 <div id="editor">
   <div id="edTop"><b>EDITOR</b><span id="edHint">Tap to place · drag to move</span></div>
   <div id="edTools"></div>
   <div id="edBar">
-    <button id="edPlay">▶ Test</button>
+    <button id="edPlay"><i class="ic ic-play" aria-hidden="true"></i> Test</button>
     <button id="edSave">Save</button>
     <button id="edClear">Clear</button>
     <button id="edClose">Close</button>
@@ -87,7 +87,7 @@
   <div id="gateKicker"></div>
   <div id="gateOrb"></div>
   <div id="gateLines"></div>
-  <button id="gateBtn">Proceed &#9654;</button>
+  <button id="gateBtn">Proceed <i class="ic ic-play" aria-hidden="true"></i></button>
 </div></div>
 <div id="flash"></div>
 <div id="iris"></div><i id="irisRing"></i>
@@ -111,7 +111,7 @@
   <button id="finaleBtn">All levels</button>
 </div><div class="particles" id="finaleParticles"></div></div>
 <div id="panel"><div id="card">
-  <button id="cardClose" aria-label="Close">&#215;</button>
+  <button id="cardClose" aria-label="Close"><i class="ic ic-close" aria-hidden="true"></i></button>
   <div class="particles" id="cardParticles"></div>
   <div id="cardKicker">Level complete</div>
   <div id="cardTitle"></div>

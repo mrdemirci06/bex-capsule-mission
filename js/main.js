@@ -182,9 +182,11 @@ document.getElementById('restart').addEventListener('click', () => { const ed = 
 document.getElementById('levelsBtn').addEventListener('click', () => { pauseGame(false); fromMenu = false; openLevels(); });
 const muteBtn = document.getElementById('muteBtn');
 const menuMute = document.getElementById('menuMute');
-function syncMute() { const t = sfx.muted ? '🔇' : '🔊';
-  muteBtn.textContent = t; muteBtn.classList.toggle('off', sfx.muted);
-  menuMute.textContent = t; menuMute.classList.toggle('off', sfx.muted); }
+// Ses dugmeleri: emoji yerine SVG ikon (css/ui.css · .ic-sound / .ic-mute), erisilebilir ad da degisir
+function syncMute() { const ic = `<i class="ic ${sfx.muted ? 'ic-mute' : 'ic-sound'}" aria-hidden="true"></i>`;
+  const lbl = sfx.muted ? 'Sound off' : 'Sound on';
+  for (const b of [muteBtn, menuMute]) { b.innerHTML = ic; b.classList.toggle('off', sfx.muted);
+    b.setAttribute('aria-label', lbl); b.setAttribute('aria-pressed', String(!sfx.muted)); } }
 const toggleMute = () => { sfx.unlock(); sfx.toggle(); syncMute(); syncSoundHint(); };
 muteBtn.addEventListener('click', toggleMute); menuMute.addEventListener('click', toggleMute); syncMute();
 // Tarayici sesi engellediyse menude kucuk bir "dokun" ipucu goster (sessize alinmissa gosterme)
