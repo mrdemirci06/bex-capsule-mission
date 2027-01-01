@@ -4,7 +4,7 @@
 >
 > - Yapıldı: duraklatma + Android geri tuşu, kilit ekranı (satın alma Adım 2), hızlı kaydırma, ip geometrisi, kalite otomatiği,
 >   Sleek Sci-Fi görünüm + ortak palet (`js/palette.js`), yeni açılış görselleri. **E1 (ipucu süresi) TAMAM.** Ayrıntı: `docs/ilerleme.md`.
-> - **Telefondaki paket hâlâ 2.8**, bu değişiklikler onda yok. Yeni paket 2.9 / versionCode 20 olacak (imzalı APK henüz üretilmedi).
+> - **Telefondaki paket hâlâ 2.8**, bu değişiklikler onda yok. **2.9 (versionCode 20) imzalı APK hazır:** `PROJELER\PAKETLER\bex\BEX-2.9.apk`. Mağaza için AAB üretilmedi (satın alma bağlı değil).
 > - Denenmedi: gerçek telefonda FPS, çentik/güvenli alan, donanım geri tuşu.
 > - Bekliyor: satın alma Adım 3-4 (Play geliştirici hesabı gerekir) · `npm audit` uyarıları (paket güncellemesi, önce Emre'ye sor).
 > - Sonra cila planı: **Aşama 6 günlük seri** → E2 (görev görünümü, başlamadan Emre'ye sor) → Aşama 7+.
