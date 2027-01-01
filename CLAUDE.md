@@ -71,7 +71,9 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Ip: 14 nokta, 8 tur mesafe kısıtı; kapsül ucu ağır (0.25 ağırlık). Sapan etkisi yalnızca 0.3 birim üstü gerilmede (aksi halde sarkaç enerji kazanır — yaşandı, düzeltildi).
 - Kesme: parmağın önceki→şimdiki doğru parçası ile ip parçaları kesişimi + 22 px tolerans; 4 px altı titreme sayılmaz; ikinci parmak yok sayılır.
 - Tap: 10 px'den az hareket = tap; balon/jet dokunma alanı en az 48 px.
-- Kalite otomatiği: ilk 3 sn FPS < 45 → DPR 1.25, iz yarı, uzak yıldız katmanı kapalı.
+- Kalite otomatiği: oynarken 3 sn'lik pencerelerde FPS < 45 → DPR 1.25, iz yarı, uzak yıldız katmanı kapalı (tek yönlü; menü/duraklatma sayılmaz).
+- İp / kaydırma izi / balon ipi geometrisi **bir kez kurulur** (`makeTubeGeo`), her kare `writeTube` ile yalnız konum yazılır. Yeni `BufferGeometry()` açıp her kare değiştirme — GPU tamponu sızdırır gibi çalkalar (ölçüldü: 7,8 tampon/kare).
+- Kesme: tek kaydırma yolundaki her ipi (ip başına bir kez) keser.
 - Test kancaları `window.__capsule` (dbg/load/daily/cut/waitCut/waitTap) — oyuna etkisi yok, silme.
 - Oyun durumu `S.game.state`: play | win | lose | **edit** (editörde fizik durur, dokunuşlar editöre gider) | **menu** (ana menü açık, fizik durur, sahne arkada donuk durur).
 

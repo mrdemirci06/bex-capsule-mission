@@ -72,8 +72,12 @@ function snapBack(r, i) {
     p.px -= dx / d * s; p.py -= dy / d * s;
   }
 }
+// Bir parmak hareketi (onceki -> simdiki nokta) HER IPI en fazla bir kez keser. Eskiden ilk kesimden sonra
+// donuyordu: hizli bir kaydirma tek hareket olayinda iki ipin ustunden gecince yalnizca biri kesiliyordu
+// (1 Oca 2027, Bolum 2'de olculdu). Vurus hissi (hit-stop, ses, titresim) yine tek sefer.
 export function tryCut(a, b) {
   const tol = INPUT.cutTolerancePx * worldUnitsPerPixel();
+  let cuts = 0;
   for (const r of S.ropes) {
     if (!r.alive) continue;
     for (let i = 0; i < r.points.length - 1; i++) {
@@ -81,15 +85,16 @@ export function tryCut(a, b) {
       const hit = segIntersect(a, b, p, q) || segDist(b, p, q) < tol || segDist(a, p, q) < tol;
       if (hit) {
         const cx = (p.x+q.x)/2, cy = (p.y+q.y)/2;
-        r.cut(i); S.game.acts++;   // hamle sayaci (Kusursuz rozeti)
-        fx.cutBurst(cx, cy); swipe.flash();
-        snapBack(r, i);
-        S.game.hitstop = 0.035;   // vurus ani: dunya 35 ms durur (fizik yalnizca bekler, yol degismez)
-        const now = performance.now(); cutStep = now - lastCutAt < 700 ? cutStep + 1 : 0; lastCutAt = now;
-        buzz(30); sfx.cut(cutStep);
-        return;   // bir kaydırmada kare başına tek kesim
+        r.cut(i); S.game.acts++;   // hamle sayaci (Kusursuz rozeti): her kesilen ip bir hamle
+        fx.cutBurst(cx, cy); snapBack(r, i); cuts++;
+        break;   // bu ip kesildi: sonraki ipe gec
       }
     }
   }
+  if (!cuts) return;
+  swipe.flash();
+  S.game.hitstop = 0.035;   // vurus ani: dunya 35 ms durur (fizik yalnizca bekler, yol degismez)
+  const now = performance.now(); cutStep = now - lastCutAt < 700 ? cutStep + 1 : 0; lastCutAt = now;
+  buzz(30); sfx.cut(cutStep + cuts - 1);   // iki ip birden: perde bir basamak yuksek
 }
 

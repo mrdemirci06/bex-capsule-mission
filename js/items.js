@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { ITEM, GRAVITY, ROPE } from './config.js';
 import { S } from './state.js';
-import { scene, capsule, fx, makeHaloTexture, buildTube, hookMeshes, keepShared, disposeObject } from './scene.js';
+import { scene, capsule, fx, makeHaloTexture, makeTubeGeo, writeTube, hookMeshes, keepShared, disposeObject } from './scene.js';
 import { segDist } from './physics.js';
 import { sfx, buzz } from './audio.js';
 import { worldUnitsPerPixel } from './input.js';
@@ -43,7 +43,8 @@ export function buildItems() {
         drawFuse(it);
       }
       // kapsüle bağlanınca ince ip
-      it.string = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color:0x9fe8ff })); it.string.visible = false; scene.add(it.string);
+      it.string = new THREE.Mesh(makeTubeGeo(1, 6), new THREE.MeshBasicMaterial({ color:0x9fe8ff })); it.string.visible = false; it.string.frustumCulled = false; scene.add(it.string);
+      it.strPts = [{ x: 0, y: 0 }, { x: 0, y: 0 }];   // balon ipi: her karede yerinde guncellenen iki uc (yeni geometri yok)
     } else if (def.type === 'jet') {
       const d = new THREE.Vector2(def.dir[0], def.dir[1]).normalize(); it.dx = d.x; it.dy = d.y; it.x = def.pos[0]; it.y = def.pos[1];
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.5, 24), itemMats.jet); base.rotation.z = -Math.PI/2; g.add(base);
@@ -540,7 +541,9 @@ export function renderItems(t, dt) {
       const bob = it.attached ? 0 : Math.sin(t * 1.6 + it.phase) * 0.12;
       it.group.position.set(it.x, it.y + bob, 0); it.group.rotation.y = t * 0.4; it.rim.rotation.x = t * 0.7;
       const sc = 1 + Math.sin(t * 3 + it.phase) * 0.03; it.group.scale.set(sc, 1/sc * 1.02, sc);
-      if (it.attached) { it.string.visible = true; it.string.geometry.dispose(); it.string.geometry = buildTube([{ x: it.x, y: it.y - 0.5 }, { x: capsule.position.x, y: capsule.position.y + 0.5 }], 0.02); }
+      if (it.attached) { it.string.visible = true; const q = it.strPts;
+        q[0].x = it.x; q[0].y = it.y - 0.5; q[1].x = capsule.position.x; q[1].y = capsule.position.y + 0.5;
+        writeTube(it.string.geometry, 0, q, 0, 2, 0.02); }
       if (it.fuse) drawFuse(it);
       if (it.fuse && it.attached) {   // fitil yanıyor: renk turkuazdan kırmızıya döner, sonda nabız + titreme
         const u = Math.max(0, it.fuseT / it.fuse);

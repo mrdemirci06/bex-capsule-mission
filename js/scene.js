@@ -418,46 +418,74 @@ export const bexParts = {};
 export const ropeMat = new THREE.MeshStandardMaterial({ color:COLORS.rope, emissive:COLORS.rope, emissiveIntensity:0.45,
   metalness:0.2, roughness:0.5 });
 const _c1 = new THREE.Color(COLORS.rope), _c2 = new THREE.Color(COLORS.ropeTense), _tmp = new THREE.Color();
-export function buildTube(pts, radius) {
-  if (pts.length < 2) return new THREE.BufferGeometry();
-  const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p.x, p.y, 0)), false, 'catmullrom', 0.3);
-  return new THREE.TubeGeometry(curve, pts.length * 3, radius, 8, false);
+// ---------- YENİDEN KULLANILAN TÜP (1 Oca 2027) ----------
+// Eskiden ip, kaydırma izi ve balon ipi HER KAREDE yeni bir TubeGeometry olarak üretilip eskisi siliniyordu:
+// Bölüm 2'de kare başına ~7,8 yeni GPU tamponu + ~34 KB yükleme (ölçüldü). Şimdi her mesh'in sabit boyutlu
+// tek bir geometrisi var; her karede yalnızca konum/normal değerleri yerinde güncellenir (yeni tampon yok).
+// Eğri aynı: Catmull-Rom (tension 0.3). Dünya düz (z = 0) olduğu için çerçeve basit: N = T'nin 90° döndürülmüşü,
+// B = (0,0,1) — TubeGeometry ile aynı el yönü (B = T × N), yüzler aynı tarafa bakar.
+const TUBE_RADIAL = 8;
+export function makeTubeGeo(slots, segs) {
+  const ring = TUBE_RADIAL + 1, per = (segs + 1) * ring, n = slots * per;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
+  const idx = [];
+  for (let s = 0; s < slots; s++) for (let i = 1; i <= segs; i++) for (let j = 1; j <= TUBE_RADIAL; j++) {
+    const o = s * per, a = o + ring * (i - 1) + (j - 1), b = o + ring * i + (j - 1), c = o + ring * i + j, d = o + ring * (i - 1) + j;
+    idx.push(a, b, d, b, c, d);
+  }
+  g.setIndex(idx);
+  g.userData.tube = { slots, segs, per, curve: new THREE.CatmullRomCurve3([], false, 'catmullrom', 0.3), pool: [], samp: [] };
+  return g;
 }
+const _tp = new THREE.Vector3();
+// Bir yuvaya (slot) arr[from..to) noktalarından tüp yaz. 2 noktadan azsa yuva görünmez (sıfır alanlı) kalır.
+export function writeTube(g, slot, arr, from, to, radius) {
+  const T = g.userData.tube, pos = g.attributes.position.array, nor = g.attributes.normal.array;
+  const ring = TUBE_RADIAL + 1, base = slot * T.per * 3, n = to - from;
+  if (n < 2) { pos.fill(0, base, base + T.per * 3); nor.fill(0, base, base + T.per * 3); }
+  else {
+    const pts = T.curve.points; pts.length = n;
+    for (let k = 0; k < n; k++) { const v = T.pool[k] || (T.pool[k] = new THREE.Vector3()); v.set(arr[from + k].x, arr[from + k].y, 0); pts[k] = v; }
+    const S2 = T.segs, sp = T.samp;
+    for (let i = 0; i <= S2; i++) { T.curve.getPoint(i / S2, _tp); sp[i * 2] = _tp.x; sp[i * 2 + 1] = _tp.y; }
+    for (let i = 0; i <= S2; i++) {
+      const i0 = Math.max(0, i - 1), i1 = Math.min(S2, i + 1);
+      let tx = sp[i1 * 2] - sp[i0 * 2], ty = sp[i1 * 2 + 1] - sp[i0 * 2 + 1]; const l = Math.hypot(tx, ty) || 1; tx /= l; ty /= l;
+      const nx = -ty, ny = tx, cx = sp[i * 2], cy = sp[i * 2 + 1];
+      for (let j = 0; j <= TUBE_RADIAL; j++) {
+        const v = j / TUBE_RADIAL * Math.PI * 2, sn = Math.sin(v), cs = -Math.cos(v);
+        const ox = cs * nx, oy = cs * ny, oz = sn, q = base + (i * ring + j) * 3;   // normal = cs·N + sn·B
+        nor[q] = ox; nor[q + 1] = oy; nor[q + 2] = oz;
+        pos[q] = cx + radius * ox; pos[q + 1] = cy + radius * oy; pos[q + 2] = radius * oz;
+      }
+    }
+  }
+  g.attributes.position.needsUpdate = true; g.attributes.normal.needsUpdate = true;
+}
+export const ROPE_SEGS = ROPE.segments * 3 + 3;   // eski yogunluk: nokta sayisi x 3 (15 nokta -> 45)
+export function makeRopeGeo() { return makeTubeGeo(2, ROPE_SEGS); }   // 2 yuva: sağlam ip tek yuva, kesik ip iki parça
 export function updateRopeMesh(rope, mesh) {
   const radius = ROPE.radius * (1 + rope.tension * 0.8);
   mesh.position.x = (rope.tension > 0.5 && !S.perf.low) ? (Math.random()-0.5) * 0.03 * rope.tension : 0;   // gerginken titrer
-  mesh.geometry.dispose();
-  if (rope.alive) mesh.geometry = buildTube(rope.points, radius);
-  else {   // iki parça: kancada kalan + kapsülden sarkan → tek geometride birleştir
-    const a = buildTube(rope.points.slice(0, rope.cutIndex+1), radius);
-    const b = buildTube(rope.points.slice(rope.cutIndex+1), radius);
-    mesh.geometry = mergeGeoms([a, b]);
+  const g = mesh.geometry, P = rope.points;
+  if (rope.alive) { writeTube(g, 0, P, 0, P.length, radius); writeTube(g, 1, P, 0, 0, radius); }
+  else {   // iki parça: kancada kalan + kapsülden sarkan (aynı geometride iki yuva)
+    writeTube(g, 0, P, 0, rope.cutIndex + 1, radius);
+    writeTube(g, 1, P, rope.cutIndex + 1, P.length, radius);
   }
   _tmp.copy(_c1).lerp(_c2, rope.tension);
   mesh.material.color.copy(_tmp); mesh.material.emissive.copy(_tmp);
   mesh.material.emissiveIntensity = 0.45 + rope.tension * 0.9;
   mesh.material.opacity = rope.fade;
 }
-export function mergeGeoms(list) {
-  list = list.filter(g => g.attributes.position);
-  if (list.length === 1) return list[0];
-  const pos = [], nor = [], idx = []; let off = 0;
-  for (const g of list) {
-    pos.push(...g.attributes.position.array); nor.push(...g.attributes.normal.array);
-    for (const i of g.index.array) idx.push(i + off);
-    off += g.attributes.position.count; g.dispose();
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  g.setIndex(idx); return g;
-}
 
 // ---------- EFEKTLER: kaydırma izi + kesim kıvılcımı ----------
 export const swipe = (() => {
   const max = 16; const pts = [];
   const mat = new THREE.MeshBasicMaterial({ color:0xffffff, transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false });
-  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); mesh.position.z = 0.4; scene.add(mesh);
+  const mesh = new THREE.Mesh(makeTubeGeo(1, max * 3), mat); mesh.position.z = 0.4; mesh.frustumCulled = false; scene.add(mesh);   // tek geometri, yerinde guncellenir
   let life = 0, boost = 0;
   return {
     begin(p) { pts.length = 0; pts.push({x:p.x,y:p.y}); life = 1; },
@@ -467,8 +495,7 @@ export const swipe = (() => {
     update(dt, pointerActive) {
       if (!pointerActive) { life -= dt * 3; if (pts.length) pts.shift(); }
       boost = Math.max(0, boost - dt * 7);
-      mesh.geometry.dispose();
-      mesh.geometry = pts.length > 1 ? buildTube(pts, 0.06 * (1 + boost * 1.3)) : new THREE.BufferGeometry();
+      writeTube(mesh.geometry, 0, pts, 0, pts.length, 0.06 * (1 + boost * 1.3));   // 2 noktadan azsa gorunmez
       mat.opacity = Math.max(0, Math.min(0.85 + boost * 0.15, life));
     }
   };
