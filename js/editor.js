@@ -77,11 +77,11 @@ function say(text) { el.hint.textContent = text; clearTimeout(sayTimer); sayTime
 export function openEditor() {
   lv = savedLevel() || starter();
   testing = false; portalA = null; setTool('move');
-  S.editing = true;
+  S.editing = true; document.body.classList.add('editing');   // css: editorde oyunun dock'u gizlenir
   el.root.classList.add('show'); el.play.innerHTML = PLAY_LBL;
   rebuild();
 }
-function close() { S.editing = false; el.root.classList.remove('show'); api.stop(); }
+function close() { S.editing = false; document.body.classList.remove('editing'); el.root.classList.remove('show'); api.stop(); }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(lv)); say('Saved to this device'); buzz(20); sfx.attach(); }
   catch (e) { say('Could not save'); }

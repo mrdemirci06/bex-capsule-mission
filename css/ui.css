@@ -803,3 +803,15 @@
   .ic-t-wind { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3 8h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 18h7'/></svg>"); }
   .ic-t-erase { --ic:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M9 5h11v14H9l-6-7z'/><path fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M12 9.5l5 5M17 9.5l-5 5'/></svg>"); }
   .edTool b .ic { width:22px; height:22px; vertical-align:middle; }
+
+  /* Editor acikken oyunun kumanda cubugu gizli: editor kendi alt cubugunu kullanir (eskiden arkadan gorunuyordu) */
+  body.editing #dock { opacity:0; pointer-events:none; }
+
+  /* --- Son denetim (1 Oca 2027) --- */
+  #levelGrid { padding:4px 7px; }            /* kaldigin bolumun nabiz halkasi kenarda kesilmesin */
+  @media (max-width: 345px) {                /* 320 px: "BEX IS HAPPY!" yanindaki isiklar alt satira dusmesin */
+    #card { padding-left:18px; padding-right:18px; }
+    #cardSub { white-space:nowrap; }
+    #cardSub .t3d { font-size:18px; }
+    .bexDots { gap:4px; margin:0 5px; }
+  }

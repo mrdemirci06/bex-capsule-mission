@@ -93,10 +93,13 @@ export const nebula = new THREE.Group(); scene.add(nebula);
     grd.addColorStop(0, `rgba(255,255,255,${0.32 + rnd() * 0.22})`); grd.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
   }
+  // Kenarlari dairesel sondur: yoksa duzlemin duz kenari gokte cizgi gibi gorunuyordu
+  const mask = g.createRadialGradient(128, 128, 30, 128, 128, 127); mask.addColorStop(0, 'rgba(0,0,0,1)'); mask.addColorStop(1, 'rgba(0,0,0,0)');
+  g.globalCompositeOperation = 'destination-in'; g.fillStyle = mask; g.fillRect(0, 0, 256, 256);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   for (const [x, y, s, rot] of [[0.5, 15.5, 24, 0.4], [9.5, 3, 20, 2.1]]) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: tex, color: PAL.violet,
-      transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false, fog:false }));
+      transparent:true, opacity:0.2, blending:THREE.AdditiveBlending, depthWrite:false, fog:false }));
     m.position.set(x, y, -26); m.rotation.z = rot; nebula.add(m);
   }
 }

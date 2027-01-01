@@ -44,6 +44,7 @@ js/config.js        tüm sabitler (dünya boyutu, yerçekimi, ip, nesne, dokunma
 js/levels.js        SEVİYE VERİSİ — seviye eklemek = bu listeye satır eklemek
 js/daily.js         günlük seviye üreteci (tarihten türeyen sabit rastgele; üç kalıp + çözüm planı)
 js/editor.js        seviye editörü (araç çubuğu, yerleştir/sürükle/sil, test, localStorage kaydı)
+js/palette.js       ORTAK RENK PALETİ (PAL / LIGHT / GLOW) — css/ui.css `:root` ile aynı değerler; renk değişirse ikisini birlikte değiştir
 js/state.js         modüllerin paylaştığı oynanış durumu (S.capsulePt, S.ropes, S.game ...)
 js/physics.js       Verlet nokta, Rope (kes/sapan), doğru-doğru kesişim
 js/scene.js         Three.js sahne: renderer, kamera sığdırma, arka plan, kapsül+efektler, kancalar, Bex, ip görseli, parçacıklar
@@ -168,9 +169,15 @@ tools/design.mjs        bölüm TASLAĞI deneme: levels.js'e koymadan { level, p
 - Pedden bırakılan kapsül alanın kenarına kadar yavaş sürünür (`magnetDrag`) — bu süre sayaçtan yer, pedli sayaçlı bölümlerde hesaba kat.
 
 ## Arayüz katmanları (z-index)
-`#clock` 3 (teslim sayacı, üst orta) · `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#menu` 8 · `#rotate` 9 · `#finale` 12 · `#mission` 14 · `#iris`/`#irisRing` 15 (bölüm geçişi, geçerken dokunuşu yutar) · `#editor` 30.
+`#clock` 3 (teslim sayacı, üst orta) · `#dock` 4 (kartın üstünde kalmalı: kart tüm ekranı yutuyor, butonlar erişilebilir olsun) · `#hint` 5 · `#select` 5 · `#badges` 6 · `#pause` 7 · `#menu` 8 · `#rotate` 9 · `#unlock` 10 · `#finale` 12 · `#mission` 14 · `#iris`/`#irisRing` 15 (bölüm geçişi, geçerken dokunuşu yutar) · `#editor` 30.
 **`#badges` menünün ALTINDA (6 < 8)** — bu yüzden rozet ekranı açılırken menü kapatılır, kapanınca geri açılır (`Levels` ekranıyla aynı desen). Z-index'leri büyütüp menünün üstüne çıkarma.
 Bitiş kartı (`#panel`) konumlandırılmış ama z-index'siz — dock'un z-index'ini düşürme, butonlar yine basılamaz olur.
+
+## Duraklatma, geri tuşu, kilit, editör (1 Oca 2027)
+- Duraklatma (`#pause`) fiziği ve teslim sayacını durdurur; uygulama arka plana geçince kendiliğinden açılır. Android geri tuşunu testte `__capsule.back()` taklit eder.
+- Kilitli bölüm/görev `#unlock` kartını açar. Play Billing henüz bağlı değil: satın alma düğmesi "kullanılamıyor" der (`docs/satin-alma-plani.md` Adım 3-4).
+- Editör açıkken `body.editing` sınıfı vardır; `#dock` gizlenir (yoksa editör araçlarının üstüne biner).
+- Nebula dokusu kenarlara doğru sönen maske taşır (`js/scene.js`); maskeyi kaldırma, düzlemin düz kenarları gökyüzünde görünür.
 
 ## Service worker (dikkat)
 - `public/sw.js` **yalnızca web/PWA** içindir. Capacitor uygulamasında `js/main.js` onu kaydetmez, hatta eski kaydı siler — dosyalar zaten cihazda.

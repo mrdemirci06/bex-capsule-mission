@@ -1,5 +1,15 @@
 # Buradan devam
 
+> **1 Oca 2027 — DENETİM + GÖRSEL YENİLEME BİTTİ. `npm test` 96/96. Sıradaki: Emre telefonda dener.**
+>
+> - Yapıldı: duraklatma + Android geri tuşu, kilit ekranı (satın alma Adım 2), hızlı kaydırma, ip geometrisi, kalite otomatiği,
+>   Sleek Sci-Fi görünüm + ortak palet (`js/palette.js`), yeni açılış görselleri. **E1 (ipucu süresi) TAMAM.** Ayrıntı: `docs/ilerleme.md`.
+> - **Telefondaki paket hâlâ 2.8**, bu değişiklikler onda yok. Yeni paket 2.9 / versionCode 20 olacak (imzalı APK henüz üretilmedi).
+> - Denenmedi: gerçek telefonda FPS, çentik/güvenli alan, donanım geri tuşu.
+> - Bekliyor: satın alma Adım 3-4 (Play geliştirici hesabı gerekir) · `npm audit` uyarıları (paket güncellemesi, önce Emre'ye sor).
+> - Sonra cila planı: **Aşama 6 günlük seri** → E2 (görev görünümü, başlamadan Emre'ye sor) → Aşama 7+.
+
+---
 > **14 Ara 2026 (akşam) — MOLA. "Profesyonel cila" planının ortasındayız: Aşama 0-5 TAMAM, sıradaki Aşama 6.**
 > **Yeni oturumda Claude bu bölümü Emre'ye kısaca anlatmalı ve "Aşama 6 (günlük seri) ile devam edelim mi?" diye sormalı.**
 >
