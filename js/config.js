@@ -3,11 +3,10 @@
 export const WORLD_W = 9, WORLD_H = 16;         // dünya birimi (dikey 9x16 tasarım)
 export const GRAVITY = -22;                     // birim/sn²
 export const FIXED_DT = 1/120;                  // fizik adımı
+// Renkler artik js/palette.js'te (tek kaynak). COLORS eski adlarla ona baglanir.
+import { PAL } from './palette.js';
 export const COLORS = {
-  bgTop: 0x1a0f3d, bgBot: 0x0b1030,
-  capsule: 0xffd54a, capsuleGlow: 0xffb300,
-  fill: 0x39e6ff, key: 0xfff1d6,
-  rope: 0x39e6ff, ropeTense: 0xff7a3d, hook: 0x8a7cff,
+  bgBot: PAL.navy, rope: PAL.cyan, ropeTense: PAL.ember, hook: PAL.violet,
 };
 export const ROPE = { segments: 14, iterations: 8, damping: 0.995, radius: 0.045, elastic: 8 };
 

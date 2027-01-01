@@ -3,6 +3,7 @@ import { WORLD_W, WORLD_H, GRAVITY, FIXED_DT, COLORS, ROPE } from './config.js';
 import { CHAPTERS } from './levels.js';
 import { S } from './state.js';
 import { segDist } from './physics.js';
+import { PAL, LIGHT, GLOW } from './palette.js';
 
 // Bellek temizligi icin (bkz. disposeObject): dosyanin basinda, cunku makeHaloTexture yuklenirken cagriliyor
 let haloTex = null;
@@ -134,10 +135,9 @@ export function setBackdrop(ch) {
 setBackdrop(CHAPTERS[0]);
 
 // ---------- IŞIKLAR ----------
-scene.add(new THREE.AmbientLight(0x6a7dff, 0.35));
-const key = new THREE.DirectionalLight(COLORS.key, 1.6); key.position.set(-4, 12, 10); scene.add(key);
-const fill = new THREE.DirectionalLight(COLORS.fill, 0.7); fill.position.set(8, 2, 6); scene.add(fill);
-const rim = new THREE.DirectionalLight(0xff4fa3, 0.6); rim.position.set(0, -6, -4); scene.add(rim);
+// Isik kurali js/palette.js · LIGHT: sol ustten ana isik, sagdan turkuaz dolgu, arkadan magenta kenar isigi
+scene.add(new THREE.AmbientLight(LIGHT.ambient.color, LIGHT.ambient.intensity));
+for (const L of [LIGHT.key, LIGHT.fill, LIGHT.rim]) { const d = new THREE.DirectionalLight(L.color, L.intensity); d.position.set(...L.pos); scene.add(d); }
 
 // ---------- KAPSÜL: cam kabuk + nabız gibi atan enerji çekirdeği + yörünge kıvılcımları ----------
 export const capsule = new THREE.Group();
@@ -209,7 +209,10 @@ export function makeHaloTexture() {
   if (haloTex) return haloTex;
   const c = document.createElement('canvas'); c.width = c.height = 128;
   const g = c.getContext('2d'), grd = g.createRadialGradient(64,64,0,64,64,64);
-  grd.addColorStop(0,'rgba(255,255,255,1)'); grd.addColorStop(0.35,'rgba(255,220,120,0.5)'); grd.addColorStop(1,'rgba(255,200,80,0)');
+  // NOTR beyaz: rengi her parlamanin kendi `color`u verir. Eskiden doku sariya boyaliydi, turkuaz/magenta
+  // haleler bu yuzden bulanik-kirli gorunuyordu (Sleek Sci-Fi, 1 Oca 2027). Yumusak dusus: 0,18'de parlak govde.
+  grd.addColorStop(0,'rgba(255,255,255,1)'); grd.addColorStop(0.18,'rgba(255,255,255,0.62)');
+  grd.addColorStop(0.5,'rgba(255,255,255,0.16)'); grd.addColorStop(1,'rgba(255,255,255,0)');
   g.fillStyle = grd; g.fillRect(0,0,128,128);
   haloTex = keepShared(new THREE.CanvasTexture(c));
   return haloTex;

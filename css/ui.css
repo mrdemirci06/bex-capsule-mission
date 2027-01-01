@@ -702,6 +702,8 @@
     --shadow-card:0 24px 70px rgba(0,0,0,.55);
     --scrim:rgba(6,8,30,.7);                                          /* kartlarin arkasindaki karartma */
     --tap:44px;                                                       /* en kucuk dokunma hedefi */
+    /* js/palette.js ile ayni degerler (tek palet, iki dil): degistirirsen ikisini birden degistir */
+    --space:#070a1f; --surface-solid:#141a4a; --magenta:var(--pink); --muted:#5b6a9a; --amber:#e0a040;
   }
 
   /* --- Ikon seti: tek renk maske, yazi rengini (currentColor) alir. Dosya yok, cevrimdisi calisir. --- */
