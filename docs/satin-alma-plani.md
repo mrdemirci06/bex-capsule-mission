@@ -44,7 +44,12 @@ Yeni dosya `js/store.js`: oyunun geri kalanı yalnızca `isFull()` sorar.
 ile açıyor. `load()` kilidi **dinlemez** (test kancası, oyuna etkisi yok — CLAUDE.md'de yazılı).
 Böylece 96 test aynen geçer. Kilit yalnızca menü/bölüm listesi/otomatik ilerleme yollarında.
 
-### Adım 2 — Kilit arayüzü (hâlâ mağaza yok)
+### Adım 2 — Kilit arayüzü (hâlâ mağaza yok) — ✅ TAMAM (1 Oca 2027)
+> Yapıldı: `#unlock` kartı (`js/ui.js · showUnlock`), kilitli bölüm/görev başlığı/Start mission/CONTINUE buna gider.
+> `js/store.js · buyFull()` ve `restorePurchases()` şimdilik `{ ok:false, reason:'unavailable' }` döner —
+> **Adım 3'te yalnızca bu iki fonksiyon** Play Billing'e bağlanır (`{ ok:true }` dönünce kart `setFull(true)` yapar).
+> Fiyat yazısı (`#unlockPrice`) şimdilik "one-time purchase · no ads"; Adım 3'te mağazadan gelen fiyat basılır.
+
 - **Bölüm listesi:** kilitli görevlerin kartları sönük + asma kilit. Görev başlığında
   "Unlock to continue" rozeti.
 - **Ay finali sonrası:** mevcut görev ekranı (`#mission`) satın alma kartına döner —

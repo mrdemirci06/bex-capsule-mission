@@ -3,6 +3,7 @@ import { S } from './state.js';
 import { bestStars, isUnlocked, isFlawless, dailyStars, chapterMedal } from './save.js';
 import { dailyKey, dailyLabel } from './daily.js';
 import { savedLevel as customLevel } from './editor.js';
+import { FREE_LEVELS, isFull, setFull, isLockedByStore, buyFull, restorePurchases } from './store.js';
 
 export const ui = {
   panel: document.getElementById('panel'), card: document.getElementById('card'),
@@ -145,6 +146,12 @@ export function showMenu({ onPlay, onDaily, onLevels, onEditor, onBadges }) {
   play.querySelector('b').textContent = fresh ? 'PLAY' : 'CONTINUE';
   play.querySelector('small').textContent = fresh ? 'Start the first delivery' : `Level ${i + 1} · ${LEVELS[i].name}`;
   play.onclick = () => onPlay(i);
+  // Bedava kismin sonu: son bedava bolum bitti, siradaki satin alma kilidinde -> CONTINUE kilit kartini acar
+  // (eskiden son bedava bolumu tekrar tekrar aciyordu, oyuncu neden ilerleyemedigini bilmiyordu)
+  if (i + 1 < LEVELS.length && isLockedByStore(i + 1) && bestStars(i) > 0) {
+    play.querySelector('small').textContent = `Moon complete · unlock ${LEVELS.length - FREE_LEVELS} more levels`;
+    play.onclick = () => showUnlock({ onUnlocked: () => showMenu({ onPlay, onDaily, onLevels, onEditor, onBadges }) });
+  }
   const key = dailyKey(), ds = dailyStars(key);
   const daily = document.getElementById('menuDaily');
   daily.querySelector('small').textContent = `${dailyLabel(key)} · ${'★'.repeat(ds)}${'☆'.repeat(3 - ds)}`;
@@ -205,9 +212,47 @@ export function showBadges() {
 }
 export function hideBadges() { badgesEl.classList.remove('show'); }
 
+// ---------- TAM SÜRÜM KARTI (satın alma kilidi, docs/satin-alma-plani.md Adım 2) ----------
+// Kilitli bir göreve dokunan, Ay görevinden sonra "Start mission" diyen ya da menüde CONTINUE'ya basan
+// oyuncu bu kartı görür: neyin kilitli olduğu, ne açılacağı, satın al ve geri yükle. Mağaza henüz bağlı
+// değil (store.js): düğmeler dürüstçe "henüz yok" der, kart kapatılır, oyun hiçbir yerde takılmaz.
+export const unlockEl = document.getElementById('unlock');
+let unlockCb = {};
+const UNAVAILABLE = 'Purchases are not available in this version yet — they arrive with the Play Store release.';
+export function showUnlock({ onClose, onUnlocked } = {}) {
+  unlockCb = { onClose, onUnlocked };
+  const paid = CHAPTERS.filter(c => c.from >= FREE_LEVELS && c.from <= LEVELS.length - 1);
+  document.getElementById('unlockKicker').textContent = medalOf(CHAPTERS[0]) ? 'Moon badge earned' : 'The Moon mission is free';
+  document.getElementById('unlockLead').textContent =
+    `${LEVELS.length - FREE_LEVELS} more levels in ${paid.length} missions · one-time unlock, no ads`;
+  const list = document.getElementById('unlockPlanets'); list.replaceChildren();
+  paid.forEach(c => {
+    const d = document.createElement('div'); d.className = 'uPlanet';
+    d.innerHTML = `<span class="medal ${c.medal.cls} earned"></span><b>${c.medal.name}</b>`
+      + `<small>Levels ${c.from + 1}–${Math.min(c.to, LEVELS.length - 1) + 1}</small>`;
+    list.appendChild(d);
+  });
+  const note = document.getElementById('unlockNote'); note.textContent = '';
+  const buy = document.getElementById('unlockBuy'), restore = document.getElementById('unlockRestore');
+  const run = async (fn, btn) => {
+    if (btn.disabled) return; buy.disabled = restore.disabled = true; note.textContent = 'Connecting…';
+    let r; try { r = await fn(); } catch (e) { r = { ok: false, reason: 'error' }; }
+    buy.disabled = restore.disabled = false;
+    if (r.ok) { setFull(true); note.textContent = ''; hideUnlock(); unlockCb.onUnlocked && unlockCb.onUnlocked(); return; }
+    note.textContent = r.reason === 'unavailable' ? UNAVAILABLE : r.reason === 'none' ? 'No purchase found on this Google account.'
+      : r.reason === 'cancelled' ? '' : 'Something went wrong — please try again.';
+  };
+  buy.onclick = () => run(buyFull, buy);
+  restore.onclick = () => run(restorePurchases, restore);
+  document.getElementById('unlockClose').onclick = () => { hideUnlock(); unlockCb.onClose && unlockCb.onClose(); };
+  unlockEl.classList.add('show');
+}
+export function hideUnlock() { unlockEl.classList.remove('show'); }
+
 // ---------- SEVİYE SEÇME EKRANI ----------
 export const selectEl = document.getElementById('select');
 export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
+  const relist = () => showLevelSelect(onPick, onDaily, onEditor, onCustom);   // satin alinca liste kilitsiz yeniden cizilir
   const grid = document.getElementById('levelGrid'); grid.replaceChildren();
   const key = dailyKey(), ds = dailyStars(key);   // Günlük seviye: her gün yeni, herkeste aynı
   const daily = document.getElementById('dailyBtn');
@@ -238,23 +283,31 @@ export function showLevelSelect(onPick, onDaily, onEditor, onCustom) {
       let fl = 0; for (let k = c.from; k <= last; k++) if (isFlawless(k)) fl++;
       const h = document.createElement('div'); h.className = 'chapHead';
       h.innerHTML = `<span class="medal ${c.medal.cls}${m ? ' earned' : ''}${m === 2 ? ' perfect' : ''}"></span>`
-        + `<b>${c.name}</b><small>Levels ${c.from + 1}–${last + 1} · ${c.medal.name} badge`
-        + `${m === 2 ? ' · perfect' : m ? ' · earned' : ''}</small>`
+        + `<span class="chTxt"><b>${c.name}</b><small>Levels ${c.from + 1}–${last + 1} · ${c.medal.name} badge`
+        + `${m === 2 ? ' · perfect' : m ? ' · earned' : ''}</small></span>`
         + `<span class="flawCount" title="Flawless levels">✦ ${fl}/${last - c.from + 1}</span>`;
+      // Ucretli gorev, tam surum yok: basligin saginda "Unlock" (kilit kartini acar)
+      if (c.from >= FREE_LEVELS && !isFull()) {
+        const u = document.createElement('button'); u.className = 'chapUnlock'; u.textContent = 'Unlock';
+        u.onclick = () => showUnlock({ onUnlocked: relist });
+        h.querySelector('.flawCount').replaceWith(u);
+      }
       grid.appendChild(h);
     }
-    const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked') + (i === cur ? ' current' : '');
+    const paid = isLockedByStore(i);
+    const b = document.createElement('button'); b.className = 'lvl' + (isUnlocked(i) ? '' : ' locked') + (paid ? ' paid' : '') + (i === cur ? ' current' : '');
     const st = bestStars(i);
     b.innerHTML = `<b>${i + 1}</b><small>${lv.name}</small><em>${'★'.repeat(st)}${'<i>★</i>'.repeat(3 - st)}</em>`
       + (isFlawless(i) ? '<u class="flaw" title="Flawless">✦</u>' : '');   // kusursuz rozeti
     if (isUnlocked(i)) b.addEventListener('click', () => { selectEl.classList.remove('show'); onPick(i); });
+    else if (paid) b.addEventListener('click', () => showUnlock({ onUnlocked: relist }));   // satin alma kilidi: neden kilitli oldugunu anlat
     grid.appendChild(b);
   });
   // "Devamı gelecek" kartı: oyuncu listenin sonunda "bitti" değil "sırada var" görsün
   const soon = document.createElement('div'); soon.className = 'chapHead soon';
   const nxt = FUTURE_CHAPTERS[0];
-  soon.innerHTML = `<span class="medal ${nxt.medal.cls}"></span><b>${nxt.name}</b>`
-    + `<small>Coming soon · ${nxt.medal.name} badge</small>`;
+  soon.innerHTML = `<span class="medal ${nxt.medal.cls}"></span><span class="chTxt"><b>${nxt.name}</b>`
+    + `<small>Coming soon · ${nxt.medal.name} badge</small></span>`;
   grid.appendChild(soon);
   ui.panel.classList.remove('show');
   // Giris dalgasi: her kutunun gecikmesi kaldigin bolume uzakligi kadar (CSS --i, en fazla 14 adim)

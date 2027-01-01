@@ -11,7 +11,8 @@ import { makePoint, Rope, integratePoint, segDist } from './physics.js';
 import { renderer, scene, camera, camBase, fitCamera, starLayers, setBackdrop, capsule, capFx, updateCapsuleFx, hookMeshes, buildHooks, applyLevelGoal, ropeMat, updateRopeMesh, swipe, fx, updateBex, bexHoldPoint, bexCorePoint, resetBexLaunch, updateStorm, resetBexReact } from './scene.js';
 import { buildStars, collectStar, updateStars } from './stars.js';
 import { buildItems, stepItems, tapItem, renderItems } from './items.js';
-import { ui, uiHint, uiHideHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
+import { ui, uiHint, uiHideHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission, showUnlock, hideUnlock } from './ui.js';
+import { isLockedByStore } from './store.js';
 import { isPointerActive, worldToScreen } from './input.js';
 import { showGate } from './gate.js';
 import { irisTo, irisBusy } from './transition.js';
@@ -110,14 +111,23 @@ let fromMenu = false;   // seviye ekrani menuden mi acildi (Close nereye donecek
 const pickLevel = i => irisTo(() => loadLevel(i));
 const pickDaily = () => irisTo(() => loadDaily());
 function openLevels() { showLevelSelect(pickLevel, pickDaily, openEditor, () => loadCustom(savedLevel(), false)); }
-// Bolume gec, ama satin alma kilidine takiliyorsa bolum ekranina dus.
-// (Adim 2'de burasi "tam surumu ac" kartini acacak - docs/satin-alma-plani.md)
-function goLevel(i) { if (!isUnlocked(i)) { openLevels(); return; } loadLevel(i); }
+// Bolume gec. Satin alma kilidindeyse "tam surum" karti acilir (docs/satin-alma-plani.md Adim 2);
+// kart kapatilirsa menuye donulur, satin alinirsa bolum acilir. Sirali kilitteyse bolum ekranina dusulur.
+function goLevel(i) {
+  if (isLockedByStore(i)) {
+    showUnlock({ onClose: () => { if (S.game.state !== 'menu') openMenu(); }, onUnlocked: () => irisTo(() => loadLevel(i)) });
+    return;
+  }
+  if (!isUnlocked(i)) { openLevels(); return; }
+  loadLevel(i);
+}
+// Siradaki bolume gecis: kilitliyse daire gecisi olmadan kart acilir (kartin arkasinda sahne degismesin)
+const goNext = i => (isLockedByStore(i) ? goLevel(i) : irisTo(() => goLevel(i)));
 let menuBackdrop = false;   // menu arka planinda Bolum 1 yukleniyor; bu bir "deneme" degil
 function openMenu() {
   menuBackdrop = true; loadLevel(0); menuBackdrop = false;   // arka plan sahnesi (donuk)
   S.game.state = 'menu'; fromMenu = false; music.play('menu');
-  ui.panel.classList.remove('show'); selectEl.classList.remove('show'); uiHideFinale(); uiHint('');
+  ui.panel.classList.remove('show'); selectEl.classList.remove('show'); uiHideFinale(); uiHint(''); hideUnlock();
   showMenu({
     onPlay: pickLevel,
     onDaily: pickDaily,
@@ -139,10 +149,10 @@ document.getElementById('finaleBtn').addEventListener('click', () => {
     const nch = CHAPTERS[CHAPTERS.indexOf(ch) + 1], key = 'gate' + CHAPTERS.indexOf(nch);
     if (nch && nch.gate && !progress[key]) {
       progress[key] = true; saveProgress();
-      showGate(nch.gate, () => loadLevel(next), nch.medal);
+      showGate(nch.gate, () => goLevel(next), nch.medal);   // goLevel: satin alma kilidini atlamasin
       return;
     }
-    irisTo(() => goLevel(next));
+    goNext(next);
   });
 });
 function shatterCapsule() {
@@ -160,7 +170,7 @@ function loseLevel(reason) {
 }
 ui.btn.addEventListener('click', () => {
   if (S.game.state === 'win' && S.daily) openLevels();
-  else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) irisTo(() => goLevel(S.levelIndex + 1));
+  else if (S.game.state === 'win' && S.levelIndex < LEVELS.length - 1) goNext(S.levelIndex + 1);
   else if (S.game.state === 'win') openLevels();
   else resetLevel();
 });

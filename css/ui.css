@@ -298,6 +298,7 @@
   .chapHead { grid-column:1 / -1; display:flex; align-items:center; gap:10px; text-align:left;
     margin:6px 0 -2px; padding:8px 10px; border-radius:14px; background:rgba(159,216,255,.07);
     box-shadow:inset 0 0 0 1px rgba(159,216,255,.14); }
+  .chapHead .chTxt { display:flex; flex-direction:column; min-width:0; }   /* ad ustte, aciklama altinda: sagdaki sayac/dugme sikistirmasin */
   .chapHead b { font:800 13px/1.1 var(--font-display); color:#eaf4ff; }
   .chapHead small { display:block; font:600 10px/1.2 var(--font-ui); color:#9fd8ff; opacity:.8; margin-top:2px; }
   .chapHead.soon { opacity:.5; }
@@ -641,7 +642,7 @@
     background:rgba(6,8,30,.62); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
   #pause.show { display:grid; animation:pauseFade var(--t-fast) var(--ease-out); }
   @keyframes pauseFade { from { opacity:0; } }
-  #pauseCard { width:min(86vw,340px); text-align:center; padding:24px 20px 18px; border-radius:28px;
+  #pauseCard { box-sizing:border-box; width:100%; max-width:340px; text-align:center; padding:24px 20px 18px; border-radius:28px;
     background:linear-gradient(160deg,rgba(20,26,74,.92),rgba(11,16,48,.94));
     box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14), 0 0 40px rgba(138,124,255,.15); }
   #pause.show #pauseCard { animation:pauseCardIn var(--t-base) var(--ease-pop); }
@@ -655,3 +656,36 @@
   #pauseMenu { margin-bottom:0; text-align:center; }
   #pauseRow .mBtn { text-align:center; }
   body.paused #hint { opacity:0; }
+
+  /* ===== TAM SÜRÜM KARTI (satın alma kilidi, 1 Oca 2027) ===== */
+  /* z-index 10: menu (8) ve bolum listesi (5) ustunde — ikisinden de acilir; kapanis (12) altinda. */
+  #unlock { position:fixed; inset:0; z-index:10; display:none; place-items:center; padding:18px;
+    background:rgba(6,8,30,.7); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  #unlock.show { display:grid; animation:pauseFade var(--t-fast) var(--ease-out); }
+  #unlockCard { position:relative; box-sizing:border-box; width:100%; max-width:360px; max-height:92vh; overflow:auto; text-align:center; padding:26px 20px 18px; border-radius:28px;
+    background:linear-gradient(160deg,rgba(20,26,74,.94),rgba(11,16,48,.96));
+    box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14), 0 0 40px rgba(57,230,255,.14); }
+  #unlock.show #unlockCard { animation:pauseCardIn var(--t-base) var(--ease-pop); }
+  #unlockClose { position:absolute; top:10px; right:10px; width:44px; height:44px; border:0; cursor:pointer; border-radius:50%;
+    background:rgba(255,255,255,.09); color:#cfe6ff; font:700 22px/1 var(--font-ui); display:grid; place-items:center; padding:0;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); -webkit-tap-highlight-color:transparent; }
+  #unlockClose:active { transform:scale(.9); }
+  #unlockKicker { font:800 11px/1 var(--font-ui); letter-spacing:.28em; text-transform:uppercase; color:var(--ink-soft); margin:4px 0 8px; }
+  #unlockLead { margin:8px 4px 14px; font:600 13px/1.4 var(--font-ui); color:var(--ink); opacity:.9; }
+  #unlockPlanets { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:0 0 16px; }
+  .uPlanet { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:9px; align-items:center; text-align:left;
+    padding:9px 10px; border-radius:14px; background:rgba(159,216,255,.06); box-shadow:inset 0 0 0 1px rgba(159,216,255,.14); }
+  .uPlanet .medal { grid-row:1 / span 2; width:30px; height:30px; }
+  .uPlanet b { font:800 13px/1.1 var(--font-display); letter-spacing:.06em; color:#eaf4ff; }
+  .uPlanet small { font:600 10px/1.2 var(--font-ui); color:var(--ink-soft); opacity:.8; }
+  #unlock .mBtn { text-align:center; animation-delay:.04s; }
+  #unlock .mBtn.primary b { font-size:21px; letter-spacing:.05em; }   /* 26 px tasiyordu (317 > 291 px, olculdu) */
+  #unlock .mBtn:disabled { opacity:.6; }
+  #unlockRestore { margin-bottom:6px; }
+  #unlockNote { min-height:18px; margin:6px 4px 0; font:600 12px/1.4 var(--font-ui); color:#ffd1d1; }
+  /* Bolum listesi: ucretli kilitli bolumler basilabilir (karti acar), gorev basliginda Unlock */
+  .lvl.locked.paid { cursor:pointer; }
+  .chapUnlock { margin-left:auto; flex:none; border:0; border-radius:999px; padding:7px 12px; min-height:32px; cursor:pointer;
+    font:800 11px/1 var(--font-ui); letter-spacing:.1em; text-transform:uppercase; color:#0b1030;
+    background:linear-gradient(135deg,var(--cyan),var(--violet)); box-shadow:0 4px 12px rgba(57,230,255,.3); -webkit-tap-highlight-color:transparent; }
+  .chapUnlock:active { transform:scale(.94); }

@@ -38,6 +38,13 @@ export function isGift() { try { return localStorage.getItem(GIFT) === '1'; } ca
   } catch (e) {}
 })();
 
+// Satın alma ve geri yükleme (Adım 3'te Google Play Billing buraya bağlanacak).
+// Şimdilik mağaza yok: ikisi de dürüstçe "kullanılamıyor" döner, oyun hiçbir yerde takılı kalmaz.
+// Dönüş: { ok: true } (hak açıldı) ya da { ok: false, reason: 'unavailable' | 'cancelled' | 'error' | 'none' }
+export async function buyFull() { return { ok: false, reason: 'unavailable' }; }
+export async function restorePurchases() { return { ok: false, reason: 'unavailable' }; }
+export const storeReady = () => false;   // mağaza bağlı mı (fiyat yazısı buna göre)
+
 // Bu bölüm ücretli kısımda mı (satın alınmamışsa kilitli)
 export function isPaidLevel(i) { return i >= FREE_LEVELS; }
 
