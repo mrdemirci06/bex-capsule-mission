@@ -634,3 +634,24 @@
   /* Kusursuz sayaci: menude Levels altinda, bolum listesinde gorev basliginin saginda */
   .flawCount { margin-left:8px; color:#fff1b0; text-shadow:0 0 8px rgba(255,213,74,.7); letter-spacing:.04em; }
   .chapHead .flawCount { margin-left:auto; font:800 12px/1 var(--font-ui); white-space:nowrap; }
+
+  /* ===== DURAKLATMA (1 Oca 2027) ===== */
+  /* z-index 7: dock (4), ipucu (5), bolum listesi (5), rozetler (6) ustunde; menunun (8) altinda. */
+  #pause { position:fixed; inset:0; z-index:7; display:none; place-items:center; padding:18px;
+    background:rgba(6,8,30,.62); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  #pause.show { display:grid; animation:pauseFade var(--t-fast) var(--ease-out); }
+  @keyframes pauseFade { from { opacity:0; } }
+  #pauseCard { width:min(86vw,340px); text-align:center; padding:24px 20px 18px; border-radius:28px;
+    background:linear-gradient(160deg,rgba(20,26,74,.92),rgba(11,16,48,.94));
+    box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.14), 0 0 40px rgba(138,124,255,.15); }
+  #pause.show #pauseCard { animation:pauseCardIn var(--t-base) var(--ease-pop); }
+  @keyframes pauseCardIn { from { scale:.92; } }
+  #pauseSub { margin:6px 0 18px; font:600 12px/1.3 var(--font-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); opacity:.85; }
+  #pauseRow { display:flex; gap:11px; margin-bottom:11px; }
+  #pauseRow .mBtn { margin:0; }
+  /* .mBtn'in menu giris gecikmeleri (1 sn'ye kadar) burada olmasin: kart acilir acilmaz dugmeler gelir */
+  #pause .mBtn { animation-delay:.04s; }
+  #pause .mBtn.primary { animation-delay:0s; }
+  #pauseMenu { margin-bottom:0; text-align:center; }
+  #pauseRow .mBtn { text-align:center; }
+  body.paused #hint { opacity:0; }

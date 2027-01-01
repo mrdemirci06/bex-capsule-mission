@@ -20,6 +20,7 @@
 <div id="moves" aria-label="Moves"><span>Moves</span> <b id="movesNum">0</b><i>/</i><b id="movesPar">1</b></div>
 <div id="clock"><i></i><b id="clockNum">0</b></div>
 <div id="dock">
+  <button id="pauseBtn" class="btn" aria-label="Pause">❚❚</button>
   <button id="levelsBtn" class="btn" aria-label="Levels">▦</button>
   <button id="restart" class="btn" aria-label="Restart">↻</button>
   <button id="muteBtn" class="btn" aria-label="Sound">🔊</button>
@@ -30,6 +31,16 @@
 <div id="tutor"><i class="tPath"></i><i class="tHand"></i></div>
 <div id="teach"><i class="kRing"></i><i class="kHand"></i></div>
 <div id="select"><div id="selectCard"><div class="selTitle"><span class="letters"><span class="t3d" data-text="LEVELS">LEVELS</span></span></div><button id="dailyBtn" class="daily"></button><div id="mineRow"></div><div id="levelGrid"></div><div id="selectBar"><button id="selectMenu">Menu</button><button id="selectClose">Close</button></div></div></div>
+<div id="pause"><div id="pauseCard">
+  <div class="selTitle"><span class="letters"><span class="t3d" data-text="PAUSED">PAUSED</span></span></div>
+  <p id="pauseSub"></p>
+  <button id="pauseResume" class="mBtn primary"><b>RESUME</b><small>pick up where you left off</small></button>
+  <div id="pauseRow">
+    <button id="pauseRestart" class="mBtn"><b>&#8635; Restart</b></button>
+    <button id="pauseLevels" class="mBtn"><b>&#9638; Levels</b></button>
+  </div>
+  <button id="pauseMenu" class="mBtn"><b>Main menu</b></button>
+</div></div>
 <div id="badges"><div id="badgesCard"><div class="selTitle"><span class="letters"><span class="t3d" data-text="BADGES">BADGES</span></span></div><p id="badgesLead"></p><div id="badgeGrid"></div><div id="badgesBar"><button id="badgesClose">Close</button></div></div></div>
 <div id="menu"><div id="menuInner">
   <div id="menuLogo"><span id="menuOrb"></span></div>

@@ -14,7 +14,8 @@ import { buildItems, stepItems, tapItem, renderItems } from './items.js';
 import { ui, uiHint, uiHideHint, uiShowWin, uiShowLose, uiShowFinale, uiHideFinale, showLevelSelect, selectEl, showMenu, hideMenu, showBadges, hideBadges, badgesEl, showMission, hideMission } from './ui.js';
 import { isPointerActive, worldToScreen } from './input.js';
 import { showGate } from './gate.js';
-import { irisTo } from './transition.js';
+import { irisTo, irisBusy } from './transition.js';
+import { App } from '@capacitor/app';
 
 function loadLevel(i) {
   S.daily = null; S.custom = false;
@@ -49,6 +50,7 @@ function startLevel(hudText) {
   S.game.zoomIn = 1;   // seviye başı: kameradan yumuşak yaklaşma
 }
 function resetLevel() {
+  resumeGame();   // yeni deneme hep duraklatılmamış başlar (kart kapanır, müzik eski sesine döner)
   for (const m of S.ropeMeshes) { scene.remove(m); m.geometry.dispose(); m.material.dispose(); }
   S.ropes = []; S.ropeMeshes = []; S.newRopes = [];
   buildItems();   // eski nesneleri (balon ipi, alevler, yorunge izi dahil) kendisi siler
@@ -165,7 +167,9 @@ ui.btn.addEventListener('click', () => {
 // Kartin X tusu: kart kapanir, alttaki kumanda cubugu serbest kalir
 document.getElementById('cardClose').addEventListener('click', () => ui.panel.classList.remove('show'));
 document.getElementById('restart').addEventListener('click', () => { const ed = S.game.state === 'edit'; resetLevel(); if (ed) S.game.state = 'edit'; });
-document.getElementById('levelsBtn').addEventListener('click', () => { fromMenu = false; openLevels(); });
+// Oynarken bolum listesi acilirsa oyun DURUR (eskiden arkada oynamaya devam ediyordu: kapsul 3 sn'de
+// kendiliginden teslim ediliyor, sayac isliyordu — 1 Oca 2027 olculdu). Kart gosterilmez, liste acilir.
+document.getElementById('levelsBtn').addEventListener('click', () => { pauseGame(false); fromMenu = false; openLevels(); });
 const muteBtn = document.getElementById('muteBtn');
 const menuMute = document.getElementById('menuMute');
 function syncMute() { const t = sfx.muted ? '🔇' : '🔊';
@@ -182,7 +186,9 @@ audioState.onchange = syncSoundHint; syncSoundHint();
 document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button')) { sfx.unlock(); sfx.tap(); buzz(8); } });
 document.getElementById('selectClose').addEventListener('click', () => {
   selectEl.classList.remove('show');
-  if (fromMenu) openMenu(); else if (S.game.state !== 'play') resetLevel();
+  if (fromMenu) openMenu();
+  else if (S.game.state === 'play' && S.game.paused) pauseEl.classList.add('show');   // oyundan gelindi: duraklatma kartina don
+  else if (S.game.state !== 'play') resetLevel();
 });
 document.getElementById('selectMenu').addEventListener('click', () => { selectEl.classList.remove('show'); openMenu(); });
 // Rozet ekrani: kapaninca menuye doner (menuden acildi)
@@ -190,6 +196,57 @@ document.getElementById('badgesClose').addEventListener('click', () => { hideBad
 function addRope(r) {
   S.ropes.push(r);
   const m = new THREE.Mesh(new THREE.BufferGeometry(), ropeMat.clone()); m.material.transparent = true; scene.add(m); S.ropeMeshes.push(m);
+}
+
+// ---------- DURAKLATMA ----------
+// Yalnizca oynarken (state 'play') ve editor disinda. Duraklatinca fizik, sayac, efektler ve cizim durur;
+// oyun durumu (play/win/lose) DEGISMEZ, ayri bir bayrak (S.game.paused) kullanilir. Girisler: dock'taki
+// duraklat dugmesi, oynarken Levels, uygulama arka plana gecince ve Android geri tusu (handleBack).
+const pauseEl = document.getElementById('pause');
+let pauseDirty = false;   // duraklatilmisken ekran boyutu degisirse tek kare ciz (yoksa tuval bos kalir)
+window.addEventListener('resize', () => { pauseDirty = true; });
+function pauseGame(showCard = true) {
+  if (S.game.state !== 'play' || S.editing) return;
+  if (!S.game.paused) {
+    S.game.paused = true; S.game.slow = false; document.body.classList.remove('slowmo');
+    music.duck(true); uiHideHint();
+    document.getElementById('pauseSub').textContent = document.getElementById('hudSub').textContent;
+    document.body.classList.add('paused');
+  }
+  if (showCard) pauseEl.classList.add('show');
+}
+function resumeGame() {
+  pauseEl.classList.remove('show'); document.body.classList.remove('paused');
+  if (!S.game.paused) return;
+  S.game.paused = false; music.duck(false);
+  last = performance.now(); acc = 0;   // duraklamadaki sure fizige "birikmesin"
+}
+document.getElementById('pauseBtn').addEventListener('click', () => pauseGame());
+document.getElementById('pauseResume').addEventListener('click', resumeGame);
+document.getElementById('pauseRestart').addEventListener('click', () => resetLevel());
+document.getElementById('pauseLevels').addEventListener('click', () => { pauseEl.classList.remove('show'); fromMenu = false; openLevels(); });
+document.getElementById('pauseMenu').addEventListener('click', () => openMenu());
+
+// ---------- ANDROID GERİ TUŞU ----------
+// Eskiden eklenti yoktu: geri tusu hangi ekranda olursa olsun oyunu kapatiyordu. Simdi en ustteki
+// katmani kapatir; oynarken duraklatir; duraklatilmisken devam ettirir; yalnizca ANA MENUDE cikar.
+// Web'de geri tusu yok, ama test kancasi (window.__capsule.back) ayni yolu dener.
+const isShown = id => { const e = document.getElementById(id); return !!e && e.classList.contains('show'); };
+function handleBack() {
+  if (irisBusy()) return;                                              // gecis suruyor
+  if (isShown('stats')) { statsEl.classList.remove('show'); return; }
+  if (S.editing) { document.getElementById('edClose').click(); return; }
+  if (isShown('gate')) return;                                          // uyari sahnesi: dugmeyle gecilir
+  if (isShown('mission')) { hideMission(); openMenu(); return; }
+  if (isShown('finale')) { const f = document.getElementById('finale'); if (f.classList.contains('done')) document.getElementById('finaleBtn').click(); return; }
+  if (isShown('unlock')) { document.getElementById('unlockClose').click(); return; }
+  if (badgesEl.classList.contains('show')) { document.getElementById('badgesClose').click(); return; }
+  if (selectEl.classList.contains('show')) { document.getElementById('selectClose').click(); return; }
+  if (S.game.paused) { resumeGame(); return; }
+  if (S.game.state === 'menu') { App.exitApp().catch(() => {}); return; }
+  if (S.game.state === 'play') { pauseGame(); return; }
+  if (ui.panel.classList.contains('show')) { ui.panel.classList.remove('show'); return; }   // sonuc karti: X gibi
+  openMenu();                                                           // kart kapali kazanma/kayip ekrani
 }
 
 // ---------- GİZLİ İSTATİSTİK EKRANI ----------
@@ -334,12 +391,13 @@ function step(dt) {
 openMenu();   // oyun ana menuyle acilir
 // Test kancaları (tests/levels.test.mjs kullanır; oyuna etkisi yok)
 window.__capsule = {
-  dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
+  dbg: () => ({ c: { ...S.capsulePt }, state: S.game.state, paused: !!S.game.paused, finale: S.game.finale, stars: S.stars.filter(s => s.taken).length, ropes: S.ropes.map(r => r.alive), level: S.levelIndex,
     items: S.items.map(it => ({ type: it.type, x: it.x, y: it.y, mode: it.mode, on: it.on, timer: it.timer, used: it.used, phase: it.phase, ang: it.ang })) }),
   load: i => loadLevel(i),
   mem: () => ({ ...renderer.info.memory }),   // ekran karti bellegi (sekil/doku sayisi): sizinti olcumu
   juice: () => ({ hitstop: S.game.hitstop, impact: S.game.impact, catchT: S.game.catchT, capScale: [capsule.scale.x, capsule.scale.y] }),   // vurus anlari olcumu
   reset: () => resetLevel(),
+  back: () => handleBack(),   // Android geri tusunun yolu (web'de tus yok, test buradan dener)
   w2s: (x, y) => worldToScreen(x, y),   // dunya -> ekran (tanitim/ara film kesitleri icin)
   daily: key => { loadDaily(key); return S.LEVEL.plan; },   // günlük seviye + çözüm planı (test)
   custom: lv => loadCustom(lv, false),   // tasarim araci: bolumu derlemeden dene (tools/design.mjs)
@@ -408,6 +466,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   if (document.hidden) { last = now; return; }        // arka planda: çizme, pil harca
   let dt = Math.min((now - last) / 1000, 0.1); last = now;
+  if (S.game.paused) { if (pauseDirty) { pauseDirty = false; renderer.render(scene, camera); } return; }   // duraklatildi: dunya donar, pil harcanmaz
   decideQuality(dt);
   updateSlowmo(dt);
   updateClock(); updateMoves();
@@ -464,7 +523,9 @@ function frame(now) {
   renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
-document.addEventListener('visibilitychange', () => { last = performance.now(); acc = 0; });
+// Uygulama arka plana gecince oynanan bolum duraklatilir: donunce oyuncu kartla karsilasir, kapsul
+// o sirada kendi kendine dusmus olmaz.
+document.addEventListener('visibilitychange', () => { last = performance.now(); acc = 0; if (document.hidden) pauseGame(); });
 
 statsSession();   // oturum sayaci (yalnizca cihazda)
 
@@ -473,6 +534,7 @@ statsSession();   // oturum sayaci (yalnizca cihazda)
 // mağazadan gelen güncelleme görünmüyordu (yaşandı). Eski sürümlerden kalan kaydı da
 // burada temizliyoruz, yoksa o telefonlar eski oyunda takılı kalır.
 const isNativeApp = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+if (isNativeApp) App.addListener('backButton', handleBack).catch(() => {});   // Android geri tusu (bkz. handleBack)
 if ('serviceWorker' in navigator) {
   if (isNativeApp) {
     navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {});

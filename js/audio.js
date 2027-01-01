@@ -129,6 +129,9 @@ export const music = (() => {
   };
   const BPM = 104, STEP = 15 / BPM;   // 16'lık nota süresi (sn) ~ 0.144 (yankı buna göre; parçalar kendi temposunu verebilir)
   let ctx = null, out = null, dry = null, timer = 0, next = 0, step = 0, name = null, hidden = false, noiseBuf = null;
+  let ducked = false;   // duraklatma: muzik susmaz, kisilir (DUCK kati)
+  const DUCK = 0.35;
+  const level = n => TRACKS[n].gain * (ducked ? DUCK : 1);
 
   function build() {
     if (out) return true;
@@ -215,14 +218,15 @@ export const music = (() => {
     play(n) {
       if (!build()) { music._want = n; return; }
       music._want = null; name = n; run();
-      if (!hidden) fade(TRACKS[n].gain, 0.9);
+      if (!hidden) fade(level(n), 0.9);
     },
+    duck(on) { if (ducked === !!on) return; ducked = !!on; if (out && name && !hidden) fade(level(name), 0.3); },
     stop(sec = 0.8) { fade(0, sec); name = null; setTimeout(pause, sec * 1000 + 100); },
     // sekme arka plana alınınca sus (pil), dönünce geri gel
     _visible(v) { hidden = !v; if (!out || !name) return;
       if (hidden) { fade(0, 0.25); setTimeout(() => { if (hidden) pause(); }, 400); }   // arka planda zamanlayıcı da dursun
-      else { run(); fade(TRACKS[name].gain, 0.8); } },
-    _resume() { if (music._want) music.play(music._want); else if (name) { run(); if (!hidden) fade(TRACKS[name].gain, 0.8); } },
+      else { run(); fade(level(name), 0.8); } },
+    _resume() { if (music._want) music.play(music._want); else if (name) { run(); if (!hidden) fade(level(name), 0.8); } },
     _want: null,
   };
 })();
@@ -250,6 +254,15 @@ const audioTimer = setInterval(() => {
   try { c.ctx.resume(); } catch (e) {}
   if (++audioTries >= 8) { clearInterval(audioTimer); markAudio(false); }
 }, 250);
+
+// Arka plandan dönünce Android sesi askıya almış olabilir. Eskiden yalnızca bir DÜĞMEYE basınca
+// geri geliyordu (ipe dokunmak sesi açmıyordu). Artık her dokunuşta ve ekrana dönüşte denenir.
+function wakeAudio() {
+  const c = sfx.core(); if (!c || c.ctx.state === 'running') return;
+  try { c.ctx.resume().then(() => music._resume()).catch(() => {}); } catch (e) {}
+}
+window.addEventListener('pointerdown', wakeAudio, { passive: true });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && audioDecided) wakeAudio(); });
 
 // Titreşim: yalnızca kullanıcı ekrana dokunduktan sonra (tarayıcı kuralı), destek yoksa sessizce atla
 let userTouched = false;
